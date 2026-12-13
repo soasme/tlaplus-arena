@@ -1,7 +1,7 @@
-# TLA⁺ Leaderboard
+# TLA⁺ Arena
 
-Correctness and performance of TLA⁺ model checkers, measured on the same inputs:
-<https://tlaplus-leaderboard.julin.ai>. It answers
+An in-depth analysis of TLA⁺ model checkers, conformance first and performance
+second, measured on the same inputs: <https://tlaplus-leaderboard.julin.ai>. It answers
 [tlaplus/model-checker-hardening#435](https://github.com/tlaplus/model-checker-hardening/issues/435).
 
 It has four tracks:
@@ -16,7 +16,7 @@ It has four tracks:
 - **Findings**: the defects FuzzTLA filed against each checker, and against TLC and Apalache.
 
 GitHub Actions runs every track each week and publishes the site and its raw results to
-`gh-pages` ([`leaderboard.yml`](.github/workflows/leaderboard.yml)).
+`gh-pages` ([`arena.yml`](.github/workflows/arena.yml)).
 [Methodology](docs/methodology.md) defines each number and says how to add a checker.
 
 ## Running it

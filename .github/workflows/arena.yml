@@ -4,7 +4,7 @@
 # The schedule and a manual run measure; a push to main only rebuilds the site
 # from the results last published. A checker whose job fails keeps the results
 # it last published, which carry their own date and revision.
-name: leaderboard
+name: arena
 
 on:
   schedule:
@@ -24,7 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: leaderboard
+  group: arena
   cancel-in-progress: false
 
 jobs:
@@ -147,5 +147,5 @@ jobs:
           git init -q -b gh-pages
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -qm "Leaderboard at $GITHUB_SHA (${{ github.event_name }})"
+            commit -qm "Arena at $GITHUB_SHA (${{ github.event_name }})"
           git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" gh-pages

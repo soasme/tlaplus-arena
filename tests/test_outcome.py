@@ -1,6 +1,6 @@
 import pytest
 
-from leaderboard.outcome import GROUP_OF, OUTCOMES, classify, tally, verdict_of_status
+from arena.outcome import GROUP_OF, OUTCOMES, classify, tally, verdict_of_status
 
 
 @pytest.mark.parametrize(

@@ -33,9 +33,9 @@ by the task and do not require repeated confirmation.
 ## Workflow
 
 * `make check` must pass before push: pytest, ruff, pyright.
-* Published numbers come only from CI (`leaderboard.yml`). Do not commit
+* Published numbers come only from CI (`arena.yml`). Do not commit
   `results/`, and do not publish a local run.
-* The leaderboard is about other people's checkers, and the numbers must be
+* The arena is about other people's checkers, and the numbers must be
   fair to each of them. Every checker runs with the same settings, against the
   same inputs. No checker, TLC included, is an oracle: a disagreement counts
   against one only once a finding settles it. A change to how an outcome is

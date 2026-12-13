@@ -1,4 +1,4 @@
-# The model checkers on the leaderboard, one table each.
+# The model checkers in the arena, one table each.
 #
 # - `preset`: the checker's generic-checker preset in FuzzTLA
 #   (tlaplus/model-checker-hardening). It pins the checker's revision, and
@@ -11,7 +11,7 @@
 #   look the same.
 # - `findings`: the labels of its findings in FuzzTLA's findings/.
 #
-# A table with no `run` is a known checker the leaderboard does not measure yet.
+# A table with no `run` is a known checker the arena does not measure yet.
 
 [tlc]
 name = "TLC"

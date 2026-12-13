@@ -1,4 +1,4 @@
-"""Build the leaderboard site from the result files."""
+"""Build the arena site from the result files."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ GROUP_NAMES = {
 }
 JUDGMENT_NAMES = {f"j-{i}": j for i, j in enumerate(JUDGMENTS)}
 TABS = [
-    ("", "Leaderboard"),
+    ("", "Overview"),
     ("conformance", "Conformance"),
     ("real-specs", "Real specs"),
     ("performance", "Performance"),
@@ -103,7 +103,7 @@ def number(x: float | None, fmt: str) -> str:
     return td("—", "") if x is None else td(format(x, fmt), x)
 
 
-def leaderboard(checkers: dict[str, Checker], data: dict) -> str:
+def overview(checkers: dict[str, Checker], data: dict) -> str:
     measured, pending = [], []
     for c in checkers.values():
         if c.id in data["conformance"] or c.id in data["examples"] or c.run:
@@ -560,7 +560,7 @@ def page(slug: str, title: str, section: str, description: str, body: str) -> di
 def build(results: Path, out: Path, checkers: dict[str, Checker]) -> None:
     data = report.load(results)
     pages = [
-        page("", "Leaderboard", "Leaderboard", theme.TAGLINE, leaderboard(checkers, data)),
+        page("", "Overview", "Overview", theme.TAGLINE, overview(checkers, data)),
         page(
             "conformance",
             "Conformance",
@@ -584,10 +584,10 @@ def build(results: Path, out: Path, checkers: dict[str, Checker]) -> None:
         ),
         page("findings", "Findings", "Tracks", "Confirmed defects FuzzTLA filed, per checker.", findings_page(checkers, data)),
         *(
-            page(f"checkers/{c.id}", c.name, "Checkers", f"{c.name} on the TLA⁺ leaderboard.", checker_page(c, data))
+            page(f"checkers/{c.id}", c.name, "Checkers", f"{c.name} in the TLA⁺ Arena.", checker_page(c, data))
             for c in checkers.values()
         ),
-        page("methodology", "Methodology", "About", "How the leaderboard measures correctness and performance.", methodology()),
+        page("methodology", "Methodology", "About", "How the arena measures correctness and performance.", methodology()),
     ]
     footer = provenance()
     if out.exists():

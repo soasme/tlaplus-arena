@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import html
 
-NAME = "TLA⁺ Leaderboard"
-TAGLINE = "Correctness and performance of TLA⁺ model checkers, measured on the same inputs."
-REPO = "https://github.com/soasme/tlaplus-leaderboard"
+NAME = "TLA⁺ Arena"
+TAGLINE = "An in-depth analysis of TLA⁺ model checkers: conformance first, then performance, on the same inputs."
+REPO = "https://github.com/soasme/tlaplus-arena"
 DOMAIN = "tlaplus-leaderboard.julin.ai"
 SITE_URL = f"https://{DOMAIN}"
 ECOSYSTEM = [

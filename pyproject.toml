@@ -1,7 +1,7 @@
 [project]
-name = "tlaplus-leaderboard"
+name = "tlaplus-arena"
 version = "0.1.0"
-description = "Correctness and performance leaderboard of TLA+ model checkers."
+description = "An in-depth analysis of the conformance and performance of TLA+ model checkers."
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Ju Lin" }]
@@ -13,7 +13,7 @@ requires = ["uv_build>=0.10.6,<0.11.0"]
 build-backend = "uv_build"
 
 [project.scripts]
-leaderboard = "leaderboard.__main__:main"
+arena = "arena.__main__:main"
 
 [dependency-groups]
 dev = ["pytest>=8", "pyright>=1.1.414", "ruff>=0.17.6"]
@@ -30,4 +30,4 @@ include = ["src"]
 pythonVersion = "3.12"
 
 [tool.uv.build-backend]
-module-name = "leaderboard"
+module-name = "arena"

@@ -1,4 +1,4 @@
-"""leaderboard: run a track for one checker, or build the site from the results."""
+"""arena: run a track for one checker, or build the site from the results."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from .registry import RESULTS, load
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="leaderboard", description=__doc__)
+    parser = argparse.ArgumentParser(prog="arena", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
 
     p = commands.add_parser("conformance", help="run a FuzzTLA campaign of TLC against CHECKER")

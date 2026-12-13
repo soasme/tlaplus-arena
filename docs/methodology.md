@@ -1,9 +1,18 @@
 # Methodology
 
-The leaderboard answers one question per track, for every TLA⁺ model checker
+The arena answers one question per track, for every TLA⁺ model checker
 that claims to be compatible with TLC: where does it disagree with other
 checkers and who is right, which TLA⁺ does it support, and how fast is it? It follows
 [tlaplus/model-checker-hardening#435](https://github.com/tlaplus/model-checker-hardening/issues/435).
+
+It is an arena, not a leaderboard: an in-depth analysis of each checker, not
+a contest. Its goal is a checker that is sound, and then fast. So conformance
+comes before performance. Checkers are ordered by their confirmed defects,
+and a checker is timed only on the models where it reaches the recorded
+result, and only once it reaches it on nearly all of them: a fast checker that
+misses states or verdicts is not fast at anything. Every number links to the
+result it comes from, and a run that fails to its output, so that a checker's
+maintainers can take it further.
 
 GitHub Actions produces every published number. The workflow runs each week
 and on demand, and publishes the site and its raw results (`results/`) to
@@ -13,7 +22,7 @@ CI run that built it, and links the raw results.
 
 ## Pins
 
-The leaderboard pins one commit of
+The arena pins one commit of
 [FuzzTLA](https://github.com/tlaplus/model-checker-hardening). That commit pins
 TLC and the revision of every checker, and builds each one. To move a
 checker to a new revision, move its pin in FuzzTLA, then move FuzzTLA's pin
@@ -23,7 +32,7 @@ modules, and the CommunityModules release are pinned in the `Makefile`.
 ## No oracle
 
 No checker is an oracle, TLC and Apalache included. Where two results differ,
-the leaderboard does not decide who is right; it records a **dispute**, named
+the arena does not decide who is right; it records a **dispute**, named
 for what differs. A dispute counts against a checker only when it is judged
 against TLA⁺'s semantics and FuzzTLA files a
 [finding](../findings/index.html) against that checker. A finding against TLC
@@ -54,7 +63,7 @@ Unsupported features are counted apart from disputes.
 ## Settling disputes
 
 FuzzTLA's triager (`script/triager.py`) matches each disagreement of a
-campaign with the document that explains it, and the leaderboard reads its
+campaign with the document that explains it, and the arena reads its
 answer:
 
 | Judgment | The triager names |
@@ -64,7 +73,7 @@ answer:
 | documented difference | a conformance document: TLA⁺ leaves the result open, or the tools knowingly differ |
 | unresolved | nothing yet: `NEW`, `STATE_COUNT`, or a finding against another tool |
 
-The board orders checkers by checker defects per 1,000 modules, then by
+The overview orders checkers by checker defects per 1,000 modules, then by
 unresolved disputes. TLC's row counts the disputes settled against TLC across
 every campaign. An unresolved dispute is a question for a person, not a
 defect: judging it against TLA⁺'s semantics, and filing the finding, is how
@@ -132,7 +141,7 @@ that solves fewer is not timed at all, so that one weak checker does not
 narrow the models every other checker is timed on.
 
 - *CPU time* is the user and system time of the checker's process, every
-  thread included, summed over those models. It is the leaderboard's time.
+  thread included, summed over those models. It is the time the overview shows.
   TLC's includes the JVM's compiler and garbage-collector threads.
 - *Wall time* is the wall-clock time of the same runs, summed.
 - *Memory* is the median peak resident memory of the same runs. TLC's

@@ -1,9 +1,9 @@
 import json
 import re
 
-from leaderboard import charts, report, site
-from leaderboard.outcome import OUTCOMES
-from leaderboard.registry import load
+from arena import charts, report, site
+from arena.outcome import OUTCOMES
+from arena.registry import load
 
 
 def run(model, outcome, seconds, rss=100.0):
@@ -175,7 +175,7 @@ def test_charts_draw_the_winner_first():
 def test_pages_name_the_ci_run_that_built_them(tmp_path, monkeypatch):
     for k, v in {
         "GITHUB_SERVER_URL": "https://github.com",
-        "GITHUB_REPOSITORY": "soasme/tlaplus-leaderboard",
+        "GITHUB_REPOSITORY": "soasme/tlaplus-arena",
         "GITHUB_RUN_ID": "42",
         "GITHUB_SHA": "54d63f5" + "0" * 33,
     }.items():
@@ -183,5 +183,5 @@ def test_pages_name_the_ci_run_that_built_them(tmp_path, monkeypatch):
     out = tmp_path / "site"
     site.build(results(tmp_path), out, load())
     home = (out / "index.html").read_text()
-    assert 'href="https://github.com/soasme/tlaplus-leaderboard/actions/runs/42">workflow run 42' in home
+    assert 'href="https://github.com/soasme/tlaplus-arena/actions/runs/42">workflow run 42' in home
     assert "<code>54d63f5</code>" in home and "/tree/gh-pages/results" in home

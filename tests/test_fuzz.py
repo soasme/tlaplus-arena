@@ -1,6 +1,6 @@
 import sqlite3
 
-from leaderboard.fuzz import configure, judgment, summarize, verdict
+from arena.fuzz import configure, judgment, summarize, verdict
 
 CONFIG = """\
 [seeds]

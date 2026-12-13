@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from leaderboard.examples import check, measure, models
-from leaderboard.registry import Checker
+from arena.examples import check, measure, models
+from arena.registry import Checker
 
 
 def examples(tmp_path):

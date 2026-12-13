@@ -1,4 +1,4 @@
-# The leaderboard's pins, and the commands CI runs. Move a pin with its date in the commit.
+# The arena's pins, and the commands CI runs. Move a pin with its date in the commit.
 #
 # FuzzTLA (tlaplus/model-checker-hardening) pins TLC and every checker's
 # revision, and builds them.
@@ -20,7 +20,7 @@ COMMUNITY = $(OBJ)/CommunityModules-$(COMMUNITY_REV)
 MAILAPI = $(OBJ)/mailapi-1.6.8.jar
 export FUZZTLA
 
-LEADERBOARD := uv run --quiet leaderboard
+ARENA := uv run --quiet arena
 CHECKER ?= manyan
 BUILD = $(shell python3 -c "import tomllib; print(tomllib.load(open('checkers.toml', 'rb'))['$(CHECKER)'].get('build', ''))")
 
@@ -61,17 +61,17 @@ checker: fuzztla
 	$(if $(filter-out package,$(BUILD)),$(MAKE) -C $(FUZZTLA) $(BUILD))
 
 conformance: checker
-	$(LEADERBOARD) conformance $(CHECKER) --corpora $(OBJ)/corpora --entries $(ENTRIES)
+	$(ARENA) conformance $(CHECKER) --corpora $(OBJ)/corpora --entries $(ENTRIES)
 
 examples: checker libraries $(EXAMPLES) $(TLAPM)
-	$(LEADERBOARD) examples $(CHECKER) --examples $(EXAMPLES) --tool community=$(COMMUNITY) --tool mailapi=$(MAILAPI) \
+	$(ARENA) examples $(CHECKER) --examples $(EXAMPLES) --tool community=$(COMMUNITY) --tool mailapi=$(MAILAPI) \
 		--library $(COMMUNITY) --library $(TLAPM)/library --max-runtime $(MAX_RUNTIME) --timeout $(TIMEOUT)
 
 findings: | $(FUZZTLA)
-	$(LEADERBOARD) findings
+	$(ARENA) findings
 
 site:
-	$(LEADERBOARD) site $(OBJ)/site
+	$(ARENA) site $(OBJ)/site
 
 $(OBJ)/Examples-% $(OBJ)/tlapm-%:
 	rm -rf $@.tmp && git init -q $@.tmp
