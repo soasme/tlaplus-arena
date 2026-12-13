@@ -31,7 +31,7 @@ modules, and the CommunityModules release are pinned in the `Makefile`.
 
 ## No oracle
 
-No checker is an oracle, TLC and Apalache included. Where two results differ,
+No checker is an oracle. Where two results differ,
 the arena does not decide who is right; it records a **dispute**, named
 for what differs. A dispute counts against a checker only when it is judged
 against TLA⁺'s semantics and FuzzTLA files a
@@ -109,10 +109,10 @@ manifest records an exhaustive search, its result, and a runtime of at most
 one minute on Examples' CI. Models that need TLC's action composition flag are
 left out, and so are the models in `SKIP` (`examples.py`), which need a setup
 Examples' CI gives them, such as a trace file another workflow writes. Each
-checker, TLC included, is compared with the result the manifest records, and
+checker is compared with the result the manifest records, and
 the distinct states when it records them. That result is what the spec's
 authors expect and what TLC reached in Examples' CI, so a difference is a
-dispute, not a verdict on either side. Each checker, TLC included, runs in a
+dispute, not a verdict on either side. Each checker runs in a
 job of its own. Each model runs with one
 worker, killed after 300 seconds or once its processes hold more than 8 GB
 of resident memory, half of a hosted runner's, so that one run cannot take the
@@ -127,8 +127,8 @@ that anyone can judge it.
 
 ## Performance
 
-Each checker is timed on its own: no number is a ratio to another checker,
-TLC included. Each checker runs every model of the real-specs track in its own
+Each checker is timed on its own: no number is a ratio to another checker.
+Each checker runs every model of the real-specs track in its own
 job, with one worker.
 
 A checker is timed when it solves at least 90% of the models, that is,

@@ -175,9 +175,8 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         ) + cpu_time_figure(checkers, data["examples"])
     body = (
         f'<p class="lead">{e(theme.TAGLINE)}</p>'
-        "<p>Every checker, TLC included, gets its own report; no number is a ratio to another checker, and no "
-        "checker is the oracle. Where two checkers disagree, the module is a <b>dispute</b>, and it counts against "
-        'one only when it is settled against TLA⁺\'s semantics by a <a href="{ROOT}findings/index.html">finding</a>.</p><ul>'
+        "<p>A module two checkers disagree on is a <b>dispute</b>. It counts against a checker once a "
+        '<a href="{ROOT}findings/index.html">finding</a> settles it.</p><ul>'
         "<li><b>Defects / 1k</b>: disputes settled against the checker, per 1,000 generated modules.</li>"
         "<li><b>Unresolved / 1k</b>: disputes the checker is part of and no one has judged yet.</li>"
         "<li><b>Unsupported</b>: the share of generated modules it cannot parse.</li>"
@@ -315,8 +314,7 @@ def real_specs_page(checkers: dict[str, Checker], data: dict) -> str:
         '<p class="lead">The specs people write: the models of tlaplus/Examples, each compared with the result '
         "its manifest records.</p>"
         "<p>The recorded result is what the spec's authors and Examples' CI expect: the verdict, and the number "
-        "of distinct states when the manifest has it. TLC computed it, so TLC is measured against it like every "
-        "other checker, and a difference is a dispute, not a verdict on either side.</p>"
+        "of distinct states when the manifest has it. A difference from it is a dispute.</p>"
         f"<p>tlaplus/Examples at <code>{e(first['examples'])}</code>: every exhaustive-search model recorded to finish "
         f"in {e(first['max_runtime'])} or less. Each run has one worker and {first['timeout']:.0f} s.</p>"
         + charts.figure(
@@ -374,15 +372,13 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
     machines = sorted({d["machine"] for d in ex.values()})
     untimed = [checkers[id].name for id, d in ex.items() if not report.timed(d)]
     return (
-        '<p class="lead">Each checker\'s own time and memory on tlaplus/Examples, TLC included.</p>'
+        '<p class="lead">Each checker\'s time and memory on tlaplus/Examples.</p>'
         f"<p>Each checker runs in its own job on a GitHub-hosted runner ({e(', '.join(machines))}), with one "
         "worker. Hosted runners are shared machines, so times vary between runs; CPU time varies less than "
         "wall-clock time, but treat differences of less than about 20% as noise. On small models the times mostly "
         "measure startup, which for TLC includes starting the JVM. A dedicated machine is on the roadmap.</p>"
-        f"<p>Every number below is taken over the same {shared} models: those every timed checker solves. A model "
-        "one timed checker fails is left out for all, so a failure neither adds nor saves time. A checker that solves "
-        f"fewer than {report.TIMED_SHARE:.0%} of the models is not timed, so that it does not narrow the models the "
-        "others are timed on"
+        f"<p>Every number below is taken over the same {shared} models: those every timed checker solves. A checker "
+        f"that solves fewer than {report.TIMED_SHARE:.0%} of the models is not timed"
         + (f"; {e(', '.join(untimed))} {'is' if len(untimed) == 1 else 'are'} not timed" if untimed else "")
         + ".</p>"
         + cpu_time_figure(checkers, ex)
@@ -413,8 +409,8 @@ def findings_page(checkers: dict[str, Checker], data: dict) -> str:
         bars.append((c.name, {"s-4": f["open"], "s-1": f["closed"]}))
     names = {"s-4": "open", "s-1": "closed"}
     return (
-        '<p class="lead">Defects FuzzTLA found and filed, each confirmed against TLA⁺\'s semantics. Neither TLC nor '
-        "Apalache is an oracle: they have findings too.</p><p>A closed finding is fixed or answered; each checker's "
+        '<p class="lead">Defects FuzzTLA found and filed against each checker, each confirmed against TLA⁺\'s '
+        "semantics.</p><p>A closed finding is fixed or answered; each checker's "
         "page lists its findings. A checker FuzzTLA has no label for has none filed yet.</p>"
         + charts.figure("Findings per checker", charts.counts(bars, names, "Findings"), key=charts.legend(names))
         + table(["Checker", "Open", "Closed"], rows)

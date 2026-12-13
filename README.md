@@ -11,8 +11,8 @@ It has four tracks:
   a disagreement is a dispute until a FuzzTLA finding settles it against one side.
   Disputes, unsupported features and crashes are counted apart.
 - **Real specs**: the models of [tlaplus/Examples](https://github.com/tlaplus/Examples),
-  each checker, TLC included, compared with the results and state counts Examples records.
-- **Performance**: each checker's own time and memory on those models, TLC included.
+  each checker compared with the results and state counts Examples records.
+- **Performance**: each checker's time and memory on those models.
 - **Findings**: the defects FuzzTLA filed against each checker, and against TLC and Apalache.
 
 GitHub Actions runs every track each week and publishes the site and its raw results to

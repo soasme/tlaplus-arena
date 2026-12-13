@@ -37,7 +37,7 @@ by the task and do not require repeated confirmation.
   `results/`, and do not publish a local run.
 * The arena is about other people's checkers, and the numbers must be
   fair to each of them. Every checker runs with the same settings, against the
-  same inputs. No checker, TLC included, is an oracle: a disagreement counts
+  same inputs. No checker is an oracle: a disagreement counts
   against one only once a finding settles it. A change to how an outcome is
   classified, or how a metric is computed, changes `docs/methodology.md` in the
   same commit.
@@ -46,4 +46,7 @@ by the task and do not require repeated confirmation.
 * A checker's revision and build belong to FuzzTLA. Move them there, then move
   `FUZZTLA_REV` here.
 * Say what a number does not show on the page that shows it, such as the
-  noise of hosted runners and TLC not being an oracle.
+  noise of hosted runners or a dispute not yet being a defect.
+* Pages show the analysis; the design principles behind it, such as no
+  oracle and no ratios, belong in `docs/methodology.md` only.
+* Say "every checker", not "every checker, TLC included": TLC is one of them.
