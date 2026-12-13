@@ -183,7 +183,8 @@ def leaderboard(checkers: dict[str, Checker], data: dict) -> str:
         "<li><b>Unsupported</b>: the share of generated modules it cannot parse.</li>"
         "<li><b>Recorded results</b>: tlaplus/Examples models on which it reaches the result Examples records.</li>"
         "<li><b>CPU time</b> and <b>Memory</b>: its total CPU time and median peak memory on the Examples models "
-        "every checker solves, the same models for each.</li></ul>"
+        "every timed checker solves, the same models for each. A checker that solves fewer than "
+        f"{report.TIMED_SHARE:.0%} of them is not timed.</li></ul>"
         + table(head, rows)
         + f'<p class="muted">{stamps(data)} Rows are ordered by defects, then unresolved disputes; click a column '
         'to sort by it. <a href="{ROOT}methodology/index.html">How it is measured</a>.</p>' + charts_html
@@ -342,7 +343,7 @@ def cpu_time_figure(checkers: dict[str, Checker], ex: dict) -> str:
     return charts.figure(
         "CPU time on tlaplus/Examples",
         charts.bars([(checkers[id].name, p["cpu_seconds"], seconds(p["cpu_seconds"])) for id, p in perf.items()], "CPU time"),
-        f"CPU seconds for the {shared} models every checker solves, all together. Lower is better. "
+        f"CPU seconds for the {shared} models every timed checker solves, all together. Lower is better. "
         "A model some checker does not solve is left out, so this says nothing of the models only some solve.",
     )
 
@@ -359,7 +360,7 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
             name_cell(checkers[id])
             + td(f"{s['solved']}/{s['total']}", s["solved"])
             + number(p["cpu_seconds"], ".1f")
-            + td(f"{p['seconds']:.1f}", p["seconds"])
+            + number(p["seconds"], ".1f")
             + number(p["rss_mb"], ".0f")
         )
         memory.append((checkers[id].name, p["rss_mb"], "—" if p["rss_mb"] is None else f"{p['rss_mb']:.0f} MB"))
@@ -371,24 +372,29 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
         return td(f'{seconds(cpu)} <span class="muted">{r["rss_mb"]:.0f} MB</span>', "" if cpu is None else cpu)
 
     machines = sorted({d["machine"] for d in ex.values()})
+    untimed = [checkers[id].name for id, d in ex.items() if not report.timed(d)]
     return (
         '<p class="lead">Each checker\'s own time and memory on tlaplus/Examples, TLC included.</p>'
         f"<p>Each checker runs in its own job on a GitHub-hosted runner ({e(', '.join(machines))}), with one "
         "worker. Hosted runners are shared machines, so times vary between runs; CPU time varies less than "
         "wall-clock time, but treat differences of less than about 20% as noise. On small models the times mostly "
         "measure startup, which for TLC includes starting the JVM. A dedicated machine is on the roadmap.</p>"
-        f"<p>Every number below is taken over the same {shared} models: those every checker solves. A model one "
-        "checker fails is left out for all, so a failure neither adds nor saves time.</p>"
+        f"<p>Every number below is taken over the same {shared} models: those every timed checker solves. A model "
+        "one timed checker fails is left out for all, so a failure neither adds nor saves time. A checker that solves "
+        f"fewer than {report.TIMED_SHARE:.0%} of the models is not timed, so that it does not narrow the models the "
+        "others are timed on"
+        + (f"; {e(', '.join(untimed))} {'is' if len(untimed) == 1 else 'are'} not timed" if untimed else "")
+        + ".</p>"
         + cpu_time_figure(checkers, ex)
         + charts.figure(
             "Median peak memory",
             charts.bars(memory, "Memory"),
-            f"Peak resident memory, median over the {shared} models every checker solves. TLC's includes the JVM's.",
+            f"Peak resident memory, median over the {shared} models every timed checker solves. TLC's includes the JVM's.",
         )
         + '<h2 id="summary">Summary</h2><ul>'
         "<li><b>Solved</b>: models that reach the recorded result in time.</li>"
         "<li><b>CPU time</b>: user and system time of the checker's process, all its threads included, on the "
-        "models every checker solves, all together.</li>"
+        "models every timed checker solves, all together.</li>"
         "<li><b>Wall time</b>: the wall-clock time of the same runs.</li>"
         "<li><b>Memory</b>: the median peak resident memory of the same runs.</li></ul>"
         + table(["Checker", "Solved", "CPU time (s)", "Wall time (s)", "Memory (MB)"], rows)
@@ -502,12 +508,15 @@ def checker_page(c: Checker, data: dict) -> str:
         differ = [r for r in ex["runs"] if r["outcome"] != "agree"]
         shared, perf = report.performance(data["examples"])
         p = perf[c.id]
-        versus = (
-            ""
-            if p["cpu_seconds"] is None
-            else f" On the {shared} models every checker solves, {p['cpu_seconds']:.1f} s of CPU time in all, and a "
-            f"median of {p['rss_mb']:.0f} MB of peak memory."
-        )
+        if not report.timed(ex):
+            versus = f" That is fewer than {report.TIMED_SHARE:.0%}, so it is not timed."
+        elif p["cpu_seconds"] is None:
+            versus = ""
+        else:
+            versus = (
+                f" On the {shared} models every timed checker solves, {p['cpu_seconds']:.1f} s of CPU time in all, "
+                f"and a median of {p['rss_mb']:.0f} MB of peak memory."
+            )
         out.append(
             f'<h2 id="real-specs">Real specs</h2><p>{s["groups"]["agree"]} of {s["total"]} tlaplus/Examples models reach '
             f"the recorded result.{versus}</p>" + charts.segmented([(c.name, parts(s["groups"]))], GROUP_NAMES, "Outcomes")

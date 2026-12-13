@@ -65,15 +65,25 @@ def examples(data: dict) -> dict:
     }
 
 
-def performance(ex: dict[str, dict]) -> tuple[int, dict[str, dict]]:
-    """The number of models every checker solves, and each checker's time and memory on just those.
+# A checker that solves fewer of the models is not timed, so that it does not
+# narrow the models every other checker is timed on.
+TIMED_SHARE = 0.9
 
-    Each checker is measured on the same models: a model one checker fails is left out for all.
-    CPU time is None for results measured before it was recorded.
+
+def timed(data: dict) -> bool:
+    s = examples(data)
+    return s["solved"] >= TIMED_SHARE * s["total"]
+
+
+def performance(ex: dict[str, dict]) -> tuple[int, dict[str, dict]]:
+    """The number of models every timed checker solves, and each timed checker's time and memory on just those.
+
+    Each checker is measured on the same models: a model one timed checker fails is left out for all.
+    A checker that is not timed has None, and so has CPU time in results measured before it was recorded.
     """
-    solved = {id: {r["model"]: r for r in d["runs"] if r["outcome"] == "agree"} for id, d in ex.items()}
+    solved = {id: {r["model"]: r for r in d["runs"] if r["outcome"] == "agree"} for id, d in ex.items() if timed(d)}
     models = sorted(set.intersection(*map(set, solved.values()))) if solved else []
-    out = {}
+    out = {id: dict.fromkeys(("cpu_seconds", "seconds", "rss_mb")) for id in ex}
     for id, by_model in solved.items():
         runs = [by_model[m] for m in models]
         cpu = [r.get("cpu_seconds") for r in runs]

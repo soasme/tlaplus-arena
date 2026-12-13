@@ -54,9 +54,10 @@ def results(tmp_path):
             }
         )
     )
+    solved = [run(f"X/{i}", "agree", 1.0) for i in range(7)]  # so that each solves 90% and is timed
     for checker, runs in {
-        "manyan": [run("A/A", "agree", 0.5, 50), run("B/B", "violation disputed", 1.0), run("C/C", "agree", 1.0)],
-        "tlc": [run("A/A", "agree", 2.0, 200), run("B/B", "agree", 2.0), run("C/C", "violation disputed", 1.0)],
+        "manyan": [run("A/A", "agree", 0.5, 50), run("B/B", "violation disputed", 1.0), run("C/C", "agree", 1.0), *solved],
+        "tlc": [run("A/A", "agree", 2.0, 200), run("B/B", "agree", 2.0), run("C/C", "violation disputed", 1.0), *solved],
     }.items():
         (root / "examples" / f"{checker}.json").write_text(
             json.dumps(
@@ -69,7 +70,12 @@ def results(tmp_path):
                     "workers": 1,
                     "timeout": 300,
                     "max_runtime": "00:01:00",
-                    "expected": {"A/A": ["pass", 3], "B/B": ["violation", None], "C/C": ["pass", 3]},
+                    "expected": {
+                        "A/A": ["pass", 3],
+                        "B/B": ["violation", None],
+                        "C/C": ["pass", 3],
+                        **{r["model"]: ["pass", 3] for r in solved},
+                    },
                     "runs": runs,
                 }
             )
@@ -96,18 +102,26 @@ def results(tmp_path):
 def test_examples_scores_each_checker_on_its_own(tmp_path):
     data = report.load(results(tmp_path))
     s = report.examples(data["examples"]["manyan"])
-    assert (s["total"], s["solved"], s["groups"]["disputed"]) == (3, 2, 1)
+    assert (s["total"], s["solved"], s["groups"]["disputed"]) == (10, 9, 1)
 
 
 def test_performance_counts_only_the_models_every_checker_solves(tmp_path):
     data = report.load(results(tmp_path))
     assert report.performance(data["examples"]) == (
-        1,
+        8,
         {
-            "manyan": {"cpu_seconds": 0.5, "seconds": 0.5, "rss_mb": 50},
-            "tlc": {"cpu_seconds": 2.0, "seconds": 2.0, "rss_mb": 200},
+            "manyan": {"cpu_seconds": 7.5, "seconds": 7.5, "rss_mb": 100},
+            "tlc": {"cpu_seconds": 9.0, "seconds": 9.0, "rss_mb": 100},
         },
     )
+
+
+def test_a_checker_that_solves_too_few_is_not_timed(tmp_path):
+    data = report.load(results(tmp_path))
+    ex = data["examples"]
+    ex["weak"] = {**ex["tlc"], "runs": [run("A/A", "agree", 1.0)] + [run(f"X/{i}", "crash", 1.0) for i in range(7)]}
+    shared, perf = report.performance(ex)
+    assert shared == 8 and perf["weak"] == {"cpu_seconds": None, "seconds": None, "rss_mb": None}
 
 
 def test_results_older_than_cpu_time_have_none(tmp_path):
@@ -131,7 +145,7 @@ def test_site_shows_every_track(tmp_path):
     out = tmp_path / "site"
     site.build(results(tmp_path), out, load())
     home = (out / "index.html").read_text()
-    assert "1.00" in home and "0.5" in home and "vs TLC" not in home  # defects per 1k, CPU time, no ratios
+    assert "1.00" in home and "7.5" in home and "vs TLC" not in home  # defects per 1k, CPU time, no ratios
     assert "<svg" in home and "data-tip=" in home
     page = (out / "checkers" / "manyan" / "index.html").read_text()
     assert "MODULE FuzzInput" in page and "<code>x&#x27;</code>" in page and "manyan-001.md" in page

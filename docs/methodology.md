@@ -122,11 +122,14 @@ Each checker is timed on its own: no number is a ratio to another checker,
 TLC included. Each checker runs every model of the real-specs track in its own
 job, with one worker.
 
-Every number is taken over the same models for every checker: those every
-checker solves, that is, reaches the recorded result on within the timeout. A
-model one checker fails is left out for all, so a failure neither adds time
-nor saves it. A checker that solves models the others do not gets no credit
-for them here; the real-specs track counts them.
+A checker is timed when it solves at least 90% of the models, that is,
+reaches the recorded result on them within the timeout. Every number is taken
+over the same models for every timed checker: those every timed checker
+solves. A model one timed checker fails is left out for all, so a failure
+neither adds time nor saves it. A checker that solves models the others do
+not gets no credit for them here; the real-specs track counts them. A checker
+that solves fewer is not timed at all, so that one weak checker does not
+narrow the models every other checker is timed on.
 
 - *CPU time* is the user and system time of the checker's process, every
   thread included, summed over those models. It is the leaderboard's time.
