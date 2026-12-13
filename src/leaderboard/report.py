@@ -57,22 +57,32 @@ def examples(data: dict) -> dict:
     """Outcomes, and the checker's own time and memory."""
     runs = data["runs"]
     counts = tally([r["outcome"] for r in runs])
-    solved = [r for r in runs if r["outcome"] == "agree"]
     return {
         "total": len(runs),
         "counts": counts,
         "groups": groups(counts),
-        "solved": len(solved),
-        "median_seconds": median([r["seconds"] for r in solved]) if solved else None,
-        "rss_mb": median([r["rss_mb"] for r in solved]) if solved else None,
+        "solved": counts["agree"],
     }
 
 
-def shared_time(ex: dict[str, dict]) -> tuple[int, dict[str, float]]:
-    """The number of models every checker solves, and each checker's time on all of them together."""
-    solved = {id: {r["model"]: r["seconds"] for r in d["runs"] if r["outcome"] == "agree"} for id, d in ex.items()}
-    models = set.intersection(*map(set, solved.values())) if solved else set()
-    return len(models), {id: sum(s[m] for m in models) for id, s in solved.items()}
+def performance(ex: dict[str, dict]) -> tuple[int, dict[str, dict]]:
+    """The number of models every checker solves, and each checker's time and memory on just those.
+
+    Each checker is measured on the same models: a model one checker fails is left out for all.
+    CPU time is None for results measured before it was recorded.
+    """
+    solved = {id: {r["model"]: r for r in d["runs"] if r["outcome"] == "agree"} for id, d in ex.items()}
+    models = sorted(set.intersection(*map(set, solved.values()))) if solved else []
+    out = {}
+    for id, by_model in solved.items():
+        runs = [by_model[m] for m in models]
+        cpu = [r.get("cpu_seconds") for r in runs]
+        out[id] = {
+            "cpu_seconds": None if None in cpu else sum(cpu),
+            "seconds": sum(r["seconds"] for r in runs),
+            "rss_mb": median(r["rss_mb"] for r in runs) if runs else None,
+        }
+    return len(models), out
 
 
 def findings(data: dict, labels: tuple[str, ...]) -> dict:

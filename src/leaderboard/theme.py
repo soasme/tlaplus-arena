@@ -129,6 +129,7 @@ th[data-sort][aria-sort="descending"]::after { content: " ▼"; font-size: 9px; 
 .muted { color: var(--muted); }
 .bad { color: var(--fg); font-weight: 700; }
 details { margin: 6px 0 12px; }
+.provenance { margin-top: 48px; padding-top: 10px; border-top: 1px solid var(--line-soft); font-size: 12.5px; color: var(--muted); }
 summary { cursor: pointer; color: var(--fg); }
 
 .admonition { margin: 16px 0; padding: 10px 14px; background: var(--surface); border-left: 3px solid var(--accent); font-size: 14px; max-width: 760px; }
@@ -191,6 +192,14 @@ JS = r"""
   function toggle(open) { sidebar.classList.toggle("open", open); backdrop.classList.toggle("open", open); }
   menuBtn.addEventListener("click", () => toggle(!sidebar.classList.contains("open")));
   backdrop.addEventListener("click", () => toggle(false));
+
+  // A link to a closed <details> opens it.
+  function openTarget() {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el && el.tagName === "DETAILS") el.open = true;
+  }
+  openTarget();
+  window.addEventListener("hashchange", openTarget);
 
   // Tooltips: a mark's data-tip, on hover and on keyboard focus.
   const tip = document.createElement("div");
@@ -280,7 +289,7 @@ def sidebar(pages: list[dict], current: str, root: str) -> str:
     )
 
 
-def render(pages: list[dict], index: int, tabs: list[tuple[str, str]]) -> str:
+def render(pages: list[dict], index: int, tabs: list[tuple[str, str]], footer: str) -> str:
     p = pages[index]
     slug, root = p["slug"], rel_root(p["slug"])
     title = NAME if not slug else f"{p['title']} — {NAME}"
@@ -325,6 +334,7 @@ def render(pages: list[dict], index: int, tabs: list[tuple[str, str]]) -> str:
       <div class="breadcrumbs">{html.escape(p["section"])}</div>
       <h1>{html.escape(p["title"])}</h1>
       {p["body"].replace("{ROOT}", root)}
+      <footer class="provenance">{footer}</footer>
     </article>
   </main>
 </div>

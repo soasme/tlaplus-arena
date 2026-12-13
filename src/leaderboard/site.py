@@ -3,15 +3,17 @@
 from __future__ import annotations
 
 import html
+import os
 import re
 import shutil
+import time
 from pathlib import Path
 
 import markdown
 
 from . import charts, report, theme
 from .outcome import GROUPS, JUDGMENTS, OUTCOMES
-from .registry import ROOT, Checker
+from .registry import ROOT, Checker, ci_run
 
 FINDINGS_URL = "https://github.com/tlaplus/model-checker-hardening/blob/main/"
 GROUP_NAMES = {
@@ -58,6 +60,16 @@ def model_name(path: str) -> str:
     return f'<a href="https://github.com/tlaplus/Examples/tree/master/specifications/{spec}">{e(path).replace("/", "/<wbr>")}</a>'
 
 
+def run_link(id: str, r: dict, text: str) -> str:
+    """A run on the checker's page, where its output is."""
+    return f'<a href="{{ROOT}}checkers/{id}/index.html#run-{e(r["model"])}">{text}</a>'
+
+
+def ci_link(d: dict) -> str:
+    """The CI run a result file came from; older files and local runs name none."""
+    return f' (<a href="{e(d["run"])}">CI run</a>)' if d.get("run") else ""
+
+
 def parts(g: dict[str, int]) -> dict[str, int]:
     return {f"g-{k}": n for k, n in g.items()}
 
@@ -73,7 +85,7 @@ def judgment_parts(judgments: dict[str, int]) -> dict[str, int]:
 def scores(c: Checker, data: dict) -> dict:
     """A checker's own numbers, None where it was not measured."""
     conf, ex = data["conformance"], data["examples"]
-    out: dict[str, float | None] = dict.fromkeys(("defects", "unresolved", "unsupported", "solved", "total", "time", "rss_mb"))
+    out: dict[str, float | None] = dict.fromkeys(("defects", "unresolved", "unsupported", "solved", "total", "cpu", "rss_mb"))
     if c.id == "tlc" and (t := report.tlc_conformance(conf)):
         out.update(defects=t["per_1k"], unresolved=t["unresolved_per_1k"])
     elif c.id in conf:
@@ -82,8 +94,8 @@ def scores(c: Checker, data: dict) -> dict:
             defects=s["per_1k"]["checker defect"], unresolved=s["per_1k"]["unresolved"], unsupported=s["share"]["unsupported"]
         )
     if c.id in ex:
-        s = report.examples(ex[c.id])
-        out.update(solved=s["solved"], total=s["total"], time=s["median_seconds"], rss_mb=s["rss_mb"])
+        s, p = report.examples(ex[c.id]), report.performance(ex)[1][c.id]
+        out.update(solved=s["solved"], total=s["total"], cpu=p["cpu_seconds"], rss_mb=p["rss_mb"])
     return out
 
 
@@ -122,7 +134,7 @@ def leaderboard(checkers: dict[str, Checker], data: dict) -> str:
             + number(m["unresolved"], ".2f")
             + (td("—", "") if m["unsupported"] is None else td(pct(m["unsupported"]), m["unsupported"]))
             + solved
-            + number(m["time"], ".2f")
+            + number(m["cpu"], ".1f")
             + number(m["rss_mb"], ".0f")
             + td(f["open"], f["open"])
         )
@@ -132,7 +144,7 @@ def leaderboard(checkers: dict[str, Checker], data: dict) -> str:
         "Unresolved / 1k",
         "Unsupported",
         "Recorded results",
-        "Time (s)",
+        "CPU time (s)",
         "Memory (MB)",
         "Open findings",
     ]
@@ -145,30 +157,22 @@ def leaderboard(checkers: dict[str, Checker], data: dict) -> str:
             "Disputes settled against the checker by a FuzzTLA finding. Lower is better.",
         )
     if data["examples"]:
-        charts_html += (
-            charts.figure(
-                "tlaplus/Examples models that reach the recorded result",
-                charts.bars(
-                    [
-                        (
-                            n,
-                            m["solved"] / m["total"] if m["total"] else None,
-                            "—" if m["total"] is None else f"{m['solved']} of {m['total']}",
-                        )
-                        for n, m in shown
-                    ],
-                    "Recorded results",
-                    higher=True,
-                ),
-                "Higher is better.",
-            )
-            + total_time_figure(checkers, data["examples"])
-            + charts.figure(
-                "Median time per tlaplus/Examples model solved",
-                charts.bars([(n, m["time"], "—" if m["time"] is None else f"{m['time']:.2f} s") for n, m in shown], "Time"),
-                "Wall-clock seconds. Lower is better.",
-            )
-        )
+        charts_html += charts.figure(
+            "tlaplus/Examples models that reach the recorded result",
+            charts.bars(
+                [
+                    (
+                        n,
+                        m["solved"] / m["total"] if m["total"] else None,
+                        "—" if m["total"] is None else f"{m['solved']} of {m['total']}",
+                    )
+                    for n, m in shown
+                ],
+                "Recorded results",
+                higher=True,
+            ),
+            "Higher is better.",
+        ) + cpu_time_figure(checkers, data["examples"])
     body = (
         f'<p class="lead">{e(theme.TAGLINE)}</p>'
         "<p>Every checker, TLC included, gets its own report; no number is a ratio to another checker, and no "
@@ -178,8 +182,8 @@ def leaderboard(checkers: dict[str, Checker], data: dict) -> str:
         "<li><b>Unresolved / 1k</b>: disputes the checker is part of and no one has judged yet.</li>"
         "<li><b>Unsupported</b>: the share of generated modules it cannot parse.</li>"
         "<li><b>Recorded results</b>: tlaplus/Examples models on which it reaches the result Examples records.</li>"
-        "<li><b>Time</b> and <b>Memory</b>: its median wall-clock time and peak memory over the Examples models "
-        "it solves.</li></ul>"
+        "<li><b>CPU time</b> and <b>Memory</b>: its total CPU time and median peak memory on the Examples models "
+        "every checker solves, the same models for each.</li></ul>"
         + table(head, rows)
         + f'<p class="muted">{stamps(data)} Rows are ordered by defects, then unresolved disputes; click a column '
         'to sort by it. <a href="{ROOT}methodology/index.html">How it is measured</a>.</p>' + charts_html
@@ -283,7 +287,7 @@ def examples_matrix(checkers: dict[str, Checker], data: dict, cell) -> str:
             td(model_name(model), None, "wrap")
             + td(want, None, "")
             + td(f"{states:,}" if states else "—", states or "")
-            + "".join(cell(results[id]) if id in results else td("—", "") for id in ids)
+            + "".join(cell(id, results[id]) if id in results else td("—", "") for id in ids)
         )
     return table(["Model", "Recorded", "States", *(e(checkers[id].name) for id in ids)], rows, text=2)
 
@@ -300,9 +304,11 @@ def real_specs_page(checkers: dict[str, Checker], data: dict) -> str:
             name_cell(checkers[id]) + td(s["total"], s["total"]) + "".join(td(s["counts"][o], s["counts"][o]) for o in OUTCOMES)
         )
 
-    def cell(r: dict) -> str:
+    def cell(id: str, r: dict) -> str:
+        if r["outcome"] == "agree":
+            return td("agree")
         text = f'<span class="bad">{e(r["outcome"])}</span>' if r["outcome"] in GROUPS["disputed"] else e(r["outcome"])
-        return td(text)
+        return td(run_link(id, r, text))
 
     return (
         '<p class="lead">The specs people write: the models of tlaplus/Examples, each compared with the result '
@@ -327,12 +333,16 @@ def real_specs_page(checkers: dict[str, Checker], data: dict) -> str:
     )
 
 
-def total_time_figure(checkers: dict[str, Checker], ex: dict) -> str:
-    shared, total = report.shared_time(ex)
+def seconds(x: float | None) -> str:
+    return "—" if x is None else f"{x:.1f} s"
+
+
+def cpu_time_figure(checkers: dict[str, Checker], ex: dict) -> str:
+    shared, perf = report.performance(ex)
     return charts.figure(
-        "Total time on tlaplus/Examples",
-        charts.bars([(checkers[id].name, t, f"{t:.1f} s") for id, t in total.items()], "Total time"),
-        f"Wall-clock seconds for the {shared} models every checker solves, run one after another. Lower is better. "
+        "CPU time on tlaplus/Examples",
+        charts.bars([(checkers[id].name, p["cpu_seconds"], seconds(p["cpu_seconds"])) for id, p in perf.items()], "CPU time"),
+        f"CPU seconds for the {shared} models every checker solves, all together. Lower is better. "
         "A model some checker does not solve is left out, so this says nothing of the models only some solve.",
     )
 
@@ -341,50 +351,48 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
     ex = data["examples"]
     if not ex:
         return "<p>No run yet.</p>"
-    _, total = report.shared_time(ex)
-    rows, times, memory = [], [], []
+    shared, perf = report.performance(ex)
+    rows, memory = [], []
     for id, d in ex.items():
-        s, name = report.examples(d), checkers[id].name
+        s, p = report.examples(d), perf[id]
         rows.append(
             name_cell(checkers[id])
             + td(f"{s['solved']}/{s['total']}", s["solved"])
-            + number(s["median_seconds"], ".2f")
-            + td(f"{total[id]:.1f}", total[id])
-            + number(s["rss_mb"], ".0f")
+            + number(p["cpu_seconds"], ".1f")
+            + td(f"{p['seconds']:.1f}", p["seconds"])
+            + number(p["rss_mb"], ".0f")
         )
-        times.append((name, s["median_seconds"], "—" if s["median_seconds"] is None else f"{s['median_seconds']:.2f} s"))
-        memory.append((name, s["rss_mb"], "—" if s["rss_mb"] is None else f"{s['rss_mb']:.0f} MB"))
+        memory.append((checkers[id].name, p["rss_mb"], "—" if p["rss_mb"] is None else f"{p['rss_mb']:.0f} MB"))
 
-    def cell(r: dict) -> str:
+    def cell(id: str, r: dict) -> str:
         if r["outcome"] != "agree":
-            return td(f'<span class="muted">{e(r["outcome"])}</span>', "")
-        return td(f'{r["seconds"]:.2f} s <span class="muted">{r["rss_mb"]:.0f} MB</span>', r["seconds"])
+            return td(run_link(id, r, f'<span class="muted">{e(r["outcome"])}</span>'), "")
+        cpu = r.get("cpu_seconds")
+        return td(f'{seconds(cpu)} <span class="muted">{r["rss_mb"]:.0f} MB</span>', "" if cpu is None else cpu)
 
     machines = sorted({d["machine"] for d in ex.values()})
     return (
         '<p class="lead">Each checker\'s own time and memory on tlaplus/Examples, TLC included.</p>'
-        f"<p>Each checker runs in its own job, on {e(', '.join(machines))}, with one worker. Times on shared "
-        "runners vary by a few percent between runs, and on small models they mostly measure startup, which for "
-        "TLC includes starting the JVM.</p>"
-        + total_time_figure(checkers, ex)
-        + charts.figure(
-            "Median time per model solved",
-            charts.bars(times, "Time"),
-            "Wall-clock seconds, median over the models the checker solves. Lower is better.",
-        )
+        f"<p>Each checker runs in its own job on a GitHub-hosted runner ({e(', '.join(machines))}), with one "
+        "worker. Hosted runners are shared machines, so times vary between runs; CPU time varies less than "
+        "wall-clock time, but treat differences of less than about 20% as noise. On small models the times mostly "
+        "measure startup, which for TLC includes starting the JVM. A dedicated machine is on the roadmap.</p>"
+        f"<p>Every number below is taken over the same {shared} models: those every checker solves. A model one "
+        "checker fails is left out for all, so a failure neither adds nor saves time.</p>"
+        + cpu_time_figure(checkers, ex)
         + charts.figure(
             "Median peak memory",
             charts.bars(memory, "Memory"),
-            "Peak resident memory, median over the models the checker solves. TLC's includes the JVM's.",
+            f"Peak resident memory, median over the {shared} models every checker solves. TLC's includes the JVM's.",
         )
         + '<h2 id="summary">Summary</h2><ul>'
         "<li><b>Solved</b>: models that reach the recorded result in time.</li>"
-        "<li><b>Median time</b> and <b>Memory</b>: the median wall-clock time and peak memory over the models "
-        "solved. Checkers that solve different models are timed on different models; the table below has each "
-        "model's times.</li>"
-        "<li><b>Total time</b>: the time of the models every checker solves, all together.</li></ul>"
-        + table(["Checker", "Solved", "Median time (s)", "Total time (s)", "Memory (MB)"], rows)
-        + '<h2 id="models">Every model</h2><p>Wall-clock time and peak memory of each run that reaches the recorded result.</p>'
+        "<li><b>CPU time</b>: user and system time of the checker's process, all its threads included, on the "
+        "models every checker solves, all together.</li>"
+        "<li><b>Wall time</b>: the wall-clock time of the same runs.</li>"
+        "<li><b>Memory</b>: the median peak resident memory of the same runs.</li></ul>"
+        + table(["Checker", "Solved", "CPU time (s)", "Wall time (s)", "Memory (MB)"], rows)
+        + '<h2 id="models">Every model</h2><p>CPU time and peak memory of each run that reaches the recorded result.</p>'
         + examples_matrix(checkers, data, cell)
     )
 
@@ -454,6 +462,18 @@ def sample(c: Checker, s: dict) -> str:
     )
 
 
+def run_details(r: dict) -> str:
+    status = "killed" if r["status"] is None else f"exit status {r['status']}"
+    states = f", {r['states']:,} states" if r["states"] else ""
+    output = r.get("output")  # older results kept none
+    return (
+        f'<details id="run-{e(r["model"])}"><summary><code>{e(r["model"])}</code>: {e(r["outcome"])}, {status}{states}, '
+        f"{r['seconds']:.1f} s</summary><p>{model_name(r['model'])}</p>"
+        + (f"<pre><code>{e(output)}</code></pre>" if output else '<p class="muted">No output kept.</p>')
+        + "</details>"
+    )
+
+
 def checker_page(c: Checker, data: dict) -> str:
     out = [f'<p class="lead"><a href="{e(c.repo)}">{e(c.repo.removeprefix("https://"))}</a>, in {e(c.language)}.</p>']
     conf, ex = data["conformance"].get(c.id), data["examples"].get(c.id)
@@ -468,7 +488,7 @@ def checker_page(c: Checker, data: dict) -> str:
         j = s["judgments"]
         out.append(
             f'<h2 id="conformance">Conformance</h2><p>Revision <code>{e(conf["revision"])}</code>, {s["total"]:,} modules '
-            f"compared with TLC on {e(conf['date'])}: {pct(s['share']['agree'])} agree. Of the disputes, "
+            f"compared with TLC on {e(conf['date'])}{ci_link(conf)}: {pct(s['share']['agree'])} agree. Of the disputes, "
             f"{j['checker defect']} were settled against {e(c.name)}, {j['TLC defect']} against TLC, "
             f"{j['documented difference']} as documented differences, and {j['unresolved']} are unresolved.</p>"
             + charts.legend(GROUP_NAMES)
@@ -480,10 +500,13 @@ def checker_page(c: Checker, data: dict) -> str:
     if ex:
         s = report.examples(ex)
         differ = [r for r in ex["runs"] if r["outcome"] != "agree"]
+        shared, perf = report.performance(data["examples"])
+        p = perf[c.id]
         versus = (
             ""
-            if s["median_seconds"] is None
-            else (f" On those, a median of {s['median_seconds']:.2f} s and {s['rss_mb']:.0f} MB of peak memory.")
+            if p["cpu_seconds"] is None
+            else f" On the {shared} models every checker solves, {p['cpu_seconds']:.1f} s of CPU time in all, and a "
+            f"median of {p['rss_mb']:.0f} MB of peak memory."
         )
         out.append(
             f'<h2 id="real-specs">Real specs</h2><p>{s["groups"]["agree"]} of {s["total"]} tlaplus/Examples models reach '
@@ -491,17 +514,8 @@ def checker_page(c: Checker, data: dict) -> str:
         )
         if differ:
             out.append(
-                table(
-                    ["Model", "Outcome", "Exit status", "States"],
-                    [
-                        td(model_name(r["model"]), None, "wrap")
-                        + td(e(r["outcome"]), None, "")
-                        + td("—" if r["status"] is None else r["status"], r["status"] or "")
-                        + td(f"{r['states']:,}" if r["states"] else "—", r["states"] or "")
-                        for r in differ
-                    ],
-                    text=2,
-                )
+                f"<p>Each model where it does not, with the end of its output, from {e(ex['date'])}{ci_link(ex)}.</p>"
+                + "".join(run_details(r) for r in differ)
             )
     if not (conf or ex or (c.id == "tlc" and tlc)):
         out.append("<p>Not measured yet.</p>")
@@ -515,6 +529,19 @@ def checker_page(c: Checker, data: dict) -> str:
 def methodology() -> str:
     text = (ROOT / "docs" / "methodology.md").read_text().split("\n", 1)[1]  # the page's title is its h1
     return markdown.markdown(text, extensions=["tables", "fenced_code", "toc"])
+
+
+def provenance() -> str:
+    """Where this build came from: in CI, the commit and the run, and the raw results it published."""
+    run, date = ci_run(), time.strftime("%Y-%m-%d")
+    if not run:
+        return f"Built locally on {date}."
+    sha = os.environ["GITHUB_SHA"]
+    return (
+        f'Built on {date} from <a href="{theme.REPO}/commit/{sha}"><code>{sha[:7]}</code></a> by '
+        f'<a href="{e(run)}">workflow run {e(os.environ["GITHUB_RUN_ID"])}</a>. '
+        f'<a href="{theme.REPO}/tree/gh-pages/results">Raw results</a>.'
+    )
 
 
 def page(slug: str, title: str, section: str, description: str, body: str) -> dict:
@@ -553,6 +580,7 @@ def build(results: Path, out: Path, checkers: dict[str, Checker]) -> None:
         ),
         page("methodology", "Methodology", "About", "How the leaderboard measures correctness and performance.", methodology()),
     ]
+    footer = provenance()
     if out.exists():
         shutil.rmtree(out)
     (out / "assets").mkdir(parents=True)
@@ -562,7 +590,7 @@ def build(results: Path, out: Path, checkers: dict[str, Checker]) -> None:
     for i, p in enumerate(pages):
         dest = out / theme.page_href(p["slug"])
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(theme.render(pages, i, TABS))
+        dest.write_text(theme.render(pages, i, TABS, footer))
     if results.exists():
         shutil.copytree(results, out / "results")  # the raw results, for anyone to check
     (out / "CNAME").write_text(theme.DOMAIN + "\n")

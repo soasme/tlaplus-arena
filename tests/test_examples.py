@@ -64,14 +64,19 @@ def test_check_compares_result_and_states(tmp_path):
 
 
 def test_measure_kills_at_the_timeout(tmp_path):
-    status, killed, seconds, _, _ = measure(["sh", "-c", "sleep 5 & wait"], tmp_path, 0.3, 8192)
+    status, killed, seconds, _, _, _ = measure(["sh", "-c", "sleep 5 & wait"], tmp_path, 0.3, 8192)
     assert (status, killed) == (None, "timeout") and seconds < 3
-    status, killed, _, rss, output = measure(["sh", "-c", "echo hi; exit 7"], tmp_path, 5, 8192)
+    status, killed, _, _, rss, output = measure(["sh", "-c", "echo hi; exit 7"], tmp_path, 5, 8192)
     assert (status, killed, output) == (7, "", "hi\n") and rss > 0
+
+
+def test_measure_counts_cpu_time_not_waiting(tmp_path):
+    _, _, seconds, cpu, _, _ = measure(["sh", "-c", "sleep 0.5"], tmp_path, 5, 8192)
+    assert seconds >= 0.5 and cpu < 0.2
 
 
 @pytest.mark.skipif(not Path("/proc/self/stat").exists(), reason="the memory cap reads /proc")
 def test_measure_kills_at_the_memory_cap(tmp_path):
     hog = [sys.executable, "-c", "import time; x = bytearray(200 * 2**20); time.sleep(5)"]
-    status, killed, seconds, _, _ = measure(hog, tmp_path, 10, 100)
+    status, killed, seconds, _, _, _ = measure(hog, tmp_path, 10, 100)
     assert (status, killed) == (None, "out of memory") and seconds < 3

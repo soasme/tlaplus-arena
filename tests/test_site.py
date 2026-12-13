@@ -7,7 +7,16 @@ from leaderboard.registry import load
 
 
 def run(model, outcome, seconds, rss=100.0):
-    return {"model": model, "status": 0, "seconds": seconds, "rss_mb": rss, "states": 3, "outcome": outcome}
+    return {
+        "model": model,
+        "status": 0,
+        "seconds": seconds,
+        "cpu_seconds": seconds,
+        "rss_mb": rss,
+        "states": 3,
+        "outcome": outcome,
+        "output": "" if outcome == "agree" else "Error: x is undefined",
+    }
 
 
 def results(tmp_path):
@@ -88,12 +97,23 @@ def test_examples_scores_each_checker_on_its_own(tmp_path):
     data = report.load(results(tmp_path))
     s = report.examples(data["examples"]["manyan"])
     assert (s["total"], s["solved"], s["groups"]["disputed"]) == (3, 2, 1)
-    assert (s["median_seconds"], s["rss_mb"]) == (0.75, 75)
 
 
-def test_total_time_counts_only_the_models_every_checker_solves(tmp_path):
+def test_performance_counts_only_the_models_every_checker_solves(tmp_path):
     data = report.load(results(tmp_path))
-    assert report.shared_time(data["examples"]) == (1, {"manyan": 0.5, "tlc": 2.0})
+    assert report.performance(data["examples"]) == (
+        1,
+        {
+            "manyan": {"cpu_seconds": 0.5, "seconds": 0.5, "rss_mb": 50},
+            "tlc": {"cpu_seconds": 2.0, "seconds": 2.0, "rss_mb": 200},
+        },
+    )
+
+
+def test_results_older_than_cpu_time_have_none(tmp_path):
+    data = report.load(results(tmp_path))
+    del data["examples"]["tlc"]["runs"][0]["cpu_seconds"]
+    assert report.performance(data["examples"])[1]["tlc"]["cpu_seconds"] is None
 
 
 def test_results_older_than_an_outcome_count_it_as_zero(tmp_path):
@@ -111,12 +131,15 @@ def test_site_shows_every_track(tmp_path):
     out = tmp_path / "site"
     site.build(results(tmp_path), out, load())
     home = (out / "index.html").read_text()
-    assert "1.00" in home and "0.75" in home and "vs TLC" not in home  # defects per 1k, median time, no ratios
+    assert "1.00" in home and "0.5" in home and "vs TLC" not in home  # defects per 1k, CPU time, no ratios
     assert "<svg" in home and "data-tip=" in home
     page = (out / "checkers" / "manyan" / "index.html").read_text()
     assert "MODULE FuzzInput" in page and "<code>x&#x27;</code>" in page and "manyan-001.md" in page
     assert "<svg" in (out / "performance" / "index.html").read_text()
     assert 'id="findings-closed" aria-labelledby="findings-closed-tab" hidden' in page
+    assert '<details id="run-B/B">' in page and "Error: x is undefined" in page
+    assert 'href="../checkers/manyan/index.html#run-B/B"' in (out / "real-specs" / "index.html").read_text()
+    assert "Built locally on" in home
     assert (out / "results" / "findings.json").exists() and (out / "CNAME").exists()
     for slug in ("conformance", "real-specs", "performance", "findings", "methodology", "checkers/irontla", "checkers/tlc"):
         assert (out / slug / "index.html").exists()
@@ -133,3 +156,18 @@ def test_charts_draw_the_winner_first():
         "a",
     ]
     assert order(charts.counts([("a", {"s-1": 3}), ("b", {"s-1": 1})], {"s-1": "n"}, "x")) == ["b", "a"]
+
+
+def test_pages_name_the_ci_run_that_built_them(tmp_path, monkeypatch):
+    for k, v in {
+        "GITHUB_SERVER_URL": "https://github.com",
+        "GITHUB_REPOSITORY": "soasme/tlaplus-leaderboard",
+        "GITHUB_RUN_ID": "42",
+        "GITHUB_SHA": "54d63f5" + "0" * 33,
+    }.items():
+        monkeypatch.setenv(k, v)
+    out = tmp_path / "site"
+    site.build(results(tmp_path), out, load())
+    home = (out / "index.html").read_text()
+    assert 'href="https://github.com/soasme/tlaplus-leaderboard/actions/runs/42">workflow run 42' in home
+    assert "<code>54d63f5</code>" in home and "/tree/gh-pages/results" in home

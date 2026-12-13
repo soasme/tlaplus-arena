@@ -23,9 +23,10 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from .outcome import classify, verdict_of_status
-from .registry import RESULTS, Checker
+from .registry import RESULTS, Checker, ci_run
 
 COUNTS = re.compile(r"(\d+) states generated, (\d+) distinct states found")
+TAIL = 40  # lines of output kept from a run that does not agree
 EXPECTED = {"success": "pass", "safety failure": "violation", "liveness failure": "violation"}
 # Models that need a setup Examples' CI gives them, and this harness does not.
 SKIP = {
@@ -62,9 +63,11 @@ class Run:
     model: str
     status: int | None
     seconds: float
+    cpu_seconds: float
     rss_mb: float
     states: int | None
     outcome: str
+    output: str  # the last TAIL lines, kept only when the outcome is not "agree"
 
 
 def models(examples: Path, max_runtime: str, only: str = "") -> list[Model]:
@@ -106,8 +109,8 @@ def group_rss_mb(group: int) -> float:
     return pages * os.sysconf("SC_PAGE_SIZE") / 2**20
 
 
-def measure(command: list[str], cwd: Path, timeout: float, memory_mb: float) -> tuple[int | None, str, float, float, str]:
-    """Exit status, the limit the run was killed at ("" if none), wall seconds, peak resident MB, and output.
+def measure(command: list[str], cwd: Path, timeout: float, memory_mb: float) -> tuple[int | None, str, float, float, float, str]:
+    """Exit status, the limit the run was killed at ("" if none), wall and CPU seconds, peak resident MB, and output.
 
     A watchdog kills the run's process group when it outlives `timeout` or holds more than `memory_mb`.
     """
@@ -137,7 +140,7 @@ def measure(command: list[str], cwd: Path, timeout: float, memory_mb: float) -> 
     # ru_maxrss is in kilobytes on Linux and bytes on macOS.
     rss_mb = usage.ru_maxrss / (2**20 if platform.system() == "Darwin" else 2**10)
     status = None if killed else os.waitstatus_to_exitcode(wait_status)
-    return status, "".join(killed), seconds, rss_mb, output
+    return status, "".join(killed), seconds, usage.ru_utime + usage.ru_stime, rss_mb, output
 
 
 def stage(examples: Path, model: Model, libraries: list[Path], directory: Path) -> None:
@@ -169,7 +172,7 @@ def check(
             workers=str(workers),
             **tools,
         )
-        status, killed, seconds, rss_mb, output = measure(command, directory, timeout, memory_mb)
+        status, killed, seconds, cpu_seconds, rss_mb, output = measure(command, directory, timeout, memory_mb)
     counts = COUNTS.findall(output)
     states = int(counts[-1][1]) if counts else None
     got = killed or verdict_of_status(status or 0, nonzero=checker.nonzero)
@@ -178,9 +181,11 @@ def check(
         model.path.removeprefix("specifications/").removesuffix(".cfg"),
         status,
         round(seconds, 3),
+        round(cpu_seconds, 3),
         round(rss_mb, 1),
         states,
         outcome,
+        "" if outcome == "agree" else "\n".join(output.splitlines()[-TAIL:]),
     )
 
 
@@ -213,6 +218,7 @@ def run(
                 "examples": examples.name.rsplit("-", 1)[-1][:12],
                 "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs",
                 "date": time.strftime("%Y-%m-%d"),
+                "run": ci_run(),
                 "workers": workers,
                 "timeout": timeout,
                 "memory_mb": memory_mb,

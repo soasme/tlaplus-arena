@@ -12,6 +12,13 @@ ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
 
 
+def ci_run() -> str:
+    """The GitHub Actions run this process is part of, or "" outside CI."""
+    if "GITHUB_RUN_ID" not in os.environ:
+        return ""
+    return f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+
+
 def fuzztla() -> Path:
     """The FuzzTLA checkout the checkers are built in: $FUZZTLA, or the Makefile's pin."""
     return Path(os.environ.get("FUZZTLA", ROOT / ".obj" / "model-checker-hardening")).resolve()

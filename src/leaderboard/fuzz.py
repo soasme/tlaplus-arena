@@ -23,7 +23,7 @@ from pathlib import Path
 
 from .findings import all_findings
 from .outcome import GROUP_OF, JUDGMENTS, OUTCOMES, classify, tally
-from .registry import RESULTS, Checker, fuzztla, tlc_revision
+from .registry import RESULTS, Checker, ci_run, fuzztla, tlc_revision
 
 SAMPLES = 3
 QUERY = """
@@ -205,6 +205,7 @@ def run(checker: Checker, corpora: Path, *, entries: int, seed: int, timeout: in
                 "tlc": tlc_revision(),
                 "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs",
                 "date": time.strftime("%Y-%m-%d"),
+                "run": ci_run(),
                 "entries": entries,
                 "seed": seed,
                 "timeout": timeout,

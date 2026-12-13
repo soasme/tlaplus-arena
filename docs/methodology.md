@@ -8,7 +8,8 @@ checkers and who is right, which TLA⁺ does it support, and how fast is it? It 
 GitHub Actions produces every published number. The workflow runs each week
 and on demand, and publishes the site and its raw results (`results/`) to
 the `gh-pages` branch. The result files keep the revision, date and machine of
-each run.
+each run, and the CI run that measured it. Every page names the commit and the
+CI run that built it, and links the raw results.
 
 ## Pins
 
@@ -111,7 +112,9 @@ runner and the checker's other results down with it. The memory cap reads
 CommunityModules and TLAPS modules are placed beside the spec, unless the spec has a module of that name. TLC also
 gets the CommunityModules jar on its class path, as Examples' CI gives it.
 Each checker's command enables what TLC allows by default, such as Manyan's
-`-allow-io` for `IOUtils`.
+`-allow-io` for `IOUtils`. Of a run that does not reach the recorded result,
+the last 40 lines of output are kept, and the checker's page shows them, so
+that anyone can judge it.
 
 ## Performance
 
@@ -119,22 +122,27 @@ Each checker is timed on its own: no number is a ratio to another checker,
 TLC included. Each checker runs every model of the real-specs track in its own
 job, with one worker.
 
-- *Time* is the median wall-clock time over the models the checker solves,
-  that is, reaches the recorded result on within the timeout.
-- *Memory* is the median peak resident memory over the same models. TLC's
+Every number is taken over the same models for every checker: those every
+checker solves, that is, reaches the recorded result on within the timeout. A
+model one checker fails is left out for all, so a failure neither adds time
+nor saves it. A checker that solves models the others do not gets no credit
+for them here; the real-specs track counts them.
+
+- *CPU time* is the user and system time of the checker's process, every
+  thread included, summed over those models. It is the leaderboard's time.
+  TLC's includes the JVM's compiler and garbage-collector threads.
+- *Wall time* is the wall-clock time of the same runs, summed.
+- *Memory* is the median peak resident memory of the same runs. TLC's
   includes the JVM's.
-- *Total time* is the time of the models every checker solves, all together.
-  It is the one time measured on the same models for every checker, and it
-  leaves out the models only some checkers solve.
 
-Median time and memory are taken over different models when checkers solve
-different models, so the performance page also gives every model's time for
-every checker.
+The performance page also gives every model's CPU time for every checker.
 
-GitHub's hosted runners are shared machines, and each checker runs on a
-different one. Times vary from run to run by a few percent, and small models
-mostly measure startup, which for TLC includes starting the JVM. Treat
-differences of less than about 20% as noise.
+Every run is on a GitHub-hosted runner: a shared virtual machine, a
+different one for each checker. CPU time varies less from run to run than
+wall-clock time, since it does not count the time another tenant holds the
+machine, but it still varies. Small models mostly measure startup, which for
+TLC includes starting the JVM. Treat differences of less than about 20% as
+noise.
 
 ## Running it yourself
 
@@ -181,3 +189,9 @@ agreement or recorded results.
   Larger models need more time than a hosted runner has.
 - Apalache is not measured yet. It is a symbolic checker, so it needs a track of
   its own.
+
+## Roadmap
+
+- A dedicated bare-metal machine as the CI runner, so that every checker runs
+  on the same unshared hardware. Until then, every number comes from
+  GitHub's hosted runners, with the noise above.
