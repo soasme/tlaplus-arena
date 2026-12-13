@@ -141,7 +141,8 @@ def test_tlc_is_scored_on_the_disputes_settled_against_it(tmp_path):
     assert report.tlc_conformance(data["conformance"]) == {"total": 1000, "defects": 1, "per_1k": 1.0, "unresolved_per_1k": 0.0}
 
 
-def test_site_shows_every_track(tmp_path):
+def test_site_shows_every_track(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)  # a local build, even in CI
     out = tmp_path / "site"
     site.build(results(tmp_path), out, load())
     home = (out / "index.html").read_text()
