@@ -29,7 +29,7 @@ ENTRIES ?= 10000
 MAX_RUNTIME ?= 00:01:00
 TIMEOUT ?= 300
 
-.PHONY: check test lint typecheck fuzztla checker conformance examples findings site
+.PHONY: check test lint typecheck fuzztla libraries checker conformance examples findings site
 
 check: test lint typecheck
 
@@ -53,6 +53,9 @@ $(FUZZTLA):
 	git clone -q https://github.com/tlaplus/model-checker-hardening $@
 	git -C $@ checkout -q --detach $(FUZZTLA_REV)
 
+# The jars and modules the Examples commands use; CI fetches them once, with FuzzTLA.
+libraries: $(MAILAPI) $(COMMUNITY)
+
 # CHECKER built at FuzzTLA's pin.
 checker: fuzztla
 	$(if $(filter-out package,$(BUILD)),$(MAKE) -C $(FUZZTLA) $(BUILD))
@@ -60,7 +63,7 @@ checker: fuzztla
 conformance: checker
 	$(LEADERBOARD) conformance $(CHECKER) --corpora $(OBJ)/corpora --entries $(ENTRIES)
 
-examples: checker $(EXAMPLES) $(TLAPM) $(COMMUNITY) $(MAILAPI)
+examples: checker libraries $(EXAMPLES) $(TLAPM)
 	$(LEADERBOARD) examples $(CHECKER) --examples $(EXAMPLES) --tool community=$(COMMUNITY) --tool mailapi=$(MAILAPI) \
 		--library $(COMMUNITY) --library $(TLAPM)/library --max-runtime $(MAX_RUNTIME) --timeout $(TIMEOUT)
 
@@ -76,13 +79,13 @@ $(OBJ)/Examples-% $(OBJ)/tlapm-%:
 	git -C $@.tmp checkout -q FETCH_HEAD && mv $@.tmp $@
 
 $(MAILAPI):
-	mkdir -p $(OBJ) && curl -fsSL -o $@.tmp $(MAILAPI_URL)
+	mkdir -p $(OBJ) && curl -fsSL --retry 3 -o $@.tmp $(MAILAPI_URL)
 	echo "$(MAILAPI_SHA256)  $@.tmp" | shasum -a 256 -c -
 	mv $@.tmp $@
 
 $(COMMUNITY):
 	rm -rf $@.tmp && mkdir -p $@.tmp
-	curl -fsSL -o $@.tmp/modules.jar https://github.com/tlaplus/CommunityModules/releases/download/$(COMMUNITY_REV)/CommunityModules-deps.jar
+	curl -fsSL --retry 3 -o $@.tmp/modules.jar https://github.com/tlaplus/CommunityModules/releases/download/$(COMMUNITY_REV)/CommunityModules-deps.jar
 	echo "$(COMMUNITY_SHA256)  $@.tmp/modules.jar" | shasum -a 256 -c -
 	cd $@.tmp && unzip -q modules.jar '*.tla'
 	mv $@.tmp $@

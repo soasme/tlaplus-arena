@@ -49,8 +49,9 @@ jobs:
           print("fuzzed=" + json.dumps([id for id in measured if "preset" in checkers[id]]))
           EOF
 
-  # FuzzTLA built once: every job below gets it as an artifact, so that a dozen
-  # jobs do not each download TLC, Apalache and their Maven dependencies.
+  # FuzzTLA built once, and the libraries fetched once: every job below gets
+  # them as an artifact, so that a dozen jobs do not each download TLC,
+  # Apalache, their Maven dependencies and the libraries, and get turned away.
   fuzztla:
     needs: plan
     runs-on: ubuntu-latest
@@ -58,8 +59,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
-      - run: make fuzztla
-      - run: tar --zstd -cf fuzztla.tar.zst --exclude=.obj/model-checker-hardening/target/checkers .obj/model-checker-hardening
+      - run: make fuzztla libraries
+      - run: tar --zstd -cf fuzztla.tar.zst --exclude=.obj/model-checker-hardening/target/checkers .obj/model-checker-hardening .obj/mailapi-*.jar .obj/CommunityModules-*
       - uses: actions/upload-artifact@v4
         with:
           name: fuzztla
