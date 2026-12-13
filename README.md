@@ -1,7 +1,7 @@
 # TLA⁺ Arena
 
 An in-depth analysis of TLA⁺ model checkers, conformance first and performance
-second, measured on the same inputs: <https://tlaplus-leaderboard.julin.ai>. It answers
+second, measured on the same inputs: <https://tlaplus-arena.julin.ai>. It answers
 [tlaplus/model-checker-hardening#435](https://github.com/tlaplus/model-checker-hardening/issues/435).
 
 It has four tracks:

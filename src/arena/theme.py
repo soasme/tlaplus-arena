@@ -7,7 +7,7 @@ import html
 NAME = "TLA⁺ Arena"
 TAGLINE = "An in-depth analysis of TLA⁺ model checkers: conformance first, then performance, on the same inputs."
 REPO = "https://github.com/soasme/tlaplus-arena"
-DOMAIN = "tlaplus-leaderboard.julin.ai"
+DOMAIN = "tlaplus-arena.julin.ai"
 SITE_URL = f"https://{DOMAIN}"
 ECOSYSTEM = [
     ("FuzzTLA", "https://tlaplus.github.io/model-checker-hardening/"),
