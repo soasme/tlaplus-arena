@@ -2,7 +2,7 @@
 #
 # FuzzTLA (tlaplus/model-checker-hardening) pins TLC and every checker's
 # revision, and builds them.
-FUZZTLA_REV = b8386c43d615a6643b97a0659125737e83ed0faf
+FUZZTLA_REV = 79b72755583a20fc84e87486f771ab5055eaf130
 EXAMPLES_REV = ca168055339d5cbcee95b7eefcb97c1ee59f9914
 TLAPM_REV = c8ddc44a80b621989f96a9ee2c371301c52b109f
 # TLC is FuzzTLA's tla2tools snapshot, the TLC its campaigns run. Its
