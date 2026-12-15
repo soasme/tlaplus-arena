@@ -81,6 +81,7 @@ language = "Zig"
 build = "ttla-build"
 preset = "generic/ttla.toml"
 run = ["{exe}", "-workers", "{workers}", "-config", "{config}", "{module}"]
+findings = ["ttla"]
 
 [irontla]
 name = "irontla"
