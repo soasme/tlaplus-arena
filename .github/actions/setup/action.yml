@@ -10,7 +10,7 @@ runs:
     - uses: astral-sh/setup-uv@v6
     - uses: mlugg/setup-zig@v2 # for ttla
       with:
-        version: 0.16.0
+        version: 0.17.1
     - uses: actions/cache@v4 # the Makefile pins FuzzTLA, whose pom.xml and checkers these download for
       with:
         path: |
