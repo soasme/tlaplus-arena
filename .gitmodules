@@ -1,0 +1,4 @@
+[submodule "fuzztla"]
+	path = fuzztla
+	url = https://github.com/tlaplus/model-checker-hardening.git
+	branch = main

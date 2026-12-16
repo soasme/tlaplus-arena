@@ -44,7 +44,7 @@ by the task and do not require repeated confirmation.
 * Outcomes are defined once, in `outcome.py`, and both correctness tracks
   use them. A new track maps its verdicts to them; it does not add its own.
 * A checker's revision and build belong to FuzzTLA. Move them there, then move
-  `FUZZTLA_REV` here.
+  the `fuzztla` submodule here.
 * Say what a number does not show on the page that shows it, such as the
   noise of hosted runners or a dispute not yet being a defect.
 * Pages show the analysis; the design principles behind it, such as no
