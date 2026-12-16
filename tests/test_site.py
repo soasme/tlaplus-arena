@@ -6,14 +6,16 @@ from arena.outcome import OUTCOMES
 from arena.registry import load
 
 
-def run(model, outcome, seconds, rss=100.0):
+def run(model, outcome, seconds, rss=100.0, *, generated=10, states=3, depth=4):
     return {
         "model": model,
         "status": 0,
         "seconds": seconds,
         "cpu_seconds": seconds,
         "rss_mb": rss,
-        "states": 3,
+        "generated": generated,
+        "states": states,
+        "depth": depth,
         "outcome": outcome,
         "output": "" if outcome == "agree" else "Error: x is undefined",
     }
@@ -110,8 +112,28 @@ def test_performance_counts_only_the_models_every_checker_solves(tmp_path):
     assert report.performance(data["examples"]) == (
         8,
         {
-            "manyan": {"cpu_seconds": 7.5, "seconds": 7.5, "rss_mb": 100},
-            "tlc": {"cpu_seconds": 9.0, "seconds": 9.0, "rss_mb": 100},
+            "manyan": {
+                "cpu_seconds": 7.5,
+                "seconds": 7.5,
+                "rss_mb": 100,
+                "depth": 4,
+                "generated": 80,
+                "states": 24,
+                "generated_per_min": 640.0,
+                "distinct_per_min": 192.0,
+                "exposes_metrics": True,
+            },
+            "tlc": {
+                "cpu_seconds": 9.0,
+                "seconds": 9.0,
+                "rss_mb": 100,
+                "depth": 4,
+                "generated": 80,
+                "states": 24,
+                "generated_per_min": 60 * 80 / 9.0,
+                "distinct_per_min": 160.0,
+                "exposes_metrics": True,
+            },
         },
     )
 
@@ -121,7 +143,43 @@ def test_a_checker_that_solves_too_few_is_not_timed(tmp_path):
     ex = data["examples"]
     ex["weak"] = {**ex["tlc"], "runs": [run("A/A", "agree", 1.0)] + [run(f"X/{i}", "crash", 1.0) for i in range(7)]}
     shared, perf = report.performance(ex)
-    assert shared == 8 and perf["weak"] == {"cpu_seconds": None, "seconds": None, "rss_mb": None}
+    assert shared == 8 and perf["weak"] == {
+        "cpu_seconds": None,
+        "seconds": None,
+        "rss_mb": None,
+        "depth": None,
+        "generated": None,
+        "states": None,
+        "generated_per_min": None,
+        "distinct_per_min": None,
+        "exposes_metrics": True,
+    }
+
+
+def test_results_older_than_exploration_metrics_do_not_claim_unexposed(tmp_path):
+    data = report.load(results(tmp_path))
+    for r in data["examples"]["tlc"]["runs"]:
+        del r["generated"], r["depth"]
+    _, perf = report.performance(data["examples"])
+    assert perf["tlc"]["exposes_metrics"] is None
+    assert perf["tlc"]["generated"] is None and perf["tlc"]["depth"] is None
+    assert perf["tlc"]["states"] == 24 and perf["tlc"]["distinct_per_min"] == 160.0
+
+
+def test_checker_that_does_not_expose_metrics_is_called_out(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    root = results(tmp_path)
+    tla_rs = json.loads((root / "examples" / "tlc.json").read_text())
+    tla_rs["checker"] = "tla-rs"
+    tla_rs["runs"] = [
+        run(r["model"], r["outcome"], r["seconds"], generated=None, states=None, depth=None) for r in tla_rs["runs"]
+    ]
+    (root / "examples" / "tla-rs.json").write_text(json.dumps(tla_rs))
+    out = tmp_path / "site"
+    site.build(root, out, load())
+    perf_html = (out / "performance" / "index.html").read_text()
+    assert "tla-rs does not expose these metrics" in perf_html
+    assert "not exposed" in perf_html
 
 
 def test_results_older_than_cpu_time_have_none(tmp_path):

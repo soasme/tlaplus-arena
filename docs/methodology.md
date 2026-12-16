@@ -147,8 +147,14 @@ narrow the models every other checker is timed on.
 - *Wall time* is the wall-clock time of the same runs, summed.
 - *Memory* is the median peak resident memory of the same runs. TLC's
   includes the JVM's.
+- *Max depth*, *states generated*, *distinct states*, *generated / min*, and
+  *distinct / min* come from each checker's TLC-format statistics and progress
+  lines over the complete-search (passing) models among those shared models;
+  rates divide the summed state counts by the summed wall-clock minutes. A
+  checker whose output omits them is reported as not exposing these metrics.
 
-The performance page also gives every model's CPU time for every checker.
+The performance page also gives every model's CPU time, peak memory, depth,
+state counts, and states per minute for every checker.
 
 Every run is on a GitHub-hosted runner: a shared virtual machine, a
 different one for each checker. CPU time varies less from run to run than
