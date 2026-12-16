@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from arena.examples import check, measure, models
+from arena.examples import check, measure, models, parse_metrics
 from arena.registry import Checker
 
 
@@ -54,10 +54,11 @@ def test_check_compares_result_and_states(tmp_path):
     right = fake(
         tmp_path,
         '[ -f "$(dirname "$4")/Extra.tla" ] && [ ! -f "$(dirname "$4")/TLC.tla" ] || exit 3\n'
-        'echo "20 states generated, 12 distinct states found, 0 states left on queue."\n',
+        'echo "20 states generated, 12 distinct states found, 0 states left on queue."\n'
+        'echo "The depth of the complete state graph search is 5."\n',
     )
     run = check(right, model, root, [library], {}, 1, 10, 8192)
-    assert (run.model, run.status, run.states, run.outcome) == ("Clock/Clock", 0, 12, "agree")
+    assert (run.model, run.status, run.generated, run.states, run.depth, run.outcome) == ("Clock/Clock", 0, 20, 12, 5, "agree")
     wrong = fake(tmp_path, 'echo "20 states generated, 13 distinct states found, 0 states left on queue."\n')
     assert check(wrong, model, root, [], {}, 1, 10, 8192).outcome == "state count"
     assert check(fake(tmp_path, "exit 12\n"), model, root, [], {}, 1, 10, 8192).outcome == "violation disputed"
@@ -80,3 +81,21 @@ def test_measure_kills_at_the_memory_cap(tmp_path):
     hog = [sys.executable, "-c", "import time; x = bytearray(200 * 2**20); time.sleep(5)"]
     status, killed, seconds, _, _, _ = measure(hog, tmp_path, 10, 100)
     assert (status, killed) == (None, "out of memory") and seconds < 3
+
+
+def test_parse_metrics_reads_summary_and_progress_lines():
+    summary = (
+        "Progress(4) at 2026-12-12 09:00:00: 1,500 states generated (1,500 s/min), "
+        "400 distinct states found (400 ds/min), 50 states left on queue.\n"
+        "2000 states generated, 500 distinct states found, 0 states left on queue.\n"
+        "The depth of the complete state graph search is 7.\n"
+    )
+    assert parse_metrics(summary) == (2000, 500, 7)
+
+    progress_only = (
+        "Progress(22) at 2026-12-12 09:43:00: 1,656,455,190 states generated (47,591,041 s/min), "
+        "305,344,222 distinct states found (8,428,744 ds/min), 138,463,960 states left on queue.\n"
+    )
+    assert parse_metrics(progress_only) == (1656455190, 305344222, 22)
+
+    assert parse_metrics("  Reachable states: 12\n  Max depth: 4\n") == (None, None, None)

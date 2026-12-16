@@ -25,7 +25,9 @@ from pathlib import Path
 from .outcome import classify, verdict_of_status
 from .registry import RESULTS, Checker, ci_run
 
-COUNTS = re.compile(r"(\d+) states generated, (\d+) distinct states found")
+COUNTS = re.compile(r"([\d,]+) states? generated(?:\s*\([^)]*\))?,\s*([\d,]+) distinct states? found")
+DEPTH = re.compile(r"The depth of the complete state graph search is ([\d,]+)\.")
+PROGRESS_DEPTH = re.compile(r"Progress\((\d+)\)")
 TAIL = 40  # lines of output kept from a run that does not agree
 EXPECTED = {"success": "pass", "safety failure": "violation", "liveness failure": "violation"}
 # Models that need a setup Examples' CI gives them, and this harness does not.
@@ -68,6 +70,17 @@ class Run:
     states: int | None
     outcome: str
     output: str  # the last TAIL lines, kept only when the outcome is not "agree"
+    generated: int | None = None
+    depth: int | None = None
+
+
+def parse_metrics(output: str) -> tuple[int | None, int | None, int | None]:
+    """Generated states, distinct states, and depth from TLC-format statistics or progress lines."""
+    counts = COUNTS.findall(output)
+    generated, states = (int(counts[-1][0].replace(",", "")), int(counts[-1][1].replace(",", ""))) if counts else (None, None)
+    depths = DEPTH.findall(output) or PROGRESS_DEPTH.findall(output)
+    depth = int(depths[-1].replace(",", "")) if depths else None
+    return generated, states, depth
 
 
 def models(examples: Path, max_runtime: str, only: str = "") -> list[Model]:
@@ -173,8 +186,7 @@ def check(
             **tools,
         )
         status, killed, seconds, cpu_seconds, rss_mb, output = measure(command, directory, timeout, memory_mb)
-    counts = COUNTS.findall(output)
-    states = int(counts[-1][1]) if counts else None
+    generated, states, depth = parse_metrics(output)
     got = killed or verdict_of_status(status or 0, nonzero=checker.nonzero)
     outcome = classify(model.expected, got, model.states, states, nonzero=checker.nonzero)
     return Run(
@@ -186,6 +198,8 @@ def check(
         states,
         outcome,
         "" if outcome == "agree" else "\n".join(output.splitlines()[-TAIL:]),
+        generated=generated,
+        depth=depth,
     )
 
 

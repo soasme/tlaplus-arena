@@ -336,6 +336,21 @@ def seconds(x: float | None) -> str:
     return "—" if x is None else f"{x:.1f} s"
 
 
+def compact(x: float | None) -> str:
+    if x is None:
+        return "—"
+    for unit, scale in (("B", 1e9), ("M", 1e6), ("K", 1e3)):
+        if abs(x) >= scale:
+            return f"{x / scale:.1f}{unit}"
+    return f"{x:.0f}"
+
+
+def metric(x: float | None, fmt: str | None, *, exposed: bool | None) -> str:
+    if x is not None:
+        return td(compact(x) if fmt is None else format(x, fmt), x)
+    return td('<span class="muted">not exposed</span>', "") if exposed is False else td("—", "")
+
+
 def cpu_time_figure(checkers: dict[str, Checker], ex: dict) -> str:
     shared, perf = report.performance(ex)
     return charts.figure(
@@ -351,28 +366,69 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
     if not ex:
         return "<p>No run yet.</p>"
     shared, perf = report.performance(ex)
-    rows, memory = [], []
+    rows, memory, gen_rates, dist_rates = [], [], [], []
     for id, d in ex.items():
         s, p = report.examples(d), perf[id]
+        exposed = p["exposes_metrics"]
         rows.append(
             name_cell(checkers[id])
             + td(f"{s['solved']}/{s['total']}", s["solved"])
             + number(p["cpu_seconds"], ".1f")
             + number(p["seconds"], ".1f")
             + number(p["rss_mb"], ".0f")
+            + metric(p["depth"], ",", exposed=exposed)
+            + metric(p["generated"], ",", exposed=exposed)
+            + metric(p["states"], ",", exposed=exposed)
+            + metric(p["generated_per_min"], None, exposed=exposed)
+            + metric(p["distinct_per_min"], None, exposed=exposed)
         )
         memory.append((checkers[id].name, p["rss_mb"], "—" if p["rss_mb"] is None else f"{p['rss_mb']:.0f} MB"))
+        gen_rates.append((checkers[id].name, p["generated_per_min"], f"{compact(p['generated_per_min'])}/min"))
+        dist_rates.append((checkers[id].name, p["distinct_per_min"], f"{compact(p['distinct_per_min'])}/min"))
+
+    rate_charts = ""
+    if any(v is not None for _, v, _ in gen_rates):
+        rate_charts += charts.figure(
+            "States generated per minute",
+            charts.bars(gen_rates, "States generated per minute", higher=True),
+            "Total states generated divided by wall-clock minutes on the shared complete-search models. Higher is better.",
+        )
+    if any(v is not None for _, v, _ in dist_rates):
+        rate_charts += charts.figure(
+            "Distinct states per minute",
+            charts.bars(dist_rates, "Distinct states per minute", higher=True),
+            "Total distinct states divided by wall-clock minutes on the shared complete-search models. Higher is better.",
+        )
 
     def cell(id: str, r: dict) -> str:
         if r["outcome"] != "agree":
             return td(run_link(id, r, f'<span class="muted">{e(r["outcome"])}</span>'), "")
         cpu = r.get("cpu_seconds")
-        return td(f'{seconds(cpu)} <span class="muted">{r["rss_mb"]:.0f} MB</span>', "" if cpu is None else cpu)
+        gen_pm, dist_pm = report.run_rates(r)
+        parts = []
+        if r.get("depth") is not None:
+            parts.append(f"d={r['depth']}")
+        if r.get("generated") is not None:
+            parts.append(f"{compact(r['generated'])} gen")
+        if r.get("states") is not None:
+            parts.append(f"{compact(r['states'])} dist")
+        if gen_pm is not None:
+            parts.append(f"{compact(gen_pm)}/m")
+        if dist_pm is not None:
+            parts.append(f"{compact(dist_pm)} d/m")
+        if parts:
+            extra = f'<br><span class="muted">{" · ".join(parts)}</span>'
+        elif perf[id]["exposes_metrics"] is False or "generated" in r or "depth" in r:
+            extra = '<br><span class="muted">not exposed</span>'
+        else:
+            extra = ""
+        return td(f'{seconds(cpu)} <span class="muted">{r["rss_mb"]:.0f} MB</span>{extra}', "" if cpu is None else cpu)
 
     machines = sorted({d["machine"] for d in ex.values()})
     untimed = [checkers[id].name for id, d in ex.items() if not report.timed(d)]
+    unexposed = [checkers[id].name for id, p in perf.items() if p["exposes_metrics"] is False]
     return (
-        '<p class="lead">Each checker\'s time and memory on tlaplus/Examples.</p>'
+        '<p class="lead">Each checker\'s time, memory, and state-exploration throughput on tlaplus/Examples.</p>'
         f"<p>Each checker runs in its own job on a GitHub-hosted runner ({e(', '.join(machines))}), with one "
         "worker. Hosted runners are shared machines, so times vary between runs; CPU time varies less than "
         "wall-clock time, but treat differences of less than about 20% as noise. On small models the times mostly "
@@ -381,21 +437,45 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
         f"that solves fewer than {report.TIMED_SHARE:.0%} of the models is not timed"
         + (f"; {e(', '.join(untimed))} {'is' if len(untimed) == 1 else 'are'} not timed" if untimed else "")
         + ".</p>"
+        + (
+            f"<p>{e(', '.join(unexposed))} {'does' if len(unexposed) == 1 else 'do'} not expose these metrics "
+            "(depth, states generated, distinct states).</p>"
+            if unexposed
+            else ""
+        )
         + cpu_time_figure(checkers, ex)
         + charts.figure(
             "Median peak memory",
             charts.bars(memory, "Memory"),
             f"Peak resident memory, median over the {shared} models every timed checker solves. TLC's includes the JVM's.",
         )
+        + rate_charts
         + '<h2 id="summary">Summary</h2><ul>'
         "<li><b>Solved</b>: models that reach the recorded result in time.</li>"
         "<li><b>CPU time</b>: user and system time of the checker's process, all its threads included, on the "
         "models every timed checker solves, all together.</li>"
         "<li><b>Wall time</b>: the wall-clock time of the same runs.</li>"
-        "<li><b>Memory</b>: the median peak resident memory of the same runs.</li></ul>"
-        + table(["Checker", "Solved", "CPU time (s)", "Wall time (s)", "Memory (MB)"], rows)
-        + '<h2 id="models">Every model</h2><p>CPU time and peak memory of each run that reaches the recorded result.</p>'
-        + examples_matrix(checkers, data, cell)
+        "<li><b>Memory</b>: the median peak resident memory of the same runs.</li>"
+        "<li><b>Max depth</b>, <b>States generated</b>, <b>Distinct states</b>, <b>Generated / min</b>, and "
+        "<b>Distinct / min</b>: from TLC-format statistics on the complete-search (passing) models among those "
+        "shared models; rates use wall-clock minutes. A checker whose output omits them is marked as not exposed.</li></ul>"
+        + table(
+            [
+                "Checker",
+                "Solved",
+                "CPU time (s)",
+                "Wall time (s)",
+                "Memory (MB)",
+                "Max depth",
+                "States generated",
+                "Distinct states",
+                "Generated / min",
+                "Distinct / min",
+            ],
+            rows,
+        )
+        + '<h2 id="models">Every model</h2><p>CPU time, peak memory, depth, state counts, and states per minute '
+        "of each run that reaches the recorded result.</p>" + examples_matrix(checkers, data, cell)
     )
 
 
