@@ -31,7 +31,7 @@ make site            # into .obj/site
 make check           # tests, lint, types
 ```
 
-`checkers.toml` lists the checkers. The `Makefile` pins FuzzTLA, which pins TLC and
-each checker's revision.
+`checkers.toml` lists the checkers. The `fuzztla` submodule pins FuzzTLA, which pins
+TLC and each checker's revision.
 
 This project is pre-1.0, so its result format can change.

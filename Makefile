@@ -1,8 +1,9 @@
 # The arena's pins, and the commands CI runs. Move a pin with its date in the commit.
 #
-# FuzzTLA (tlaplus/model-checker-hardening) pins TLC and every checker's
-# revision, and builds them.
-FUZZTLA_REV = 79b72755583a20fc84e87486f771ab5055eaf130
+# FuzzTLA (tlaplus/model-checker-hardening) lives as the `fuzztla` git submodule
+# so Dependabot tracks it. It pins TLC and every checker's revision, and builds them.
+FUZZTLA_URL = $(shell git config -f .gitmodules --get submodule.fuzztla.url)
+FUZZTLA_REV = $(shell git submodule status -- fuzztla | awk '{ if (substr($$1, 1, 1) == "U") exit 1; sub(/^[-+]/, "", $$1); print $$1 }')
 EXAMPLES_REV = ca168055339d5cbcee95b7eefcb97c1ee59f9914
 TLAPM_REV = c8ddc44a80b621989f96a9ee2c371301c52b109f
 # TLC is FuzzTLA's tla2tools snapshot, the TLC its campaigns run. Its
@@ -50,8 +51,11 @@ $(FUZZTLA)/target/fuzztla.jar: | $(FUZZTLA)
 	$(MAKE) -C $(FUZZTLA) package MVN="mvn -B -DskipTests"
 
 $(FUZZTLA):
-	git clone -q https://github.com/tlaplus/model-checker-hardening $@
-	git -C $@ checkout -q --detach $(FUZZTLA_REV)
+	@test -n "$(FUZZTLA_URL)" && test -n "$(FUZZTLA_REV)"
+	rm -rf $@.tmp && mkdir -p $(dir $@)
+	git clone -q "$(FUZZTLA_URL)" $@.tmp
+	git -C $@.tmp checkout -q --detach "$(FUZZTLA_REV)"
+	mv $@.tmp $@
 
 # The jars and modules the Examples commands use; CI fetches them once, with FuzzTLA.
 libraries: $(MAILAPI) $(COMMUNITY)

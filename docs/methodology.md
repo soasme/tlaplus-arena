@@ -23,7 +23,8 @@ CI run that built it, and links the raw results.
 ## Pins
 
 The arena pins one commit of
-[FuzzTLA](https://github.com/tlaplus/model-checker-hardening). That commit pins
+[FuzzTLA](https://github.com/tlaplus/model-checker-hardening) as the `fuzztla`
+git submodule. That commit pins
 TLC and the revision of every checker, and builds each one. To move a
 checker to a new revision, move its pin in FuzzTLA, then move FuzzTLA's pin
 here. Both tracks run the same TLC: FuzzTLA's. tlaplus/Examples, its TLAPS

@@ -11,10 +11,15 @@ runs:
     - uses: mlugg/setup-zig@v2 # for ttla
       with:
         version: 0.17.1
-    - uses: actions/cache@v4 # the Makefile pins FuzzTLA, whose pom.xml and checkers these download for
+    - id: fuzztla
+      shell: bash
+      run: echo "rev=$(git rev-parse HEAD:fuzztla)" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@v4 # the fuzztla submodule pins FuzzTLA, whose pom.xml and checkers these download for
       with:
         path: |
           ~/.m2/repository
           ~/.cargo/registry
           ~/.cargo/git
-        key: deps-${{ hashFiles('Makefile') }}
+        key: deps-${{ steps.fuzztla.outputs.rev }}-${{ hashFiles('Makefile') }}
+        restore-keys: |
+          deps-
