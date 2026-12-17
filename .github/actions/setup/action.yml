@@ -1,5 +1,9 @@
 name: setup
 description: The toolchains FuzzTLA and the checkers build with.
+inputs:
+  checker:
+    description: Checker being built, if any.
+    default: ""
 runs:
   using: composite
   steps:
@@ -8,9 +12,13 @@ runs:
         distribution: temurin
         java-version: "25"
     - uses: astral-sh/setup-uv@v6
-    - uses: mlugg/setup-zig@v2 # for ttla
+    - if: inputs.checker == 'ttla'
+      uses: mlugg/setup-zig@v2 # for ttla
       with:
         version: 0.17.1
+    - if: inputs.checker == 'irontla'
+      shell: bash
+      run: sudo apt-get update && sudo apt-get install -y llvm lld # for irontla
     - id: fuzztla
       shell: bash
       run: echo "rev=$(git rev-parse HEAD:fuzztla)" >> "$GITHUB_OUTPUT"

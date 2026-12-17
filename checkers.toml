@@ -64,6 +64,7 @@ build = "tla-rs-build"
 preset = "generic/tla-rs.toml"
 run = ["{exe}", "--config", "{config}", "{module}"]
 errors = "nonzero"
+findings = ["tla-rs"]
 
 [warpspec]
 name = "WarpSpec"
@@ -84,9 +85,13 @@ run = ["{exe}", "-workers", "{workers}", "-config", "{config}", "{module}"]
 findings = ["ttla"]
 
 [irontla]
-name = "irontla"
+name = "IronTLA"
 repo = "https://github.com/miolini/irontla"
 language = "LLVM IR"
+build = "irontla-build"
+preset = "generic/irontla.toml"
+run = ["{exe}", "--no-gpu", "-workers", "{workers}", "-config", "{config}", "{module}"]
+findings = ["irontla"]
 
 [bboxy450-tlc]
 name = "bboxy450-tlc"

@@ -56,10 +56,15 @@ class Checker:
         return (path.parent / exe).resolve()
 
     def revision(self) -> str:
-        """The pinned revision: the executable's suffix, as FuzzTLA names it."""
+        """The pinned revision: from FuzzTLA's VERSION file beside the executable, or its old -<rev> suffix."""
         exe = self.executable()
         if exe is None:
             return tlc_revision() if self.id == "tlc" else ""
+        version = exe.parent / "VERSION"
+        if version.exists():
+            for line in version.read_text().splitlines():
+                if line.startswith("commit "):
+                    return line.split(None, 1)[1].strip()[:12]
         name = exe.parent.name if exe.parent != fuzztla() / "target" / "checkers" else exe.name
         return name.rsplit("-", 1)[-1]
 

@@ -166,7 +166,7 @@ noise.
 ## Running it yourself
 
 You need JDK 25, Maven, Python with [uv](https://docs.astral.sh/uv/), and the
-toolchain of the checker (cargo, a C compiler, or Zig).
+toolchain of the checker (cargo, a C compiler, Zig, or LLVM/lld).
 
 ```sh
 make conformance CHECKER=manyan ENTRIES=1000   # FuzzTLA campaign

@@ -244,3 +244,13 @@ def test_pages_name_the_ci_run_that_built_them(tmp_path, monkeypatch):
     home = (out / "index.html").read_text()
     assert 'href="https://github.com/soasme/tlaplus-arena/actions/runs/42">workflow run 42' in home
     assert "<code>54d63f5</code>" in home and "/tree/gh-pages/results" in home
+
+
+def test_checker_revision_reads_fuzztla_version_file(tmp_path, monkeypatch):
+    monkeypatch.setenv("FUZZTLA", str(tmp_path))
+    (tmp_path / "generic").mkdir()
+    (tmp_path / "generic" / "irontla.toml").write_text('[generic]\nexecutable = "../target/checkers/irontla/irontla"\n')
+    staged = tmp_path / "target" / "checkers" / "irontla"
+    staged.mkdir(parents=True)
+    (staged / "VERSION").write_text("tag v0.16.0\ncommit 5b91dac5f619cbd7f8817953617c332ed7201331\n")
+    assert load()["irontla"].revision() == "5b91dac5f619"
