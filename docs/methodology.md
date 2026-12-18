@@ -99,10 +99,11 @@ so each sees the same stream of modules:
 - the checker's own preset from FuzzTLA otherwise, with its arguments and its
   `fairness` setting.
 
-A module on which TLC crashes or times out has nothing to compare with, and is
-left out. The checker pages list up to three modules for each kind of
-disagreement, each with its full text and judgment, so that anyone can
-reproduce and judge it.
+Every generated module is accounted for in the denominator. A module on which
+TLC crashes or times out, or that was not checked by both sides, has nothing to
+compare with and is counted apart as *excluded*. The checker pages list up to
+three modules for each kind of disagreement, each with its full text and
+judgment, so that anyone can reproduce and judge it.
 
 ## Real specs
 

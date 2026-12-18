@@ -37,13 +37,17 @@ def groups(counts: dict[str, int]) -> dict[str, int]:
 
 
 def conformance(data: dict) -> dict:
-    """Shares of each outcome group, and the disputes per 1,000 modules by how they were settled."""
+    """Shares of each outcome group, and the disputes per 1,000 generated modules by how they were settled."""
     counts = {**dict.fromkeys(OUTCOMES, 0), **data["counts"]}  # results older than an outcome lack it
     judgments = data["judgments"]
-    total = sum(counts.values())
+    excluded = sum(data.get("excluded", {}).values())
+    compared = sum(counts.values())
+    total = compared + excluded
     g = groups(counts)
     return {
         "total": total,
+        "compared": compared,
+        "excluded": excluded,
         "counts": counts,
         "groups": g,
         "judgments": judgments,
@@ -54,7 +58,7 @@ def conformance(data: dict) -> dict:
 
 def tlc_conformance(campaigns: dict[str, dict]) -> dict | None:
     """TLC's side of every campaign: the disputes settled against TLC, and those unresolved, per 1,000 modules."""
-    total = sum(sum(c["counts"].values()) for c in campaigns.values())
+    total = sum(sum(c["counts"].values()) + sum(c.get("excluded", {}).values()) for c in campaigns.values())
     if not total:
         return None
     defects = sum(c["judgments"]["TLC defect"] for c in campaigns.values())

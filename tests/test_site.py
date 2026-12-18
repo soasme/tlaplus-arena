@@ -204,7 +204,14 @@ def test_legacy_violation_disputed_still_loads(tmp_path):
 
 def test_tlc_is_scored_on_the_disputes_settled_against_it(tmp_path):
     data = report.load(results(tmp_path))
-    assert report.tlc_conformance(data["conformance"]) == {"total": 1000, "defects": 1, "per_1k": 1.0, "unresolved_per_1k": 0.0}
+    assert report.tlc_conformance(data["conformance"]) == {
+        "total": 1003,
+        "defects": 1,
+        "per_1k": 1000 / 1003,
+        "unresolved_per_1k": 0.0,
+    }
+    conf = report.conformance(data["conformance"]["manyan"])
+    assert (conf["total"], conf["compared"], conf["excluded"]) == (1003, 1000, 3)
 
 
 def test_site_shows_every_track(tmp_path, monkeypatch):

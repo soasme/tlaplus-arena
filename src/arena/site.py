@@ -22,6 +22,10 @@ GROUP_NAMES = {
     "g-failed": "crash, timeout, out of memory or unconfirmed",
     "g-disputed": "disputed",
 }
+CONFORMANCE_GROUPS = {
+    **GROUP_NAMES,
+    "g-excluded": "excluded (TLC crashed or timed out, or not checked by both)",
+}
 JUDGMENT_NAMES = {f"j-{i}": j for i, j in enumerate(JUDGMENTS)}
 TABS = [
     ("", "Overview"),
@@ -70,8 +74,11 @@ def ci_link(d: dict) -> str:
     return f' (<a href="{e(d["run"])}">CI run</a>)' if d.get("run") else ""
 
 
-def parts(g: dict[str, int]) -> dict[str, int]:
-    return {f"g-{k}": n for k, n in g.items()}
+def parts(g: dict[str, int], excluded: int = 0) -> dict[str, int]:
+    out = {f"g-{k}": n for k, n in g.items()}
+    if excluded:
+        out["g-excluded"] = excluded
+    return out
 
 
 def judgment_parts(judgments: dict[str, int]) -> dict[str, int]:
@@ -232,6 +239,8 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
         rows.append(
             name_cell(checkers[id])
             + td(f"{s['total']:,}", s["total"])
+            + td(f"{s['excluded']:,}", s["excluded"])
+            + td(f"{s['compared']:,}", s["compared"])
             + "".join(td(s["counts"][o], s["counts"][o]) for o in OUTCOMES)
         )
         disputes = sum(s["judgments"].values())
@@ -244,16 +253,22 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
         '<p class="lead">FuzzTLA generates random TLA⁺ modules, and TLC and the checker each check every one.</p>'
         f"<p>Each campaign has {setup['entries']:,} modules, seed <code>{setup['seed']}</code>, FuzzTLA "
         f"<code>{e(setup['fuzztla'])}</code> and TLC <code>{e(setup['tlc'])}</code>; each check is killed after "
-        f"{setup['timeout']} s. Modules on which TLC crashes or times out are left out: there is nothing to compare.</p>"
+        f"{setup['timeout']} s. Every generated module stays in the denominator; modules where TLC crashes or "
+        "times out, or that were not checked by both, are counted apart as excluded.</p>"
         + charts.figure(
             "Outcomes per checker",
             charts.segmented(
-                [(checkers[id].name, parts(report.conformance(c)["groups"])) for id, c in conf.items()], GROUP_NAMES, "Outcomes"
+                [
+                    (checkers[id].name, parts(report.conformance(c)["groups"], report.conformance(c)["excluded"]))
+                    for id, c in conf.items()
+                ],
+                CONFORMANCE_GROUPS,
+                "Outcomes",
             ),
-            "Share of the modules compared; the number is the share that agree.",
-            charts.legend(GROUP_NAMES),
+            "Share of all generated modules; the number is the share that agree.",
+            charts.legend(CONFORMANCE_GROUPS),
         )
-        + table(["Checker", "Compared", *(o.capitalize() for o in OUTCOMES)], rows)
+        + table(["Checker", "Total", "Excluded", "Compared", *(o.capitalize() for o in OUTCOMES)], rows)
         + '<h2 id="disputes">How disputes were settled</h2>'
         "<p>FuzzTLA's triager names, for each dispute, the document that explains it:</p><ul>"
         "<li><b>Checker defect</b>: a finding filed against the checker.</li>"
@@ -588,13 +603,20 @@ def checker_page(c: Checker, data: dict) -> str:
         s = report.conformance(conf)
         j = s["judgments"]
         out.append(
-            f'<h2 id="conformance">Conformance</h2><p>Revision <code>{e(conf["revision"])}</code>, {s["total"]:,} modules '
-            f"compared with TLC on {e(conf['date'])}{ci_link(conf)}: {pct(s['share']['agree'])} agree. Of the disputes, "
+            f'<h2 id="conformance">Conformance</h2><p>Revision <code>{e(conf["revision"])}</code>, {s["total"]:,} generated '
+            f"modules ({s['compared']:,} compared, {s['excluded']:,} excluded) with TLC on {e(conf['date'])}{ci_link(conf)}: "
+            f"{pct(s['share']['agree'])} agree. Of the disputes, "
             f"{j['checker defect']} were settled against {e(c.name)}, {j['TLC defect']} against TLC, "
             f"{j['documented difference']} as documented differences, and {j['unresolved']} are unresolved.</p>"
-            + charts.legend(GROUP_NAMES)
-            + charts.segmented([(c.name, parts(s["groups"]))], GROUP_NAMES, "Outcomes")
-            + table(["Outcome", "Modules"], [td(o, None, "") + td(n, n) for o, n in s["counts"].items() if n])
+            + charts.legend(CONFORMANCE_GROUPS)
+            + charts.segmented([(c.name, parts(s["groups"], s["excluded"]))], CONFORMANCE_GROUPS, "Outcomes")
+            + table(
+                ["Outcome", "Modules"],
+                [
+                    *(td(o, None, "") + td(n, n) for o, n in s["counts"].items() if n),
+                    *((td("excluded", None, "") + td(s["excluded"], s["excluded"]),) if s["excluded"] else ()),
+                ],
+            )
         )
         for outcome, samples in conf["samples"].items():
             out.append(f"<h3>{e(outcome.capitalize())}</h3>" + "".join(sample(c, x) for x in samples))
