@@ -254,6 +254,24 @@ def test_pages_name_the_ci_run_that_built_them(tmp_path, monkeypatch):
     assert "<code>54d63f5</code>" in home and "/tree/gh-pages/results" in home
 
 
+def test_performance_separates_exhaustive_from_counterexample(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    root = results(tmp_path)
+    # Make manyan also agree on B/B (the violation model) so both checkers share 8 pass + 1 violation.
+    manyan = json.loads((root / "examples" / "manyan.json").read_text())
+    manyan["runs"][1]["outcome"] = "agree"
+    (root / "examples" / "manyan.json").write_text(json.dumps(manyan))
+    data = report.load(root)
+    assert report.performance(data["examples"], kind="pass")[0] == 8
+    viol_n, viol_perf = report.performance(data["examples"], kind="violation")
+    assert viol_n == 1 and viol_perf["manyan"]["cpu_seconds"] == 1.0 and viol_perf["tlc"]["cpu_seconds"] == 2.0
+    out = tmp_path / "site"
+    site.build(root, out, load())
+    perf_html = (out / "performance" / "index.html").read_text()
+    assert 'id="summary">Exhaustive verification' in perf_html
+    assert 'id="counterexamples">Counterexample discovery' in perf_html
+
+
 def test_checker_revision_reads_fuzztla_version_file(tmp_path, monkeypatch):
     monkeypatch.setenv("FUZZTLA", str(tmp_path))
     (tmp_path / "generic").mkdir()

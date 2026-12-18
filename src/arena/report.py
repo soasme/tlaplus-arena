@@ -112,48 +112,62 @@ def exposes_metrics(data: dict) -> bool | None:
     return all(r.get("generated") is not None and r.get("depth") is not None for r in runs)
 
 
-def performance(ex: dict[str, dict]) -> tuple[int, dict[str, dict]]:
+PERF_FIELDS = (
+    "cpu_seconds",
+    "seconds",
+    "rss_mb",
+    "depth",
+    "generated",
+    "states",
+    "generated_per_min",
+    "distinct_per_min",
+)
+
+
+def _present(runs: list[dict], key: str) -> list | None:
+    vals = [v for r in runs if (v := r.get(key)) is not None]
+    return vals if runs and len(vals) == len(runs) else None
+
+
+def _summarize_runs(runs: list[dict], metric_runs: list[dict]) -> dict:
+    cpu = _present(runs, "cpu_seconds")
+    gens = _present(metric_runs, "generated")
+    dists = _present(metric_runs, "states")
+    depths = _present(metric_runs, "depth")
+    metric_seconds = sum(r["seconds"] for r in metric_runs)
+    generated = None if gens is None else sum(gens)
+    states = None if dists is None else sum(dists)
+    depth = None if depths is None else max(depths)
+    return {
+        "cpu_seconds": None if cpu is None else sum(cpu),
+        "seconds": sum(r["seconds"] for r in runs) if runs else None,
+        "rss_mb": median(r["rss_mb"] for r in runs) if runs else None,
+        "depth": depth,
+        "generated": generated,
+        "states": states,
+        "generated_per_min": rate_per_min(generated, metric_seconds),
+        "distinct_per_min": rate_per_min(states, metric_seconds),
+    }
+
+
+def performance(ex: dict[str, dict], *, kind: str = "") -> tuple[int, dict[str, dict]]:
     """The number of models every timed checker solves, and each timed checker's time, memory, and exploration metrics.
 
     Each checker is measured on the same models: a model one timed checker fails is left out for all.
-    Depth, state counts, and states/min come from the complete-search (passing) models among them.
-    A checker that is not timed has None, and so have metrics in results measured before they were recorded.
+    When `kind` is "pass" or "violation", restricts to shared models with that recorded verdict so
+    exhaustive verification and counterexample discovery can be compared separately. Otherwise,
+    depth, state counts, and states/min come from the complete-search ("pass") models among them.
     """
     solved = {id: {r["model"]: r for r in d["runs"] if r["outcome"] == "agree"} for id, d in ex.items() if timed(d)}
     models = sorted(set.intersection(*map(set, solved.values()))) if solved else []
-    fields = (
-        "cpu_seconds",
-        "seconds",
-        "rss_mb",
-        "depth",
-        "generated",
-        "states",
-        "generated_per_min",
-        "distinct_per_min",
-    )
-    out = {id: {**dict.fromkeys(fields), "exposes_metrics": exposes_metrics(d)} for id, d in ex.items()}
+    if kind and solved:
+        expected = ex[next(iter(solved))]["expected"]
+        models = [m for m in models if expected.get(m, [""])[0] == kind]
+    out = {id: {**dict.fromkeys(PERF_FIELDS), "exposes_metrics": exposes_metrics(d)} for id, d in ex.items()}
     for id, by_model in solved.items():
         runs = [by_model[m] for m in models]
-        pass_runs = [by_model[m] for m in models if ex[id]["expected"].get(m, [""])[0] == "pass"]
-        cpu = [r.get("cpu_seconds") for r in runs]
-        gens = [r.get("generated") for r in pass_runs]
-        dists = [r.get("states") for r in pass_runs]
-        depths = [r.get("depth") for r in pass_runs]
-        pass_seconds = sum(r["seconds"] for r in pass_runs)
-        generated = None if not pass_runs or None in gens else sum(gens)
-        states = None if not pass_runs or None in dists else sum(dists)
-        depth = None if not pass_runs or None in depths else max(depths)
-        out[id] = {
-            "cpu_seconds": None if None in cpu else sum(cpu),
-            "seconds": sum(r["seconds"] for r in runs),
-            "rss_mb": median(r["rss_mb"] for r in runs) if runs else None,
-            "depth": depth,
-            "generated": generated,
-            "states": states,
-            "generated_per_min": rate_per_min(generated, pass_seconds),
-            "distinct_per_min": rate_per_min(states, pass_seconds),
-            "exposes_metrics": exposes_metrics(ex[id]),
-        }
+        metric_runs = [by_model[m] for m in models if ex[id]["expected"].get(m, [""])[0] == "pass"]
+        out[id] = {**_summarize_runs(runs, metric_runs), "exposes_metrics": exposes_metrics(ex[id])}
     return len(models), out
 
 

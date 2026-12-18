@@ -154,6 +154,9 @@ narrow the models every other checker is timed on.
   rates divide the summed state counts by the summed wall-clock minutes. A
   checker whose output omits them is reported as not exposing these metrics.
 
+On the performance page, summary tables separate *exhaustive verification*
+(passing models that explore the complete state graph) from *counterexample
+discovery* (models where a violation is expected and search stops early).
 The performance page also gives every model's CPU time, peak memory, depth,
 state counts, and states per minute for every checker.
 
