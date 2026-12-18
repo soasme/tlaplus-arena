@@ -214,6 +214,7 @@ def run(
     memory_mb: float,
     max_runtime: str,
     only: str = "",
+    out: Path | None = None,
 ) -> Path:
     """Check every model with the checker, timing each run."""
     chosen = models(examples, max_runtime, only)
@@ -222,7 +223,7 @@ def run(
         result = check(checker, model, examples, libraries, tools, workers, timeout, memory_mb)
         runs.append(result)
         print(f"[{i}/{len(chosen)}] {result.model}: {result.outcome} in {result.seconds:.2f} s", flush=True)
-    path = RESULTS / "examples" / f"{checker.id}.json"
+    path = out or RESULTS / "examples" / f"{checker.id}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(

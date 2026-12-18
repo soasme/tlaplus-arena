@@ -28,10 +28,11 @@ BUILD = $(shell python3 -c "import tomllib; print(tomllib.load(open('checkers.to
 # Campaign size and the models' runtime cap; CI's defaults, smaller for a quick local run.
 HOW ?= pbt
 ENTRIES ?= 10000
+WORKERS ?= 4
 MAX_RUNTIME ?= 00:01:00
 TIMEOUT ?= 300
 
-.PHONY: check test lint typecheck fuzztla libraries checker conformance gbt mt coverage examples findings site
+.PHONY: check test lint typecheck fuzztla libraries checker conformance gbt mt coverage examples multiworker findings site
 
 check: test lint typecheck
 
@@ -81,6 +82,11 @@ coverage: checker libraries $(TLAPM)
 examples: checker libraries $(EXAMPLES) $(TLAPM)
 	$(ARENA) examples $(CHECKER) --examples $(EXAMPLES) --tool community=$(COMMUNITY) --tool mailapi=$(MAILAPI) \
 		--library $(COMMUNITY) --library $(TLAPM)/library --max-runtime $(MAX_RUNTIME) --timeout $(TIMEOUT)
+
+multiworker: checker libraries $(EXAMPLES) $(TLAPM)
+	$(ARENA) examples $(CHECKER) --examples $(EXAMPLES) --tool community=$(COMMUNITY) --tool mailapi=$(MAILAPI) \
+		--library $(COMMUNITY) --library $(TLAPM)/library --workers $(WORKERS) \
+		--max-runtime $(MAX_RUNTIME) --timeout $(TIMEOUT) --out results/multiworker/$(CHECKER).json
 
 findings: | $(FUZZTLA)
 	$(ARENA) findings

@@ -288,6 +288,22 @@ def test_performance_separates_exhaustive_from_counterexample(tmp_path, monkeypa
     assert 'id="counterexamples">Counterexample discovery' in perf_html
 
 
+def test_multiworker_parity_detects_outcome_and_state_diffs(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    root = results(tmp_path)
+    single = json.loads((root / "examples" / "manyan.json").read_text())
+    multi = {**single, "workers": 4, "runs": [dict(r) for r in single["runs"]]}
+    multi["runs"][0]["states"] = 99  # state diff on A/A (pass)
+    multi["runs"][2]["outcome"] = "crash"  # outcome diff on C/C
+    (root / "multiworker").mkdir()
+    (root / "multiworker" / "manyan.json").write_text(json.dumps(multi))
+    p = report.multiworker_parity(single, multi)
+    assert (p["workers"], p["compared"], p["matched"], p["outcome_diff"], p["state_diff"]) == (4, 10, 8, 1, 1)
+    out = tmp_path / "site"
+    site.build(root, out, load())
+    assert 'id="multiworker">Multi-worker correctness' in (out / "real-specs" / "index.html").read_text()
+
+
 def test_feature_manifest_and_coverage_page(tmp_path, monkeypatch):
     monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
     feats = coverage.load_features()

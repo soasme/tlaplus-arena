@@ -34,6 +34,7 @@ jobs:
     outputs:
       measured: ${{ steps.plan.outputs.measured }}
       fuzzed: ${{ steps.plan.outputs.fuzzed }}
+      parallel: ${{ steps.plan.outputs.parallel }}
     steps:
       - uses: actions/checkout@v4
       - id: plan
@@ -47,6 +48,7 @@ jobs:
           measured = [id for id, c in checkers.items() if "run" in c and (not only or id in only)]
           print("measured=" + json.dumps(measured))
           print("fuzzed=" + json.dumps([id for id in measured if "preset" in checkers[id]]))
+          print("parallel=" + json.dumps([id for id in measured if any("{workers}" in a for a in checkers[id]["run"])]))
           EOF
 
   # FuzzTLA built once, and the libraries fetched once: every job below gets
@@ -184,8 +186,32 @@ jobs:
           name: examples-${{ matrix.checker }}
           path: results/examples/${{ matrix.checker }}.json
 
+  multiworker:
+    needs: [plan, fuzztla]
+    if: needs.plan.outputs.parallel != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        checker: ${{ fromJSON(needs.plan.outputs.parallel) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          checker: ${{ matrix.checker }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: fuzztla
+      - run: tar --zstd -xf fuzztla.tar.zst
+      - run: make multiworker CHECKER=${{ matrix.checker }} WORKERS=4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: multiworker-${{ matrix.checker }}
+          path: results/multiworker/${{ matrix.checker }}.json
+
   publish:
-    needs: [plan, fuzztla, conformance, gbt, mt, coverage, examples]
+    needs: [plan, fuzztla, conformance, gbt, mt, coverage, examples, multiworker]
     if: always() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -222,6 +248,11 @@ jobs:
         with:
           pattern: examples-*
           path: results/examples
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: multiworker-*
+          path: results/multiworker
           merge-multiple: true
       - name: Count findings
         if: github.event_name != 'push'

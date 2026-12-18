@@ -207,7 +207,11 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
 
 def stamps(data: dict) -> str:
     dates = sorted(
-        {d["date"] for track in ("conformance", "gbt", "mt", "coverage", "examples") for d in data.get(track, {}).values()}
+        {
+            d["date"]
+            for track in ("conformance", "gbt", "mt", "coverage", "examples", "multiworker")
+            for d in data.get(track, {}).values()
+        }
     )
     if not dates:
         return "No results yet."
@@ -485,6 +489,34 @@ def real_specs_page(checkers: dict[str, Checker], data: dict) -> str:
         text = f'<span class="bad">{e(outcome)}</span>' if outcome in GROUPS["disputed"] else e(outcome)
         return td(run_link(id, r, text))
 
+    mw = data.get("multiworker", {})
+    mw_html = ""
+    if mw:
+        mw_rows = []
+        for id, d in mw.items():
+            p = report.multiworker_parity(ex.get(id), d)
+            parity = td(f"{p['matched']}/{p['compared']}", p["matched"] / (p["compared"] or 1)) if p["compared"] else td("—", "")
+            mw_rows.append(
+                name_cell(checkers[id])
+                + td(p["workers"], p["workers"])
+                + td(f"{p['solved']}/{p['total']}", p["solved"])
+                + parity
+                + td(p["outcome_diff"], p["outcome_diff"])
+                + td(p["state_diff"], p["state_diff"])
+            )
+        single_only = [checkers[id].name for id in ex if not any("{workers}" in a for a in checkers[id].run) and id not in mw]
+        note = (
+            f" {e(', '.join(single_only))} {'has' if len(single_only) == 1 else 'have'} no multi-worker option."
+            if single_only
+            else ""
+        )
+        mw_html = (
+            '<h2 id="multiworker">Multi-worker correctness</h2>'
+            f"<p>Each checker that supports multiple workers re-runs the same models with more than one worker, "
+            f"checked against both the manifest and its own single-worker run.{note}</p>"
+            + table(["Checker", "Workers", "Recorded results", "1w parity", "Outcome diffs", "State diffs"], mw_rows)
+        )
+
     return (
         '<p class="lead">The specs people write: the models of tlaplus/Examples, each compared with the result '
         "its manifest records.</p>"
@@ -501,6 +533,7 @@ def real_specs_page(checkers: dict[str, Checker], data: dict) -> str:
             charts.legend(GROUP_NAMES),
         )
         + table(["Checker", "Models", *(o.capitalize() for o in OUTCOMES)], rows)
+        + mw_html
         + '<h2 id="models">Every model</h2>'
         + examples_matrix(checkers, data, cell)
         + outcome_definitions()

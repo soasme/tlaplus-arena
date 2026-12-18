@@ -158,6 +158,11 @@ Each checker's command enables what TLC allows by default, such as Manyan's
 the last 40 lines of output are kept, and the checker's page shows them, so
 that anyone can judge it.
 
+Each checker whose command supports multiple workers (`{workers}`) also runs
+the same suite with 4 workers (`make multiworker`), and the real-specs page
+checks verdict and distinct-state parity against its single-worker run to catch
+concurrency defects.
+
 ## Performance
 
 Each checker is timed on its own: no number is a ratio to another checker.

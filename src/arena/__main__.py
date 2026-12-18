@@ -33,6 +33,7 @@ def main() -> None:
     p.add_argument("--memory", type=float, default=8192, help="MB of resident memory per check (Linux only)")
     p.add_argument("--max-runtime", default="00:01:00", help="largest runtime Examples records, hh:mm:ss")
     p.add_argument("--only", default="", help="models whose path contains this")
+    p.add_argument("--out", type=Path, default=None, help="output JSON path (default: results/examples/<checker>.json)")
 
     p = commands.add_parser("coverage", help="run targeted TLA+ feature coverage tests with CHECKER")
     p.add_argument("checker")
@@ -74,6 +75,7 @@ def main() -> None:
                 memory_mb=args.memory,
                 max_runtime=args.max_runtime,
                 only=args.only,
+                out=args.out,
             )
         )
     elif args.command == "coverage":

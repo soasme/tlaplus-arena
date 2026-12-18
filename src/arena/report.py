@@ -13,7 +13,7 @@ def load(results: Path) -> dict:
     """Every result file, keyed by track and checker."""
     tracks = {
         track: {p.stem: json.loads(p.read_text()) for p in sorted((results / track).glob("*.json"))}
-        for track in ("conformance", "gbt", "mt", "coverage", "examples")
+        for track in ("conformance", "gbt", "mt", "coverage", "examples", "multiworker")
     }
     findings = results / "findings.json"
     tracks["findings"] = json.loads(findings.read_text()) if findings.exists() else {"fuzztla": "", "findings": []}
@@ -71,6 +71,47 @@ def coverage(data: dict) -> dict:
     runs = data["runs"]
     counts = tally([r["outcome"] for r in runs])
     return {"total": len(runs), "counts": counts, "groups": groups(counts), "supported": counts["agree"]}
+
+
+def multiworker_parity(single: dict | None, multi: dict) -> dict:
+    """Compare multi-worker runs with single-worker runs on the same models."""
+    s_multi = examples(multi)
+    if not single:
+        return {
+            "workers": multi.get("workers", 1),
+            "total": s_multi["total"],
+            "solved": s_multi["solved"],
+            "compared": 0,
+            "matched": 0,
+            "outcome_diff": 0,
+            "state_diff": 0,
+        }
+    exp = multi["expected"]
+    by_single = {r["model"]: r for r in single["runs"]}
+    compared = matched = outcome_diff = state_diff = 0
+    for r in multi["runs"]:
+        base = by_single.get(r["model"])
+        if not base:
+            continue
+        compared += 1
+        want = exp.get(r["model"], [""])[0]
+        o1 = normalize_outcome(base["outcome"], want)
+        o2 = normalize_outcome(r["outcome"], want)
+        if o1 != o2:
+            outcome_diff += 1
+        elif want == "pass" and None not in (base.get("states"), r.get("states")) and base["states"] != r["states"]:
+            state_diff += 1
+        else:
+            matched += 1
+    return {
+        "workers": multi.get("workers", 1),
+        "total": s_multi["total"],
+        "solved": s_multi["solved"],
+        "compared": compared,
+        "matched": matched,
+        "outcome_diff": outcome_diff,
+        "state_diff": state_diff,
+    }
 
 
 def examples(data: dict) -> dict:
