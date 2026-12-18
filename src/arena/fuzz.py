@@ -153,6 +153,28 @@ def summarize(database: Path, nonzero: bool, judge: Callable[[str], str] = lambd
     }
 
 
+def corpus_profile(database: Path) -> dict:
+    """Corpus construct counts and how many modules using each construct the checker marked unsupported."""
+    with sqlite3.connect(database) as db:
+        try:
+            constructs = dict(db.execute("SELECT name, COUNT(DISTINCT entryId) FROM expr GROUP BY name ORDER BY 2 DESC, 1"))
+            unsupported = dict(
+                db.execute(
+                    """
+                    SELECT e.name, COUNT(DISTINCT e.entryId)
+                    FROM expr e
+                    JOIN stage s ON s.entryId = e.entryId
+                    WHERE s.stage = 'generic' AND s.verdict = 'fail' AND s.code = 150
+                    GROUP BY e.name
+                    ORDER BY 2 DESC, 1
+                    """
+                )
+            )
+        except sqlite3.OperationalError:
+            return {}
+    return {"constructs": constructs, "unsupported": unsupported}
+
+
 def triage(corpus: Path) -> dict[str, str]:
     """The document FuzzTLA's triager names for each disagreement, by entry hash."""
     subprocess.run(
@@ -186,6 +208,7 @@ def run(checker: Checker, corpora: Path, *, entries: int, seed: int, timeout: in
     issues = triage(corpus)
     findings = {Path(f["path"]).name: f["labels"] for f in all_findings()}
     summary = summarize(database, checker.nonzero, lambda h: judgment(issues.get(h, "NEW"), checker.findings, findings))
+    corpus_info = corpus_profile(database)
     for outcome_samples in summary["samples"].values():
         for sample in outcome_samples:
             entry = corpus / sample.pop("directory") / f"{sample['hash']}.cbor"
@@ -209,6 +232,7 @@ def run(checker: Checker, corpora: Path, *, entries: int, seed: int, timeout: in
                 "entries": entries,
                 "seed": seed,
                 "timeout": timeout,
+                "corpus": corpus_info,
                 **summary,
             },
             indent=1,

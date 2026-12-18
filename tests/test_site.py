@@ -279,6 +279,19 @@ def test_performance_separates_exhaustive_from_counterexample(tmp_path, monkeypa
     assert 'id="counterexamples">Counterexample discovery' in perf_html
 
 
+def test_conformance_page_shows_corpus_constructs_when_present(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    root = results(tmp_path)
+    conf = json.loads((root / "conformance" / "manyan.json").read_text())
+    conf["corpus"] = {"constructs": {"SetEnum": 500, "Choose": 120}, "unsupported": {"Choose": 4}}
+    (root / "conformance" / "manyan.json").write_text(json.dumps(conf))
+    out = tmp_path / "site"
+    site.build(root, out, load())
+    html = (out / "conformance" / "index.html").read_text()
+    assert 'id="corpus">Corpus coverage' in html
+    assert "<code>SetEnum</code>" in html and "<code>Choose</code>" in html
+
+
 def test_checker_revision_reads_fuzztla_version_file(tmp_path, monkeypatch):
     monkeypatch.setenv("FUZZTLA", str(tmp_path))
     (tmp_path / "generic").mkdir()

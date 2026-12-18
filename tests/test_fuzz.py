@@ -1,6 +1,6 @@
 import sqlite3
 
-from arena.fuzz import configure, judgment, summarize, verdict
+from arena.fuzz import configure, corpus_profile, judgment, summarize, verdict
 
 CONFIG = """\
 [seeds]
@@ -94,3 +94,19 @@ def test_judgment_follows_the_document_the_triager_names():
     assert judgment("apalache-001.md", ("manyan",), findings) == "unresolved"
     assert judgment("NEW", ("manyan",), findings) == "unresolved"
     assert judgment("STATE_COUNT", ("manyan",), findings) == "unresolved"
+
+
+def test_corpus_profile_counts_constructs_and_unsupported(tmp_path):
+    path = tmp_path / "corpus.sqlite"
+    database(
+        path,
+        [
+            ("a", "02gen-pass", "generic", "pass", None, None, 4),
+            ("b", "02gen-fail", "generic", "fail", 150, "parse error", None),
+        ],
+    )
+    assert corpus_profile(path) == {}
+    with sqlite3.connect(path) as db:
+        db.execute("CREATE TABLE expr (entryId INTEGER, name TEXT, occurrences INTEGER)")
+        db.executemany("INSERT INTO expr VALUES (?, ?, ?)", [(0, "SetEnum", 2), (1, "SetEnum", 1), (1, "Choose", 1)])
+    assert corpus_profile(path) == {"constructs": {"SetEnum": 2, "Choose": 1}, "unsupported": {"Choose": 1, "SetEnum": 1}}

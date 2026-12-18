@@ -101,9 +101,12 @@ so each sees the same stream of modules:
 
 Every generated module is accounted for in the denominator. A module on which
 TLC crashes or times out, or that was not checked by both sides, has nothing to
-compare with and is counted apart as *excluded*. The checker pages list up to
-three modules for each kind of disagreement, each with its full text and
-judgment, so that anyone can reproduce and judge it.
+compare with and is counted apart as *excluded*. When FuzzTLA's exported
+database includes expression-construct counts, the conformance page also
+reports which TLA⁺ constructs appear in the generated corpus and how many
+modules using each construct each checker marked unsupported. The checker pages
+list up to three modules for each kind of disagreement, each with its full text
+and judgment, so that anyone can reproduce and judge it.
 
 ## Real specs
 

@@ -228,6 +228,31 @@ def outcome_definitions() -> str:
     )
 
 
+def corpus_section(checkers: dict[str, Checker], conf: dict[str, dict]) -> str:
+    """Construct diversity of the generated corpus and each checker's unsupported counts per construct."""
+    with_corpus = {id: c["corpus"] for id, c in conf.items() if c.get("corpus", {}).get("constructs")}
+    if not with_corpus:
+        return ""
+    totals: dict[str, int] = {}
+    for info in with_corpus.values():
+        for name, count in info["constructs"].items():
+            totals[name] = max(totals.get(name, 0), count)
+    ids = list(with_corpus)
+    rows = []
+    for name, total in sorted(totals.items(), key=lambda kv: (-kv[1], kv[0])):
+        cells = []
+        for id in ids:
+            n = with_corpus[id].get("unsupported", {}).get(name, 0)
+            cells.append(td(f"{n:,}" if n else "0", n))
+        rows.append(td(f"<code>{e(name)}</code>", None, "") + td(f"{total:,}", total) + "".join(cells))
+    return (
+        '<h2 id="corpus">Corpus coverage</h2>'
+        "<p>TLA⁺ constructs present in the generated corpus, and how many modules using each construct each "
+        "checker reported as unsupported (parse error).</p>"
+        + table(["Construct", "Modules", *(e(checkers[id].name) for id in ids)], rows)
+    )
+
+
 def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
     conf = data["conformance"]
     setup = next(iter(conf.values()), None)
@@ -284,6 +309,7 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
             key=charts.legend(JUDGMENT_NAMES),
         )
         + table(["Checker", "Disputes", *(j.capitalize() for j in JUDGMENTS)], judged)
+        + corpus_section(checkers, conf)
         + outcome_definitions()
     )
 
