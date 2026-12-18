@@ -198,6 +198,19 @@ The next scheduled run measures it. A checker should exit with TLC's
 statuses and print TLC's statistics line. Without them, it can only agree on
 pass or fail.
 
+## Appeals
+
+Every result links to the module, output, and CI run that produced it. To
+contest a result:
+
+- For a semantic dispute or finding (such as a disagreement attributed to the
+  wrong tool, or a fixed finding still marked open), open an issue or pull
+  request in [FuzzTLA](https://github.com/tlaplus/model-checker-hardening)
+  naming the finding or module.
+- For a checker's command line, build flags, or output parsing here, open an
+  issue or pull request in
+  [tlaplus-arena](https://github.com/soasme/tlaplus-arena).
+
 ## Charts
 
 Every chart sits beside a table with the same numbers, and draws one number
