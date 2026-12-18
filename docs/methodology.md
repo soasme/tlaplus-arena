@@ -108,6 +108,10 @@ stream of modules:
 - the checker's own preset from FuzzTLA otherwise, with its arguments and its
   `fairness` setting.
 
+Each campaign records a content-addressed `corpus_id` (the SHA-256 prefix of
+its sorted module hashes), and the conformance page reports whether every
+checker ran on the same shared corpus.
+
 Every generated module is accounted for in the denominator. A module on which
 TLC crashes or times out, or that was not checked by both sides, has nothing to
 compare with and is counted apart as *excluded*. When FuzzTLA's exported

@@ -279,6 +279,21 @@ def test_performance_separates_exhaustive_from_counterexample(tmp_path, monkeypa
     assert 'id="counterexamples">Counterexample discovery' in perf_html
 
 
+def test_conformance_page_verifies_shared_corpus_id(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    root = results(tmp_path)
+    conf = json.loads((root / "conformance" / "manyan.json").read_text())
+    (root / "conformance" / "manyan.json").write_text(json.dumps({**conf, "corpus_id": "deadbeef1234"}))
+    (root / "conformance" / "tlx.json").write_text(json.dumps({**conf, "checker": "tlx", "corpus_id": "deadbeef1234"}))
+    out = tmp_path / "site"
+    site.build(root, out, load())
+    assert "shared corpus <code>deadbeef1234</code>" in (out / "conformance" / "index.html").read_text()
+
+    (root / "conformance" / "tlx.json").write_text(json.dumps({**conf, "checker": "tlx", "corpus_id": "cafebabe5678"}))
+    site.build(root, out, load())
+    assert "not identical across checkers" in (out / "conformance" / "index.html").read_text()
+
+
 def test_conformance_page_renders_gbt_and_mt_separately(tmp_path, monkeypatch):
     monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
     root = results(tmp_path)

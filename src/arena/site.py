@@ -279,6 +279,15 @@ def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label
     ) + table(["Checker", "Total", "Excluded", "Compared", *(o.capitalize() for o in OUTCOMES)], rows)
 
 
+def corpus_badge(conf: dict[str, dict]) -> str:
+    ids = sorted({c["corpus_id"] for c in conf.values() if c.get("corpus_id")})
+    if not ids:
+        return ""
+    if len(ids) == 1:
+        return f", shared corpus <code>{e(ids[0])}</code>"
+    return f", corpora {', '.join(f'<code>{e(i)}</code>' for i in ids)} (not identical across checkers)"
+
+
 def oracle_section(checkers: dict[str, Checker], conf: dict[str, dict], *, id: str, title: str, lead: str) -> str:
     setup = next(iter(conf.values()), None)
     if not setup:
@@ -286,7 +295,7 @@ def oracle_section(checkers: dict[str, Checker], conf: dict[str, dict], *, id: s
     return (
         f'<h2 id="{id}">{e(title)}</h2>'
         f"<p>{lead} Each campaign has {setup['entries']:,} modules, seed <code>{setup['seed']}</code>, "
-        f"FuzzTLA <code>{e(setup['fuzztla'])}</code>; each check is killed after {setup['timeout']} s.</p>"
+        f"FuzzTLA <code>{e(setup['fuzztla'])}</code>{corpus_badge(conf)}; each check is killed after {setup['timeout']} s.</p>"
         + campaign_block(checkers, conf, label=f"{title}: outcomes per checker")
     )
 
@@ -309,7 +318,7 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
         (
             '<h2 id="pbt">Differential conformance (PBT)</h2>'
             f"<p>Each campaign has {setup['entries']:,} modules, seed <code>{setup['seed']}</code>, FuzzTLA "
-            f"<code>{e(setup['fuzztla'])}</code> and TLC <code>{e(setup['tlc'])}</code>; each check is killed after "
+            f"<code>{e(setup['fuzztla'])}</code> and TLC <code>{e(setup['tlc'])}</code>{corpus_badge(conf)}; each check is killed after "
             f"{setup['timeout']} s. Every generated module stays in the denominator; modules where TLC crashes or "
             "times out, or that were not checked by both, are counted apart as excluded.</p>"
             + campaign_block(checkers, conf, label="PBT: outcomes per checker")

@@ -10,6 +10,7 @@ outcome.classify, and FuzzTLA's triager says how each dispute was settled.
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import os
 import platform
@@ -219,6 +220,13 @@ def summarize_oracle(
     }
 
 
+def corpus_id(database: Path) -> str:
+    """Content-addressed digest of the sorted distinct module hashes in a corpus database."""
+    with sqlite3.connect(database) as db:
+        hashes = [row[0] for row in db.execute("SELECT DISTINCT hash FROM entry ORDER BY hash")]
+    return hashlib.sha256("\n".join(hashes).encode()).hexdigest()[:12] if hashes else ""
+
+
 def corpus_profile(database: Path, *, stage: str = "generic") -> dict:
     """Corpus construct counts and how many modules using each construct the checker marked unsupported."""
     with sqlite3.connect(database) as db:
@@ -324,6 +332,7 @@ def run(
                 "entries": entries,
                 "seed": seed,
                 "timeout": timeout,
+                "corpus_id": corpus_id(database),
                 "corpus": corpus_info,
                 **summary,
             },

@@ -1,6 +1,6 @@
 import sqlite3
 
-from arena.fuzz import configure, corpus_profile, judgment, summarize, summarize_oracle, verdict
+from arena.fuzz import configure, corpus_id, corpus_profile, judgment, summarize, summarize_oracle, verdict
 
 CONFIG = """\
 [seeds]
@@ -141,3 +141,10 @@ def test_configure_tlc_only_skips_generic_table(tmp_path):
     configure(path, entries=200, seed=7, timeout=30, cpus=2, checkers='["tlc"]')
     text = path.read_text()
     assert 'checkers = ["tlc"]' in text and "max_entries = 200" in text
+
+
+def test_corpus_id_is_order_independent_hash(tmp_path):
+    p1, p2 = tmp_path / "a.sqlite", tmp_path / "b.sqlite"
+    database(p1, [("b", "d", "tlc", "pass", None, None, 1), ("a", "d", "tlc", "pass", None, None, 1)])
+    database(p2, [("a", "d", "tlc", "pass", None, None, 1), ("b", "d", "tlc", "pass", None, None, 1)])
+    assert len(corpus_id(p1)) == 12 and corpus_id(p1) == corpus_id(p2)
