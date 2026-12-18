@@ -20,10 +20,19 @@ def load(results: Path) -> dict:
     return tracks
 
 
+def normalize_outcome(outcome: str, expected: str = "") -> str:
+    """Map legacy `violation disputed` in older result files to missed or false violation when direction is known."""
+    if outcome == "violation disputed":
+        return "missed violation" if expected == "violation" else "false violation" if expected == "pass" else outcome
+    return outcome
+
+
 def groups(counts: dict[str, int]) -> dict[str, int]:
     out = dict.fromkeys(GROUPS, 0)
     for outcome, n in counts.items():
-        out[GROUP_OF[outcome]] += n
+        group = GROUP_OF.get(outcome, "disputed" if outcome == "violation disputed" else None)
+        if group:
+            out[group] += n
     return out
 
 
@@ -56,7 +65,8 @@ def tlc_conformance(campaigns: dict[str, dict]) -> dict | None:
 def examples(data: dict) -> dict:
     """Outcomes, and the checker's own time and memory."""
     runs = data["runs"]
-    counts = tally([r["outcome"] for r in runs])
+    expected = data["expected"]
+    counts = tally([normalize_outcome(r["outcome"], expected.get(r["model"], [""])[0]) for r in runs])
     return {
         "total": len(runs),
         "counts": counts,

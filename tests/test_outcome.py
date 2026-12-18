@@ -32,9 +32,9 @@ def test_verdict_of_status(status, nonzero, verdict):
         ("pass", "pass", (5, 6), False, "state count"),
         ("violation", "violation", (5, 6), False, "agree"),
         ("error", "unsupported", (None, None), False, "agree"),
-        # A dispute is named for what differs, the same either way round.
-        ("violation", "pass", (None, None), False, "violation disputed"),
-        ("pass", "violation", (None, None), False, "violation disputed"),
+        # Violation disputes keep direction: missed (unsound) vs false violation.
+        ("violation", "pass", (None, None), False, "missed violation"),
+        ("pass", "violation", (None, None), False, "false violation"),
         ("pass", "error", (None, None), False, "error disputed"),
         ("error", "pass", (None, None), False, "error disputed"),
         ("error", "violation", (None, None), False, "error disputed"),

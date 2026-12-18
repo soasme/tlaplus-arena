@@ -61,7 +61,7 @@ def test_check_compares_result_and_states(tmp_path):
     assert (run.model, run.status, run.generated, run.states, run.depth, run.outcome) == ("Clock/Clock", 0, 20, 12, 5, "agree")
     wrong = fake(tmp_path, 'echo "20 states generated, 13 distinct states found, 0 states left on queue."\n')
     assert check(wrong, model, root, [], {}, 1, 10, 8192).outcome == "state count"
-    assert check(fake(tmp_path, "exit 12\n"), model, root, [], {}, 1, 10, 8192).outcome == "violation disputed"
+    assert check(fake(tmp_path, "exit 12\n"), model, root, [], {}, 1, 10, 8192).outcome == "false violation"
 
 
 def test_measure_kills_at_the_timeout(tmp_path):

@@ -213,7 +213,8 @@ def outcome_definitions() -> str:
         "<li><b>Crash</b>, <b>timeout</b> and <b>out of memory</b>: the checker died, ran out of time, or held "
         "more memory than each run is allowed.</li>"
         "<li><b>Unconfirmed</b>: a checker that exits 1 for every failure did so where the other side finds a violation.</li>"
-        "<li><b>Violation disputed</b>: one side finds a violation and the other passes.</li>"
+        "<li><b>Missed violation</b>: the checker passes where the other side finds a violation.</li>"
+        "<li><b>False violation</b>: the checker finds a violation where the other side passes.</li>"
         "<li><b>Error disputed</b>: one side reports an error, such as an evaluation error, and the other does not.</li>"
         "<li><b>State count</b>: both pass, with different numbers of distinct states.</li></ul>"
         "<p>A dispute does not say which side is wrong; that takes a judgment against TLA⁺'s semantics.</p>"
@@ -305,9 +306,10 @@ def real_specs_page(checkers: dict[str, Checker], data: dict) -> str:
         )
 
     def cell(id: str, r: dict) -> str:
-        if r["outcome"] == "agree":
+        outcome = report.normalize_outcome(r["outcome"], ex[id]["expected"].get(r["model"], [""])[0])
+        if outcome == "agree":
             return td("agree")
-        text = f'<span class="bad">{e(r["outcome"])}</span>' if r["outcome"] in GROUPS["disputed"] else e(r["outcome"])
+        text = f'<span class="bad">{e(outcome)}</span>' if outcome in GROUPS["disputed"] else e(outcome)
         return td(run_link(id, r, text))
 
     return (

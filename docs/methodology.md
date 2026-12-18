@@ -55,7 +55,8 @@ the distinct-state count is compared too.
 | unsupported | unsupported | the checker cannot parse the spec |
 | crash, timeout, out of memory | failed | the checker dies, runs out of time, or holds more memory than a run is allowed |
 | unconfirmed | failed | the checker exits 1 for every failure (`errors = "nonzero"`), where the other side finds a violation |
-| violation disputed | disputed | one side finds a violation, the other passes |
+| missed violation | disputed | the checker passes where the other side finds a violation |
+| false violation | disputed | the checker finds a violation where the other side passes |
 | error disputed | disputed | one side reports an error, the other does not |
 | state count | disputed | both pass, with different numbers of distinct states |
 

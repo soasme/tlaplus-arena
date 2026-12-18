@@ -15,7 +15,7 @@ GROUPS = {
     "agree": ("agree",),
     "unsupported": ("unsupported",),
     "failed": ("crash", "timeout", "out of memory", "unconfirmed"),
-    "disputed": ("violation disputed", "error disputed", "state count"),
+    "disputed": ("missed violation", "false violation", "error disputed", "state count"),
 }
 OUTCOMES = tuple(o for group in GROUPS.values() for o in group)
 GROUP_OF = {o: group for group, outcomes in GROUPS.items() for o in outcomes}
@@ -65,8 +65,10 @@ def classify(
         return got
     if nonzero and got == "error" and other == "violation":
         return "unconfirmed"
-    if {other, got} == {"pass", "violation"}:
-        return "violation disputed"
+    if other == "violation" and got == "pass":
+        return "missed violation"
+    if other == "pass" and got == "violation":
+        return "false violation"
     return "error disputed"
 
 

@@ -25,7 +25,7 @@ def results(tmp_path):
     root = tmp_path / "results"
     (root / "conformance").mkdir(parents=True)
     (root / "examples").mkdir()
-    counts = {**dict.fromkeys(OUTCOMES, 0), "agree": 990, "unsupported": 6, "violation disputed": 2, "crash": 2}
+    counts = {**dict.fromkeys(OUTCOMES, 0), "agree": 990, "unsupported": 6, "missed violation": 2, "crash": 2}
     sample = {
         "hash": "ab" * 32,
         "tlc": "violation",
@@ -52,14 +52,14 @@ def results(tmp_path):
                 "counts": counts,
                 "judgments": {"checker defect": 1, "TLC defect": 1, "documented difference": 0, "unresolved": 0},
                 "excluded": {"TLC crashed or timed out": 3, "not checked by both": 0},
-                "samples": {"violation disputed": [sample]},
+                "samples": {"missed violation": [sample]},
             }
         )
     )
     solved = [run(f"X/{i}", "agree", 1.0) for i in range(7)]  # so that each solves 90% and is timed
     for checker, runs in {
-        "manyan": [run("A/A", "agree", 0.5, 50), run("B/B", "violation disputed", 1.0), run("C/C", "agree", 1.0), *solved],
-        "tlc": [run("A/A", "agree", 2.0, 200), run("B/B", "agree", 2.0), run("C/C", "violation disputed", 1.0), *solved],
+        "manyan": [run("A/A", "agree", 0.5, 50), run("B/B", "missed violation", 1.0), run("C/C", "agree", 1.0), *solved],
+        "tlc": [run("A/A", "agree", 2.0, 200), run("B/B", "agree", 2.0), run("C/C", "false violation", 1.0), *solved],
     }.items():
         (root / "examples" / f"{checker}.json").write_text(
             json.dumps(
@@ -192,6 +192,14 @@ def test_results_older_than_an_outcome_count_it_as_zero(tmp_path):
     data = report.load(results(tmp_path))
     del data["conformance"]["manyan"]["counts"]["out of memory"]
     assert report.conformance(data["conformance"]["manyan"])["counts"]["out of memory"] == 0
+
+
+def test_legacy_violation_disputed_still_loads(tmp_path):
+    data = report.load(results(tmp_path))
+    data["conformance"]["manyan"]["counts"]["violation disputed"] = 3
+    assert report.conformance(data["conformance"]["manyan"])["groups"]["disputed"] == 5
+    data["examples"]["manyan"]["runs"][1]["outcome"] = "violation disputed"
+    assert report.examples(data["examples"]["manyan"])["counts"]["missed violation"] == 1
 
 
 def test_tlc_is_scored_on_the_disputes_settled_against_it(tmp_path):
