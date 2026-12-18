@@ -13,7 +13,7 @@ def load(results: Path) -> dict:
     """Every result file, keyed by track and checker."""
     tracks = {
         track: {p.stem: json.loads(p.read_text()) for p in sorted((results / track).glob("*.json"))}
-        for track in ("conformance", "examples")
+        for track in ("conformance", "gbt", "mt", "examples")
     }
     findings = results / "findings.json"
     tracks["findings"] = json.loads(findings.read_text()) if findings.exists() else {"fuzztla": "", "findings": []}

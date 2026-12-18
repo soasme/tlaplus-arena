@@ -83,13 +83,22 @@ it becomes one.
 
 ## Conformance
 
-FuzzTLA generates random TLA⁺ modules and checks each one with TLC and with
-the checker, which it runs as its
-[generic checker](https://github.com/tlaplus/model-checker-hardening/blob/main/docs/manual/generic-checker.md).
-Each checker gets its own corpus. The settings are the same for all of them,
-so each sees the same stream of modules:
+FuzzTLA evaluates checkers with three complementary techniques, reported
+separately:
 
-- a `pbt` campaign with a fixed seed, including TLC's `-fp` and `-seed`;
+- **PBT (differential conformance)**: generates random TLA⁺ modules and checks
+  each one with TLC and with the checker, which FuzzTLA runs as its
+  [generic checker](https://github.com/tlaplus/model-checker-hardening/blob/main/docs/manual/generic-checker.md).
+- **GBT (graph-based testing)**: generates state-graph modules with known
+  ground-truth expected verdicts, testing every checker (including TLC)
+  directly against FuzzTLA's graph oracle.
+- **MT (metamorphic testing)**: applies proven semantic rewrites and checks
+  whether every checker preserves equivalence without an external oracle.
+
+Each checker gets its own corpus with the same settings, so each sees the same
+stream of modules:
+
+- a fixed seed (`pbt`, `gbt`, or `mt`), including TLC's `-fp` and `-seed`;
 - no mutation feedback (`feedback_ratio = 0`): what is generated does not depend
   on the verdicts;
 - no known-defect quarantine: every checker is judged on every module, even the

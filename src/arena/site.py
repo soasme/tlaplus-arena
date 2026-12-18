@@ -205,7 +205,7 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
 
 
 def stamps(data: dict) -> str:
-    dates = sorted({d["date"] for track in ("conformance", "examples") for d in data[track].values()})
+    dates = sorted({d["date"] for track in ("conformance", "gbt", "mt", "examples") for d in data.get(track, {}).values()})
     if not dates:
         return "No results yet."
     span = dates[0] if len(dates) == 1 else f"{dates[0]} to {dates[-1]}"
@@ -253,12 +253,8 @@ def corpus_section(checkers: dict[str, Checker], conf: dict[str, dict]) -> str:
     )
 
 
-def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
-    conf = data["conformance"]
-    setup = next(iter(conf.values()), None)
-    if not setup:
-        return "<p>No campaign has run yet.</p>"
-    rows, judged = [], []
+def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label: str) -> str:
+    rows = []
     for id, c in conf.items():
         s = report.conformance(c)
         rows.append(
@@ -268,48 +264,95 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
             + td(f"{s['compared']:,}", s["compared"])
             + "".join(td(s["counts"][o], s["counts"][o]) for o in OUTCOMES)
         )
+    return charts.figure(
+        label,
+        charts.segmented(
+            [
+                (checkers[id].name, parts(report.conformance(c)["groups"], report.conformance(c)["excluded"]))
+                for id, c in conf.items()
+            ],
+            CONFORMANCE_GROUPS,
+            label,
+        ),
+        "Share of all generated modules; the number is the share that agree.",
+        charts.legend(CONFORMANCE_GROUPS),
+    ) + table(["Checker", "Total", "Excluded", "Compared", *(o.capitalize() for o in OUTCOMES)], rows)
+
+
+def oracle_section(checkers: dict[str, Checker], conf: dict[str, dict], *, id: str, title: str, lead: str) -> str:
+    setup = next(iter(conf.values()), None)
+    if not setup:
+        return ""
+    return (
+        f'<h2 id="{id}">{e(title)}</h2>'
+        f"<p>{lead} Each campaign has {setup['entries']:,} modules, seed <code>{setup['seed']}</code>, "
+        f"FuzzTLA <code>{e(setup['fuzztla'])}</code>; each check is killed after {setup['timeout']} s.</p>"
+        + campaign_block(checkers, conf, label=f"{title}: outcomes per checker")
+    )
+
+
+def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
+    conf, gbt, mt = data["conformance"], data.get("gbt", {}), data.get("mt", {})
+    setup = next(iter(conf.values()), None)
+    if not (setup or gbt or mt):
+        return "<p>No campaign has run yet.</p>"
+    judged = []
+    for id, c in conf.items():
+        s = report.conformance(c)
         disputes = sum(s["judgments"].values())
         judged.append(
             name_cell(checkers[id])
             + td(disputes, disputes)
             + "".join(td(s["judgments"][j], s["judgments"][j]) for j in JUDGMENTS)
         )
+    pbt_html = (
+        (
+            '<h2 id="pbt">Differential conformance (PBT)</h2>'
+            f"<p>Each campaign has {setup['entries']:,} modules, seed <code>{setup['seed']}</code>, FuzzTLA "
+            f"<code>{e(setup['fuzztla'])}</code> and TLC <code>{e(setup['tlc'])}</code>; each check is killed after "
+            f"{setup['timeout']} s. Every generated module stays in the denominator; modules where TLC crashes or "
+            "times out, or that were not checked by both, are counted apart as excluded.</p>"
+            + campaign_block(checkers, conf, label="PBT: outcomes per checker")
+            + '<h2 id="disputes">How disputes were settled</h2>'
+            "<p>FuzzTLA's triager names, for each dispute, the document that explains it:</p><ul>"
+            "<li><b>Checker defect</b>: a finding filed against the checker.</li>"
+            "<li><b>TLC defect</b>: a finding filed against TLC; the checker is right.</li>"
+            "<li><b>Documented difference</b>: a conformance document, where TLA⁺ leaves the result open or the tools "
+            "knowingly differ.</li>"
+            "<li><b>Unresolved</b>: no document yet. Someone has to judge it against TLA⁺'s semantics.</li></ul>"
+            + charts.figure(
+                "Disputes, by how they were settled",
+                charts.counts(
+                    [(checkers[id].name, judgment_parts(c["judgments"])) for id, c in conf.items()], JUDGMENT_NAMES, "Disputes"
+                ),
+                key=charts.legend(JUDGMENT_NAMES),
+            )
+            + table(["Checker", "Disputes", *(j.capitalize() for j in JUDGMENTS)], judged)
+            + corpus_section(checkers, conf)
+        )
+        if setup
+        else ""
+    )
+    gbt_html = oracle_section(
+        checkers,
+        gbt,
+        id="gbt",
+        title="Graph-based testing (GBT)",
+        lead="Verified correctness against expected outcomes computed from FuzzTLA's generated state graphs, without comparing to TLC.",
+    )
+    mt_html = oracle_section(
+        checkers,
+        mt,
+        id="mt",
+        title="Metamorphic testing (MT)",
+        lead="Checks whether each checker preserves proven TLA⁺ rewrite equivalences without an external oracle.",
+    )
     return (
-        '<p class="lead">FuzzTLA generates random TLA⁺ modules, and TLC and the checker each check every one.</p>'
-        f"<p>Each campaign has {setup['entries']:,} modules, seed <code>{setup['seed']}</code>, FuzzTLA "
-        f"<code>{e(setup['fuzztla'])}</code> and TLC <code>{e(setup['tlc'])}</code>; each check is killed after "
-        f"{setup['timeout']} s. Every generated module stays in the denominator; modules where TLC crashes or "
-        "times out, or that were not checked by both, are counted apart as excluded.</p>"
-        + charts.figure(
-            "Outcomes per checker",
-            charts.segmented(
-                [
-                    (checkers[id].name, parts(report.conformance(c)["groups"], report.conformance(c)["excluded"]))
-                    for id, c in conf.items()
-                ],
-                CONFORMANCE_GROUPS,
-                "Outcomes",
-            ),
-            "Share of all generated modules; the number is the share that agree.",
-            charts.legend(CONFORMANCE_GROUPS),
-        )
-        + table(["Checker", "Total", "Excluded", "Compared", *(o.capitalize() for o in OUTCOMES)], rows)
-        + '<h2 id="disputes">How disputes were settled</h2>'
-        "<p>FuzzTLA's triager names, for each dispute, the document that explains it:</p><ul>"
-        "<li><b>Checker defect</b>: a finding filed against the checker.</li>"
-        "<li><b>TLC defect</b>: a finding filed against TLC; the checker is right.</li>"
-        "<li><b>Documented difference</b>: a conformance document, where TLA⁺ leaves the result open or the tools "
-        "knowingly differ.</li>"
-        "<li><b>Unresolved</b>: no document yet. Someone has to judge it against TLA⁺'s semantics.</li></ul>"
-        + charts.figure(
-            "Disputes, by how they were settled",
-            charts.counts(
-                [(checkers[id].name, judgment_parts(c["judgments"])) for id, c in conf.items()], JUDGMENT_NAMES, "Disputes"
-            ),
-            key=charts.legend(JUDGMENT_NAMES),
-        )
-        + table(["Checker", "Disputes", *(j.capitalize() for j in JUDGMENTS)], judged)
-        + corpus_section(checkers, conf)
+        '<p class="lead">FuzzTLA evaluates every checker with differential property-based testing (PBT), '
+        "graph-based ground-truth testing (GBT), and metamorphic testing (MT), reported separately.</p>"
+        + pbt_html
+        + gbt_html
+        + mt_html
         + outcome_definitions()
     )
 

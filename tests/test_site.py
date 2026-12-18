@@ -279,6 +279,21 @@ def test_performance_separates_exhaustive_from_counterexample(tmp_path, monkeypa
     assert 'id="counterexamples">Counterexample discovery' in perf_html
 
 
+def test_conformance_page_renders_gbt_and_mt_separately(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    root = results(tmp_path)
+    conf = json.loads((root / "conformance" / "manyan.json").read_text())
+    for track in ("gbt", "mt"):
+        (root / track).mkdir()
+        (root / track / "manyan.json").write_text(json.dumps({**conf, "how": track}))
+    out = tmp_path / "site"
+    site.build(root, out, load())
+    html = (out / "conformance" / "index.html").read_text()
+    assert 'id="pbt">Differential conformance (PBT)' in html
+    assert 'id="gbt">Graph-based testing (GBT)' in html
+    assert 'id="mt">Metamorphic testing (MT)' in html
+
+
 def test_conformance_page_shows_corpus_constructs_when_present(tmp_path, monkeypatch):
     monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
     root = results(tmp_path)

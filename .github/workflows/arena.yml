@@ -92,6 +92,52 @@ jobs:
           name: conformance-${{ matrix.checker }}
           path: results/conformance/${{ matrix.checker }}.json
 
+  gbt:
+    needs: [plan, fuzztla]
+    strategy:
+      fail-fast: false
+      matrix:
+        checker: ${{ fromJSON(needs.plan.outputs.measured) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          checker: ${{ matrix.checker }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: fuzztla
+      - run: tar --zstd -xf fuzztla.tar.zst
+      - run: make gbt CHECKER=${{ matrix.checker }} ENTRIES=2000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gbt-${{ matrix.checker }}
+          path: results/gbt/${{ matrix.checker }}.json
+
+  mt:
+    needs: [plan, fuzztla]
+    strategy:
+      fail-fast: false
+      matrix:
+        checker: ${{ fromJSON(needs.plan.outputs.measured) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          checker: ${{ matrix.checker }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: fuzztla
+      - run: tar --zstd -xf fuzztla.tar.zst
+      - run: make mt CHECKER=${{ matrix.checker }} ENTRIES=2000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mt-${{ matrix.checker }}
+          path: results/mt/${{ matrix.checker }}.json
+
   examples:
     needs: [plan, fuzztla]
     strategy:
@@ -116,7 +162,7 @@ jobs:
           path: results/examples/${{ matrix.checker }}.json
 
   publish:
-    needs: [plan, fuzztla, conformance, examples]
+    needs: [plan, fuzztla, conformance, gbt, mt, examples]
     if: always() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -133,6 +179,16 @@ jobs:
         with:
           pattern: conformance-*
           path: results/conformance
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gbt-*
+          path: results/gbt
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mt-*
+          path: results/mt
           merge-multiple: true
       - uses: actions/download-artifact@v4
         with:

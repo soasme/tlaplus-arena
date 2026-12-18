@@ -26,11 +26,12 @@ CHECKER ?= manyan
 BUILD = $(shell python3 -c "import tomllib; print(tomllib.load(open('checkers.toml', 'rb'))['$(CHECKER)'].get('build', ''))")
 
 # Campaign size and the models' runtime cap; CI's defaults, smaller for a quick local run.
+HOW ?= pbt
 ENTRIES ?= 10000
 MAX_RUNTIME ?= 00:01:00
 TIMEOUT ?= 300
 
-.PHONY: check test lint typecheck fuzztla libraries checker conformance examples findings site
+.PHONY: check test lint typecheck fuzztla libraries checker conformance gbt mt examples findings site
 
 check: test lint typecheck
 
@@ -65,7 +66,13 @@ checker: fuzztla
 	$(if $(filter-out package,$(BUILD)),$(MAKE) -C $(FUZZTLA) $(BUILD))
 
 conformance: checker
-	$(ARENA) conformance $(CHECKER) --corpora $(OBJ)/corpora --entries $(ENTRIES)
+	$(ARENA) conformance $(CHECKER) --how $(HOW) --corpora $(OBJ)/corpora --entries $(ENTRIES)
+
+gbt: checker
+	$(ARENA) conformance $(CHECKER) --how gbt --corpora $(OBJ)/corpora --entries $(ENTRIES)
+
+mt: checker
+	$(ARENA) conformance $(CHECKER) --how mt --corpora $(OBJ)/corpora --entries $(ENTRIES)
 
 examples: checker libraries $(EXAMPLES) $(TLAPM)
 	$(ARENA) examples $(CHECKER) --examples $(EXAMPLES) --tool community=$(COMMUNITY) --tool mailapi=$(MAILAPI) \

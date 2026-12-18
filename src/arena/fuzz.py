@@ -26,10 +26,11 @@ from .outcome import GROUP_OF, JUDGMENTS, OUTCOMES, classify, tally
 from .registry import RESULTS, Checker, ci_run, fuzztla, tlc_revision
 
 SAMPLES = 3
+TECHNIQUES = ("pbt", "gbt", "mt")
 QUERY = """
 SELECT e.hash, e.directory, s.stage, s.verdict, s.code, s.detail, s.distinctStates
 FROM entry e JOIN stage s ON s.entryId = e.id
-WHERE s.stage IN ('tlc', 'generic')
+WHERE s.stage IN ('tlc', 'generic', 'aggregator')
 ORDER BY e.hash
 """
 
@@ -64,23 +65,29 @@ def preset(checker: Checker, directory: Path) -> Path:
     return path
 
 
-def configure(config: Path, *, entries: int, seed: int, timeout: int, cpus: int) -> None:
+def configure(config: Path, *, entries: int, seed: int, timeout: int, cpus: int, checkers: str = '["tlc", "generic"]') -> None:
     """Set the campaign's settings in the config.toml that `fuzztla init` wrote."""
     text = config.read_text()
-    for table, key, value in [
+    settings: list[tuple[str, str, object]] = [
         ("seeds", "generator", seed),
         ("seeds", "tlc_fp", seed % 131),
         ("seeds", "tlc_seed", seed),
         ("workflow", "max_entries", entries),
-        ("workflow", "checkers", '["tlc", "generic"]'),
+        ("workflow", "checkers", checkers),
         ("workflow.inputs", "known_defects", "[]"),
         ("mutator", "feedback_ratio", 0.0),
         ("workflow.tlc", "timeout_sec", timeout),
-        ("workflow.generic", "timeout_sec", timeout),
-        # No cgroup memory limit: it needs a systemd user manager, which CI runners lack.
-        ("workflow.generic", "max_heap_mb", 0),
-        ("workflow.generic", "workers", cpus),
-    ]:
+    ]
+    if '"generic"' in checkers:
+        settings.extend(
+            [
+                ("workflow.generic", "timeout_sec", timeout),
+                # No cgroup memory limit: it needs a systemd user manager, which CI runners lack.
+                ("workflow.generic", "max_heap_mb", 0),
+                ("workflow.generic", "workers", cpus),
+            ]
+        )
+    for table, key, value in settings:
         # The key's line in its table: after the header, before the next one.
         pattern = rf"(^\[{re.escape(table)}\]\n(?:(?!\[).*\n)*?){key} = .*$"
         text, n = re.subn(pattern, rf"\g<1>{key} = {value}", text, count=1, flags=re.M)
@@ -153,7 +160,66 @@ def summarize(database: Path, nonzero: bool, judge: Callable[[str], str] = lambd
     }
 
 
-def corpus_profile(database: Path) -> dict:
+def summarize_oracle(
+    database: Path,
+    *,
+    stage: str,
+    nonzero: bool,
+    judge: Callable[[str], str] = lambda _: "unresolved",
+) -> dict:
+    """Counts per outcome for oracle-backed campaigns (GBT graph oracle and MT metamorphic oracle)."""
+    stages: dict[str, dict[str, tuple]] = {}
+    with sqlite3.connect(database) as db:
+        for hash, directory, s, v, code, detail, states in db.execute(QUERY):
+            stages.setdefault(hash, {})[s] = (verdict(v, code, detail), states, detail, directory)
+    outcomes, judged = [], []
+    excluded, samples = {"not checked": 0, "not judged": 0}, {}
+    for hash, record in stages.items():
+        if stage not in record:
+            excluded["not checked"] += 1
+            continue
+        got, got_states, detail, directory = record[stage]
+        if got in ("unsupported", "crash", "timeout"):
+            outcome = got
+        elif "aggregator" not in record:
+            excluded["not judged"] += 1
+            continue
+        elif record["aggregator"][0] == "pass":
+            outcome = "agree"
+        elif got == "pass":
+            outcome = "missed violation"
+        elif got == "violation":
+            outcome = "false violation"
+        elif nonzero and got == "error":
+            outcome = "unconfirmed"
+        else:
+            outcome = "error disputed"
+        outcomes.append(outcome)
+        settled = judge(hash) if GROUP_OF[outcome] == "disputed" else ""
+        if settled:
+            judged.append(settled)
+        if outcome != "agree" and len(samples.setdefault(outcome, [])) < SAMPLES:
+            samples[outcome].append(
+                {
+                    "hash": hash,
+                    "directory": directory,
+                    "tlc": "oracle",
+                    "got": got,
+                    "tlc_states": None,
+                    "states": got_states,
+                    "detail": detail or "",
+                    "judgment": settled,
+                }
+            )
+    return {
+        "counts": tally(outcomes),
+        "judgments": {j: judged.count(j) for j in JUDGMENTS},
+        "excluded": excluded,
+        "samples": {o: samples[o] for o in OUTCOMES if o in samples},
+    }
+
+
+def corpus_profile(database: Path, *, stage: str = "generic") -> dict:
     """Corpus construct counts and how many modules using each construct the checker marked unsupported."""
     with sqlite3.connect(database) as db:
         try:
@@ -164,10 +230,11 @@ def corpus_profile(database: Path) -> dict:
                     SELECT e.name, COUNT(DISTINCT e.entryId)
                     FROM expr e
                     JOIN stage s ON s.entryId = e.entryId
-                    WHERE s.stage = 'generic' AND s.verdict = 'fail' AND s.code = 150
+                    WHERE s.stage = ? AND s.verdict = 'fail' AND s.code = 150
                     GROUP BY e.name
                     ORDER BY 2 DESC, 1
-                    """
+                    """,
+                    (stage,),
                 )
             )
         except sqlite3.OperationalError:
@@ -197,18 +264,41 @@ def triage(corpus: Path) -> dict[str, str]:
         return {row["entry_hash"]: row["issue"] for row in csv.DictReader(f)}
 
 
-def run(checker: Checker, corpora: Path, *, entries: int, seed: int, timeout: int, max_cpus: int) -> Path:
-    corpus = corpora / checker.id
+def run(
+    checker: Checker,
+    corpora: Path,
+    *,
+    entries: int,
+    seed: int,
+    timeout: int,
+    max_cpus: int,
+    how: str = "pbt",
+) -> Path:
+    corpus = corpora / f"{how}-{checker.id}" if how != "pbt" else corpora / checker.id
     corpora.mkdir(parents=True, exist_ok=True)
-    fuzztla_run("init", "--how=pbt", f"--corpus={corpus}", f"--generic={preset(checker, corpora)}")
-    configure(corpus / "config.toml", entries=entries, seed=seed, timeout=timeout, cpus=max_cpus)
+    tlc_only = how != "pbt" and checker.id == "tlc"
+    init_args = ["init", f"--how={how}", f"--corpus={corpus}"]
+    if not tlc_only:
+        init_args.append(f"--generic={preset(checker, corpora)}")
+    fuzztla_run(*init_args)
+    checkers_cfg = '["tlc", "generic"]' if how == "pbt" else ('["tlc"]' if tlc_only else '["generic"]')
+    configure(corpus / "config.toml", entries=entries, seed=seed, timeout=timeout, cpus=max_cpus, checkers=checkers_cfg)
     fuzztla_run("run", f"--corpus={corpus}", f"--max-cpus={max_cpus}")
     database = corpus / "corpus.sqlite"
     fuzztla_run("export-db", f"--corpus={corpus}", f"--output={database}", "--force")
     issues = triage(corpus)
     findings = {Path(f["path"]).name: f["labels"] for f in all_findings()}
-    summary = summarize(database, checker.nonzero, lambda h: judgment(issues.get(h, "NEW"), checker.findings, findings))
-    corpus_info = corpus_profile(database)
+    stage = "tlc" if tlc_only else "generic"
+    if how == "pbt":
+        summary = summarize(database, checker.nonzero, lambda h: judgment(issues.get(h, "NEW"), checker.findings, findings))
+    else:
+        summary = summarize_oracle(
+            database,
+            stage=stage,
+            nonzero=checker.nonzero,
+            judge=lambda h: judgment(issues.get(h, "NEW"), checker.findings, findings),
+        )
+    corpus_info = corpus_profile(database, stage=stage)
     for outcome_samples in summary["samples"].values():
         for sample in outcome_samples:
             entry = corpus / sample.pop("directory") / f"{sample['hash']}.cbor"
@@ -217,12 +307,14 @@ def run(checker: Checker, corpora: Path, *, entries: int, seed: int, timeout: in
     commit = subprocess.run(
         ["git", "-C", str(fuzztla()), "rev-parse", "--short=12", "HEAD"], text=True, stdout=subprocess.PIPE, check=True
     ).stdout.strip()
-    path = RESULTS / "conformance" / f"{checker.id}.json"
+    track = "conformance" if how == "pbt" else how
+    path = RESULTS / track / f"{checker.id}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(
             {
                 "checker": checker.id,
+                "how": how,
                 "revision": checker.revision(),
                 "fuzztla": commit,
                 "tlc": tlc_revision(),

@@ -1,6 +1,6 @@
 import sqlite3
 
-from arena.fuzz import configure, corpus_profile, judgment, summarize, verdict
+from arena.fuzz import configure, corpus_profile, judgment, summarize, summarize_oracle, verdict
 
 CONFIG = """\
 [seeds]
@@ -110,3 +110,34 @@ def test_corpus_profile_counts_constructs_and_unsupported(tmp_path):
         db.execute("CREATE TABLE expr (entryId INTEGER, name TEXT, occurrences INTEGER)")
         db.executemany("INSERT INTO expr VALUES (?, ?, ?)", [(0, "SetEnum", 2), (1, "SetEnum", 1), (1, "Choose", 1)])
     assert corpus_profile(path) == {"constructs": {"SetEnum": 2, "Choose": 1}, "unsupported": {"Choose": 1, "SetEnum": 1}}
+
+
+def test_summarize_oracle_judges_gbt_and_mt(tmp_path):
+    path = tmp_path / "gbt.sqlite"
+    database(
+        path,
+        [
+            ("a", "03aggregator-pass", "generic", "pass", None, None, 4),
+            ("a", "03aggregator-pass", "aggregator", "pass", None, None, None),
+            ("b", "03aggregator-fail", "generic", "pass", None, None, 4),
+            ("b", "03aggregator-fail", "aggregator", "fail", None, None, None),
+            ("c", "03aggregator-fail", "generic", "counterexample", None, None, None),
+            ("c", "03aggregator-fail", "aggregator", "fail", None, None, None),
+            ("d", "02gen-fail", "generic", "fail", 150, "parse error", None),
+        ],
+    )
+    summary = summarize_oracle(path, stage="generic", nonzero=False)
+    assert {k: v for k, v in summary["counts"].items() if v} == {
+        "agree": 1,
+        "missed violation": 1,
+        "false violation": 1,
+        "unsupported": 1,
+    }
+
+
+def test_configure_tlc_only_skips_generic_table(tmp_path):
+    path = tmp_path / "config.toml"
+    path.write_text(CONFIG.split("[workflow.generic]")[0] + "[mutator]\nfeedback_ratio = 0.5\n")
+    configure(path, entries=200, seed=7, timeout=30, cpus=2, checkers='["tlc"]')
+    text = path.read_text()
+    assert 'checkers = ["tlc"]' in text and "max_entries = 200" in text

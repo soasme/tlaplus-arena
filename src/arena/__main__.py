@@ -14,9 +14,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="arena", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
 
-    p = commands.add_parser("conformance", help="run a FuzzTLA campaign of TLC against CHECKER")
+    p = commands.add_parser("conformance", help="run a FuzzTLA campaign (PBT, GBT, or MT) for CHECKER")
     p.add_argument("checker")
     p.add_argument("--corpora", type=Path, required=True, help="where the corpus goes")
+    p.add_argument("--how", choices=fuzz.TECHNIQUES, default="pbt", help="FuzzTLA technique: pbt, gbt, or mt")
     p.add_argument("--entries", type=int, default=10000)
     p.add_argument("--seed", type=int, default=20261211)
     p.add_argument("--timeout", type=int, default=60, help="seconds per check")
@@ -50,6 +51,7 @@ def main() -> None:
                 seed=args.seed,
                 timeout=args.timeout,
                 max_cpus=args.max_cpus,
+                how=args.how,
             )
         )
     elif args.command == "examples":
