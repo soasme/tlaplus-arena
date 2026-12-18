@@ -1,0 +1,36 @@
+# Changelog
+
+## 2026-12-18
+
+- Add a multi-worker correctness check (4 workers) and report verdict and state-count parity against single-worker runs.
+- Add a Coverage page with 22 targeted TLA⁺ feature tests, practical specification coverage, and unsupported rates.
+- Add GBT (graph-based) and MT (metamorphic) conformance tracks alongside differential PBT, reported separately.
+- Record and verify a shared `corpus_id` hash across checkers for every conformance track.
+- Record and show TLA⁺ construct coverage and per-construct unsupported counts on the Conformance page.
+- Include excluded modules in the conformance denominator and show them explicitly in charts and tables.
+- Split violation disputes into missed violations and false violations.
+- Separate exhaustive verification from counterexample discovery on the Performance page.
+- Document how checker authors can appeal findings and arena results in `docs/methodology.md`.
+
+## 2026-12-17
+
+- Pin FuzzTLA `f6e81f63`, enable IronTLA (with LLVM/lld CI setup), link `tla-rs` findings, and read checker revisions from FuzzTLA `VERSION` files.
+
+## 2026-12-16
+
+- Show max depth, states generated, distinct states, generated/min, and distinct/min on the Performance page, and mark tools that do not expose them.
+- Track FuzzTLA as the `fuzztla` git submodule with daily Dependabot pull requests.
+
+## 2026-12-15
+
+- Pin FuzzTLA `79b72755` (`ttla` v0.12.1, `tlx` v0.3.0, Manyan v0.27.0, `everystate`, `tla-rs`), bump Zig to 0.17.1, and link `ttla` findings.
+
+## 2026-12-14
+
+- Rename the project to TLA⁺ Arena and serve the site at `tlaplus-arena.julin.ai`.
+- Time only checkers that solve at least 90% of `tlaplus/Examples` models, and move design principles into `docs/methodology.md`.
+
+## 2026-12-11 – 2026-12-13
+
+- Launch the initial site with Conformance, Real specs, Performance, Findings, and Methodology tracks.
+- Measure CPU time, wall time, and peak memory on shared solved models with an 8 GB resident-memory cap per run, and share the FuzzTLA build artifact across CI jobs.
