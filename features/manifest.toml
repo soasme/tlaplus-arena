@@ -1,0 +1,178 @@
+# Targeted tests for TLC's supported TLA+ fragment, grouped by category.
+# Every spec is verified against TLC and Manyan for verdict and distinct-state count.
+
+[quantifiers]
+category = "Language constructs"
+name = "Quantifiers and CHOOSE"
+module = "Quantifiers.tla"
+config = "Quantifiers.cfg"
+expected = "pass"
+states = 3
+
+[functions]
+category = "Language constructs"
+name = "Functions, DOMAIN, EXCEPT"
+module = "Functions.tla"
+config = "Functions.cfg"
+expected = "pass"
+states = 4
+
+[records]
+category = "Language constructs"
+name = "Records and record EXCEPT"
+module = "Records.tla"
+config = "Records.cfg"
+expected = "pass"
+states = 4
+
+[sets]
+category = "Language constructs"
+name = "SUBSET, UNION, set filter/map"
+module = "Sets.tla"
+config = "Sets.cfg"
+expected = "pass"
+states = 4
+
+[let_recursive]
+category = "Language constructs"
+name = "LET and RECURSIVE"
+module = "LetRecursive.tla"
+config = "LetRecursive.cfg"
+expected = "pass"
+states = 4
+
+[case_if]
+category = "Language constructs"
+name = "IF/THEN/ELSE and CASE"
+module = "CaseIf.tla"
+config = "CaseIf.cfg"
+expected = "pass"
+states = 3
+
+[instance]
+category = "Language constructs"
+name = "INSTANCE with substitution"
+module = "InstanceSub.tla"
+config = "InstanceSub.cfg"
+expected = "pass"
+states = 3
+
+[enabled_action]
+category = "Language constructs"
+name = "ENABLED, [A]_v, UNCHANGED"
+module = "EnabledAction.tla"
+config = "EnabledAction.cfg"
+expected = "pass"
+states = 3
+
+[mod_integers]
+category = "Standard modules"
+name = "Integers (\\div, %, ..)"
+module = "ModIntegers.tla"
+config = "ModIntegers.cfg"
+expected = "pass"
+states = 5
+
+[mod_sequences]
+category = "Standard modules"
+name = "Sequences (Append, SubSeq, SelectSeq)"
+module = "ModSequences.tla"
+config = "ModSequences.cfg"
+expected = "pass"
+states = 4
+
+[mod_finitesets]
+category = "Standard modules"
+name = "FiniteSets (Cardinality, IsFiniteSet)"
+module = "ModFiniteSets.tla"
+config = "ModFiniteSets.cfg"
+expected = "pass"
+states = 8
+
+[mod_bags]
+category = "Standard modules"
+name = "Bags (SetToBag, BagCardinality)"
+module = "ModBags.tla"
+config = "ModBags.cfg"
+expected = "pass"
+states = 2
+
+[mod_tlc]
+category = "Standard modules"
+name = "TLC (:>, @@, SortSeq, Permutations)"
+module = "ModTLC.tla"
+config = "ModTLC.cfg"
+expected = "pass"
+states = 2
+
+[temporal_eventually]
+category = "Temporal and fairness"
+name = "Eventually (<>P) with WF"
+module = "TemporalEventually.tla"
+config = "TemporalEventually.cfg"
+expected = "pass"
+states = 3
+
+[temporal_leads_to]
+category = "Temporal and fairness"
+name = "Leads-to (P ~> Q) with SF"
+module = "TemporalLeadsTo.tla"
+config = "TemporalLeadsTo.cfg"
+expected = "pass"
+states = 3
+
+[action_property]
+category = "Temporal and fairness"
+name = "Action property ([][A]_v)"
+module = "ActionProperty.tla"
+config = "ActionProperty.cfg"
+expected = "pass"
+states = 3
+
+[cfg_constants]
+category = "Configuration options"
+name = "CONSTANT model values"
+module = "CfgConstants.tla"
+config = "CfgConstants.cfg"
+expected = "pass"
+states = 3
+
+[cfg_constraint]
+category = "Configuration options"
+name = "CONSTRAINT"
+module = "CfgConstraint.tla"
+config = "CfgConstraint.cfg"
+expected = "pass"
+states = 4
+
+[cfg_action_constraint]
+category = "Configuration options"
+name = "ACTION_CONSTRAINT"
+module = "CfgActionConstraint.tla"
+config = "CfgActionConstraint.cfg"
+expected = "pass"
+states = 4
+
+[cfg_symmetry]
+category = "Configuration options"
+name = "SYMMETRY"
+module = "CfgSymmetry.tla"
+config = "CfgSymmetry.cfg"
+expected = "pass"
+states = 1
+
+[cfg_view]
+category = "Configuration options"
+name = "VIEW"
+module = "CfgView.tla"
+config = "CfgView.cfg"
+expected = "pass"
+states = 2
+
+[cfg_deadlock]
+category = "Configuration options"
+name = "CHECK_DEADLOCK FALSE"
+module = "CfgDeadlock.tla"
+config = "CfgDeadlock.cfg"
+expected = "pass"
+states = 3

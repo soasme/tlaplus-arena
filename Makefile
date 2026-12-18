@@ -31,7 +31,7 @@ ENTRIES ?= 10000
 MAX_RUNTIME ?= 00:01:00
 TIMEOUT ?= 300
 
-.PHONY: check test lint typecheck fuzztla libraries checker conformance gbt mt examples findings site
+.PHONY: check test lint typecheck fuzztla libraries checker conformance gbt mt coverage examples findings site
 
 check: test lint typecheck
 
@@ -73,6 +73,10 @@ gbt: checker
 
 mt: checker
 	$(ARENA) conformance $(CHECKER) --how mt --corpora $(OBJ)/corpora --entries $(ENTRIES)
+
+coverage: checker libraries $(TLAPM)
+	$(ARENA) coverage $(CHECKER) --tool community=$(COMMUNITY) --tool mailapi=$(MAILAPI) \
+		--library $(COMMUNITY) --library $(TLAPM)/library
 
 examples: checker libraries $(EXAMPLES) $(TLAPM)
 	$(ARENA) examples $(CHECKER) --examples $(EXAMPLES) --tool community=$(COMMUNITY) --tool mailapi=$(MAILAPI) \

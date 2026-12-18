@@ -138,6 +138,29 @@ jobs:
           name: mt-${{ matrix.checker }}
           path: results/mt/${{ matrix.checker }}.json
 
+  coverage:
+    needs: [plan, fuzztla]
+    strategy:
+      fail-fast: false
+      matrix:
+        checker: ${{ fromJSON(needs.plan.outputs.measured) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          checker: ${{ matrix.checker }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: fuzztla
+      - run: tar --zstd -xf fuzztla.tar.zst
+      - run: make coverage CHECKER=${{ matrix.checker }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.checker }}
+          path: results/coverage/${{ matrix.checker }}.json
+
   examples:
     needs: [plan, fuzztla]
     strategy:
@@ -162,7 +185,7 @@ jobs:
           path: results/examples/${{ matrix.checker }}.json
 
   publish:
-    needs: [plan, fuzztla, conformance, gbt, mt, examples]
+    needs: [plan, fuzztla, conformance, gbt, mt, coverage, examples]
     if: always() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -189,6 +212,11 @@ jobs:
         with:
           pattern: mt-*
           path: results/mt
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: coverage-*
+          path: results/coverage
           merge-multiple: true
       - uses: actions/download-artifact@v4
         with:

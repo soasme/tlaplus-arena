@@ -1,7 +1,7 @@
 import json
 import re
 
-from arena import charts, report, site
+from arena import charts, coverage, report, site
 from arena.outcome import OUTCOMES
 from arena.registry import load
 
@@ -229,7 +229,16 @@ def test_site_shows_every_track(tmp_path, monkeypatch):
     assert 'href="../checkers/manyan/index.html#run-B/B"' in (out / "real-specs" / "index.html").read_text()
     assert "Built locally on" in home
     assert (out / "results" / "findings.json").exists() and (out / "CNAME").exists()
-    for slug in ("conformance", "real-specs", "performance", "findings", "methodology", "checkers/irontla", "checkers/tlc"):
+    for slug in (
+        "conformance",
+        "coverage",
+        "real-specs",
+        "performance",
+        "findings",
+        "methodology",
+        "checkers/irontla",
+        "checkers/tlc",
+    ):
         assert (out / slug / "index.html").exists()
 
 
@@ -277,6 +286,34 @@ def test_performance_separates_exhaustive_from_counterexample(tmp_path, monkeypa
     perf_html = (out / "performance" / "index.html").read_text()
     assert 'id="summary">Exhaustive verification' in perf_html
     assert 'id="counterexamples">Counterexample discovery' in perf_html
+
+
+def test_feature_manifest_and_coverage_page(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    feats = coverage.load_features()
+    assert len(feats) >= 20
+    for f in feats:
+        assert (coverage.FEATURES_DIR / f.module).exists()
+        assert (coverage.FEATURES_DIR / f.config).exists()
+    root = results(tmp_path)
+    (root / "coverage").mkdir()
+    (root / "coverage" / "manyan.json").write_text(
+        json.dumps(
+            {
+                "checker": "manyan",
+                "revision": "abc123",
+                "machine": "Linux",
+                "date": "2026-12-18",
+                "features": [{"id": "quantifiers", "category": "Language constructs", "name": "Quantifiers and CHOOSE"}],
+                "runs": [{"feature": "quantifiers", "outcome": "agree"}],
+            }
+        )
+    )
+    out = tmp_path / "site"
+    site.build(root, out, load())
+    cov_html = (out / "coverage" / "index.html").read_text()
+    assert 'id="features">Feature coverage matrix' in cov_html
+    assert "Quantifiers and CHOOSE" in cov_html
 
 
 def test_conformance_page_verifies_shared_corpus_id(tmp_path, monkeypatch):

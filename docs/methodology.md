@@ -121,6 +121,20 @@ modules using each construct each checker marked unsupported. The checker pages
 list up to three modules for each kind of disagreement, each with its full text
 and judgment, so that anyone can reproduce and judge it.
 
+## Coverage
+
+Coverage of TLC's supported TLA⁺ fragment is measured in two ways:
+
+- **Feature coverage**: targeted specs in `features/` covering language
+  constructs, standard modules (`Integers`, `Sequences`, `FiniteSets`, `Bags`,
+  `TLC`), temporal properties and fairness (`<>`, `~>`, `[][A]_v`, `WF`, `SF`),
+  and configuration options (`CONSTANT`, `CONSTRAINT`, `ACTION_CONSTRAINT`,
+  `SYMMETRY`, `VIEW`, `CHECK_DEADLOCK`). Each spec is checked with the same
+  runner and outcome classification as the real-specs track.
+- **Practical coverage**: the share of `tlaplus/Examples` models each checker
+  completes with the recorded result, paired with its unsupported share on
+  FuzzTLA conformance modules.
+
 ## Real specs
 
 Every model of [tlaplus/Examples](https://github.com/tlaplus/Examples) whose

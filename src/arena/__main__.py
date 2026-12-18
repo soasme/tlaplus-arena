@@ -6,7 +6,7 @@ import argparse
 import os
 from pathlib import Path
 
-from . import examples, findings, fuzz, site
+from . import coverage, examples, findings, fuzz, site
 from .registry import RESULTS, load
 
 
@@ -33,6 +33,13 @@ def main() -> None:
     p.add_argument("--memory", type=float, default=8192, help="MB of resident memory per check (Linux only)")
     p.add_argument("--max-runtime", default="00:01:00", help="largest runtime Examples records, hh:mm:ss")
     p.add_argument("--only", default="", help="models whose path contains this")
+
+    p = commands.add_parser("coverage", help="run targeted TLA+ feature coverage tests with CHECKER")
+    p.add_argument("checker")
+    p.add_argument("--tool", action="append", default=[], help="NAME=PATH, for {NAME} in checkers.toml's commands")
+    p.add_argument("--library", type=Path, action="append", default=[], help="modules to stage beside each spec")
+    p.add_argument("--timeout", type=float, default=60, help="seconds per check")
+    p.add_argument("--memory", type=float, default=4096, help="MB of resident memory per check (Linux only)")
 
     commands.add_parser("findings", help="count FuzzTLA's findings per checker")
 
@@ -67,6 +74,17 @@ def main() -> None:
                 memory_mb=args.memory,
                 max_runtime=args.max_runtime,
                 only=args.only,
+            )
+        )
+    elif args.command == "coverage":
+        tools = {name: str(Path(path).resolve()) for name, path in (tool.split("=", 1) for tool in args.tool)}
+        print(
+            coverage.run(
+                checkers[args.checker],
+                tools,
+                [library.resolve() for library in args.library],
+                timeout=args.timeout,
+                memory_mb=args.memory,
             )
         )
     elif args.command == "findings":

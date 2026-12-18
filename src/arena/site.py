@@ -30,6 +30,7 @@ JUDGMENT_NAMES = {f"j-{i}": j for i, j in enumerate(JUDGMENTS)}
 TABS = [
     ("", "Overview"),
     ("conformance", "Conformance"),
+    ("coverage", "Coverage"),
     ("real-specs", "Real specs"),
     ("performance", "Performance"),
     ("findings", "Findings"),
@@ -205,7 +206,9 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
 
 
 def stamps(data: dict) -> str:
-    dates = sorted({d["date"] for track in ("conformance", "gbt", "mt", "examples") for d in data.get(track, {}).values()})
+    dates = sorted(
+        {d["date"] for track in ("conformance", "gbt", "mt", "coverage", "examples") for d in data.get(track, {}).values()}
+    )
     if not dates:
         return "No results yet."
     span = dates[0] if len(dates) == 1 else f"{dates[0]} to {dates[-1]}"
@@ -384,6 +387,83 @@ def examples_matrix(checkers: dict[str, Checker], data: dict, cell) -> str:
             + "".join(cell(id, results[id]) if id in results else td("—", "") for id in ids)
         )
     return table(["Model", "Recorded", "States", *(e(checkers[id].name) for id in ids)], rows, text=2)
+
+
+def coverage_page(checkers: dict[str, Checker], data: dict) -> str:
+    cov, ex, conf = data.get("coverage", {}), data["examples"], data["conformance"]
+    ids = [id for id in checkers if id in cov or id in ex or id in conf]
+    if not ids:
+        return "<p>No coverage run yet.</p>"
+    summary_rows, feature_bars = [], []
+    for id in ids:
+        c_cov = report.coverage(cov[id]) if id in cov else None
+        c_ex = report.examples(ex[id]) if id in ex else None
+        c_conf = report.conformance(conf[id]) if id in conf else None
+        feat_cell = (
+            td("—", "") if not c_cov else td(f"{c_cov['supported']}/{c_cov['total']}", c_cov["supported"] / (c_cov["total"] or 1))
+        )
+        prac_cell = (
+            td("—", "")
+            if not c_ex
+            else td(
+                f"{c_ex['solved']}/{c_ex['total']} ({pct(c_ex['solved'] / (c_ex['total'] or 1))})",
+                c_ex["solved"] / (c_ex["total"] or 1),
+            )
+        )
+        unsup_cell = td("—", "") if not c_conf else td(pct(c_conf["share"]["unsupported"]), c_conf["share"]["unsupported"])
+        summary_rows.append(name_cell(checkers[id]) + feat_cell + prac_cell + unsup_cell)
+        if c_cov:
+            feature_bars.append(
+                (checkers[id].name, c_cov["supported"] / (c_cov["total"] or 1), f"{c_cov['supported']} of {c_cov['total']}")
+            )
+
+    matrix_html = ""
+    if cov:
+        cov_ids = list(cov)
+        by_feature: dict[str, dict[str, dict]] = {}
+        meta: dict[str, dict] = {}
+        for id in cov_ids:
+            for f in cov[id]["features"]:
+                meta.setdefault(f["id"], f)
+            for r in cov[id]["runs"]:
+                by_feature.setdefault(r["feature"], {})[id] = r
+        m_rows = []
+        for fid, f in meta.items():
+            cells = []
+            for id in cov_ids:
+                r = by_feature.get(fid, {}).get(id)
+                if not r:
+                    cells.append(td("—", ""))
+                elif r["outcome"] == "agree":
+                    cells.append(td("agree"))
+                else:
+                    text = (
+                        f'<span class="bad">{e(r["outcome"])}</span>' if r["outcome"] in GROUPS["disputed"] else e(r["outcome"])
+                    )
+                    cells.append(td(text))
+            m_rows.append(td(e(f["category"]), None, "") + td(e(f["name"]), None, "wrap") + "".join(cells))
+        matrix_html = (
+            '<h2 id="features">Feature coverage matrix</h2>'
+            "<p>Targeted specs covering language constructs, standard modules, temporal properties, and configuration options.</p>"
+            + table(["Category", "Feature", *(e(checkers[id].name) for id in cov_ids)], m_rows, text=2)
+        )
+
+    chart_html = (
+        charts.figure(
+            "Targeted feature coverage",
+            charts.bars(feature_bars, "Feature coverage", higher=True),
+            "Targeted TLA⁺ fragment specs reaching the expected verdict and state count. Higher is better.",
+        )
+        if feature_bars
+        else ""
+    )
+    return (
+        '<p class="lead">How much of TLC\'s supported TLA⁺ fragment each checker covers: targeted feature tests, '
+        "practical tlaplus/Examples specs, and unsupported rate on generated modules.</p>"
+        + chart_html
+        + table(["Checker", "Feature tests", "Practical specs", "Conformance unsupported"], summary_rows)
+        + matrix_html
+    )
 
 
 def real_specs_page(checkers: dict[str, Checker], data: dict) -> str:
@@ -762,6 +842,13 @@ def build(results: Path, out: Path, checkers: dict[str, Checker]) -> None:
             "Tracks",
             "TLC and each checker on the same generated TLA⁺ modules.",
             conformance_page(checkers, data),
+        ),
+        page(
+            "coverage",
+            "Coverage",
+            "Tracks",
+            "Feature coverage matrix and practical TLA⁺ fragment support per checker.",
+            coverage_page(checkers, data),
         ),
         page(
             "real-specs",

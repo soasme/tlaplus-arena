@@ -13,7 +13,7 @@ def load(results: Path) -> dict:
     """Every result file, keyed by track and checker."""
     tracks = {
         track: {p.stem: json.loads(p.read_text()) for p in sorted((results / track).glob("*.json"))}
-        for track in ("conformance", "gbt", "mt", "examples")
+        for track in ("conformance", "gbt", "mt", "coverage", "examples")
     }
     findings = results / "findings.json"
     tracks["findings"] = json.loads(findings.read_text()) if findings.exists() else {"fuzztla": "", "findings": []}
@@ -64,6 +64,13 @@ def tlc_conformance(campaigns: dict[str, dict]) -> dict | None:
     defects = sum(c["judgments"]["TLC defect"] for c in campaigns.values())
     unresolved = sum(c["judgments"]["unresolved"] for c in campaigns.values())
     return {"total": total, "defects": defects, "per_1k": 1000 * defects / total, "unresolved_per_1k": 1000 * unresolved / total}
+
+
+def coverage(data: dict) -> dict:
+    """Outcomes of the targeted feature coverage suite."""
+    runs = data["runs"]
+    counts = tally([r["outcome"] for r in runs])
+    return {"total": len(runs), "counts": counts, "groups": groups(counts), "supported": counts["agree"]}
 
 
 def examples(data: dict) -> dict:
