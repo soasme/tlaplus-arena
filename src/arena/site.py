@@ -22,10 +22,6 @@ GROUP_NAMES = {
     "g-failed": "crash, timeout, out of memory or unconfirmed",
     "g-disputed": "disputed",
 }
-CONFORMANCE_GROUPS = {
-    **GROUP_NAMES,
-    "g-excluded": "excluded (TLC crashed or timed out, or not checked by both)",
-}
 JUDGMENT_NAMES = {f"j-{i}": j for i, j in enumerate(JUDGMENTS)}
 TABS = [
     ("", "Overview"),
@@ -75,11 +71,8 @@ def ci_link(d: dict) -> str:
     return f' (<a href="{e(d["run"])}">CI run</a>)' if d.get("run") else ""
 
 
-def parts(g: dict[str, int], excluded: int = 0) -> dict[str, int]:
-    out = {f"g-{k}": n for k, n in g.items()}
-    if excluded:
-        out["g-excluded"] = excluded
-    return out
+def parts(g: dict[str, int]) -> dict[str, int]:
+    return {f"g-{k}": n for k, n in g.items()}
 
 
 def judgment_parts(judgments: dict[str, int]) -> dict[str, int]:
@@ -274,15 +267,12 @@ def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label
     return charts.figure(
         label,
         charts.segmented(
-            [
-                (checkers[id].name, parts(report.conformance(c)["groups"], report.conformance(c)["excluded"]))
-                for id, c in conf.items()
-            ],
-            CONFORMANCE_GROUPS,
+            [(checkers[id].name, parts(report.conformance(c)["groups"])) for id, c in conf.items()],
+            GROUP_NAMES,
             label,
         ),
-        "Share of all generated modules; the number is the share that agree.",
-        charts.legend(CONFORMANCE_GROUPS),
+        "Share of compared modules (including the checker's own failures and unsupported inputs); the number is the share that agree.",
+        charts.legend(GROUP_NAMES),
     ) + table(["Checker", "Total", "Excluded", "Compared", *(o.capitalize() for o in OUTCOMES)], rows)
 
 
@@ -326,8 +316,8 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
             '<h2 id="pbt">Differential conformance (PBT)</h2>'
             f"<p>Each campaign has {setup['entries']:,} modules, seed <code>{setup['seed']}</code>, FuzzTLA "
             f"<code>{e(setup['fuzztla'])}</code> and TLC <code>{e(setup['tlc'])}</code>{corpus_badge(conf)}; each check is killed after "
-            f"{setup['timeout']} s. Every generated module stays in the denominator; modules where TLC crashes or "
-            "times out, or that were not checked by both, are counted apart as excluded.</p>"
+            f"{setup['timeout']} s. Modules where TLC crashes or times out, or that were not checked by both, "
+            "are reported apart as excluded and left out of the agreement share.</p>"
             + campaign_block(checkers, conf, label="PBT: outcomes per checker")
             + '<h2 id="disputes">How disputes were settled</h2>'
             "<p>FuzzTLA's triager names, for each dispute, the document that explains it:</p><ul>"
@@ -794,13 +784,13 @@ def checker_page(c: Checker, data: dict) -> str:
         s = report.conformance(conf)
         j = s["judgments"]
         out.append(
-            f'<h2 id="conformance">Conformance</h2><p>Revision <code>{e(conf["revision"])}</code>, {s["total"]:,} generated '
-            f"modules ({s['compared']:,} compared, {s['excluded']:,} excluded) with TLC on {e(conf['date'])}{ci_link(conf)}: "
+            f'<h2 id="conformance">Conformance</h2><p>Revision <code>{e(conf["revision"])}</code>, {s["compared"]:,} compared '
+            f"modules ({s['excluded']:,} excluded of {s['total']:,} generated) with TLC on {e(conf['date'])}{ci_link(conf)}: "
             f"{pct(s['share']['agree'])} agree. Of the disputes, "
             f"{j['checker defect']} were settled against {e(c.name)}, {j['TLC defect']} against TLC, "
             f"{j['documented difference']} as documented differences, and {j['unresolved']} are unresolved.</p>"
-            + charts.legend(CONFORMANCE_GROUPS)
-            + charts.segmented([(c.name, parts(s["groups"], s["excluded"]))], CONFORMANCE_GROUPS, "Outcomes")
+            + charts.legend(GROUP_NAMES)
+            + charts.segmented([(c.name, parts(s["groups"]))], GROUP_NAMES, "Outcomes")
             + table(
                 ["Outcome", "Modules"],
                 [

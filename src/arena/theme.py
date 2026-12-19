@@ -153,7 +153,6 @@ summary { cursor: pointer; color: var(--fg); }
 .g-unsupported, .s-2 { fill: var(--series-2); background: var(--series-2); }
 .g-failed, .s-3 { fill: var(--series-3); background: var(--series-3); }
 .g-disputed, .s-4 { fill: var(--series-4); background: var(--series-4); }
-.g-excluded { fill: var(--line); background: var(--line); }
 .j-0 { fill: var(--series-5); background: var(--series-5); }
 .j-1 { fill: var(--series-6); background: var(--series-6); }
 .j-2 { fill: var(--series-7); background: var(--series-7); }

@@ -112,9 +112,12 @@ Each campaign records a content-addressed `corpus_id` (the SHA-256 prefix of
 its sorted module hashes), and the conformance page reports whether every
 checker ran on the same shared corpus.
 
-Every generated module is accounted for in the denominator. A module on which
-TLC crashes or times out, or that was not checked by both sides, has nothing to
-compare with and is counted apart as *excluded*. When FuzzTLA's exported
+Every generated module is accounted for in the conformance tables (`Total`,
+`Excluded`, and `Compared`). A module on which TLC crashes or times out, or
+that was not checked by both sides, has nothing to compare with: it is reported
+as *excluded* and left out of the agreement bar and percentages so that TLC's
+failures do not penalize other checkers, while every checker's own failures and
+unsupported inputs remain in the `Compared` denominator. When FuzzTLA's exported
 database includes expression-construct counts, the conformance page also
 reports which TLA⁺ constructs appear in the generated corpus and how many
 modules using each construct each checker marked unsupported. The checker pages
