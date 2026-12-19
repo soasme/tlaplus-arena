@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20
+
+- Pin TLC to the top of the Overview table with footnoted PBT baseline cells (`100.0%*`, `0*`, `0*`), and add [`docs/roadmap.md`](docs/roadmap.md) with a private held-out dataset plan to prevent benchmark gaming.
+- Apply semantic chart colors for outcomes, findings, `tlaplus/Examples` completion, and ranked performance metrics.
+
 ## 2026-12-19
 
 - Surface PBT conformance agreement, failures, disputes, robustness charts, and metric caveats on the Overview page, and stop attributing other checkers' unresolved disputes to TLC.

@@ -31,6 +31,7 @@ TABS = [
     ("performance", "Performance"),
     ("findings", "Findings"),
     ("methodology", "Methodology"),
+    ("roadmap", "Roadmap"),
 ]
 e = html.escape
 NUM = ' class="num"'
@@ -140,29 +141,35 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
     inf = float("inf")
     measured.sort(
         key=lambda item: (
+            0 if item[0].id == "tlc" else 1,
             item[1]["defects"] if item[1]["defects"] is not None else inf,
-            item[1]["failed_share"] if item[1]["failed_share"] is not None else (0.0 if item[0].id == "tlc" else inf),
-            item[1]["unresolved"] if item[1]["unresolved"] is not None else (0.0 if item[0].id == "tlc" else inf),
-            -item[1]["agree"] if item[1]["agree"] is not None else (0.0 if item[0].id == "tlc" else inf),
+            item[1]["failed_share"] if item[1]["failed_share"] is not None else inf,
+            item[1]["unresolved"] if item[1]["unresolved"] is not None else inf,
+            -item[1]["agree"] if item[1]["agree"] is not None else inf,
             item[0].name.lower(),
         )
     )
     rows = []
     for c, m in measured:
         f = report.findings(data["findings"], c.findings)
-        agree = td("—", "") if m["agree"] is None else td(pct(m["agree"]), m["agree"])
-        if m["failed"] is None:
-            failed = td("—", "")
-        elif m["failed"]:
-            failed = td(f"{m['failed']:,} ({pct(m['failed_share'])})", m["failed"])
+        if c.id == "tlc" and data["conformance"]:
+            agree = td("100.0%<sup>*</sup>", 1.0)
+            failed = td("0<sup>*</sup>", 0)
+            disputed = td("0<sup>*</sup>", 0)
         else:
-            failed = td("0", 0)
-        if m["disputed"] is None:
-            disputed = td("—", "")
-        elif m["unresolved_count"]:
-            disputed = td(f"{m['disputed']:,} ({m['unresolved_count']:,} unr.)", m["disputed"])
-        else:
-            disputed = td(f"{m['disputed']:,}", m["disputed"])
+            agree = td("—", "") if m["agree"] is None else td(pct(m["agree"]), m["agree"])
+            if m["failed"] is None:
+                failed = td("—", "")
+            elif m["failed"]:
+                failed = td(f"{m['failed']:,} ({pct(m['failed_share'])})", m["failed"])
+            else:
+                failed = td("0", 0)
+            if m["disputed"] is None:
+                disputed = td("—", "")
+            elif m["unresolved_count"]:
+                disputed = td(f"{m['disputed']:,} ({m['unresolved_count']:,} unr.)", m["disputed"])
+            else:
+                disputed = td(f"{m['disputed']:,}", m["disputed"])
         solved = td("—", "") if m["total"] is None else td(f"{m['solved']}/{m['total']}", m["solved"] / (m["total"] or 1))
         rows.append(
             name_cell(c)
@@ -237,6 +244,18 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
             "Share of models reaching the recorded result. Higher is better.",
             charts.legend(example_names),
         ) + cpu_time_figure(checkers, data["examples"])
+    tlc_excluded = max(
+        (c.get("excluded", {}).get("TLC crashed or timed out", 0) for c in data["conformance"].values()), default=0
+    )
+    tlc_note = (
+        '<p class="muted"><sup>*</sup> TLC is pinned at the top as the differential baseline of PBT: by construction '
+        "it agrees with itself on 100.0% of compared modules (0 failed, 0 disputed); modules where TLC crashed or timed "
+        f"out{f' ({tlc_excluded:,} in this campaign)' if tlc_excluded else ''} are excluded from the compared set and "
+        'reported on <a href="{ROOT}conformance/index.html">Conformance</a>. Its Defects / 1k counts only disputes '
+        "settled against TLC across all campaigns (not other checkers' unresolved disputes).</p>"
+        if data["conformance"]
+        else ""
+    )
     body = (
         f'<p class="lead">{e(theme.TAGLINE)}</p>'
         "<ul>"
@@ -257,9 +276,8 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         f"checker solves (a checker solving fewer than {report.TIMED_SHARE:.0%} is not timed). Fast time on Examples "
         "does not imply robustness on random inputs.</li></ul>"
         + table(head, rows)
-        + f'<p class="muted">{stamps(data)} TLC is one side of every differential PBT campaign, so its PBT agree, failed, '
-        "and disputed cells are —; its Defects / 1k counts only disputes settled against TLC across all campaigns "
-        "(not other checkers' unresolved disputes). Rows are ordered by confirmed defects, then conformance failures, "
+        + tlc_note
+        + f'<p class="muted">{stamps(data)} Other rows are ordered by confirmed defects, then conformance failures, '
         'then unresolved disputes; click a column to sort by it. See <a href="{ROOT}conformance/index.html">Conformance</a> '
         'for outcome breakdowns and <a href="{ROOT}methodology/index.html">Methodology</a> for how each track is measured.</p>'
         + charts_html
@@ -914,8 +932,8 @@ def checker_page(c: Checker, data: dict) -> str:
     return "".join(out)
 
 
-def methodology() -> str:
-    text = (ROOT / "docs" / "methodology.md").read_text().split("\n", 1)[1]  # the page's title is its h1
+def doc_page(name: str) -> str:
+    text = (ROOT / "docs" / name).read_text().split("\n", 1)[1]  # the page's title is its h1
     return markdown.markdown(text, extensions=["tables", "fenced_code", "toc"])
 
 
@@ -973,7 +991,14 @@ def build(results: Path, out: Path, checkers: dict[str, Checker]) -> None:
             page(f"checkers/{c.id}", c.name, "Checkers", f"{c.name} in the TLA⁺ Arena.", checker_page(c, data))
             for c in checkers.values()
         ),
-        page("methodology", "Methodology", "About", "How the arena measures correctness and performance.", methodology()),
+        page(
+            "methodology",
+            "Methodology",
+            "About",
+            "How the arena measures correctness and performance.",
+            doc_page("methodology.md"),
+        ),
+        page("roadmap", "Roadmap", "About", "Planned improvements to TLA⁺ Arena.", doc_page("roadmap.md")),
     ]
     footer = provenance()
     if out.exists():

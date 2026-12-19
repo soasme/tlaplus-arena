@@ -56,6 +56,7 @@ Set `FUZZTLA=/path/to/model-checker-hardening` to use an existing local FuzzTLA 
 | [`src/arena/`](src/arena/) | Runners (`fuzz.py`, `examples.py`, `coverage.py`, `findings.py`), aggregation (`report.py`), and site generator (`site.py`) |
 | [`tests/`](tests/) | Unit tests for outcome classification, runners, aggregation, and site rendering |
 | [`docs/methodology.md`](docs/methodology.md) | Evaluation methodology, joining instructions, and appeals process |
+| [`docs/roadmap.md`](docs/roadmap.md) | Planned improvements, including private held-out datasets and scaling tracks |
 | [`CHANGELOG.md`](CHANGELOG.md) | Chronological summary of major changes |
 
 ## Stability and License

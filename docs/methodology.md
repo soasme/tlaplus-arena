@@ -75,16 +75,19 @@ answer:
 | documented difference | a conformance document: TLA⁺ leaves the result open, or the tools knowingly differ |
 | unresolved | nothing yet: `NEW`, `STATE_COUNT`, or a finding against another tool |
 
-The overview orders checkers by confirmed checker defects per 1,000 compared
-modules, then by conformance failure share (`crash`, `timeout`, `out of memory`,
-or `unconfirmed`), then by unresolved disputes per 1,000 compared modules, and
-then by agreement share. TLC is one side of every differential PBT campaign, so
-its row leaves PBT agreement, failures, and disputes blank and counts only
-disputes settled against TLC across every campaign (not other checkers'
-unresolved disputes). Open findings accumulate over FuzzTLA's history, so
-checkers fuzzed longer have more filed findings than recently added ones. An
-unresolved dispute is a question for a person, not a defect: judging it against
-TLA⁺'s semantics, and filing the finding, is how it becomes one.
+On the overview page, TLC is pinned at the top as the differential baseline of
+PBT: by construction its PBT cells show `100.0%*` agreement, `0*` failed, and
+`0*` disputed on the compared set, while modules where TLC crashed or timed out
+are excluded and reported on the Conformance page. TLC's `Defects / 1k` counts
+only disputes settled against TLC across every campaign (not other checkers'
+unresolved disputes). Other checkers are ordered by confirmed checker defects
+per 1,000 compared modules, then by conformance failure share (`crash`,
+`timeout`, `out of memory`, or `unconfirmed`), then by unresolved disputes per
+1,000 compared modules, and then by agreement share. Open findings accumulate
+over FuzzTLA's history, so checkers fuzzed longer have more filed findings than
+recently added ones. An unresolved dispute is a question for a person, not a
+defect: judging it against TLA⁺'s semantics, and filing the finding, is how it
+becomes one.
 
 ## Conformance
 
