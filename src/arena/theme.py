@@ -48,6 +48,10 @@ CSS = r"""
   --series-6: #6a4ce2;
   --series-7: #008a17;
   --series-8: #ee7fac;
+  --ok: #16a34a;
+  --muted-bar: #9ca3af;
+  --warn-red: #ef4444;
+  --deep-red: #991b1b;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -69,6 +73,10 @@ CSS = r"""
   --series-6: #9887ef;
   --series-7: #0aac23;
   --series-8: #e24d8b;
+  --ok: #22c55e;
+  --muted-bar: #78716c;
+  --warn-red: #f87171;
+  --deep-red: #b91c1c;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.65; }
@@ -149,10 +157,14 @@ summary { cursor: pointer; color: var(--fg); }
 .t-value { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .mark { cursor: default; outline: none; }
 .mark:hover, .mark:focus { opacity: 0.72; }
-.g-agree, .s-1 { fill: var(--series-1); background: var(--series-1); }
-.g-unsupported, .s-2 { fill: var(--series-2); background: var(--series-2); }
-.g-failed, .s-3 { fill: var(--series-3); background: var(--series-3); }
-.g-disputed, .s-4 { fill: var(--series-4); background: var(--series-4); }
+.s-1 { fill: var(--series-1); background: var(--series-1); }
+.s-2 { fill: var(--series-2); background: var(--series-2); }
+.s-3 { fill: var(--series-3); background: var(--series-3); }
+.s-4 { fill: var(--series-4); background: var(--series-4); }
+.g-agree, .f-closed { fill: var(--ok); background: var(--ok); }
+.g-unsupported { fill: var(--muted-bar); background: var(--muted-bar); }
+.g-failed { fill: var(--deep-red); background: var(--deep-red); }
+.g-disputed, .f-open { fill: var(--warn-red); background: var(--warn-red); }
 .j-0 { fill: var(--series-5); background: var(--series-5); }
 .j-1 { fill: var(--series-6); background: var(--series-6); }
 .j-2 { fill: var(--series-7); background: var(--series-7); }

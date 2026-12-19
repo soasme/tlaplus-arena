@@ -206,6 +206,7 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
             charts.bars(
                 [(n, float(m["failed"]), f"{m['failed']:,}") for n, m in shown if m["failed"] is not None],
                 "Conformance failures",
+                cls="g-failed",
             ),
             "Generated modules where the checker crashed, timed out, ran out of memory, or exited with an unconfirmed "
             "error. Lower is better.",
@@ -775,8 +776,8 @@ def findings_page(checkers: dict[str, Checker], data: dict) -> str:
             continue
         f = report.findings(data["findings"], c.findings)
         rows.append(name_cell(c) + td(f["open"], f["open"]) + td(f["closed"], f["closed"]))
-        bars.append((c.name, {"s-4": f["open"], "s-1": f["closed"]}))
-    names = {"s-4": "open", "s-1": "closed"}
+        bars.append((c.name, {"f-open": f["open"], "f-closed": f["closed"]}))
+    names = {"f-open": "open", "f-closed": "closed"}
     return (
         '<p class="lead">Defects FuzzTLA found and filed against each checker, each confirmed against TLA⁺\'s '
         "semantics.</p><p>A closed finding is fixed or answered; each checker's "

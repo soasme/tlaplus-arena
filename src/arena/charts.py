@@ -91,7 +91,7 @@ def counts(rows: list[tuple[str, dict[str, int]]], names: dict[str, str], label:
     return _svg(len(rows) * ROW + 6, "".join(body), label)
 
 
-def bars(rows: list[tuple[str, float | None, str]], label: str, *, higher: bool = False) -> str:
+def bars(rows: list[tuple[str, float | None, str]], label: str, *, higher: bool = False, cls: str = "s-1") -> str:
     """One bar per row from zero, its formatted value printed at its end; a row without a value is left out.
 
     Rows go lowest first, or highest first when `higher` is better.
@@ -106,7 +106,7 @@ def bars(rows: list[tuple[str, float | None, str]], label: str, *, higher: bool 
         w = span * (v or 0) / top
         if v:  # a zero draws only its value
             body.append(
-                f'<rect class="s-1 mark" x="{LABEL}" y="{y}" width="{max(w, 2):.1f}" height="12" rx="3" '
+                f'<rect class="{cls} mark" x="{LABEL}" y="{y}" width="{max(w, 2):.1f}" height="12" rx="3" '
                 f'tabindex="0" data-tip="{e(f"{row}: {text}")}"/>'
             )
         body.append(f'<text class="t-value" x="{LABEL + w + 6:.1f}" y="{y + 6}" dominant-baseline="middle">{e(text)}</text>')
