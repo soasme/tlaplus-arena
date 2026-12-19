@@ -1,0 +1,34 @@
+{
+ "checker": "manyan",
+ "revision": "1079cc73fed3",
+ "fuzztla": "b8386c43d615",
+ "tlc": "5b5eae3",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-14",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/49196705092",
+ "entries": 10000,
+ "seed": 20261211,
+ "timeout": 60,
+ "counts": {
+  "agree": 9301,
+  "unsupported": 0,
+  "crash": 0,
+  "timeout": 0,
+  "out of memory": 0,
+  "unconfirmed": 0,
+  "violation disputed": 0,
+  "error disputed": 0,
+  "state count": 0
+ },
+ "judgments": {
+  "checker defect": 0,
+  "TLC defect": 0,
+  "documented difference": 0,
+  "unresolved": 0
+ },
+ "excluded": {
+  "TLC crashed or timed out": 692,
+  "not checked by both": 0
+ },
+ "samples": {}
+}

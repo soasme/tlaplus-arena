@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tla-rs — TLA⁺ Arena</title>
+<meta name="description" content="tla-rs in the TLA⁺ Arena.">
+<link rel="canonical" href="https://tlaplus-arena.julin.ai/checkers/tla-rs/">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TLA⁺ Arena">
+<meta property="og:title" content="tla-rs — TLA⁺ Arena">
+<meta property="og:description" content="tla-rs in the TLA⁺ Arena.">
+<meta property="og:url" content="https://tlaplus-arena.julin.ai/checkers/tla-rs/">
+<script>(function(){try{var t=localStorage.getItem("docs-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu">&#9776;</button>
+      <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+  <path d="M3 20h18" stroke="currentColor" stroke-width="2"/>
+  <path d="M6 20v-7M12 20V5M18 20v-10" stroke="var(--accent)" stroke-width="3"/>
+</svg><span>TLA⁺ Arena</span></a>
+      <nav class="top-nav" aria-label="Primary navigation"><a href="../../index.html">Overview</a><a href="../../conformance/index.html">Conformance</a><a href="../../coverage/index.html">Coverage</a><a href="../../real-specs/index.html">Real specs</a><a href="../../performance/index.html">Performance</a><a href="../../findings/index.html">Findings</a><a href="../../methodology/index.html">Methodology</a><a href="../../roadmap/index.html">Roadmap</a></nav>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">&#9790;</button>
+      <a class="icon-btn" href="https://github.com/soasme/tlaplus-arena" title="GitHub" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+</svg></a>
+    </div>
+  </div>
+</header>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Pages"><div class="nav-group"><div class="nav-group-title">Overview</div><ul class="nav-list"><li><a href="../../index.html">Overview</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">Tracks</div><ul class="nav-list"><li><a href="../../conformance/index.html">Conformance</a></li><li><a href="../../coverage/index.html">Coverage</a></li><li><a href="../../real-specs/index.html">Real specs</a></li><li><a href="../../performance/index.html">Performance</a></li><li><a href="../../findings/index.html">Findings</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">Checkers</div><ul class="nav-list"><li><a href="../../checkers/tlc/index.html">TLC</a></li><li><a href="../../checkers/apalache/index.html">Apalache</a></li><li><a href="../../checkers/manyan/index.html">Manyan</a></li><li><a href="../../checkers/everystate/index.html">everystate</a></li><li><a href="../../checkers/tlx/index.html">tlx</a></li><li><a href="../../checkers/tla-rs/index.html" class="active">tla-rs</a></li><li><a href="../../checkers/warpspec/index.html">WarpSpec</a></li><li><a href="../../checkers/ttla/index.html">ttla</a></li><li><a href="../../checkers/irontla/index.html">IronTLA</a></li><li><a href="../../checkers/bboxy450-tlc/index.html">bboxy450-tlc</a></li><li><a href="../../checkers/tla-ts/index.html">tla-ts</a></li><li><a href="../../checkers/tlc-rs/index.html">tlc-rs</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">About</div><ul class="nav-list"><li><a href="../../methodology/index.html">Methodology</a></li><li><a href="../../roadmap/index.html">Roadmap</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">Sources</div><ul class="nav-list"><li><a href="https://tlaplus.github.io/model-checker-hardening/">FuzzTLA &nearr;</a></li><li><a href="https://github.com/tlaplus/Examples">TLA⁺ Examples &nearr;</a></li></ul></div></nav>
+  <main class="content-col">
+    <article class="content-inner">
+      <div class="breadcrumbs">Checkers</div>
+      <h1>tla-rs</h1>
+      <p class="lead"><a href="https://github.com/fabracht/tla-rs">github.com/fabracht/tla-rs</a>, in Rust.</p><h2 id="conformance">Conformance</h2><p>Revision <code>3d9db21cd3fb</code>, 9,301 compared modules (692 excluded of 9,993 generated) with TLC on 2026-12-14 (<a href="https://github.com/soasme/tlaplus-arena/actions/runs/49196705092">CI run</a>): 82.3% agree. Of the disputes, 0 were settled against tla-rs, 0 against TLC, 4 as documented differences, and 250 are unresolved.</p><div class="legend"><span><i class="g-agree"></i>agree</span><span><i class="g-unsupported"></i>unsupported</span><span><i class="g-failed"></i>crash, timeout, out of memory or unconfirmed</span><span><i class="g-disputed"></i>disputed</span></div><svg viewBox="0 0 640 36" width="100%" role="img" aria-label="Outcomes" preserveAspectRatio="xMinYMin meet"><text class="t-label" x="0" y="14.0" dominant-baseline="middle">tla-rs</text><rect class="g-agree mark" x="112.0" y="8" width="380.0" height="12" rx="3" tabindex="0" data-tip="tla-rs: agree 7,658 of 9,301 (82.3%)"/><rect class="g-failed mark" x="494.0" y="8" width="67.3" height="12" rx="3" tabindex="0" data-tip="tla-rs: crash, timeout, out of memory or unconfirmed 1,389 of 9,301 (14.9%)"/><rect class="g-disputed mark" x="563.3" y="8" width="10.7" height="12" rx="3" tabindex="0" data-tip="tla-rs: disputed 254 of 9,301 (2.7%)"/><text class="t-value" x="640" y="14" text-anchor="end" dominant-baseline="middle">82.3%</text></svg><div class="table-wrap"><table><thead><tr><th data-sort="0">Outcome</th><th class="num" data-sort="1">Modules</th></tr></thead><tbody><tr><td class="">agree</td><td class="num" data-v="7658">7658</td></tr><tr><td class="">unconfirmed</td><td class="num" data-v="1389">1389</td></tr><tr><td class="">error disputed</td><td class="num" data-v="254">254</td></tr><tr><td class="">excluded</td><td class="num" data-v="692">692</td></tr></tbody></table></div><h3>Unconfirmed</h3><details><summary><code>006b3deb</code>: TLC violation (7 states), tla-rs error</summary><pre><code>------------------------------- MODULE FuzzInput -------------------------------
+
+EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+
+VARIABLE
+  (*
+    @type: (MODEL -&gt; Bool);
+  *)
+  var0
+
+VARIABLE
+  (*
+    @type: Int;
+  *)
+  step
+
+(*
+  @type: ((((Seq(MODEL), Bool) =&gt; Bool)) =&gt; Bool);
+*)
+Act3(actionArg2(_, _)) ==
+  var0&#x27;
+    = [ terminalArg4 \in { &quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot; } |-&gt; FALSE ]
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Init ==
+  var0
+      \in {
+        ([
+          terminalArg6 \in { &quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot; } |-&gt;
+            mapped5
+        ]):
+          mapped5 \in { TRUE, FALSE }
+      }
+    /\ step = 0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Next ==
+  ((step &lt; 5
+        /\ (LET (*
+          @type: ((Seq(MODEL), Bool) =&gt; Bool);
+        *)
+        Lambda9(parameter7, parameter8) ==
+          [ (label10 :: &lt;&lt;TRUE, FALSE&gt;&gt;) EXCEPT ![1] = FALSE ][1]
+        IN
+        Act3(Lambda9))
+        /\ step&#x27; = step + 1))
+    \/ UNCHANGED (&lt;&lt;var0, step&gt;&gt;)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Inv == \A q1 \in {}: FALSE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Fairness == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Spec == Init /\ []([Next]_(&lt;&lt;var0, step&gt;&gt;)) /\ Fairness
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Prop ==
+  &lt;&gt;(LET (*
+    @type: (((Bool -&gt; Int), Bool) =&gt; Bool);
+  *)
+  LocalOp13(parameter11, parameter12) == parameter12
+  IN
+  FALSE)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Liveness == Fairness =&gt; Prop
+
+================================================================================
+</code></pre></details><details><summary><code>00acfcc2</code>: TLC violation (1 states), tla-rs error</summary><pre><code>------------------------------- MODULE FuzzInput -------------------------------
+
+EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+
+VARIABLE
+  (*
+    @type: Bool;
+  *)
+  var0
+
+VARIABLE
+  (*
+    @type: Int;
+  *)
+  step
+
+(*
+  @type: ((Bool) =&gt; Bool);
+*)
+Op2(parameter1) == parameter1
+
+(*
+  @type: (((Bool -&gt; Bool)) =&gt; Bool);
+*)
+Act4(actionArg3) == var0&#x27; = FALSE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Init == var0 = (FALSE) /\ step = 0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Next ==
+  ((step &lt; 5
+        /\ var0&#x27;
+          \in (CHOOSE bound5 \in { { TRUE, FALSE },
+            { TRUE, FALSE },
+            { TRUE, FALSE } }:
+            var0)
+        /\ step&#x27; = step + 1))
+    \/ UNCHANGED (&lt;&lt;var0, step&gt;&gt;)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Inv == [field0 |-&gt; FALSE, field1 |-&gt; var0][&quot;field0&quot;]
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Fairness == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Spec == Init /\ []([Next]_(&lt;&lt;var0, step&gt;&gt;)) /\ Fairness
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Prop == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Liveness == Fairness =&gt; Prop
+
+================================================================================
+</code></pre></details><details><summary><code>01031b2d</code>: TLC violation (7 states), tla-rs error</summary><pre><code>------------------------------- MODULE FuzzInput -------------------------------
+
+EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+
+VARIABLE
+  (*
+    @type: Bool;
+  *)
+  var0
+
+VARIABLE
+  (*
+    @type: Int;
+  *)
+  step
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Init == var0 \in { TRUE, FALSE } /\ step = 0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Next ==
+  ((step &lt; 5 /\ var0&#x27; = FALSE /\ step&#x27; = step + 1))
+    \/ UNCHANGED (&lt;&lt;var0, step&gt;&gt;)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Inv == { TRUE, FALSE } \subseteq { TRUE, FALSE }
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Fairness == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Spec == Init /\ []([Next]_(&lt;&lt;var0, step&gt;&gt;)) /\ Fairness
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Prop == &lt;&gt;var0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Liveness == Fairness =&gt; Prop
+
+================================================================================
+</code></pre></details><h3>Error disputed</h3><details><summary><code>0015270f</code>: TLC pass, tla-rs error <span class="muted">— unresolved: NEW</span></summary><pre><code>------------------------------- MODULE FuzzInput -------------------------------
+
+EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+
+VARIABLE
+  (*
+    @type: Seq({ field0: MODEL, field1: Str, field2: Bool });
+  *)
+  var0
+
+VARIABLE
+  (*
+    @type: Int;
+  *)
+  step
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Init ==
+  var0
+      \in { (IF (Append(&lt;&lt;&lt;&lt;TRUE&gt;&gt;, &lt;&lt;FALSE&gt;&gt;&gt;&gt;[
+          (LET (*
+            @type: (() =&gt; Bool);
+          *)
+          LocalOp5 == FALSE \in { TRUE, FALSE }
+          IN
+          1)
+        ], FALSE))[
+          1
+        ]
+        THEN [field4 |-&gt;
+            [field3 |-&gt;
+                &lt;&lt;
+                  [field0 |-&gt; &quot;value1_OF_MODEL&quot;,
+                    field1 |-&gt; &quot;1&quot;,
+                    field2 |-&gt; TRUE], [field0 |-&gt; &quot;value2_OF_MODEL&quot;,
+                    field1 |-&gt; &quot;2&quot;,
+                    field2 |-&gt; FALSE], [field0 |-&gt; &quot;value3_OF_MODEL&quot;,
+                    field1 |-&gt; &quot;3&quot;,
+                    field2 |-&gt; TRUE]
+                &gt;&gt;],
+          field5 |-&gt; &lt;&lt;&quot;1&quot;, &quot;2&quot;, &quot;3&quot;&gt;&gt;,
+          field6 |-&gt; &quot;default_OF_MODEL&quot;]
+        ELSE [field4 |-&gt;
+            [field3 |-&gt;
+                &lt;&lt;
+                  [field0 |-&gt; &quot;value1_OF_MODEL&quot;,
+                    field1 |-&gt; &quot;1&quot;,
+                    field2 |-&gt; TRUE], [field0 |-&gt; &quot;value2_OF_MODEL&quot;,
+                    field1 |-&gt; &quot;2&quot;,
+                    field2 |-&gt; FALSE], [field0 |-&gt; &quot;value3_OF_MODEL&quot;,
+                    field1 |-&gt; &quot;3&quot;,
+                    field2 |-&gt; TRUE]
+                &gt;&gt;],
+          field5 |-&gt; &lt;&lt;&quot;1&quot;, &quot;2&quot;, &quot;3&quot;&gt;&gt;,
+          field6 |-&gt; &quot;default_OF_MODEL&quot;])[
+          &quot;field4&quot;
+        ][
+          &quot;field3&quot;
+        ],
+        &lt;&lt;
+          [field0 |-&gt; &quot;value1_OF_MODEL&quot;, field1 |-&gt; &quot;1&quot;, field2 |-&gt; TRUE], [field0 |-&gt;
+              &quot;value2_OF_MODEL&quot;,
+            field1 |-&gt; &quot;2&quot;,
+            field2 |-&gt; FALSE], [field0 |-&gt; &quot;value3_OF_MODEL&quot;,
+            field1 |-&gt; &quot;3&quot;,
+            field2 |-&gt; TRUE]
+        &gt;&gt; }
+        \intersect { &lt;&lt;
+            [field0 |-&gt; &quot;value1_OF_MODEL&quot;, field1 |-&gt; &quot;1&quot;, field2 |-&gt; TRUE]
+          &gt;&gt;,
+          &lt;&lt;[field0 |-&gt; &quot;value2_OF_MODEL&quot;, field1 |-&gt; &quot;2&quot;, field2 |-&gt; FALSE]&gt;&gt;,
+          &lt;&lt;[field0 |-&gt; &quot;value3_OF_MODEL&quot;, field1 |-&gt; &quot;3&quot;, field2 |-&gt; TRUE]&gt;&gt; }
+    /\ step = 0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Next ==
+  ((step &lt; 5
+        /\ var0&#x27;
+          \in { &lt;&lt;
+              [field0 |-&gt; &quot;value1_OF_MODEL&quot;, field1 |-&gt; &quot;1&quot;, field2 |-&gt; TRUE]
+            &gt;&gt;,
+            &lt;&lt;[field0 |-&gt; &quot;value2_OF_MODEL&quot;, field1 |-&gt; &quot;2&quot;, field2 |-&gt; FALSE]&gt;&gt;,
+            &lt;&lt;[field0 |-&gt; &quot;value3_OF_MODEL&quot;, field1 |-&gt; &quot;3&quot;, field2 |-&gt; TRUE]&gt;&gt; }
+        /\ step&#x27; = step + 1)
+      \/ (\E actionParam6 \in {(Head(&lt;&lt;&gt;&gt;))}:
+        step &lt; 5
+          /\ var0&#x27;
+            = (label7(actionParam6) ::
+              [
+                (IF (CHOOSE bound8 \in CASE IsFiniteSet({(label9 ::
+                    [field8 |-&gt;
+                        [
+                          (CASE (CHOOSE bound10 \in { (Head((Append(&lt;&lt;
+                                &lt;&lt;&lt;&lt;TRUE&gt;&gt;, &lt;&lt;FALSE&gt;&gt;&gt;&gt;, &lt;&lt;TRUE, FALSE&gt;&gt;
+                              &gt;&gt;[
+                                1
+                              ], &lt;&lt;TRUE, FALSE&gt;&gt;)))),
+                              &lt;&lt;TRUE, FALSE&gt;&gt;,
+                              &lt;&lt;TRUE, FALSE&gt;&gt;,
+                              &lt;&lt;TRUE, FALSE&gt;&gt;,
+                              &lt;&lt;TRUE, FALSE&gt;&gt; }:
+                              FALSE)[
+                              1
+                            ]
+                              &lt;=&gt; FALSE
+                              -&gt; &lt;&lt;
+                                [
+                                  terminalArg11 \in
+                                    { [
+                                        indexedArg12 \in {{[field7 |-&gt; TRUE]}} |-&gt;
+                                          &lt;&lt;&quot;1&quot;&gt;&gt;
+                                      ],
+                                      [
+                                        indexedArg13 \in {{[field7 |-&gt; FALSE]}} |-&gt;
+                                          &lt;&lt;&quot;2&quot;&gt;&gt;
+                                      ],
+                                      [
+                                        indexedArg14 \in {{[field7 |-&gt; TRUE]}} |-&gt;
+                                          &lt;&lt;&quot;3&quot;&gt;&gt;
+                                      ] } |-&gt;
+                                    &quot;&quot;
+                                ]
+                              &gt;&gt;) EXCEPT
+                            ![1] =
+                              [
+                                terminalArg15 \in
+                                  { [
+                                      indexedArg16 \in {{[field7 |-&gt; TRUE]}} |-&gt;
+                                        &lt;&lt;&quot;1&quot;&gt;&gt;
+                                    ],
+                                    [
+                                      indexedArg17 \in {{[field7 |-&gt; FALSE]}} |-&gt;
+                                        &lt;&lt;&quot;2&quot;&gt;&gt;
+                                    ],
+                                    [
+                                      indexedArg18 \in {{[field7 |-&gt; TRUE]}} |-&gt;
+                                        &lt;&lt;&quot;3&quot;&gt;&gt;
+                                    ] } |-&gt;
+                                  &quot;&quot;
+                              ]
+                        ]])[
+                    &quot;field8&quot;
+                  ][
+                    1
+                  ][
+                    [
+                      terminalArg19 \in
+                        { {[field7 |-&gt; TRUE]}, {[field7 |-&gt; FALSE]} } |-&gt;
+                        &lt;&lt;&quot;1&quot;, &quot;2&quot;, &quot;3&quot;&gt;&gt;
+                    ]
+                  ]})
+                    -&gt; { [ indexedArg20 \in {{&quot;value1_OF_MODEL&quot;}} |-&gt; TRUE ],
+                      [ indexedArg21 \in {{&quot;value2_OF_MODEL&quot;}} |-&gt; FALSE ] }:
+                  FALSE)[
+                  actionParam6
+                ]
+                THEN [ terminalArg22 \in { {&quot;1&quot;}, {&quot;2&quot;}, {&quot;3&quot;} } |-&gt; var0 ]
+                ELSE [
+                  terminalArg23 \in { {&quot;1&quot;}, {&quot;2&quot;}, {&quot;3&quot;} } |-&gt;
+                    &lt;&lt;
+                      [field0 |-&gt; &quot;value1_OF_MODEL&quot;,
+                        field1 |-&gt; &quot;1&quot;,
+                        field2 |-&gt; TRUE], [field0 |-&gt; &quot;value2_OF_MODEL&quot;,
+                        field1 |-&gt; &quot;2&quot;,
+                        field2 |-&gt; FALSE], [field0 |-&gt; &quot;value3_OF_MODEL&quot;,
+                        field1 |-&gt; &quot;3&quot;,
+                        field2 |-&gt; TRUE]
+                    &gt;&gt;
+                ]) EXCEPT
+                  ![{ &quot;1&quot;, &quot;2&quot;, &quot;3&quot; }] = var0
+              ])[
+              { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; }
+            ]
+          /\ step&#x27; = step + 1))
+    \/ UNCHANGED (&lt;&lt;var0, step&gt;&gt;)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Inv ==
+  (-(-((CASE (label1 :: &lt;&lt;TRUE, FALSE&gt;&gt;)[0]
+      -&gt; IF -Head(&lt;&lt;&gt;&gt;) &gt; step
+      THEN IF IF (CASE FALSE -&gt; ENABLED FALSE) =&gt; FALSE THEN FALSE ELSE FALSE
+      THEN &lt;&lt;[ terminalArg2 \in { 1, 2, 3 } |-&gt; step ]&gt;&gt;
+      ELSE &lt;&lt;[ terminalArg3 \in { 1, 2, 3 } |-&gt; 1 ]&gt;&gt;
+      ELSE &lt;&lt;[ terminalArg4 \in { 1, 2, 3 } |-&gt; step ]&gt;&gt;)[
+    1
+  ][
+    1
+  ])))
+    * step
+    &gt;= 1
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Fairness == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Spec == Init /\ []([Next]_(&lt;&lt;var0, step&gt;&gt;)) /\ Fairness
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Prop ==
+  step &gt; step
+    /\ []([({ [field9 |-&gt;
+          [field10 |-&gt; &lt;&lt;1, 2, 3&gt;&gt;,
+            field11 |-&gt; &quot;&quot;,
+            field12 |-&gt; [ terminalArg24 \in { TRUE, FALSE } |-&gt; FALSE ]],
+        field13 |-&gt; &lt;&lt;FALSE, [field14 |-&gt; 1]&gt;&gt;,
+        field15 |-&gt; &quot;&quot;],
+      [
+        [
+          [field17 |-&gt;
+              [
+                terminalArg25 \in
+                  { {[ indexedArg26 \in {1} |-&gt; &quot;1&quot; ]},
+                    {[ indexedArg27 \in {2} |-&gt; &quot;2&quot; ]},
+                    {[ indexedArg28 \in {3} |-&gt; &quot;3&quot; ]} } |-&gt;
+                  [field16 |-&gt;
+                      [field9 |-&gt;
+                          [field10 |-&gt; &lt;&lt;1, 2, 3&gt;&gt;,
+                            field11 |-&gt; &quot;&quot;,
+                            field12 |-&gt;
+                              [ terminalArg29 \in { TRUE, FALSE } |-&gt; FALSE ]],
+                        field13 |-&gt; &lt;&lt;FALSE, [field14 |-&gt; step]&gt;&gt;,
+                        field15 |-&gt; &quot;&quot;]]
+              ],
+            field18 |-&gt; FALSE][
+            &quot;field17&quot;
+          ][
+            { [ indexedArg30 \in {1} |-&gt; &quot;1&quot; ],
+              [ indexedArg31 \in {2} |-&gt; &quot;2&quot; ],
+              [ indexedArg32 \in {3} |-&gt; &quot;3&quot; ] }
+          ] EXCEPT
+            ![&quot;field16&quot;] =
+              [field9 |-&gt;
+                  [field10 |-&gt; &lt;&lt;1, 2, 3&gt;&gt;,
+                    field11 |-&gt; &quot;&quot;,
+                    field12 |-&gt; [ terminalArg33 \in { TRUE, FALSE } |-&gt; FALSE ]],
+                field13 |-&gt; &lt;&lt;FALSE, [field14 |-&gt; 1]&gt;&gt;,
+                field15 |-&gt; &quot;&quot;]
+        ] EXCEPT
+          ![&quot;field16&quot;] =
+            [field9 |-&gt;
+                [field10 |-&gt; &lt;&lt;1, 2, 3&gt;&gt;,
+                  field11 |-&gt; &quot;&quot;,
+                  field12 |-&gt; [ terminalArg34 \in { TRUE, FALSE } |-&gt; FALSE ]],
+              field13 |-&gt; &lt;&lt;FALSE, [field14 |-&gt; step]&gt;&gt;,
+              field15 |-&gt; &quot;&quot;]
+      ][
+        &quot;field16&quot;
+      ],
+      [field9 |-&gt;
+          [field10 |-&gt; &lt;&lt;1, 2, 3&gt;&gt;,
+            field11 |-&gt; &quot;&quot;,
+            field12 |-&gt; [ terminalArg35 \in { TRUE, FALSE } |-&gt; FALSE ]],
+        field13 |-&gt; &lt;&lt;FALSE, [field14 |-&gt; 1]&gt;&gt;,
+        field15 |-&gt; &quot;&quot;],
+      [field9 |-&gt;
+          [field10 |-&gt; &lt;&lt;1, 2, 3&gt;&gt;,
+            field11 |-&gt; &quot;&quot;,
+            field12 |-&gt; [ terminalArg36 \in { TRUE, FALSE } |-&gt; FALSE ]],
+        field13 |-&gt; &lt;&lt;FALSE, [field14 |-&gt; step]&gt;&gt;,
+        field15 |-&gt; &quot;&quot;],
+      [field9 |-&gt;
+          [field10 |-&gt; &lt;&lt;1, 2, 3&gt;&gt;,
+            field11 |-&gt; &quot;&quot;,
+            field12 |-&gt; [ terminalArg37 \in { TRUE, FALSE } |-&gt; FALSE ]],
+        field13 |-&gt; &lt;&lt;FALSE, [field14 |-&gt; 1]&gt;&gt;,
+        field15 |-&gt; &quot;&quot;] }
+      \subseteq { [field9 |-&gt;
+            [field10 |-&gt; &lt;&lt;1&gt;&gt;,
+              field11 |-&gt; &quot;1&quot;,
+              field12 |-&gt; [ indexedArg38 \in {TRUE} |-&gt; TRUE ]],
+          field13 |-&gt; &lt;&lt;TRUE, [field14 |-&gt; 1]&gt;&gt;,
+          field15 |-&gt; &quot;1&quot;],
+        [field9 |-&gt;
+            [field10 |-&gt; &lt;&lt;2&gt;&gt;,
+              field11 |-&gt; &quot;2&quot;,
+              field12 |-&gt; [ indexedArg39 \in {FALSE} |-&gt; FALSE ]],
+          field13 |-&gt; &lt;&lt;FALSE, [field14 |-&gt; 2]&gt;&gt;,
+          field15 |-&gt; &quot;2&quot;],
+        [field9 |-&gt;
+            [field10 |-&gt; &lt;&lt;3&gt;&gt;,
+              field11 |-&gt; &quot;3&quot;,
+              field12 |-&gt; [ indexedArg40 \in {TRUE} |-&gt; TRUE ]],
+          field13 |-&gt; &lt;&lt;TRUE, [field14 |-&gt; 3]&gt;&gt;,
+          field15 |-&gt; &quot;3&quot;] })]_FALSE)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Liveness == Fairness =&gt; Prop
+
+================================================================================
+</code></pre></details><details><summary><code>0470eaad</code>: TLC pass (6 states), tla-rs error <span class="muted">— unresolved: NEW</span></summary><pre><code>------------------------------- MODULE FuzzInput -------------------------------
+
+EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+
+VARIABLE
+  (*
+    @type: { field0: Set(&lt;&lt;Int&gt;&gt;) };
+  *)
+  var0
+
+VARIABLE
+  (*
+    @type: Int;
+  *)
+  step
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Init ==
+  var0
+      = [
+        (IF FALSE
+        THEN &lt;&lt;[field0 |-&gt; { &lt;&lt;1&gt;&gt;, &lt;&lt;2&gt;&gt;, &lt;&lt;3&gt;&gt; }], &quot;&quot;&gt;&gt;
+        ELSE &lt;&lt;[field0 |-&gt; { &lt;&lt;1&gt;&gt;, &lt;&lt;2&gt;&gt;, &lt;&lt;3&gt;&gt; }], &quot;&quot;&gt;&gt;)[
+          1
+        ] EXCEPT
+          ![&quot;field0&quot;] = { &lt;&lt;1&gt;&gt;, &lt;&lt;2&gt;&gt;, &lt;&lt;3&gt;&gt; }
+      ]
+    /\ step = 0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Next ==
+  ((\E actionParam30 \in { (LET (*
+          @type: (() =&gt; Bool);
+        *)
+        LocalOp31 ==
+          (CASE LET (*
+              @type: ((&lt;&lt;(Set(Bool) -&gt; Bool)&gt;&gt;) =&gt; Bool);
+            *)
+            LocalOp33(parameter32) == FALSE
+            IN
+            FALSE
+              -&gt; 1)
+            &lt; 1
+        IN
+        &lt;&lt;
+          1, [
+            terminalArg34 \in
+              { &lt;&lt;&quot;value1_OF_MODEL&quot;, 1&gt;&gt;,
+                &lt;&lt;&quot;value2_OF_MODEL&quot;, 2&gt;&gt;,
+                &lt;&lt;&quot;value3_OF_MODEL&quot;, 3&gt;&gt; } |-&gt;
+              1
+          ]
+        &gt;&gt;),
+        &lt;&lt;
+          1, [
+            terminalArg35 \in
+              { &lt;&lt;&quot;value1_OF_MODEL&quot;, 1&gt;&gt;,
+                &lt;&lt;&quot;value2_OF_MODEL&quot;, 2&gt;&gt;,
+                &lt;&lt;&quot;value3_OF_MODEL&quot;, 3&gt;&gt; } |-&gt;
+              1
+          ]
+        &gt;&gt; }:
+        step &lt; 5
+          /\ var0&#x27; = [field0 |-&gt; { &lt;&lt;1&gt;&gt;, &lt;&lt;2&gt;&gt;, &lt;&lt;3&gt;&gt; }]
+          /\ step&#x27; = step + 1))
+    \/ UNCHANGED (&lt;&lt;var0, step&gt;&gt;)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Inv ==
+  {
+    filtered1 \in
+      { [
+          arg2 \in
+            {[ terminalArg3 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt; &quot;default_OF_MODEL&quot; ]} |-&gt;
+            step
+        ],
+        [
+          terminalArg4 \in
+            { [ indexedArg5 \in {&quot;1&quot;} |-&gt; &quot;value1_OF_MODEL&quot; ],
+              [ indexedArg6 \in {&quot;2&quot;} |-&gt; &quot;value2_OF_MODEL&quot; ],
+              [ indexedArg7 \in {&quot;3&quot;} |-&gt; &quot;value3_OF_MODEL&quot; ] } |-&gt;
+            1
+        ],
+        [
+          terminalArg8 \in
+            { [ indexedArg9 \in {&quot;1&quot;} |-&gt; &quot;value1_OF_MODEL&quot; ],
+              [ indexedArg10 \in {&quot;2&quot;} |-&gt; &quot;value2_OF_MODEL&quot; ],
+              [ indexedArg11 \in {&quot;3&quot;} |-&gt; &quot;value3_OF_MODEL&quot; ] } |-&gt;
+            step
+        ],
+        [
+          terminalArg12 \in
+            { [ indexedArg13 \in {&quot;1&quot;} |-&gt; &quot;value1_OF_MODEL&quot; ],
+              [ indexedArg14 \in {&quot;2&quot;} |-&gt; &quot;value2_OF_MODEL&quot; ],
+              [ indexedArg15 \in {&quot;3&quot;} |-&gt; &quot;value3_OF_MODEL&quot; ] } |-&gt;
+            1
+        ],
+        [
+          terminalArg16 \in
+            { [ indexedArg17 \in {&quot;1&quot;} |-&gt; &quot;value1_OF_MODEL&quot; ],
+              [ indexedArg18 \in {&quot;2&quot;} |-&gt; &quot;value2_OF_MODEL&quot; ],
+              [ indexedArg19 \in {&quot;3&quot;} |-&gt; &quot;value3_OF_MODEL&quot; ] } |-&gt;
+            step
+        ],
+        [
+          terminalArg20 \in
+            { [ indexedArg21 \in {&quot;1&quot;} |-&gt; &quot;value1_OF_MODEL&quot; ],
+              [ indexedArg22 \in {&quot;2&quot;} |-&gt; &quot;value2_OF_MODEL&quot; ],
+              [ indexedArg23 \in {&quot;3&quot;} |-&gt; &quot;value3_OF_MODEL&quot; ] } |-&gt;
+            1
+        ] }:
+      FALSE
+  }
+    /= { [
+        indexedArg24 \in {[ indexedArg25 \in {&quot;1&quot;} |-&gt; &quot;value1_OF_MODEL&quot; ]} |-&gt;
+          1
+      ],
+      [
+        indexedArg26 \in {[ indexedArg27 \in {&quot;2&quot;} |-&gt; &quot;value2_OF_MODEL&quot; ]} |-&gt;
+          2
+      ],
+      [
+        indexedArg28 \in {[ indexedArg29 \in {&quot;3&quot;} |-&gt; &quot;value3_OF_MODEL&quot; ]} |-&gt;
+          3
+      ] }
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Fairness == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Spec == Init /\ []([Next]_(&lt;&lt;var0, step&gt;&gt;)) /\ Fairness
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Prop == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Liveness == Fairness =&gt; Prop
+
+================================================================================
+</code></pre></details><details><summary><code>048f206e</code>: TLC pass, tla-rs error <span class="muted">— unresolved: NEW</span></summary><pre><code>------------------------------- MODULE FuzzInput -------------------------------
+
+EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+
+VARIABLE
+  (*
+    @type: &lt;&lt;Bool&gt;&gt;;
+  *)
+  var0
+
+VARIABLE
+  (*
+    @type: Int;
+  *)
+  step
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Init == var0 \in { &lt;&lt;TRUE&gt;&gt;, &lt;&lt;FALSE&gt;&gt; } \ { &lt;&lt;TRUE&gt;&gt;, &lt;&lt;FALSE&gt;&gt; } /\ step = 0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Next ==
+  ((step &lt; 5
+        /\ (IF FALSE THEN var0&#x27; = &lt;&lt;FALSE&gt;&gt; ELSE var0&#x27; = &lt;&lt;FALSE&gt;&gt;)
+        /\ step&#x27; = step + 1))
+    \/ UNCHANGED (&lt;&lt;var0, step&gt;&gt;)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Inv == step &gt; step
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Fairness == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Spec == Init /\ []([Next]_(&lt;&lt;var0, step&gt;&gt;)) /\ Fairness
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Prop == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Liveness == Fairness =&gt; Prop
+
+================================================================================
+</code></pre></details><h2 id="real-specs">Real specs</h2><p>67 of 158 tlaplus/Examples models reach the recorded result. That is fewer than 90%, so it is not timed.</p><svg viewBox="0 0 640 36" width="100%" role="img" aria-label="Outcomes" preserveAspectRatio="xMinYMin meet"><text class="t-label" x="0" y="14.0" dominant-baseline="middle">tla-rs</text><rect class="g-agree mark" x="112.0" y="8" width="194.8" height="12" rx="3" tabindex="0" data-tip="tla-rs: agree 67 of 158 (42.4%)"/><rect class="g-failed mark" x="308.8" y="8" width="74.4" height="12" rx="3" tabindex="0" data-tip="tla-rs: crash, timeout, out of memory or unconfirmed 26 of 158 (16.5%)"/><rect class="g-disputed mark" x="385.1" y="8" width="188.9" height="12" rx="3" tabindex="0" data-tip="tla-rs: disputed 65 of 158 (41.1%)"/><text class="t-value" x="640" y="14" text-anchor="end" dominant-baseline="middle">42.4%</text></svg><p>Each model where it does not, with the end of its output, from 2026-12-14 (<a href="https://github.com/soasme/tlaplus-arena/actions/runs/49196705092">CI run</a>).</p><details id="run-Bakery-Boulangerie/MCBoulanger"><summary><code>Bakery-Boulangerie/MCBoulanger</code>: error disputed, exit status 1, 154.5 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/Bakery-Boulangerie">Bakery-Boulangerie/<wbr>MCBoulanger</a></p><pre><code>  976000 states explored | 6554/s | depth: 43 | queue: 148393
+  977000 states explored | 6554/s | depth: 43 | queue: 148534
+  978000 states explored | 6554/s | depth: 43 | queue: 148618
+  979000 states explored | 6554/s | depth: 43 | queue: 148871
+  980000 states explored | 6554/s | depth: 43 | queue: 149025
+  981000 states explored | 6554/s | depth: 43 | queue: 149151
+  982000 states explored | 6554/s | depth: 43 | queue: 149273
+  983000 states explored | 6554/s | depth: 43 | queue: 149464
+  984000 states explored | 6555/s | depth: 43 | queue: 149562
+  985000 states explored | 6555/s | depth: 43 | queue: 149609
+  986000 states explored | 6555/s | depth: 43 | queue: 149525
+  987000 states explored | 6555/s | depth: 43 | queue: 149620
+  988000 states explored | 6556/s | depth: 43 | queue: 149464
+  989000 states explored | 6522/s | depth: 43 | queue: 149323
+  990000 states explored | 6521/s | depth: 43 | queue: 149209
+  991000 states explored | 6520/s | depth: 43 | queue: 149224
+  992000 states explored | 6520/s | depth: 43 | queue: 149407
+  993000 states explored | 6520/s | depth: 43 | queue: 149695
+  994000 states explored | 6520/s | depth: 43 | queue: 149755
+  995000 states explored | 6520/s | depth: 43 | queue: 149805
+  996000 states explored | 6518/s | depth: 43 | queue: 149991
+  997000 states explored | 6518/s | depth: 43 | queue: 150139
+  998000 states explored | 6518/s | depth: 43 | queue: 150294
+  999000 states explored | 6518/s | depth: 43 | queue: 150374
+  1000000 states explored | 6518/s | depth: 43 | queue: 150541
+State limit reached (1000000 states)
+
+Summary of explored state space:
+  States explored: 1000001
+  Transitions: 7395430
+  Max depth: 43
+  Time: 153.414s
+
+  No invariant violations found in explored states.
+
+To continue exploration:
+  --max-states 2000000   Double the limit
+
+To reduce state space:
+  --symmetry NAME      Enable symmetry reduction (e.g. --symmetry Serials)</code></pre></details><details id="run-CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC"><summary><code>CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1">CarTalkPuzzle/<wbr>CarTalkPuzzle.toolbox/<wbr>Model_1/<wbr>MC</a></p><pre><code>Checking spec: /tmp/tmp4vg0nk77/spec/MC.tla
+  Extends: CarTalkPuzzle, TLC
+  Variables: 
+  Constants: N, P
+  Invariants: 0
+
+[Print] &lt;&lt;&quot;$!@$!@$!@$!@$!&quot;, &lt;&lt;242, 121&gt;&gt;&gt;&gt;
+error: missing Init definition
+   |
+   = note: error occurred while evaluating Init
+</code></pre></details><details id="run-CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC"><summary><code>CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC</code>: error disputed, exit status 1, 0.2 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2">CarTalkPuzzle/<wbr>CarTalkPuzzle.toolbox/<wbr>Model_2/<wbr>MC</a></p><pre><code>Checking spec: /tmp/tmpdyzhh45c/spec/MC.tla
+  Extends: CarTalkPuzzle, TLC
+  Variables: 
+  Constants: N, P
+  Invariants: 0
+
+[Print] &lt;&lt;&quot;$!@$!@$!@$!@$!&quot;, {&lt;&lt;1, 1, 3, 10&gt;&gt;, &lt;&lt;1, 1, 4, 9&gt;&gt;, &lt;&lt;1, 1, 5, 8&gt;&gt;, &lt;&lt;1, 2, 2, 10&gt;&gt;, &lt;&lt;1, 2, 3, 9&gt;&gt;, &lt;&lt;1, 2, 4, 8&gt;&gt;, &lt;&lt;1, 2, 5, 7&gt;&gt;, &lt;&lt;1, 2, 6, 6&gt;&gt;, &lt;&lt;1, 3, 3, 8&gt;&gt;, &lt;&lt;1, 3, 4, 7&gt;&gt;, &lt;&lt;1, 3, 5, 6&gt;&gt;}&gt;&gt;
+error: missing Init definition
+   |
+   = note: error occurred while evaluating Init
+</code></pre></details><details id="run-CheckpointCoordination/MCCheckpointCoordination"><summary><code>CheckpointCoordination/MCCheckpointCoordination</code>: timeout, killed, 300.4 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/CheckpointCoordination">CheckpointCoordination/<wbr>MCCheckpointCoordination</a></p><pre><code>  316000 states explored | 1185/s | depth: 13 | queue: 172982
+  317000 states explored | 1185/s | depth: 13 | queue: 173392
+  318000 states explored | 1185/s | depth: 13 | queue: 173747
+  319000 states explored | 1185/s | depth: 13 | queue: 174094
+  320000 states explored | 1185/s | depth: 13 | queue: 174622
+  321000 states explored | 1185/s | depth: 13 | queue: 174885
+  322000 states explored | 1185/s | depth: 13 | queue: 175319
+  323000 states explored | 1186/s | depth: 13 | queue: 175668
+  324000 states explored | 1186/s | depth: 13 | queue: 175668
+  325000 states explored | 1186/s | depth: 13 | queue: 176009
+  326000 states explored | 1186/s | depth: 13 | queue: 176569
+  327000 states explored | 1186/s | depth: 13 | queue: 176949
+  328000 states explored | 1186/s | depth: 13 | queue: 177144
+  329000 states explored | 1186/s | depth: 13 | queue: 177582
+  330000 states explored | 1186/s | depth: 13 | queue: 177971
+  331000 states explored | 1186/s | depth: 13 | queue: 178213
+  332000 states explored | 1186/s | depth: 13 | queue: 178300
+  333000 states explored | 1186/s | depth: 13 | queue: 178689
+  334000 states explored | 1186/s | depth: 13 | queue: 179010
+  335000 states explored | 1186/s | depth: 13 | queue: 179380
+  336000 states explored | 1186/s | depth: 13 | queue: 179861
+  337000 states explored | 1186/s | depth: 13 | queue: 180307
+  338000 states explored | 1186/s | depth: 13 | queue: 180626
+  339000 states explored | 1186/s | depth: 13 | queue: 181129
+  340000 states explored | 1186/s | depth: 13 | queue: 181542
+  341000 states explored | 1186/s | depth: 13 | queue: 181896
+  342000 states explored | 1185/s | depth: 13 | queue: 182516
+  343000 states explored | 1185/s | depth: 13 | queue: 182898
+  344000 states explored | 1185/s | depth: 13 | queue: 182975
+  345000 states explored | 1185/s | depth: 13 | queue: 183410
+  346000 states explored | 1184/s | depth: 13 | queue: 183842
+  347000 states explored | 1184/s | depth: 13 | queue: 184019
+  348000 states explored | 1184/s | depth: 13 | queue: 184237
+  349000 states explored | 1184/s | depth: 13 | queue: 184502
+  350000 states explored | 1184/s | depth: 13 | queue: 184871
+  351000 states explored | 1184/s | depth: 13 | queue: 185339
+  352000 states explored | 1184/s | depth: 13 | queue: 185511
+  353000 states explored | 1184/s | depth: 13 | queue: 185831
+  354000 states explored | 1184/s | depth: 13 | queue: 185968
+  355000 states explored | 1184/s | depth: 13 | queue: 186151</code></pre></details><details id="run-CheckpointCoordination/MCCheckpointCoordinationFailure"><summary><code>CheckpointCoordination/MCCheckpointCoordinationFailure</code>: unconfirmed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/CheckpointCoordination">CheckpointCoordination/<wbr>MCCheckpointCoordinationFailure</a></p><pre><code>  Warning: failed to parse operator &#x27;IncorrectlyOptimizedShouldReplaceLease&#x27;: unexpected `INSTANCE` (expected expression, found `INSTANCE`)
+    --&gt; /tmp/tmp2kceml16/spec/MCCheckpointCoordination.tla:15:13
+error applying /tmp/tmp2kceml16/spec/MCCheckpointCoordinationFailure.cfg: CONSTANT `IncorrectlyOptimizedShouldReplaceLease` is defined, but its definition did not parse: line 15, column 13: unexpected `INSTANCE` (expected expression, found `INSTANCE`)</code></pre></details><details id="run-CoffeeCan/CoffeeCan1000Beans"><summary><code>CoffeeCan/CoffeeCan1000Beans</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/CoffeeCan">CoffeeCan/<wbr>CoffeeCan1000Beans</a></p><pre><code>Checking spec: /tmp/tmpccxt0yer/spec/CoffeeCan.tla
+  Extends: Naturals
+  Variables: can
+  Constants: MaxBeanCount
+  Invariants: 1
+
+error: ASSUME constraint evaluated to FALSE
+   |
+   = note: ASSUME constraint 0 is not satisfied by current constant values
+   = help: check that --constant values satisfy all ASSUME constraints
+</code></pre></details><details id="run-DieHard/DieHard"><summary><code>DieHard/DieHard</code>: unconfirmed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/DieHard">DieHard/<wbr>DieHard</a></p><pre><code>
+  --[ FillBigJug ]--&gt;
+
+State 1 of 6
+  big   = 5  (was: 0) *
+  small = 0
+
+  --[ BigToSmall ]--&gt;
+
+State 2 of 6
+  big   = 2  (was: 5) *
+  small = 3  (was: 0) *
+
+  --[ EmptySmallJug ]--&gt;
+
+State 3 of 6
+  big   = 2
+  small = 0  (was: 3) *
+
+  --[ BigToSmall ]--&gt;
+
+State 4 of 6
+  big   = 0  (was: 2) *
+  small = 2  (was: 0) *
+
+  --[ FillBigJug ]--&gt;
+
+State 5 of 6
+  big   = 5  (was: 0) *
+  small = 2
+
+  --[ BigToSmall ]--&gt;
+
+State 6 of 6 [FINAL]
+  big   = 4  (was: 5) *
+  small = 3  (was: 2) *
+
+  States explored: 14
+  Transitions: 78
+  Time: 0.000s</code></pre></details><details id="run-DieHard/MCDieHarder"><summary><code>DieHard/MCDieHarder</code>: unconfirmed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/DieHard">DieHard/<wbr>MCDieHarder</a></p><pre><code>
+Counterexample trace (7 states):
+  (* marks changed variables)
+
+State 0 of 6
+  contents = [j1 |-&gt; 0, j2 |-&gt; 0]
+
+  --[ FillJug ]--&gt;
+
+State 1 of 6
+  contents = [j1 |-&gt; 0, j2 |-&gt; 5]  (was: [j1 |-&gt; 0, j2 |-&gt; 0]) *
+
+  --[ (unnamed) ]--&gt;
+
+State 2 of 6
+  contents = [j1 |-&gt; 3, j2 |-&gt; 2]  (was: [j1 |-&gt; 0, j2 |-&gt; 5]) *
+
+  --[ EmptyJug ]--&gt;
+
+State 3 of 6
+  contents = [j1 |-&gt; 0, j2 |-&gt; 2]  (was: [j1 |-&gt; 3, j2 |-&gt; 2]) *
+
+  --[ (unnamed) ]--&gt;
+
+State 4 of 6
+  contents = [j1 |-&gt; 2, j2 |-&gt; 0]  (was: [j1 |-&gt; 0, j2 |-&gt; 2]) *
+
+  --[ FillJug ]--&gt;
+
+State 5 of 6
+  contents = [j1 |-&gt; 2, j2 |-&gt; 5]  (was: [j1 |-&gt; 2, j2 |-&gt; 0]) *
+
+  --[ (unnamed) ]--&gt;
+
+State 6 of 6 [FINAL]
+  contents = [j1 |-&gt; 3, j2 |-&gt; 4]  (was: [j1 |-&gt; 2, j2 |-&gt; 5]) *
+
+  States explored: 14
+  Transitions: 74
+  Time: 0.000s</code></pre></details><details id="run-DieHard/MCDieHardest"><summary><code>DieHard/MCDieHardest</code>: unconfirmed, exit status 1, 1.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/DieHard">DieHard/<wbr>MCDieHardest</a></p><pre><code>  c1 = [j1 |-&gt; 4, j2 |-&gt; 3]
+  c2 = [j1 |-&gt; 5, j2 |-&gt; 0, j3 |-&gt; 0]  (was: [j1 |-&gt; 0, j2 |-&gt; 0, j3 |-&gt; 0]) *
+  s1 = 6
+  s2 = 1  (was: 0) *
+
+  --[ (unnamed) ]--&gt;
+
+State 8 of 11
+  c1 = [j1 |-&gt; 4, j2 |-&gt; 3]
+  c2 = [j1 |-&gt; 2, j2 |-&gt; 3, j3 |-&gt; 0]  (was: [j1 |-&gt; 5, j2 |-&gt; 0, j3 |-&gt; 0]) *
+  s1 = 6
+  s2 = 2  (was: 1) *
+
+  --[ (unnamed) ]--&gt;
+
+State 9 of 11
+  c1 = [j1 |-&gt; 4, j2 |-&gt; 3]
+  c2 = [j1 |-&gt; 0, j2 |-&gt; 3, j3 |-&gt; 2]  (was: [j1 |-&gt; 2, j2 |-&gt; 3, j3 |-&gt; 0]) *
+  s1 = 6
+  s2 = 3  (was: 2) *
+
+  --[ D2.FillJug ]--&gt;
+
+State 10 of 11
+  c1 = [j1 |-&gt; 4, j2 |-&gt; 3]
+  c2 = [j1 |-&gt; 5, j2 |-&gt; 3, j3 |-&gt; 2]  (was: [j1 |-&gt; 0, j2 |-&gt; 3, j3 |-&gt; 2]) *
+  s1 = 6
+  s2 = 4  (was: 3) *
+
+  --[ (unnamed) ]--&gt;
+
+State 11 of 11 [FINAL]
+  c1 = [j1 |-&gt; 4, j2 |-&gt; 3]
+  c2 = [j1 |-&gt; 4, j2 |-&gt; 3, j3 |-&gt; 3]  (was: [j1 |-&gt; 5, j2 |-&gt; 3, j3 |-&gt; 2]) *
+  s1 = 6
+  s2 = 5  (was: 4) *
+
+  States explored: 11566
+  Transitions: 165255
+  Time: 0.964s</code></pre></details><details id="run-Disruptor/MCDisruptor_MPMC"><summary><code>Disruptor/MCDisruptor_MPMC</code>: out of memory, killed, 3.9 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/Disruptor">Disruptor/<wbr>MCDisruptor_MPMC</a></p><pre><code>Checking spec: /tmp/tmpxs6gtrit/spec/MCDisruptor_MPMC.tla
+  Extends: Disruptor_MPMC
+  Variables: ringbuffer, next_sequence, claimed_sequence, published, read, pc, consumed
+  Constants: Writers, Readers, Size, NULL, MaxPublished
+  Invariants: 2
+
+  Resolved 1 instance(s)
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+  Exploring states...</code></pre></details><details id="run-Disruptor/MCDisruptor_MPMC_liveliness"><summary><code>Disruptor/MCDisruptor_MPMC_liveliness</code>: out of memory, killed, 4.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/Disruptor">Disruptor/<wbr>MCDisruptor_MPMC_liveliness</a></p><pre><code>Checking spec: /tmp/tmp6d9ydqbz/spec/MCDisruptor_MPMC.tla
+  Extends: Disruptor_MPMC
+  Variables: ringbuffer, next_sequence, claimed_sequence, published, read, pc, consumed
+  Constants: Writers, Readers, Size, NULL, MaxPublished
+  Invariants: 2
+
+  Resolved 1 instance(s)
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+  Exploring states...</code></pre></details><details id="run-Disruptor/MCDisruptor_SPMC"><summary><code>Disruptor/MCDisruptor_SPMC</code>: out of memory, killed, 3.8 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/Disruptor">Disruptor/<wbr>MCDisruptor_SPMC</a></p><pre><code>Checking spec: /tmp/tmpljj_u5op/spec/MCDisruptor_SPMC.tla
+  Extends: Disruptor_SPMC
+  Variables: ringbuffer, published, read, pc, consumed
+  Constants: Writers, Readers, Size, NULL, MaxPublished
+  Invariants: 2
+
+  Resolved 1 instance(s)
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+  Exploring states...</code></pre></details><details id="run-FiniteMonotonic/MCDistributedReplicatedLog"><summary><code>FiniteMonotonic/MCDistributedReplicatedLog</code>: unconfirmed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/FiniteMonotonic">FiniteMonotonic/<wbr>MCDistributedReplicatedLog</a></p><pre><code>
+State 10 of 15
+  cLogs = (n1 :&gt; &lt;&lt;&gt;&gt; @@ n2 :&gt; &lt;&lt;v&gt;&gt; @@ n3 :&gt; &lt;&lt;v, v&gt;&gt;)  (was: (n1 :&gt; &lt;&lt;&gt;&gt; @@ n2 :&gt; &lt;&lt;v&gt;&gt; @@ n3 :&gt; &lt;&lt;v&gt;&gt;)) *
+
+  --[ (unnamed) ]--&gt;
+
+State 11 of 15
+  cLogs = (n1 :&gt; &lt;&lt;v&gt;&gt; @@ n2 :&gt; &lt;&lt;&gt;&gt; @@ n3 :&gt; &lt;&lt;v&gt;&gt;)  (was: (n1 :&gt; &lt;&lt;&gt;&gt; @@ n2 :&gt; &lt;&lt;v&gt;&gt; @@ n3 :&gt; &lt;&lt;v, v&gt;&gt;)) *
+
+  --[ (unnamed) ]--&gt;
+
+State 12 of 15
+  cLogs = (n1 :&gt; &lt;&lt;v, v&gt;&gt; @@ n2 :&gt; &lt;&lt;&gt;&gt; @@ n3 :&gt; &lt;&lt;v&gt;&gt;)  (was: (n1 :&gt; &lt;&lt;v&gt;&gt; @@ n2 :&gt; &lt;&lt;&gt;&gt; @@ n3 :&gt; &lt;&lt;v&gt;&gt;)) *
+
+  --[ (unnamed) ]--&gt;
+
+State 13 of 15
+  cLogs = (n1 :&gt; &lt;&lt;v&gt;&gt; @@ n2 :&gt; &lt;&lt;&gt;&gt; @@ n3 :&gt; &lt;&lt;&gt;&gt;)  (was: (n1 :&gt; &lt;&lt;v, v&gt;&gt; @@ n2 :&gt; &lt;&lt;&gt;&gt; @@ n3 :&gt; &lt;&lt;v&gt;&gt;)) *
+
+  --[ (unnamed) ]--&gt;
+
+State 14 of 15
+  cLogs = (n1 :&gt; &lt;&lt;v&gt;&gt; @@ n2 :&gt; &lt;&lt;&gt;&gt; @@ n3 :&gt; &lt;&lt;v&gt;&gt;)  (was: (n1 :&gt; &lt;&lt;v&gt;&gt; @@ n2 :&gt; &lt;&lt;&gt;&gt; @@ n3 :&gt; &lt;&lt;&gt;&gt;)) *
+
+  --[ (unnamed) ]--&gt;
+
+State 15 of 15 [FINAL]
+  cLogs = (n1 :&gt; &lt;&lt;v, v&gt;&gt; @@ n2 :&gt; &lt;&lt;&gt;&gt; @@ n3 :&gt; &lt;&lt;v&gt;&gt;)  (was: (n1 :&gt; &lt;&lt;v&gt;&gt; @@ n2 :&gt; &lt;&lt;&gt;&gt; @@ n3 :&gt; &lt;&lt;v&gt;&gt;)) *
+
+Fairness information:
+  WF(action): enabled=true, taken=true: satisfied
+  WF(action): enabled=true, taken=true: satisfied
+  WF(action): enabled=true, taken=true: satisfied
+  WF(action): enabled=true, taken=true: satisfied
+  WF(action): enabled=true, taken=true: satisfied
+  WF(action): enabled=true, taken=true: satisfied
+
+  States explored: 37
+  Transitions: 220
+  Time: 0.006s</code></pre></details><details id="run-GameOfLife/GameOfLife"><summary><code>GameOfLife/GameOfLife</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/GameOfLife">GameOfLife/<wbr>GameOfLife</a></p><pre><code>  Warning: failed to parse operator &#x27;Pos&#x27;: expected {e : x \in S, ...} in set comprehension
+    --&gt; /tmp/tmp99n8iuq5/spec/GameOfLife.tla:17:1
+Checking spec: /tmp/tmp99n8iuq5/spec/GameOfLife.tla
+  Extends: Integers
+  Variables: grid
+  Constants: N
+  Invariants: 1
+
+  Computing initial states...
+error: `Pos` is defined, but its definition did not parse: line 17, column 1: expected {e : x \in S, ...} in set comprehension
+   |
+   = note: error occurred while evaluating Init
+</code></pre></details><details id="run-GermanProtocol/MCGermanControl"><summary><code>GermanProtocol/MCGermanControl</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/GermanProtocol">GermanProtocol/<wbr>MCGermanControl</a></p><pre><code>Checking spec: /tmp/tmphqy8mjk3/spec/MCGermanControl.tla
+  Extends: GermanControl, TLC
+  Variables: cache, chan1, chan2, chan3, invSet, shrSet, exGntd, curCmd, curPtr
+  Constants: NODE, NoNode, Other
+  Invariants: 2
+
+  Resolved 1 instance(s)
+  Symmetry reduction enabled for: SYMMETRY Symmetry
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+error: temporal operator [A]_v (box action) reached eval — it should be inside the spec body referenced by cfg SPECIFICATION. Cannot be used as a state predicate.
+   |
+   = note: error occurred while evaluating Init
+</code></pre></details><details id="run-GermanProtocol/MCGermanData"><summary><code>GermanProtocol/MCGermanData</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/GermanProtocol">GermanProtocol/<wbr>MCGermanData</a></p><pre><code>Checking spec: /tmp/tmpc27sasja/spec/MCGermanData.tla
+  Extends: GermanData, TLC
+  Variables: cache, chan1, chan2, chan3, invSet, shrSet, exGntd, curCmd, curPtr, memData, auxData
+  Constants: NODE, DATA, NoData, NoNode
+  Invariants: 7
+
+  Resolved 1 instance(s)
+  Symmetry reduction enabled for: SYMMETRY Symmetry
+  Computing initial states...
+  Found 2 initial states
+  Starting exploration (limit: 1000000 states)...
+error: temporal operator [A]_v (box action) reached eval — it should be inside the spec body referenced by cfg SPECIFICATION. Cannot be used as a state predicate.
+   |
+   = note: error occurred while evaluating Init
+</code></pre></details><details id="run-Huang/Huang"><summary><code>Huang/Huang</code>: timeout, killed, 300.2 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/Huang">Huang/<wbr>Huang</a></p><pre><code>  38000 states explored | 258/s | depth: 10 | queue: 13103
+  39000 states explored | 257/s | depth: 10 | queue: 12877
+  40000 states explored | 257/s | depth: 10 | queue: 12383
+  41000 states explored | 253/s | depth: 10 | queue: 11864
+  42000 states explored | 251/s | depth: 10 | queue: 11108
+  43000 states explored | 253/s | depth: 11 | queue: 11443
+  44000 states explored | 254/s | depth: 11 | queue: 11685
+  45000 states explored | 254/s | depth: 11 | queue: 11465
+  46000 states explored | 255/s | depth: 11 | queue: 11409
+  47000 states explored | 256/s | depth: 11 | queue: 11562
+  48000 states explored | 257/s | depth: 11 | queue: 11510
+  49000 states explored | 256/s | depth: 11 | queue: 11107
+  50000 states explored | 255/s | depth: 11 | queue: 11037
+  51000 states explored | 253/s | depth: 11 | queue: 10633
+  52000 states explored | 253/s | depth: 11 | queue: 10378
+  53000 states explored | 251/s | depth: 11 | queue: 9629
+  54000 states explored | 251/s | depth: 12 | queue: 9542
+  55000 states explored | 253/s | depth: 12 | queue: 9823
+  56000 states explored | 253/s | depth: 12 | queue: 9341
+  57000 states explored | 255/s | depth: 12 | queue: 9131
+  58000 states explored | 255/s | depth: 12 | queue: 9021
+  59000 states explored | 256/s | depth: 12 | queue: 9054
+  60000 states explored | 255/s | depth: 12 | queue: 8623
+  61000 states explored | 254/s | depth: 12 | queue: 8332
+  62000 states explored | 254/s | depth: 12 | queue: 7902
+  63000 states explored | 252/s | depth: 13 | queue: 7434
+  64000 states explored | 251/s | depth: 13 | queue: 6978
+  65000 states explored | 252/s | depth: 13 | queue: 6614
+  66000 states explored | 253/s | depth: 13 | queue: 6031
+  67000 states explored | 253/s | depth: 13 | queue: 5795
+  68000 states explored | 253/s | depth: 13 | queue: 5669
+  69000 states explored | 253/s | depth: 13 | queue: 5193
+  70000 states explored | 253/s | depth: 13 | queue: 4560
+  71000 states explored | 253/s | depth: 14 | queue: 3799
+  72000 states explored | 254/s | depth: 14 | queue: 3236
+  73000 states explored | 255/s | depth: 14 | queue: 3046
+  74000 states explored | 256/s | depth: 14 | queue: 2962
+  75000 states explored | 256/s | depth: 15 | queue: 2456
+  76000 states explored | 257/s | depth: 15 | queue: 2300
+  77000 states explored | 258/s | depth: 15 | queue: 2040</code></pre></details><details id="run-KeyValueStore/MCKVSSafetySmall"><summary><code>KeyValueStore/MCKVSSafetySmall</code>: error disputed, exit status 1, 201.6 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/KeyValueStore">KeyValueStore/<wbr>MCKVSSafetySmall</a></p><pre><code>  976000 states explored | 5020/s | depth: 15 | queue: 506399
+  977000 states explored | 5020/s | depth: 15 | queue: 507062
+  978000 states explored | 5019/s | depth: 15 | queue: 507650
+  979000 states explored | 5019/s | depth: 15 | queue: 508077
+  980000 states explored | 5018/s | depth: 15 | queue: 508834
+  981000 states explored | 5018/s | depth: 15 | queue: 509377
+  982000 states explored | 5018/s | depth: 15 | queue: 510038
+  983000 states explored | 5018/s | depth: 15 | queue: 510682
+  984000 states explored | 5018/s | depth: 15 | queue: 511382
+  985000 states explored | 5017/s | depth: 15 | queue: 511914
+  986000 states explored | 5017/s | depth: 15 | queue: 512546
+  987000 states explored | 5017/s | depth: 15 | queue: 513064
+  988000 states explored | 5017/s | depth: 15 | queue: 513676
+  989000 states explored | 5011/s | depth: 15 | queue: 514084
+  990000 states explored | 5011/s | depth: 15 | queue: 514517
+  991000 states explored | 5011/s | depth: 15 | queue: 515086
+  992000 states explored | 5012/s | depth: 15 | queue: 515713
+  993000 states explored | 5012/s | depth: 15 | queue: 516265
+  994000 states explored | 5011/s | depth: 15 | queue: 516885
+  995000 states explored | 5011/s | depth: 15 | queue: 517334
+  996000 states explored | 5011/s | depth: 15 | queue: 517734
+  997000 states explored | 5012/s | depth: 15 | queue: 518347
+  998000 states explored | 5012/s | depth: 15 | queue: 518708
+  999000 states explored | 5012/s | depth: 15 | queue: 518897
+  1000000 states explored | 5010/s | depth: 15 | queue: 519085
+State limit reached (1000000 states)
+
+Summary of explored state space:
+  States explored: 1000001
+  Transitions: 16015531
+  Max depth: 15
+  Time: 199.587s
+
+  No invariant violations found in explored states.
+
+To continue exploration:
+  --max-states 2000000   Double the limit
+
+To reduce state space:
+  --symmetry NAME      Enable symmetry reduction (e.g. --symmetry Serials)</code></pre></details><details id="run-KeyValueStore/MCKVsnap"><summary><code>KeyValueStore/MCKVsnap</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/KeyValueStore">KeyValueStore/<wbr>MCKVsnap</a></p><pre><code>Checking spec: /tmp/tmpq_q1g0o1/spec/MCKVsnap.tla
+  Extends: KVsnap, TLC
+  Variables: store, tx, missed, pc, snapshotStore, read_keys, write_keys, ops
+  Constants: Key, TxId, NoVal
+  Invariants: 2
+
+  Resolved 1 instance(s)
+  Symmetry reduction enabled for: SYMMETRY TxIdSymmetric
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+  Exploring states...
+error: `INTERSECTION` is defined, but its definition did not parse: /tmp/tmpq_q1g0o1/spec/Util.tla:26:38: unexpected `\intersect` (expected expression, found `\intersect`)
+   |
+   = note: error occurred while evaluating invariant
+
+State when error occurred:
+State 0
+  store         = (k1 :&gt; NoVal @@ k2 :&gt; NoVal)
+  tx            = {}
+  missed        = (t1 :&gt; {} @@ t2 :&gt; {} @@ t3 :&gt; {})
+  pc            = (t1 :&gt; &quot;START&quot; @@ t2 :&gt; &quot;START&quot; @@ t3 :&gt; &quot;START&quot;)
+  snapshotStore = (t1 :&gt; (k1 :&gt; NoVal @@ k2 :&gt; NoVal) @@ t2 :&gt; (k1 :&gt; NoVal @@ k2 :&gt; NoVal) @@ t3 :&gt; (k1 :&gt; NoVal @@ k2 :&gt; NoVal))
+  read_keys     = (t1 :&gt; {} @@ t2 :&gt; {} @@ t3 :&gt; {})
+  write_keys    = (t1 :&gt; {} @@ t2 :&gt; {} @@ t3 :&gt; {})
+  ops           = (t1 :&gt; &lt;&lt;&gt;&gt; @@ t2 :&gt; &lt;&lt;&gt;&gt; @@ t3 :&gt; &lt;&lt;&gt;&gt;)</code></pre></details><details id="run-LeastCircularSubstring/MCLeastCircularSubstringMedium"><summary><code>LeastCircularSubstring/MCLeastCircularSubstringMedium</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/LeastCircularSubstring">LeastCircularSubstring/<wbr>MCLeastCircularSubstringMedium</a></p><pre><code>error parsing /tmp/tmp79qu7_vc/spec/MCLeastCircularSubstringMedium.cfg: substitution &#x27;Nat &lt;- [Module] ...&#x27; into another module is not supported</code></pre></details><details id="run-LeastCircularSubstring/MCLeastCircularSubstringSmall"><summary><code>LeastCircularSubstring/MCLeastCircularSubstringSmall</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/LeastCircularSubstring">LeastCircularSubstring/<wbr>MCLeastCircularSubstringSmall</a></p><pre><code>error parsing /tmp/tmpy0moo0e5/spec/MCLeastCircularSubstringSmall.cfg: substitution &#x27;Nat &lt;- [Module] ...&#x27; into another module is not supported</code></pre></details><details id="run-LoopInvariance/MCBinarySearch"><summary><code>LoopInvariance/MCBinarySearch</code>: timeout, killed, 300.2 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/LoopInvariance">LoopInvariance/<wbr>MCBinarySearch</a></p><pre><code>Checking spec: /tmp/tmp11nb4y2u/spec/MCBinarySearch.tla
+  Extends: BinarySearch
+  Variables: seq, val, low, high, result, pc
+  Constants: Values, MaxSeqLen
+  Invariants: 3
+
+  Computing initial states...
+  Found 6430 initial states
+  Starting exploration (limit: 1000000 states)...
+  Exploring states...
+  Progress: 10 states explored, queue: 6429
+  Progress: 100 states explored, queue: 6429</code></pre></details><details id="run-LoopInvariance/MCQuicksort"><summary><code>LoopInvariance/MCQuicksort</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/LoopInvariance">LoopInvariance/<wbr>MCQuicksort</a></p><pre><code>error: parse error in module Quicksort: /tmp/tmphqbe4gz3/spec/Quicksort.tla:54:3: unexpected `*` (expected `==`, found `*`)
+</code></pre></details><details id="run-MisraReachability/MCParReach"><summary><code>MisraReachability/MCParReach</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/MisraReachability">MisraReachability/<wbr>MCParReach</a></p><pre><code>Checking spec: /tmp/tmpa3aq86bh/spec/MCParReach.tla
+  Extends: ParReach
+  Variables: marked, vroot, pc, u, toVroot
+  Constants: Nodes, Succ, Root, Procs
+  Invariants: 1
+
+  Resolved 1 instance(s)
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+error: temporal operator [A]_v (box action) reached eval — it should be inside the spec body referenced by cfg SPECIFICATION. Cannot be used as a state predicate.
+   |
+   = note: error occurred while evaluating Init
+</code></pre></details><details id="run-MisraReachability/MCReachabilityTestAllGraphs"><summary><code>MisraReachability/MCReachabilityTestAllGraphs</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/MisraReachability">MisraReachability/<wbr>MCReachabilityTestAllGraphs</a></p><pre><code>Checking spec: /tmp/tmpmly1j37h/spec/MCReachabilityTest.tla
+  Extends: ReachabilityTest, Sequences
+  Variables: 
+  Constants: Nodes, SuccSet, RandomSuccCount
+  Invariants: 0
+
+error: parse error in module NaturalsInduction: /tmp/tmpmly1j37h/spec/NaturalsInduction.tla:67:10: unexpected `BY` (expected expression, found `BY`)
+</code></pre></details><details id="run-MisraReachability/MCReachabilityTestRandomGraphs"><summary><code>MisraReachability/MCReachabilityTestRandomGraphs</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/MisraReachability">MisraReachability/<wbr>MCReachabilityTestRandomGraphs</a></p><pre><code>Checking spec: /tmp/tmpahzqu4uv/spec/MCReachabilityTest.tla
+  Extends: ReachabilityTest, Sequences
+  Variables: 
+  Constants: Nodes, SuccSet, RandomSuccCount
+  Invariants: 0
+
+error: parse error in module NaturalsInduction: /tmp/tmpahzqu4uv/spec/NaturalsInduction.tla:67:10: unexpected `BY` (expected expression, found `BY`)
+</code></pre></details><details id="run-MissionariesAndCannibals/MissionariesAndCannibals"><summary><code>MissionariesAndCannibals/MissionariesAndCannibals</code>: unconfirmed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/MissionariesAndCannibals">MissionariesAndCannibals/<wbr>MissionariesAndCannibals</a></p><pre><code>
+  --[ Move ]--&gt;
+
+State 6 of 11
+  bank_of_boat   = &quot;E&quot;  (was: &quot;W&quot;) *
+  who_is_on_bank = [E |-&gt; {c1, c2, m1, m3}, W |-&gt; {c3, m2}]  (was: [E |-&gt; {c1, m3}, W |-&gt; {c2, c3, m1, m2}]) *
+
+  --[ Move ]--&gt;
+
+State 7 of 11
+  bank_of_boat   = &quot;W&quot;  (was: &quot;E&quot;) *
+  who_is_on_bank = [E |-&gt; {c1, c2}, W |-&gt; {c3, m1, m2, m3}]  (was: [E |-&gt; {c1, c2, m1, m3}, W |-&gt; {c3, m2}]) *
+
+  --[ Move ]--&gt;
+
+State 8 of 11
+  bank_of_boat   = &quot;E&quot;  (was: &quot;W&quot;) *
+  who_is_on_bank = [E |-&gt; {c1, c2, c3}, W |-&gt; {m1, m2, m3}]  (was: [E |-&gt; {c1, c2}, W |-&gt; {c3, m1, m2, m3}]) *
+
+  --[ Move ]--&gt;
+
+State 9 of 11
+  bank_of_boat   = &quot;W&quot;  (was: &quot;E&quot;) *
+  who_is_on_bank = [E |-&gt; {c3}, W |-&gt; {c1, c2, m1, m2, m3}]  (was: [E |-&gt; {c1, c2, c3}, W |-&gt; {m1, m2, m3}]) *
+
+  --[ Move ]--&gt;
+
+State 10 of 11
+  bank_of_boat   = &quot;E&quot;  (was: &quot;W&quot;) *
+  who_is_on_bank = [E |-&gt; {c1, c3}, W |-&gt; {c2, m1, m2, m3}]  (was: [E |-&gt; {c3}, W |-&gt; {c1, c2, m1, m2, m3}]) *
+
+  --[ Move ]--&gt;
+
+State 11 of 11 [FINAL]
+  bank_of_boat   = &quot;W&quot;  (was: &quot;E&quot;) *
+  who_is_on_bank = [E |-&gt; {}, W |-&gt; {c1, c2, c3, m1, m2, m3}]  (was: [E |-&gt; {c1, c3}, W |-&gt; {c2, m1, m2, m3}]) *
+
+  States explored: 61
+  Transitions: 234
+  Time: 0.010s</code></pre></details><details id="run-MultiCarElevator/ElevatorLivenessMedium"><summary><code>MultiCarElevator/ElevatorLivenessMedium</code>: error disputed, exit status 1, 2.4 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/MultiCarElevator">MultiCarElevator/<wbr>ElevatorLivenessMedium</a></p><pre><code>Checking spec: /tmp/tmp8t8mz75c/spec/Elevator.tla
+  Extends: Integers
+  Variables: PersonState, ActiveElevatorCalls, ElevatorState
+  Constants: Person, Elevator, FloorCount
+  Invariants: 2
+
+  Computing initial states...
+  Found 64 initial states
+  Starting exploration (limit: 1000000 states)...
+  Exploring states...
+  Progress: 10 states explored, queue: 59
+  Progress: 100 states explored, queue: 63
+  1000 states explored | 2681/s | depth: 12 | queue: 162
+  2000 states explored | 2667/s | depth: 17 | queue: 227
+  3000 states explored | 2733/s | depth: 21 | queue: 201
+  4000 states explored | 2764/s | depth: 33 | queue: 55
+  Running liveness checking...
+  Reusing 4122 collected forward edge lists...
+error: key &lt;&lt;1, &quot;Stationary&quot;&gt;&gt; not in function domain
+   |
+   = note: error occurred while checking the fairness constraints for liveness
+
+The state search completed (4122 states) before the error.</code></pre></details><details id="run-MultiPaxos-SMR/MultiPaxos_MC_small"><summary><code>MultiPaxos-SMR/MultiPaxos_MC_small</code>: error disputed, exit status 1, 256.2 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/MultiPaxos-SMR">MultiPaxos-SMR/<wbr>MultiPaxos_MC_small</a></p><pre><code>  Exploring states...
+  Progress: 10 states explored, queue: 22
+error: SelectSeq test must be a LAMBDA expression
+   |
+   = note: error occurred while evaluating Next
+
+State when error occurred:
+State 0 of 3
+  msgs     = {}
+  node     = (s1 :&gt; [balMaxKnown |-&gt; 0, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; &quot;none&quot;] @@ s2 :&gt; [balMaxKnown |-&gt; 0, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; &quot;none&quot;] @@ s3 :&gt; [balMaxKnown |-&gt; 0, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; &quot;none&quot;])
+  pending  = &lt;&lt;w1, r1&gt;&gt;
+  observed = &lt;&lt;&gt;&gt;
+  pc       = (s1 :&gt; &quot;rloop&quot; @@ s2 :&gt; &quot;rloop&quot; @@ s3 :&gt; &quot;rloop&quot;)
+
+  --[ (unnamed) ]--&gt;
+
+State 1 of 3
+  msgs     = {[bal |-&gt; 1, src |-&gt; s1, type |-&gt; &quot;Prepare&quot;], [bal |-&gt; 1, src |-&gt; s1, type |-&gt; &quot;PrepareReply&quot;, votes |-&gt; &lt;&lt;[bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;], [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]&gt;&gt;]}  (was: {}) *
+  node     = (s1 :&gt; [balMaxKnown |-&gt; 1, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; s1] @@ s2 :&gt; [balMaxKnown |-&gt; 0, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; &quot;none&quot;] @@ s3 :&gt; [balMaxKnown |-&gt; 0, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; &quot;none&quot;])  (was: (s1 :&gt; [balMaxKnown |-&gt; 0, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; &quot;none&quot;] @@ s2 :&gt; [balMaxKnown |-&gt; 0, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; &quot;none&quot;] @@ s3 :&gt; [balMaxKnown |-&gt; 0, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; &quot;none&quot;])) *
+  pending  = &lt;&lt;w1, r1&gt;&gt;
+  observed = &lt;&lt;&gt;&gt;
+  pc       = (s1 :&gt; &quot;rloop&quot; @@ s2 :&gt; &quot;rloop&quot; @@ s3 :&gt; &quot;rloop&quot;)
+
+  --[ (unnamed) ]--&gt;
+
+State 2 of 3
+  msgs     = {[bal |-&gt; 1, src |-&gt; s1, type |-&gt; &quot;Prepare&quot;], [bal |-&gt; 1, src |-&gt; s1, type |-&gt; &quot;PrepareReply&quot;, votes |-&gt; &lt;&lt;[bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;], [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]&gt;&gt;], [bal |-&gt; 1, src |-&gt; s2, type |-&gt; &quot;PrepareReply&quot;, votes |-&gt; &lt;&lt;[bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;], [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]&gt;&gt;]}  (was: {[bal |-&gt; 1, src |-&gt; s1, type |-&gt; &quot;Prepare&quot;], [bal |-&gt; 1, src |-&gt; s1, type |-&gt; &quot;PrepareReply&quot;, votes |-&gt; &lt;&lt;[bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;], [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]&gt;&gt;]}) *
+  node     = (s1 :&gt; [balMaxKnown |-&gt; 1, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; s1] @@ s2 :&gt; [balMaxKnown |-&gt; 1, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; s1] @@ s3 :&gt; [balMaxKnown |-&gt; 0, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; &quot;none&quot;])  (was: (s1 :&gt; [balMaxKnown |-&gt; 1, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; s1] @@ s2 :&gt; [balMaxKnown |-&gt; 0, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; &quot;none&quot;] @@ s3 :&gt; [balMaxKnown |-&gt; 0, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; &quot;none&quot;])) *
+  pending  = &lt;&lt;w1, r1&gt;&gt;
+  observed = &lt;&lt;&gt;&gt;
+  pc       = (s1 :&gt; &quot;rloop&quot; @@ s2 :&gt; &quot;rloop&quot; @@ s3 :&gt; &quot;rloop&quot;)
+
+  --[ (unnamed) ]--&gt;
+
+State 3 of 3 [FINAL]
+  msgs     = {[bal |-&gt; 1, src |-&gt; s1, type |-&gt; &quot;Prepare&quot;], [bal |-&gt; 1, src |-&gt; s1, type |-&gt; &quot;PrepareReply&quot;, votes |-&gt; &lt;&lt;[bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;], [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]&gt;&gt;], [bal |-&gt; 1, src |-&gt; s2, type |-&gt; &quot;PrepareReply&quot;, votes |-&gt; &lt;&lt;[bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;], [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]&gt;&gt;]}
+  node     = (s1 :&gt; [balMaxKnown |-&gt; 1, balPrepared |-&gt; 1, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; s1] @@ s2 :&gt; [balMaxKnown |-&gt; 1, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; s1] @@ s3 :&gt; [balMaxKnown |-&gt; 0, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; &quot;none&quot;])  (was: (s1 :&gt; [balMaxKnown |-&gt; 1, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; s1] @@ s2 :&gt; [balMaxKnown |-&gt; 1, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; s1] @@ s3 :&gt; [balMaxKnown |-&gt; 0, balPrepared |-&gt; 0, commitUpTo |-&gt; 0, insts |-&gt; &lt;&lt;[cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]], [cmd |-&gt; &quot;nil&quot;, status |-&gt; &quot;Empty&quot;, voted |-&gt; [bal |-&gt; 0, cmd |-&gt; &quot;nil&quot;]]&gt;&gt;, kvalue |-&gt; &quot;nil&quot;, leader |-&gt; &quot;none&quot;])) *
+  pending  = &lt;&lt;w1, r1&gt;&gt;
+  observed = &lt;&lt;&gt;&gt;
+  pc       = (s1 :&gt; &quot;rloop&quot; @@ s2 :&gt; &quot;rloop&quot; @@ s3 :&gt; &quot;rloop&quot;)</code></pre></details><details id="run-N-Queens/Queens.toolbox/FourQueens/MC"><summary><code>N-Queens/Queens.toolbox/FourQueens/MC</code>: unconfirmed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/N-Queens/Queens.toolbox/FourQueens">N-Queens/<wbr>Queens.toolbox/<wbr>FourQueens/<wbr>MC</a></p><pre><code>error: unexpected end of input
+  --&gt; /tmp/tmpml9tzn2y/spec/MC.tla:21:78
+   |
+20 | ----
+21 | =============================================================================
+   |                                                                               expected `==`, found end of input
+</code></pre></details><details id="run-N-Queens/QueensPluscal.toolbox/FourQueens/MC"><summary><code>N-Queens/QueensPluscal.toolbox/FourQueens/MC</code>: unconfirmed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/N-Queens/QueensPluscal.toolbox/FourQueens">N-Queens/<wbr>QueensPluscal.toolbox/<wbr>FourQueens/<wbr>MC</a></p><pre><code>error: unexpected identifier `prop_129269506137537000`
+  --&gt; /tmp/tmp98jfsw_8/spec/MC.tla:22:1
+   |
+21 | \* PROPERTY definition @modelCorrectnessProperties:0
+22 | prop_129269506137537000 ==
+   | ^^^^^^^^^^^^^^^^^^^^^^^ expected `==`, found identifier `prop_129269506137537000`
+</code></pre></details><details id="run-NanoBlockchain/MCNanoMedium"><summary><code>NanoBlockchain/MCNanoMedium</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/NanoBlockchain">NanoBlockchain/<wbr>MCNanoMedium</a></p><pre><code>error parsing /tmp/tmpg14k0e1k/spec/MCNanoMedium.cfg: expected &#x27;|-&gt;&#x27; after record field, got Some(RBracket)</code></pre></details><details id="run-NanoBlockchain/MCNanoSmall"><summary><code>NanoBlockchain/MCNanoSmall</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/NanoBlockchain">NanoBlockchain/<wbr>MCNanoSmall</a></p><pre><code>error parsing /tmp/tmpbiev9h75/spec/MCNanoSmall.cfg: expected &#x27;|-&gt;&#x27; after record field, got Some(RBracket)</code></pre></details><details id="run-Paxos/MCConsensus"><summary><code>Paxos/MCConsensus</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/Paxos">Paxos/<wbr>MCConsensus</a></p><pre><code>error: parse error in module FiniteSetTheorems: /tmp/tmpdvni1h2l/spec/FiniteSetTheorems.tla:225:10: unexpected `BY` (expected expression, found `BY`)
+</code></pre></details><details id="run-Paxos/MCPaxos"><summary><code>Paxos/MCPaxos</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/Paxos">Paxos/<wbr>MCPaxos</a></p><pre><code>  Warning: failed to parse operator &#x27;IInv&#x27;: unexpected integer `2` (expected identifier, found integer `2`)
+    --&gt; /tmp/tmp80mu0_qc/spec/MCPaxos.tla:42:16
+  Warning: failed to parse operator &#x27;Inv1&#x27;: unexpected integer `1` (expected identifier, found integer `1`)
+    --&gt; /tmp/tmp80mu0_qc/spec/MCPaxos.tla:58:13
+  Warning: failed to parse operator &#x27;Inv2&#x27;: unexpected integer `2` (expected identifier, found integer `2`)
+    --&gt; /tmp/tmp80mu0_qc/spec/MCPaxos.tla:59:13
+  Warning: failed to parse operator &#x27;Inv3&#x27;: unexpected integer `3` (expected identifier, found integer `3`)
+    --&gt; /tmp/tmp80mu0_qc/spec/MCPaxos.tla:60:13
+  Warning: failed to parse operator &#x27;Inv4&#x27;: unexpected integer `4` (expected identifier, found integer `4`)
+    --&gt; /tmp/tmp80mu0_qc/spec/MCPaxos.tla:61:13
+error parsing /tmp/tmp80mu0_qc/spec/MCPaxos.cfg: substitution &#x27;Ballot &lt;- [Module] ...&#x27; into another module is not supported</code></pre></details><details id="run-Paxos/MCVoting"><summary><code>Paxos/MCVoting</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/Paxos">Paxos/<wbr>MCVoting</a></p><pre><code>error: unexpected `:`
+  --&gt; /tmp/tmpclmg1bmz/spec/MCVoting.tla:32:23
+   |
+31 | (***************************************************************************)
+32 | ASSUME QuorumNonEmpty!:
+   |                       ^ expected identifier, found `:`
+</code></pre></details><details id="run-PaxosHowToWinATuringAward/MCConsensus"><summary><code>PaxosHowToWinATuringAward/MCConsensus</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/PaxosHowToWinATuringAward">PaxosHowToWinATuringAward/<wbr>MCConsensus</a></p><pre><code>error: parse error in module FiniteSetTheorems: /tmp/tmp06ledwnq/spec/FiniteSetTheorems.tla:225:10: unexpected `BY` (expected expression, found `BY`)
+</code></pre></details><details id="run-PaxosHowToWinATuringAward/MCPaxosSmall"><summary><code>PaxosHowToWinATuringAward/MCPaxosSmall</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/PaxosHowToWinATuringAward">PaxosHowToWinATuringAward/<wbr>MCPaxosSmall</a></p><pre><code>error parsing /tmp/tmpy1_ptjad/spec/MCPaxosSmall.cfg: substitution &#x27;Ballot &lt;- [Module] ...&#x27; into another module is not supported</code></pre></details><details id="run-PaxosHowToWinATuringAward/MCPaxosTiny"><summary><code>PaxosHowToWinATuringAward/MCPaxosTiny</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/PaxosHowToWinATuringAward">PaxosHowToWinATuringAward/<wbr>MCPaxosTiny</a></p><pre><code>error parsing /tmp/tmp422xryuw/spec/MCPaxosTiny.cfg: substitution &#x27;Ballot &lt;- [Module] ...&#x27; into another module is not supported</code></pre></details><details id="run-PaxosHowToWinATuringAward/MCVoting"><summary><code>PaxosHowToWinATuringAward/MCVoting</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/PaxosHowToWinATuringAward">PaxosHowToWinATuringAward/<wbr>MCVoting</a></p><pre><code>Checking spec: /tmp/tmpo87qc99u/spec/MCVoting.tla
+  Extends: Voting, TLC
+  Variables: votes, maxBal
+  Constants: Value, Acceptor, Quorum, a1, a2, a3, v1, v2
+  Invariants: 1
+
+error: parse error in module FiniteSetTheorems: /tmp/tmpo87qc99u/spec/FiniteSetTheorems.tla:225:10: unexpected `BY` (expected expression, found `BY`)
+</code></pre></details><details id="run-ReadersWriters/MC"><summary><code>ReadersWriters/MC</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/ReadersWriters">ReadersWriters/<wbr>MC</a></p><pre><code>Checking spec: /tmp/tmp7_z76muv/spec/MC.tla
+  Extends: ReadersWriters, TLC
+  Variables: readers, writers, waiting
+  Constants: NumActors
+  Invariants: 2
+
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+  Exploring states...
+error: SelectSeq test must be a LAMBDA expression
+   |
+   = note: error occurred while evaluating Next
+
+State when error occurred:
+State 0 of 1
+  readers = {}
+  writers = {}
+  waiting = &lt;&lt;&gt;&gt;
+
+  --[ TryRead ]--&gt;
+
+State 1 of 1 [FINAL]
+  readers = {}
+  writers = {}
+  waiting = &lt;&lt;&lt;&lt;&quot;read&quot;, 1&gt;&gt;&gt;&gt;  (was: &lt;&lt;&gt;&gt;) *</code></pre></details><details id="run-SDP_Verification/SDP_Attack_New_Solution_Spec/MC"><summary><code>SDP_Verification/SDP_Attack_New_Solution_Spec/MC</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec">SDP_Verification/<wbr>SDP_Attack_New_Solution_Spec/<wbr>MC</a></p><pre><code>error: parse error in module Bitwise: /tmp/tmpww045rcw/spec/Bitwise.tla:16:3: unexpected `&amp;` (expected `==`, found `&amp;`)
+</code></pre></details><details id="run-SDP_Verification/SDP_Attack_Spec/MC"><summary><code>SDP_Verification/SDP_Attack_Spec/MC</code>: unconfirmed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/SDP_Verification/SDP_Attack_Spec">SDP_Verification/<wbr>SDP_Attack_Spec/<wbr>MC</a></p><pre><code>error: parse error in module Bitwise: /tmp/tmpl9bq3_mp/spec/Bitwise.tla:16:3: unexpected `&amp;` (expected `==`, found `&amp;`)
+</code></pre></details><details id="run-SimplifiedFastPaxos/FastPaxos"><summary><code>SimplifiedFastPaxos/FastPaxos</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/SimplifiedFastPaxos">SimplifiedFastPaxos/<wbr>FastPaxos</a></p><pre><code>Checking spec: /tmp/tmp8ejjnn5l/spec/FastPaxos.tla
+  Extends: Paxos
+  Variables: messages, decision, maxBallot, maxVBallot, maxValue, cValue
+  Constants: any, none, Replicas, Values, Ballots, Quorums, FastQuorums, FastBallots
+  Invariants: 2
+
+error: undefined variable `PaxosAssume`
+   |
+   = note: error occurred while evaluating ASSUME 0
+</code></pre></details><details id="run-SlidingPuzzles/SlidingPuzzles"><summary><code>SlidingPuzzles/SlidingPuzzles</code>: unconfirmed, exit status 1, 2.3 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/SlidingPuzzles">SlidingPuzzles/<wbr>SlidingPuzzles</a></p><pre><code>Checking spec: /tmp/tmpo988hzsd/spec/SlidingPuzzles.tla
+  Extends: Integers
+  Variables: board
+  Invariants: 2
+
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+  Exploring states...
+  Progress: 10 states explored, queue: 9
+  Progress: 100 states explored, queue: 23
+  1000 states explored | 8975/s | depth: 30 | queue: 69
+  2000 states explored | 8969/s | depth: 41 | queue: 208
+  3000 states explored | 8907/s | depth: 44 | queue: 378
+  4000 states explored | 8902/s | depth: 47 | queue: 411
+  5000 states explored | 8905/s | depth: 49 | queue: 442
+  6000 states explored | 8908/s | depth: 52 | queue: 553
+  7000 states explored | 8914/s | depth: 53 | queue: 576
+  8000 states explored | 8911/s | depth: 55 | queue: 652
+  9000 states explored | 8899/s | depth: 57 | queue: 753
+  10000 states explored | 8893/s | depth: 58 | queue: 744
+  11000 states explored | 8898/s | depth: 59 | queue: 713
+  12000 states explored | 8905/s | depth: 61 | queue: 615
+  13000 states explored | 8919/s | depth: 62 | queue: 490
+  14000 states explored | 8924/s | depth: 64 | queue: 479
+  15000 states explored | 8928/s | depth: 67 | queue: 409
+  16000 states explored | 8936/s | depth: 70 | queue: 274
+  17000 states explored | 8946/s | depth: 74 | queue: 131
+  18000 states explored | 8948/s | depth: 88 | queue: 105
+  19000 states explored | 8952/s | depth: 94 | queue: 227
+  20000 states explored | 8951/s | depth: 98 | queue: 298
+Depth limit exceeded (100 levels)
+
+  States explored: 20764
+  Transitions: 67704
+  Time: 2.319s
+
+Increase with --max-depth N</code></pre></details><details id="run-SlidingPuzzles/SlidingPuzzles_anim"><summary><code>SlidingPuzzles/SlidingPuzzles_anim</code>: unconfirmed, exit status 1, 2.4 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/SlidingPuzzles">SlidingPuzzles/<wbr>SlidingPuzzles_anim</a></p><pre><code>  Warning: ALIAS &#x27;AnimAlias&#x27; is not yet supported, ignoring
+Checking spec: /tmp/tmpo7h5n98n/spec/SlidingPuzzles_anim.tla
+  Extends: TLC, SVG, SequencesExt, SlidingPuzzles
+  Variables: board
+  Invariants: 2
+
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+  Exploring states...
+  Progress: 10 states explored, queue: 9
+  Progress: 100 states explored, queue: 23
+  1000 states explored | 8947/s | depth: 30 | queue: 69
+  2000 states explored | 8919/s | depth: 41 | queue: 208
+  3000 states explored | 8875/s | depth: 44 | queue: 378
+  4000 states explored | 8866/s | depth: 47 | queue: 411
+  5000 states explored | 8805/s | depth: 49 | queue: 442
+  6000 states explored | 8799/s | depth: 52 | queue: 553
+  7000 states explored | 8800/s | depth: 53 | queue: 576
+  8000 states explored | 8811/s | depth: 55 | queue: 652
+  9000 states explored | 8812/s | depth: 57 | queue: 753
+  10000 states explored | 8805/s | depth: 58 | queue: 744
+  11000 states explored | 8814/s | depth: 59 | queue: 713
+  12000 states explored | 8817/s | depth: 61 | queue: 615
+  13000 states explored | 8825/s | depth: 62 | queue: 490
+  14000 states explored | 8827/s | depth: 64 | queue: 479
+  15000 states explored | 8830/s | depth: 67 | queue: 409
+  16000 states explored | 8836/s | depth: 70 | queue: 274
+  17000 states explored | 8845/s | depth: 74 | queue: 131
+  18000 states explored | 8857/s | depth: 88 | queue: 105
+  19000 states explored | 8864/s | depth: 94 | queue: 227
+  20000 states explored | 8865/s | depth: 98 | queue: 298
+Depth limit exceeded (100 levels)
+
+  States explored: 20764
+  Transitions: 67704
+  Time: 2.342s
+
+Increase with --max-depth N</code></pre></details><details id="run-SlushProtocol/SlushMedium"><summary><code>SlushProtocol/SlushMedium</code>: error disputed, exit status 1, 170.4 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/SlushProtocol">SlushProtocol/<wbr>SlushMedium</a></p><pre><code>  976000 states explored | 5929/s | depth: 33 | queue: 135793
+  977000 states explored | 5929/s | depth: 33 | queue: 135911
+  978000 states explored | 5929/s | depth: 33 | queue: 136142
+  979000 states explored | 5928/s | depth: 33 | queue: 136360
+  980000 states explored | 5928/s | depth: 33 | queue: 136623
+  981000 states explored | 5927/s | depth: 33 | queue: 136829
+  982000 states explored | 5926/s | depth: 33 | queue: 136839
+  983000 states explored | 5926/s | depth: 33 | queue: 137016
+  984000 states explored | 5926/s | depth: 33 | queue: 137174
+  985000 states explored | 5925/s | depth: 33 | queue: 137308
+  986000 states explored | 5926/s | depth: 33 | queue: 137457
+  987000 states explored | 5925/s | depth: 33 | queue: 137412
+  988000 states explored | 5924/s | depth: 33 | queue: 137425
+  989000 states explored | 5924/s | depth: 33 | queue: 137403
+  990000 states explored | 5924/s | depth: 33 | queue: 137346
+  991000 states explored | 5923/s | depth: 33 | queue: 137607
+  992000 states explored | 5922/s | depth: 33 | queue: 137834
+  993000 states explored | 5920/s | depth: 33 | queue: 137886
+  994000 states explored | 5919/s | depth: 33 | queue: 138104
+  995000 states explored | 5918/s | depth: 33 | queue: 138236
+  996000 states explored | 5918/s | depth: 33 | queue: 138250
+  997000 states explored | 5917/s | depth: 33 | queue: 138266
+  998000 states explored | 5916/s | depth: 33 | queue: 138516
+  999000 states explored | 5916/s | depth: 33 | queue: 138748
+  1000000 states explored | 5916/s | depth: 33 | queue: 138795
+State limit reached (1000000 states)
+
+Summary of explored state space:
+  States explored: 1000001
+  Transitions: 5157117
+  Max depth: 33
+  Time: 169.040s
+
+  No invariant violations found in explored states.
+
+To continue exploration:
+  --max-states 2000000   Double the limit
+
+To reduce state space:
+  --symmetry NAME      Enable symmetry reduction (e.g. --symmetry Serials)</code></pre></details><details id="run-SpanningTree/SpanTreeRandom"><summary><code>SpanningTree/SpanTreeRandom</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/SpanningTree">SpanningTree/<wbr>SpanTreeRandom</a></p><pre><code>Checking spec: /tmp/tmpazgs2dvy/spec/SpanTreeRandom.tla
+  Extends: Integers, FiniteSets, TLC
+  Variables: mom, dist
+  Constants: Nodes, Root, MaxCardinality
+  Invariants: 2
+
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+error: PROPERTY &#x27;Liveness&#x27;: TLCGet, RandomElement and the time built-ins are not supported in a temporal formula: their value depends on the run, not on the state
+</code></pre></details><details id="run-SpanningTree/SpanTreeTest4Nodes"><summary><code>SpanningTree/SpanTreeTest4Nodes</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/SpanningTree">SpanningTree/<wbr>SpanTreeTest4Nodes</a></p><pre><code>Checking spec: /tmp/tmpdqbs4ts1/spec/SpanTreeTest.tla
+  Extends: Integers, FiniteSets, Randomization
+  Variables: mom, dist, Edges
+  Constants: Nodes, Root, MaxCardinality
+  Invariants: 2
+
+error: module Randomization not found (no file Randomization.tla in spec directory)
+   |
+   = note: error occurred while evaluating instance
+</code></pre></details><details id="run-SpecificationRefinement/bad"><summary><code>SpecificationRefinement/bad</code>: unconfirmed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/SpecificationRefinement">SpecificationRefinement/<wbr>bad</a></p><pre><code>Checking spec: /tmp/tmp7qz6n3ew/spec/bad.tla
+  Extends: Integers, Sequences
+  Variables: pc, counter, tmp
+  Invariants: 0
+
+  Resolved 1 instance(s)
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+error: temporal operator [A]_v (box action) reached eval — it should be inside the spec body referenced by cfg SPECIFICATION. Cannot be used as a state predicate.
+   |
+   = note: error occurred while evaluating Init
+</code></pre></details><details id="run-SpecificationRefinement/good"><summary><code>SpecificationRefinement/good</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/SpecificationRefinement">SpecificationRefinement/<wbr>good</a></p><pre><code>Checking spec: /tmp/tmp_kfuu_fo/spec/good.tla
+  Extends: Integers, Sequences
+  Variables: pc, counter, tmp, lock
+  Invariants: 0
+
+  Resolved 3 instance(s)
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+error: temporal operator [A]_v (box action) reached eval — it should be inside the spec body referenced by cfg SPECIFICATION. Cannot be used as a state predicate.
+   |
+   = note: error occurred while evaluating Init
+</code></pre></details><details id="run-SpecifyingSystems/CachingMemory/MCInternalMemory"><summary><code>SpecifyingSystems/CachingMemory/MCInternalMemory</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/SpecifyingSystems/CachingMemory">SpecifyingSystems/<wbr>CachingMemory/<wbr>MCInternalMemory</a></p><pre><code>Checking spec: /tmp/tmpv47yj7r9/spec/MCInternalMemory.tla
+  Extends: InternalMemory
+  Variables: memInt, mem, ctl, buf
+  Constants: Send, Reply, InitMemInt, Proc, Adr, Val
+  Invariants: 1
+
+error: substitution &#x27;Send &lt;- MCSend&#x27;: &#x27;MCSend&#x27; takes parameters, and a constant can only be replaced by a definition without them
+</code></pre></details><details id="run-SpecifyingSystems/CachingMemory/MCWriteThroughCache"><summary><code>SpecifyingSystems/CachingMemory/MCWriteThroughCache</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/SpecifyingSystems/CachingMemory">SpecifyingSystems/<wbr>CachingMemory/<wbr>MCWriteThroughCache</a></p><pre><code>  Warning: failed to parse operator &#x27;LM_Inner_Req&#x27;: unexpected `/\`
+    --&gt; /tmp/tmp64ub872j/spec/MCWriteThroughCache.tla:62:11
+Checking spec: /tmp/tmp64ub872j/spec/MCWriteThroughCache.tla
+  Extends: WriteThroughCacheInstanced
+  Variables: memInt, wmem, ctl, buf, cache, memQ
+  Constants: Send, Reply, InitMemInt, Proc, Adr, Val, QLen
+  Invariants: 3
+
+error: substitution &#x27;Send &lt;- MCSend&#x27;: &#x27;MCSend&#x27; takes parameters, and a constant can only be replaced by a definition without them
+</code></pre></details><details id="run-SpecifyingSystems/Liveness/MCLiveInternalMemory"><summary><code>SpecifyingSystems/Liveness/MCLiveInternalMemory</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/SpecifyingSystems/Liveness">SpecifyingSystems/<wbr>Liveness/<wbr>MCLiveInternalMemory</a></p><pre><code>Checking spec: /tmp/tmp5h6x6ju3/spec/MCLiveInternalMemory.tla
+  Extends: LiveInternalMemory
+  Variables: memInt, mem, ctl, buf
+  Constants: Send, Reply, InitMemInt, Proc, Adr, Val
+  Invariants: 0
+
+error: substitution &#x27;Send &lt;- MCSend&#x27;: &#x27;MCSend&#x27; takes parameters, and a constant can only be replaced by a definition without them
+</code></pre></details><details id="run-SpecifyingSystems/Liveness/MCLiveWriteThroughCache"><summary><code>SpecifyingSystems/Liveness/MCLiveWriteThroughCache</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/SpecifyingSystems/Liveness">SpecifyingSystems/<wbr>Liveness/<wbr>MCLiveWriteThroughCache</a></p><pre><code>  Warning: failed to parse operator &#x27;LM_Inner_Req&#x27;: unexpected `/\`
+    --&gt; /tmp/tmpks97pv0k/spec/MCLiveWriteThroughCache.tla:80:11
+Checking spec: /tmp/tmpks97pv0k/spec/MCLiveWriteThroughCache.tla
+  Extends: LiveWriteThroughCache
+  Variables: memInt, wmem, ctl, buf, cache, memQ
+  Constants: Send, Reply, InitMemInt, Proc, Adr, Val, QLen
+  Invariants: 0
+
+error: substitution &#x27;Send &lt;- MCSend&#x27;: &#x27;MCSend&#x27; takes parameters, and a constant can only be replaced by a definition without them
+</code></pre></details><details id="run-SpecifyingSystems/RealTime/MCRealTimeHourClock"><summary><code>SpecifyingSystems/RealTime/MCRealTimeHourClock</code>: unconfirmed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/SpecifyingSystems/RealTime">SpecifyingSystems/<wbr>RealTime/<wbr>MCRealTimeHourClock</a></p><pre><code>  Starting exploration (limit: 1000000 states)...
+  Exploring states...
+  Progress: 10 states explored, queue: 83
+  Progress: 100 states explored, queue: 116
+  Running liveness checking...
+  Reusing 216 collected forward edge lists...
+Liveness property violated: ErrorTemporal
+
+Prefix trace (2 states):
+  (* marks changed variables)
+
+State 0 of 1
+  hr  = 1
+  now = 1
+  t   = 0
+
+  --[ (unnamed) ]--&gt;
+
+State 1 of 1 [FINAL]
+  hr  = 1
+  now = 4  (was: 1) *
+  t   = 3  (was: 0) *
+
+Cycle (2 states):
+
+State 0 of 1
+  hr  = 1
+  now = 4
+  t   = 3
+
+  --[ (unnamed) ]--&gt;
+
+State 1 of 1 [FINAL]
+  hr  = 1
+  now = 4
+  t   = 3
+
+  States explored: 216
+  Transitions: 624
+  Time: 0.001s</code></pre></details><details id="run-StaleViewShrink/StaleShrinkV3Cascade"><summary><code>StaleViewShrink/StaleShrinkV3Cascade</code>: unconfirmed, exit status 1, 1.9 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/StaleViewShrink">StaleViewShrink/<wbr>StaleShrinkV3Cascade</a></p><pre><code>
+  --[ AdvanceTime ]--&gt;
+
+State 12 of 15
+  now       = 6  (was: 5) *
+  holds     = {1, 2}
+  intent    = &lt;&lt;7, 6, 0, 0&gt;&gt;
+  announced = {1, 2, 3, 4}
+  snapshots = &lt;&lt;&lt;&lt;{1, 2, 3}, {1, 2, 3}&gt;&gt;, &lt;&lt;{1, 2}, {1, 2}&gt;&gt;&gt;&gt;  (was: &lt;&lt;&lt;&lt;{1, 2, 3, 4}, {1, 2, 3, 4}&gt;&gt;, &lt;&lt;{1, 2, 3}, {1, 2, 3}&gt;&gt;&gt;&gt;) *
+
+  --[ Recheck ]--&gt;
+
+State 13 of 15
+  now       = 6
+  holds     = {1}  (was: {1, 2}) *
+  intent    = &lt;&lt;7, 0, 0, 0&gt;&gt;  (was: &lt;&lt;7, 6, 0, 0&gt;&gt;) *
+  announced = {1, 2, 3, 4}
+  snapshots = &lt;&lt;&lt;&lt;{1, 2, 3}, {1, 2, 3}&gt;&gt;, &lt;&lt;{1, 2}, {1, 2}&gt;&gt;&gt;&gt;
+
+  --[ AdvanceTime ]--&gt;
+
+State 14 of 15
+  now       = 7  (was: 6) *
+  holds     = {1}
+  intent    = &lt;&lt;7, 0, 0, 0&gt;&gt;
+  announced = {1, 2, 3, 4}
+  snapshots = &lt;&lt;&lt;&lt;{1, 2}, {1, 2}&gt;&gt;, &lt;&lt;{1}, {1}&gt;&gt;&gt;&gt;  (was: &lt;&lt;&lt;&lt;{1, 2, 3}, {1, 2, 3}&gt;&gt;, &lt;&lt;{1, 2}, {1, 2}&gt;&gt;&gt;&gt;) *
+
+  --[ Recheck ]--&gt;
+
+State 15 of 15 [FINAL]
+  now       = 7
+  holds     = {}  (was: {1}) *
+  intent    = &lt;&lt;0, 0, 0, 0&gt;&gt;  (was: &lt;&lt;7, 0, 0, 0&gt;&gt;) *
+  announced = {1, 2, 3, 4}
+  snapshots = &lt;&lt;&lt;&lt;{1, 2}, {1, 2}&gt;&gt;, &lt;&lt;{1}, {1}&gt;&gt;&gt;&gt;
+
+  States explored: 32551
+  Transitions: 49000
+  Time: 1.852s</code></pre></details><details id="run-StaleViewShrink/StaleShrinkV6TooShort"><summary><code>StaleViewShrink/StaleShrinkV6TooShort</code>: unconfirmed, exit status 1, 0.2 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/StaleViewShrink">StaleViewShrink/<wbr>StaleShrinkV6TooShort</a></p><pre><code>
+  --[ Recheck ]--&gt;
+
+State 6 of 9
+  now       = 1
+  holds     = {2, 3, 4}  (was: {1, 2, 3, 4}) *
+  intent    = &lt;&lt;0, 1, 1, 1&gt;&gt;  (was: &lt;&lt;1, 1, 1, 1&gt;&gt;) *
+  announced = {1, 2, 3, 4}
+  snapshots = &lt;&lt;&lt;&lt;{1, 2, 3, 4}, {1, 2, 3, 4}&gt;&gt;&gt;&gt;
+
+  --[ Recheck ]--&gt;
+
+State 7 of 9
+  now       = 1
+  holds     = {3, 4}  (was: {2, 3, 4}) *
+  intent    = &lt;&lt;0, 0, 1, 1&gt;&gt;  (was: &lt;&lt;0, 1, 1, 1&gt;&gt;) *
+  announced = {1, 2, 3, 4}
+  snapshots = &lt;&lt;&lt;&lt;{1, 2, 3, 4}, {1, 2, 3, 4}&gt;&gt;&gt;&gt;
+
+  --[ Recheck ]--&gt;
+
+State 8 of 9
+  now       = 1
+  holds     = {4}  (was: {3, 4}) *
+  intent    = &lt;&lt;0, 0, 0, 1&gt;&gt;  (was: &lt;&lt;0, 0, 1, 1&gt;&gt;) *
+  announced = {1, 2, 3, 4}
+  snapshots = &lt;&lt;&lt;&lt;{1, 2, 3, 4}, {1, 2, 3, 4}&gt;&gt;&gt;&gt;
+
+  --[ Recheck ]--&gt;
+
+State 9 of 9 [FINAL]
+  now       = 1
+  holds     = {}  (was: {4}) *
+  intent    = &lt;&lt;0, 0, 0, 0&gt;&gt;  (was: &lt;&lt;0, 0, 0, 1&gt;&gt;) *
+  announced = {1, 2, 3, 4}
+  snapshots = &lt;&lt;&lt;&lt;{1, 2, 3, 4}, {1, 2, 3, 4}&gt;&gt;&gt;&gt;
+
+  States explored: 2132
+  Transitions: 5349
+  Time: 0.156s</code></pre></details><details id="run-TLC/TestGraphs"><summary><code>TLC/TestGraphs</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/TLC">TLC/<wbr>TestGraphs</a></p><pre><code>Checking spec: /tmp/tmpeoaai3yn/spec/TestGraphs.tla
+  Extends: StateGraphs
+  Variables: S, C, state, successors, i, counterexample, T, L, pc
+  Constants: null
+  Invariants: 0
+
+  Resolved 2 instance(s)
+  Computing initial states...
+error: cannot enumerate the infinite set STRING
+   |
+   = note: error occurred while evaluating Init
+</code></pre></details><details id="run-TransitiveClosure/TransitiveClosure"><summary><code>TransitiveClosure/TransitiveClosure</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/TransitiveClosure">TransitiveClosure/<wbr>TransitiveClosure</a></p><pre><code>error: unexpected `*`
+  --&gt; /tmp/tmpsbnxhi8x/spec/TransitiveClosure.tla:70:3
+   |
+69 | (***************************************************************************)
+70 | R ** T == LET SR == Support(R)
+   |   ^ expected `==`, found `*`
+</code></pre></details><details id="run-YoYo/YoYoAllGraphs"><summary><code>YoYo/YoYoAllGraphs</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/YoYo">YoYo/<wbr>YoYoAllGraphs</a></p><pre><code>Checking spec: /tmp/tmp18q4e2ee/spec/YoYoAllGraphs.tla
+  Extends: TLC, Integers, FiniteSets, UndirectedGraphs
+  Variables: active, phase, incoming, outgoing, mailbox
+  Constants: N
+  Invariants: 3
+
+  Computing initial states...
+error: Seq(S) cannot be enumerated (infinite set); use for membership tests only
+   |
+   = note: error occurred while evaluating Init
+</code></pre></details><details id="run-acp/ACP_NB_WRONG_TLC"><summary><code>acp/ACP_NB_WRONG_TLC</code>: unconfirmed, exit status 1, 2.2 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/acp">acp/<wbr>ACP_NB_WRONG_TLC</a></p><pre><code>
+  --[ coordProgN ]--&gt;
+
+State 7 of 12
+  participant = (p0 :&gt; [alive |-&gt; true, decision |-&gt; undecided, faulty |-&gt; false, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true] @@ p1 :&gt; [alive |-&gt; true, decision |-&gt; undecided, faulty |-&gt; false, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true])
+  coordinator = [alive |-&gt; true, broadcast |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), decision |-&gt; commit, faulty |-&gt; false, request |-&gt; (p0 :&gt; true @@ p1 :&gt; true), vote |-&gt; (p0 :&gt; yes @@ p1 :&gt; yes)]  (was: [alive |-&gt; true, broadcast |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), decision |-&gt; undecided, faulty |-&gt; false, request |-&gt; (p0 :&gt; true @@ p1 :&gt; true), vote |-&gt; (p0 :&gt; yes @@ p1 :&gt; yes)]) *
+
+  --[ coordProgN ]--&gt;
+
+State 8 of 12
+  participant = (p0 :&gt; [alive |-&gt; true, decision |-&gt; undecided, faulty |-&gt; false, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true] @@ p1 :&gt; [alive |-&gt; true, decision |-&gt; undecided, faulty |-&gt; false, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true])
+  coordinator = [alive |-&gt; true, broadcast |-&gt; (p0 :&gt; commit @@ p1 :&gt; notsent), decision |-&gt; commit, faulty |-&gt; false, request |-&gt; (p0 :&gt; true @@ p1 :&gt; true), vote |-&gt; (p0 :&gt; yes @@ p1 :&gt; yes)]  (was: [alive |-&gt; true, broadcast |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), decision |-&gt; commit, faulty |-&gt; false, request |-&gt; (p0 :&gt; true @@ p1 :&gt; true), vote |-&gt; (p0 :&gt; yes @@ p1 :&gt; yes)]) *
+
+  --[ parProgNB ]--&gt;
+
+State 9 of 12
+  participant = (p0 :&gt; [alive |-&gt; true, decision |-&gt; commit, faulty |-&gt; false, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true] @@ p1 :&gt; [alive |-&gt; true, decision |-&gt; undecided, faulty |-&gt; false, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true])  (was: (p0 :&gt; [alive |-&gt; true, decision |-&gt; undecided, faulty |-&gt; false, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true] @@ p1 :&gt; [alive |-&gt; true, decision |-&gt; undecided, faulty |-&gt; false, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true])) *
+  coordinator = [alive |-&gt; true, broadcast |-&gt; (p0 :&gt; commit @@ p1 :&gt; notsent), decision |-&gt; commit, faulty |-&gt; false, request |-&gt; (p0 :&gt; true @@ p1 :&gt; true), vote |-&gt; (p0 :&gt; yes @@ p1 :&gt; yes)]
+
+  --[ parDie ]--&gt;
+
+State 10 of 12
+  participant = (p0 :&gt; [alive |-&gt; false, decision |-&gt; commit, faulty |-&gt; true, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true] @@ p1 :&gt; [alive |-&gt; true, decision |-&gt; undecided, faulty |-&gt; false, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true])  (was: (p0 :&gt; [alive |-&gt; true, decision |-&gt; commit, faulty |-&gt; false, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true] @@ p1 :&gt; [alive |-&gt; true, decision |-&gt; undecided, faulty |-&gt; false, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true])) *
+  coordinator = [alive |-&gt; true, broadcast |-&gt; (p0 :&gt; commit @@ p1 :&gt; notsent), decision |-&gt; commit, faulty |-&gt; false, request |-&gt; (p0 :&gt; true @@ p1 :&gt; true), vote |-&gt; (p0 :&gt; yes @@ p1 :&gt; yes)]
+
+  --[ coordProgN ]--&gt;
+
+State 11 of 12
+  participant = (p0 :&gt; [alive |-&gt; false, decision |-&gt; commit, faulty |-&gt; true, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true] @@ p1 :&gt; [alive |-&gt; true, decision |-&gt; undecided, faulty |-&gt; false, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true])
+  coordinator = [alive |-&gt; false, broadcast |-&gt; (p0 :&gt; commit @@ p1 :&gt; notsent), decision |-&gt; commit, faulty |-&gt; true, request |-&gt; (p0 :&gt; true @@ p1 :&gt; true), vote |-&gt; (p0 :&gt; yes @@ p1 :&gt; yes)]  (was: [alive |-&gt; true, broadcast |-&gt; (p0 :&gt; commit @@ p1 :&gt; notsent), decision |-&gt; commit, faulty |-&gt; false, request |-&gt; (p0 :&gt; true @@ p1 :&gt; true), vote |-&gt; (p0 :&gt; yes @@ p1 :&gt; yes)]) *
+
+  --[ parProgNB ]--&gt;
+
+State 12 of 12 [FINAL]
+  participant = (p0 :&gt; [alive |-&gt; false, decision |-&gt; commit, faulty |-&gt; true, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true] @@ p1 :&gt; [alive |-&gt; true, decision |-&gt; abort, faulty |-&gt; false, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true])  (was: (p0 :&gt; [alive |-&gt; false, decision |-&gt; commit, faulty |-&gt; true, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true] @@ p1 :&gt; [alive |-&gt; true, decision |-&gt; undecided, faulty |-&gt; false, forward |-&gt; (p0 :&gt; notsent @@ p1 :&gt; notsent), vote |-&gt; yes, voteSent |-&gt; true])) *
+  coordinator = [alive |-&gt; false, broadcast |-&gt; (p0 :&gt; commit @@ p1 :&gt; notsent), decision |-&gt; commit, faulty |-&gt; true, request |-&gt; (p0 :&gt; true @@ p1 :&gt; true), vote |-&gt; (p0 :&gt; yes @@ p1 :&gt; yes)]
+
+  States explored: 12645
+  Transitions: 38284
+  Time: 2.172s</code></pre></details><details id="run-allocator/AllocatorImplementation"><summary><code>allocator/AllocatorImplementation</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/allocator">allocator/<wbr>AllocatorImplementation</a></p><pre><code>error: unexpected `THEOREM`
+  --&gt; /tmp/tmpclzkwup0/spec/AllocatorImplementation.tla:193:1
+   |
+192 | THEOREM Specification =&gt; []Invariant
+193 | THEOREM Specification =&gt; ClientsWillReturn
+    | ^^^^^^^ expected `==`, found `THEOREM`
+</code></pre></details><details id="run-allocator/AllocatorRefinement"><summary><code>allocator/AllocatorRefinement</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/allocator">allocator/<wbr>AllocatorRefinement</a></p><pre><code>Checking spec: /tmp/tmp91ur_sww/spec/AllocatorRefinement.tla
+  Extends: SchedulingAllocator
+  Variables: unsat, alloc, sched
+  Constants: Clients, Resources
+  Invariants: 0
+
+  Resolved 1 instance(s)
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+error: temporal operator [A]_v (box action) reached eval — it should be inside the spec body referenced by cfg SPECIFICATION. Cannot be used as a state predicate.
+   |
+   = note: error occurred while evaluating Init
+</code></pre></details><details id="run-allocator/SchedulingAllocator"><summary><code>allocator/SchedulingAllocator</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/allocator">allocator/<wbr>SchedulingAllocator</a></p><pre><code>Checking spec: /tmp/tmpfadcp0tp/spec/SchedulingAllocator.tla
+  Extends: FiniteSets, Sequences, Naturals, TLC
+  Variables: unsat, alloc, sched
+  Constants: Clients, Resources
+  Invariants: 3
+
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+  Exploring states...
+error: undefined custom operator: \circ
+   |
+   = note: error occurred while evaluating Next
+
+State when error occurred:
+State 0 of 1
+  unsat = (c1 :&gt; {} @@ c2 :&gt; {} @@ c3 :&gt; {})
+  alloc = (c1 :&gt; {} @@ c2 :&gt; {} @@ c3 :&gt; {})
+  sched = &lt;&lt;&gt;&gt;
+
+  --[ Request ]--&gt;
+
+State 1 of 1 [FINAL]
+  unsat = (c1 :&gt; {r1} @@ c2 :&gt; {} @@ c3 :&gt; {})  (was: (c1 :&gt; {} @@ c2 :&gt; {} @@ c3 :&gt; {})) *
+  alloc = (c1 :&gt; {} @@ c2 :&gt; {} @@ c3 :&gt; {})
+  sched = &lt;&lt;&gt;&gt;</code></pre></details><details id="run-barriers/Barriers"><summary><code>barriers/Barriers</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/barriers">barriers/<wbr>Barriers</a></p><pre><code>error: unexpected `,`
+  --&gt; /tmp/tmp5p_pbtsg/spec/Barriers.tla:1227:52
+   |
+1226 |   &lt;1&gt;3. QED
+1227 |     BY &lt;1&gt;1, &lt;1&gt;2, Typing, LockExclusion, Invariant, PTL DEF Spec
+     |                                                    ^ expected `==`, found `,`
+</code></pre></details><details id="run-bcastByz/bcastByz"><summary><code>bcastByz/bcastByz</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/bcastByz">bcastByz/<wbr>bcastByz</a></p><pre><code>error: parse error in module FiniteSetTheorems: /tmp/tmpu4j8ru66/spec/FiniteSetTheorems.tla:225:10: unexpected `BY` (expected expression, found `BY`)
+</code></pre></details><details id="run-bcastByz/bcastByzNoBcast"><summary><code>bcastByz/bcastByzNoBcast</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/bcastByz">bcastByz/<wbr>bcastByzNoBcast</a></p><pre><code>error: parse error in module FiniteSetTheorems: /tmp/tmp8vag4a8l/spec/FiniteSetTheorems.tla:225:10: unexpected `BY` (expected expression, found `BY`)
+</code></pre></details><details id="run-braf/BufferedRandomAccessFile"><summary><code>braf/BufferedRandomAccessFile</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/braf">braf/<wbr>BufferedRandomAccessFile</a></p><pre><code>  Warning: ALIAS &#x27;Alias&#x27; is not yet supported, ignoring
+Checking spec: /tmp/tmpit7ojijk/spec/BufferedRandomAccessFile.tla
+  Extends: Naturals, Sequences, TLC, Common
+  Variables: dirty, length, curr, lo, buff, diskPos, file_content, file_pointer
+  Constants: BuffSz
+  Invariants: 6
+
+error: module Common not found (no file Common.tla in spec directory)
+   |
+   = note: error occurred while evaluating instance
+</code></pre></details><details id="run-btree/MCbtree"><summary><code>btree/MCbtree</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/btree">btree/<wbr>MCbtree</a></p><pre><code>error: parse error in module btree: /tmp/tmpq_v5kepf/spec/btree.tla:38:56: unexpected `&lt;` (expected expression, found `&lt;`)
+</code></pre></details><details id="run-byzpaxos/Consensus"><summary><code>byzpaxos/Consensus</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/byzpaxos">byzpaxos/<wbr>Consensus</a></p><pre><code>error: parse error in module FiniteSetTheorems: /tmp/tmpct4wqgrv/spec/FiniteSetTheorems.tla:225:10: unexpected `BY` (expected expression, found `BY`)
+</code></pre></details><details id="run-byzpaxos/VoteProof"><summary><code>byzpaxos/VoteProof</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/byzpaxos">byzpaxos/<wbr>VoteProof</a></p><pre><code>  Warning: existential temporal property \E x \in S : P is only supported when P is &lt;&gt;Q or []&lt;&gt;Q — dropping
+    --&gt; /tmp/tmpm0j1byxu/spec/VoteProof.tla:1123:1
+error: parse error in module NaturalsInduction: /tmp/tmpm0j1byxu/spec/NaturalsInduction.tla:67:10: unexpected `BY` (expected expression, found `BY`)
+</code></pre></details><details id="run-cf1s-folklore/cf1s_folklore"><summary><code>cf1s-folklore/cf1s_folklore</code>: error disputed, exit status 1, 86.3 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/cf1s-folklore">cf1s-folklore/<wbr>cf1s_folklore</a></p><pre><code>  976000 states explored | 11672/s | depth: 14 | queue: 214537
+  977000 states explored | 11673/s | depth: 14 | queue: 214365
+  978000 states explored | 11672/s | depth: 14 | queue: 214678
+  979000 states explored | 11673/s | depth: 14 | queue: 214579
+  980000 states explored | 11673/s | depth: 14 | queue: 214450
+  981000 states explored | 11673/s | depth: 14 | queue: 214132
+  982000 states explored | 11673/s | depth: 14 | queue: 214476
+  983000 states explored | 11673/s | depth: 14 | queue: 214425
+  984000 states explored | 11673/s | depth: 14 | queue: 214208
+  985000 states explored | 11673/s | depth: 14 | queue: 213941
+  986000 states explored | 11672/s | depth: 14 | queue: 213574
+  987000 states explored | 11672/s | depth: 14 | queue: 213321
+  988000 states explored | 11671/s | depth: 14 | queue: 213746
+  989000 states explored | 11671/s | depth: 14 | queue: 214108
+  990000 states explored | 11671/s | depth: 14 | queue: 214242
+  991000 states explored | 11671/s | depth: 14 | queue: 214303
+  992000 states explored | 11671/s | depth: 14 | queue: 214359
+  993000 states explored | 11671/s | depth: 14 | queue: 214357
+  994000 states explored | 11671/s | depth: 14 | queue: 214366
+  995000 states explored | 11671/s | depth: 14 | queue: 214284
+  996000 states explored | 11671/s | depth: 14 | queue: 214305
+  997000 states explored | 11671/s | depth: 14 | queue: 213997
+  998000 states explored | 11671/s | depth: 14 | queue: 213802
+  999000 states explored | 11670/s | depth: 14 | queue: 214192
+  1000000 states explored | 11669/s | depth: 14 | queue: 214568
+State limit reached (1000000 states)
+
+Summary of explored state space:
+  States explored: 1000001
+  Transitions: 8208351
+  Max depth: 14
+  Time: 85.694s
+
+  No invariant violations found in explored states.
+
+To continue exploration:
+  --max-states 2000000   Double the limit
+
+To reduce state space:
+  --symmetry NAME      Enable symmetry reduction (e.g. --symmetry Serials)</code></pre></details><details id="run-dag-consensus/BlockDagTest"><summary><code>dag-consensus/BlockDagTest</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/dag-consensus">dag-consensus/<wbr>BlockDagTest</a></p><pre><code>Checking spec: /tmp/tmp31eysvy6/spec/BlockDagTest.tla
+  Extends: FiniteSets, Sequences, Integers, TLC
+  Variables: 
+  Invariants: 0
+
+  Resolved 1 instance(s)
+error: undefined variable `RoundsArePositiveIntegers`
+   |
+   = note: error occurred while evaluating ASSUME 0
+</code></pre></details><details id="run-dag-consensus/TLCSailfish1"><summary><code>dag-consensus/TLCSailfish1</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/dag-consensus">dag-consensus/<wbr>TLCSailfish1</a></p><pre><code>Checking spec: /tmp/tmpjkx_zgir/spec/TLCSailfish1.tla
+  Extends: Integers, FiniteSets
+  Variables: vs, es, round, log
+  Constants: n1, n2, n3
+  Invariants: 3
+
+Warning: these definitions look like boolean predicates that may have been intended as invariants but are not being checked: Falsy1, Falsy2, Falsy3. List one under INVARIANT in the cfg to check it.
+  Resolved 1 instance(s)
+error: undefined variable `NodesAreFinite`
+   |
+   = note: error occurred while evaluating ASSUME 0
+</code></pre></details><details id="run-ewd687a/MCEWD687a"><summary><code>ewd687a/MCEWD687a</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/ewd687a">ewd687a/<wbr>MCEWD687a</a></p><pre><code>Checking spec: /tmp/tmp3xonrlfj/spec/MCEWD687a.tla
+  Extends: EWD687a, TLC
+  Variables: active, sentUnacked, rcvdUnacked, upEdge, msgs, acks
+  Constants: Procs, Leader, Edges, P1, P2, P3, MaxCounter
+  Invariants: 4
+
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+  Exploring states...
+error: Seq(S) cannot be enumerated (infinite set); use for membership tests only
+   |
+   = note: error occurred while evaluating invariant
+
+State when error occurred:
+State 0
+  active      = (Leader :&gt; true @@ P1 :&gt; false @@ P2 :&gt; false @@ P3 :&gt; false)
+  sentUnacked = (&lt;&lt;Leader, P1&gt;&gt; :&gt; 0 @@ &lt;&lt;P1, P2&gt;&gt; :&gt; 0 @@ &lt;&lt;P2, P1&gt;&gt; :&gt; 0 @@ &lt;&lt;P2, P3&gt;&gt; :&gt; 0)
+  rcvdUnacked = (&lt;&lt;Leader, P1&gt;&gt; :&gt; 0 @@ &lt;&lt;P1, P2&gt;&gt; :&gt; 0 @@ &lt;&lt;P2, P1&gt;&gt; :&gt; 0 @@ &lt;&lt;P2, P3&gt;&gt; :&gt; 0)
+  upEdge      = (P1 :&gt; &lt;&lt;&gt;&gt; @@ P2 :&gt; &lt;&lt;&gt;&gt; @@ P3 :&gt; &lt;&lt;&gt;&gt;)
+  msgs        = (&lt;&lt;Leader, P1&gt;&gt; :&gt; 0 @@ &lt;&lt;P1, P2&gt;&gt; :&gt; 0 @@ &lt;&lt;P2, P1&gt;&gt; :&gt; 0 @@ &lt;&lt;P2, P3&gt;&gt; :&gt; 0)
+  acks        = (&lt;&lt;Leader, P1&gt;&gt; :&gt; 0 @@ &lt;&lt;P1, P2&gt;&gt; :&gt; 0 @@ &lt;&lt;P2, P1&gt;&gt; :&gt; 0 @@ &lt;&lt;P2, P3&gt;&gt; :&gt; 0)</code></pre></details><details id="run-ewd840/EWD840"><summary><code>ewd840/EWD840</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/ewd840">ewd840/<wbr>EWD840</a></p><pre><code>Checking spec: /tmp/tmp0cxhpmex/spec/EWD840.tla
+  Extends: Naturals, TLAPS
+  Variables: active, color, tpos, tcolor
+  Constants: N
+  Invariants: 3
+
+  Resolved 1 instance(s)
+  Computing initial states...
+  Found 192 initial states
+  Starting exploration (limit: 1000000 states)...
+error: temporal operator [A]_v (box action) reached eval — it should be inside the spec body referenced by cfg SPECIFICATION. Cannot be used as a state predicate.
+   |
+   = note: error occurred while evaluating Init
+</code></pre></details><details id="run-ewd840/EWD840_json"><summary><code>ewd840/EWD840_json</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/ewd840">ewd840/<wbr>EWD840_json</a></p><pre><code>Checking spec: /tmp/tmp19ltsltt/spec/EWD840_json.tla
+  Extends: EWD840, TLC, TLCExt, Json
+  Variables: active, color, tpos, tcolor
+  Constants: N
+  Invariants: 1
+
+Warning: these definitions look like boolean predicates that may have been intended as invariants but are not being checked: TerminationDetection. List one under INVARIANT in the cfg to check it.
+error: module TLCExt not found (no file TLCExt.tla in spec directory)
+   |
+   = note: error occurred while evaluating instance
+</code></pre></details><details id="run-ewd998/EWD998ChanID"><summary><code>ewd998/EWD998ChanID</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/ewd998">ewd998/<wbr>EWD998ChanID</a></p><pre><code>error: unexpected `+`
+  --&gt; /tmp/tmp_hgnkef6/spec/EWD998ChanID.tla:221:3
+   |
+220 | 
+221 | a ++ b ==
+    |   ^ expected `==`, found `+`
+</code></pre></details><details id="run-ewd998/EWD998PCal"><summary><code>ewd998/EWD998PCal</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/ewd998">ewd998/<wbr>EWD998PCal</a></p><pre><code>  Warning: failed to parse operator &#x27;EWD998Spec&#x27;: unexpected `!`
+    --&gt; /tmp/tmpolve6j99/spec/EWD998PCal.tla:151:52
+error applying /tmp/tmpolve6j99/spec/EWD998PCal.cfg: PROPERTY `EWD998Spec` is defined, but its definition did not parse: line 151, column 52: unexpected `!`</code></pre></details><details id="run-glowingRaccoon/clean"><summary><code>glowingRaccoon/clean</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/glowingRaccoon">glowingRaccoon/<wbr>clean</a></p><pre><code>  Warning: failed to parse operator &#x27;constantCount&#x27;: unexpected `+` (expected `)`, found `+`)
+    --&gt; /tmp/tmpzg1qqma2/spec/clean.tla:99:39
+Checking spec: /tmp/tmpzg1qqma2/spec/clean.tla
+  Extends: Naturals
+  Variables: tee, primer, dna, template, hybrid
+  Constants: DNA, PRIMER
+  Invariants: 3
+
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+  Exploring states...
+error: `constantCount` is defined, but its definition did not parse: line 99, column 39: unexpected `+` (expected `)`, found `+`)
+   |
+   = note: error occurred while evaluating an action PROPERTY on a successor of Next
+
+Trace to the successor:
+State 0 of 1
+  tee      = &quot;Hot&quot;
+  primer   = 5
+  dna      = 5
+  template = 0
+  hybrid   = 0
+
+  --[ heat ]--&gt;
+
+State 1 of 1 [FINAL]
+  tee      = &quot;TooHot&quot;  (was: &quot;Hot&quot;) *
+  primer   = 5
+  dna      = 0  (was: 5) *
+  template = 10  (was: 0) *
+  hybrid   = 0</code></pre></details><details id="run-glowingRaccoon/product"><summary><code>glowingRaccoon/product</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/glowingRaccoon">glowingRaccoon/<wbr>product</a></p><pre><code>Checking spec: /tmp/tmpfa8haz7t/spec/product.tla
+  Extends: Naturals, Sequences
+  Variables: tee, stage, cycle, primer, longTemplate, shortTemplate, tinyTemplate, longHybrid, shortHybrid, tinyHybrid, longLongDouble, shortLongDouble, tinyShortDouble, product
+  Constants: DNA, PRIMER
+  Invariants: 2
+
+  Resolved 2 instance(s)
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+error: temporal operator [A]_v (box action) reached eval — it should be inside the spec body referenced by cfg SPECIFICATION. Cannot be used as a state predicate.
+   |
+   = note: error occurred while evaluating Init
+</code></pre></details><details id="run-glowingRaccoon/stages"><summary><code>glowingRaccoon/stages</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/glowingRaccoon">glowingRaccoon/<wbr>stages</a></p><pre><code>Checking spec: /tmp/tmp7np9wufm/spec/stages.tla
+  Extends: Naturals
+  Variables: tee, primer, dna, template, hybrid, stage, cycle
+  Constants: DNA, PRIMER
+  Invariants: 1
+
+  Resolved 1 instance(s)
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+error: temporal operator [A]_v (box action) reached eval — it should be inside the spec body referenced by cfg SPECIFICATION. Cannot be used as a state predicate.
+   |
+   = note: error occurred while evaluating Init
+</code></pre></details><details id="run-locks_auxiliary_vars/LockHS"><summary><code>locks_auxiliary_vars/LockHS</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/locks_auxiliary_vars">locks_auxiliary_vars/<wbr>LockHS</a></p><pre><code>error: parse error in module NaturalsInduction: /tmp/tmpr2yrgcn5/spec/NaturalsInduction.tla:67:10: unexpected `BY` (expected expression, found `BY`)
+</code></pre></details><details id="run-locks_auxiliary_vars/Peterson"><summary><code>locks_auxiliary_vars/Peterson</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/locks_auxiliary_vars">locks_auxiliary_vars/<wbr>Peterson</a></p><pre><code>Checking spec: /tmp/tmp5i0nsypj/spec/Peterson.tla
+  Extends: Integers, TLAPS
+  Variables: pc, c, turn
+  Invariants: 2
+
+  Resolved 1 instance(s)
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+error: temporal operator [A]_v (box action) reached eval — it should be inside the spec body referenced by cfg SPECIFICATION. Cannot be used as a state predicate.
+   |
+   = note: error occurred while evaluating Init
+</code></pre></details><details id="run-spanning/MC_spanning"><summary><code>spanning/MC_spanning</code>: unconfirmed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/spanning">spanning/<wbr>MC_spanning</a></p><pre><code>Checking spec: /tmp/tmpgbvsc85y/spec/MC_spanning.tla
+  Extends: spanning
+  Variables: prnt, rpt, msg
+  Constants: Proc, NoPrnt, root, nbrs
+  Invariants: 2
+
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000 states)...
+  Exploring states...
+Invariant 0 (TypeOK) violated!
+
+Counterexample trace (3 states):
+  (* marks changed variables)
+
+State 0 of 2
+  prnt = &lt;&lt;NoPrnt, NoPrnt, NoPrnt&gt;&gt;
+  rpt  = &lt;&lt;false, false, false&gt;&gt;
+  msg  = {}
+
+  --[ Next ]--&gt;
+
+State 1 of 2
+  prnt = &lt;&lt;NoPrnt, NoPrnt, NoPrnt&gt;&gt;
+  rpt  = &lt;&lt;false, false, false&gt;&gt;
+  msg  = {&lt;&lt;1, 2&gt;&gt;}  (was: {}) *
+
+  --[ Next ]--&gt;
+
+State 2 of 2 [FINAL]
+  prnt = &lt;&lt;NoPrnt, 1, NoPrnt&gt;&gt;  (was: &lt;&lt;NoPrnt, NoPrnt, NoPrnt&gt;&gt;) *
+  rpt  = &lt;&lt;false, false, false&gt;&gt;
+  msg  = {&lt;&lt;1, 2&gt;&gt;}
+
+  States explored: 5
+  Transitions: 12
+  Time: 0.000s</code></pre></details><details id="run-sums_even/MC_sums_even"><summary><code>sums_even/MC_sums_even</code>: error disputed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/sums_even">sums_even/<wbr>MC_sums_even</a></p><pre><code>Checking spec: /tmp/tmpxgdzdwz3/spec/MC_sums_even.tla
+  Extends: sums_even
+  Variables: 
+  Constants: MaxNat
+  Invariants: 0
+
+error: undefined variable `T1`
+   |
+   = note: error occurred while evaluating ASSUME 1
+   = help: did you mean `PTL`?
+</code></pre></details><details id="run-tcp/MCtcp"><summary><code>tcp/MCtcp</code>: error disputed, exit status 1, 37.3 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/tcp">tcp/<wbr>MCtcp</a></p><pre><code>  --[ Listen ]--&gt;
+
+State 11 of 15
+  tcb       = (A :&gt; false @@ B :&gt; false)
+  connstate = (A :&gt; &quot;SYN-SENT&quot; @@ B :&gt; &quot;SYN-RECEIVED&quot;)  (was: (A :&gt; &quot;SYN-SENT&quot; @@ B :&gt; &quot;LISTEN&quot;)) *
+  network   = (A :&gt; &lt;&lt;&quot;SYN,ACK&quot;&gt;&gt; @@ B :&gt; &lt;&lt;&gt;&gt;)  (was: (A :&gt; &lt;&lt;&gt;&gt; @@ B :&gt; &lt;&lt;&quot;SYN&quot;&gt;&gt;)) *
+
+  --[ SynSent ]--&gt;
+
+State 12 of 15
+  tcb       = (A :&gt; false @@ B :&gt; false)
+  connstate = (A :&gt; &quot;ESTABLISHED&quot; @@ B :&gt; &quot;SYN-RECEIVED&quot;)  (was: (A :&gt; &quot;SYN-SENT&quot; @@ B :&gt; &quot;SYN-RECEIVED&quot;)) *
+  network   = (A :&gt; &lt;&lt;&gt;&gt; @@ B :&gt; &lt;&lt;&quot;ACK&quot;&gt;&gt;)  (was: (A :&gt; &lt;&lt;&quot;SYN,ACK&quot;&gt;&gt; @@ B :&gt; &lt;&lt;&gt;&gt;)) *
+
+  --[ CLOSE_SYN_RECEIVED ]--&gt;
+
+State 13 of 15
+  tcb       = (A :&gt; false @@ B :&gt; false)
+  connstate = (A :&gt; &quot;ESTABLISHED&quot; @@ B :&gt; &quot;FIN-WAIT-1&quot;)  (was: (A :&gt; &quot;ESTABLISHED&quot; @@ B :&gt; &quot;SYN-RECEIVED&quot;)) *
+  network   = (A :&gt; &lt;&lt;&quot;FIN&quot;&gt;&gt; @@ B :&gt; &lt;&lt;&quot;ACK&quot;&gt;&gt;)  (was: (A :&gt; &lt;&lt;&gt;&gt; @@ B :&gt; &lt;&lt;&quot;ACK&quot;&gt;&gt;)) *
+
+  --[ Established ]--&gt;
+
+State 14 of 15
+  tcb       = (A :&gt; false @@ B :&gt; false)
+  connstate = (A :&gt; &quot;CLOSE-WAIT&quot; @@ B :&gt; &quot;FIN-WAIT-1&quot;)  (was: (A :&gt; &quot;ESTABLISHED&quot; @@ B :&gt; &quot;FIN-WAIT-1&quot;)) *
+  network   = (A :&gt; &lt;&lt;&gt;&gt; @@ B :&gt; &lt;&lt;&quot;ACK&quot;, &quot;ACKofFIN&quot;&gt;&gt;)  (was: (A :&gt; &lt;&lt;&quot;FIN&quot;&gt;&gt; @@ B :&gt; &lt;&lt;&quot;ACK&quot;&gt;&gt;)) *
+
+  --[ CLOSE_CLOSE_WAIT ]--&gt;
+
+State 15 of 15 [FINAL]
+  tcb       = (A :&gt; false @@ B :&gt; false)
+  connstate = (A :&gt; &quot;LAST-ACK&quot; @@ B :&gt; &quot;FIN-WAIT-1&quot;)  (was: (A :&gt; &quot;CLOSE-WAIT&quot; @@ B :&gt; &quot;FIN-WAIT-1&quot;)) *
+  network   = (A :&gt; &lt;&lt;&gt;&gt; @@ B :&gt; &lt;&lt;&quot;ACK&quot;, &quot;ACKofFIN&quot;, &quot;FIN&quot;&gt;&gt;)  (was: (A :&gt; &lt;&lt;&gt;&gt; @@ B :&gt; &lt;&lt;&quot;ACK&quot;, &quot;ACKofFIN&quot;&gt;&gt;)) *
+
+  States explored: 137706
+  Transitions: 790622
+  Time: 36.820s
+
+Use --allow-deadlock to suppress this error.</code></pre></details><details id="run-tower_of_hanoi/Hanoi.toolbox/Model_1/MC"><summary><code>tower_of_hanoi/Hanoi.toolbox/Model_1/MC</code>: unconfirmed, exit status 1, 0.1 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/tower_of_hanoi/Hanoi.toolbox/Model_1">tower_of_hanoi/<wbr>Hanoi.toolbox/<wbr>Model_1/<wbr>MC</a></p><pre><code>  towers = &lt;&lt;7, 0, 24&gt;&gt;  (was: &lt;&lt;7, 8, 16&gt;&gt;) *
+
+  --[ Next ]--&gt;
+
+State 25 of 31
+  towers = &lt;&lt;6, 0, 25&gt;&gt;  (was: &lt;&lt;7, 0, 24&gt;&gt;) *
+
+  --[ Next ]--&gt;
+
+State 26 of 31
+  towers = &lt;&lt;4, 2, 25&gt;&gt;  (was: &lt;&lt;6, 0, 25&gt;&gt;) *
+
+  --[ Next ]--&gt;
+
+State 27 of 31
+  towers = &lt;&lt;4, 3, 24&gt;&gt;  (was: &lt;&lt;4, 2, 25&gt;&gt;) *
+
+  --[ Next ]--&gt;
+
+State 28 of 31
+  towers = &lt;&lt;0, 3, 28&gt;&gt;  (was: &lt;&lt;4, 3, 24&gt;&gt;) *
+
+  --[ Next ]--&gt;
+
+State 29 of 31
+  towers = &lt;&lt;1, 2, 28&gt;&gt;  (was: &lt;&lt;0, 3, 28&gt;&gt;) *
+
+  --[ Next ]--&gt;
+
+State 30 of 31
+  towers = &lt;&lt;1, 0, 30&gt;&gt;  (was: &lt;&lt;1, 2, 28&gt;&gt;) *
+
+  --[ Next ]--&gt;
+
+State 31 of 31 [FINAL]
+  towers = &lt;&lt;0, 0, 31&gt;&gt;  (was: &lt;&lt;1, 0, 30&gt;&gt;) *
+
+  States explored: 233
+  Transitions: 694
+  Time: 0.062s</code></pre></details><details id="run-tower_of_hanoi/Hanoi_anim"><summary><code>tower_of_hanoi/Hanoi_anim</code>: unconfirmed, exit status 1, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/tower_of_hanoi">tower_of_hanoi/<wbr>Hanoi_anim</a></p><pre><code>  towers = &lt;&lt;7, 0, 0&gt;&gt;
+
+  --[ Next ]--&gt;
+
+State 1 of 7
+  towers = &lt;&lt;6, 0, 1&gt;&gt;  (was: &lt;&lt;7, 0, 0&gt;&gt;) *
+
+  --[ Next ]--&gt;
+
+State 2 of 7
+  towers = &lt;&lt;4, 2, 1&gt;&gt;  (was: &lt;&lt;6, 0, 1&gt;&gt;) *
+
+  --[ Next ]--&gt;
+
+State 3 of 7
+  towers = &lt;&lt;4, 3, 0&gt;&gt;  (was: &lt;&lt;4, 2, 1&gt;&gt;) *
+
+  --[ Next ]--&gt;
+
+State 4 of 7
+  towers = &lt;&lt;0, 3, 4&gt;&gt;  (was: &lt;&lt;4, 3, 0&gt;&gt;) *
+
+  --[ Next ]--&gt;
+
+State 5 of 7
+  towers = &lt;&lt;1, 2, 4&gt;&gt;  (was: &lt;&lt;0, 3, 4&gt;&gt;) *
+
+  --[ Next ]--&gt;
+
+State 6 of 7
+  towers = &lt;&lt;1, 0, 6&gt;&gt;  (was: &lt;&lt;1, 2, 4&gt;&gt;) *
+
+  --[ Next ]--&gt;
+
+State 7 of 7 [FINAL]
+  towers = &lt;&lt;0, 0, 7&gt;&gt;  (was: &lt;&lt;1, 0, 6&gt;&gt;) *
+
+  States explored: 25
+  Transitions: 70
+  Time: 0.005s</code></pre></details><details id="run-transaction_commit/PaxosCommit"><summary><code>transaction_commit/PaxosCommit</code>: timeout, killed, 300.4 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/transaction_commit">transaction_commit/<wbr>PaxosCommit</a></p><pre><code>  837000 states explored | 2886/s | depth: 18 | queue: 170858
+  838000 states explored | 2887/s | depth: 18 | queue: 170846
+  839000 states explored | 2887/s | depth: 18 | queue: 170937
+  840000 states explored | 2888/s | depth: 18 | queue: 170513
+  841000 states explored | 2889/s | depth: 18 | queue: 170011
+  842000 states explored | 2890/s | depth: 18 | queue: 169521
+  843000 states explored | 2891/s | depth: 18 | queue: 168961
+  844000 states explored | 2892/s | depth: 18 | queue: 168546
+  845000 states explored | 2893/s | depth: 18 | queue: 167957
+  846000 states explored | 2895/s | depth: 19 | queue: 167533
+  847000 states explored | 2896/s | depth: 19 | queue: 167288
+  848000 states explored | 2897/s | depth: 19 | queue: 167129
+  849000 states explored | 2898/s | depth: 19 | queue: 166951
+  850000 states explored | 2899/s | depth: 19 | queue: 166851
+  851000 states explored | 2900/s | depth: 19 | queue: 166665
+  852000 states explored | 2901/s | depth: 19 | queue: 166603
+  853000 states explored | 2901/s | depth: 19 | queue: 166685
+  854000 states explored | 2903/s | depth: 19 | queue: 166519
+  855000 states explored | 2904/s | depth: 19 | queue: 166329
+  856000 states explored | 2904/s | depth: 19 | queue: 166312
+  857000 states explored | 2905/s | depth: 19 | queue: 166322
+  858000 states explored | 2906/s | depth: 19 | queue: 166219
+  859000 states explored | 2907/s | depth: 19 | queue: 166146
+  860000 states explored | 2908/s | depth: 19 | queue: 166206
+  861000 states explored | 2909/s | depth: 19 | queue: 166125
+  862000 states explored | 2910/s | depth: 19 | queue: 166111
+  863000 states explored | 2910/s | depth: 19 | queue: 166232
+  864000 states explored | 2911/s | depth: 19 | queue: 166370
+  865000 states explored | 2911/s | depth: 19 | queue: 166379
+  866000 states explored | 2912/s | depth: 19 | queue: 166248
+  867000 states explored | 2913/s | depth: 19 | queue: 166077
+  868000 states explored | 2914/s | depth: 19 | queue: 165955
+  869000 states explored | 2915/s | depth: 19 | queue: 165856
+  870000 states explored | 2915/s | depth: 19 | queue: 165937
+  871000 states explored | 2916/s | depth: 19 | queue: 165879
+  872000 states explored | 2917/s | depth: 19 | queue: 165844
+  873000 states explored | 2918/s | depth: 19 | queue: 165882
+  874000 states explored | 2918/s | depth: 19 | queue: 165950
+  875000 states explored | 2919/s | depth: 19 | queue: 165924
+  876000 states explored | 2920/s | depth: 19 | queue: 166009</code></pre></details><h2 id="findings">Findings</h2><div class="tabs"><div role="tablist"><button type="button" role="tab" id="findings-open-tab" aria-controls="findings-open" aria-selected="true">Open <span class="muted">7</span></button><button type="button" role="tab" id="findings-closed-tab" aria-controls="findings-closed" aria-selected="false" tabindex="-1">Closed <span class="muted">0</span></button></div><div role="tabpanel" id="findings-open" aria-labelledby="findings-open-tab"><div class="table-wrap"><table><thead><tr><th data-sort="0">Finding</th><th data-sort="1">Title</th></tr></thead><tbody><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-001.md"><code>tla-rs-001</code></a></td><td class="wrap">tla-rs stops on <code>EXCEPT</code> at an argument outside the function&#x27;s domain</td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-002.md"><code>tla-rs-002</code></a></td><td class="wrap">tla-rs cannot assign a variable in <code>Init</code> from an expression with <code>ENABLED</code></td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-003.md"><code>tla-rs-003</code></a></td><td class="wrap">tla-rs compares <code>Int</code> and <code>Nat</code> with finite sets and keeps them in states, where TLC stops</td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-004.md"><code>tla-rs-004</code></a></td><td class="wrap">tla-rs evaluates <code>0^0</code> and integers outside TLC&#x27;s 32-bit range, where TLC stops</td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-005.md"><code>tla-rs-005</code></a></td><td class="wrap">tla-rs evaluates <code>A</code> of a property <code>[][A]_v</code> only on steps that change <code>v</code></td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-006.md"><code>tla-rs-006</code></a></td><td class="wrap">tla-rs evaluates <code>Q</code> of <code>FALSE ~&gt; Q</code>, which TLC never evaluates</td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-007.md"><code>tla-rs-007</code></a></td><td class="wrap">tla-rs evaluates the fairness of the specification when the property has no liveness part</td></tr></tbody></table></div></div><div role="tabpanel" id="findings-closed" aria-labelledby="findings-closed-tab" hidden><p class="muted">None.</p></div></div>
+      <footer class="provenance">Built on 2026-12-19 from <a href="https://github.com/soasme/tlaplus-arena/commit/35f4ce55c0046aaa336975488c99664cac2c1a64"><code>35f4ce5</code></a> by <a href="https://github.com/soasme/tlaplus-arena/actions/runs/50482087779">workflow run 50482087779</a>. <a href="https://github.com/soasme/tlaplus-arena/tree/gh-pages/results">Raw results</a>.</footer>
+    </article>
+  </main>
+</div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

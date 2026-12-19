@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IronTLA — TLA⁺ Arena</title>
+<meta name="description" content="IronTLA in the TLA⁺ Arena.">
+<link rel="canonical" href="https://tlaplus-arena.julin.ai/checkers/irontla/">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TLA⁺ Arena">
+<meta property="og:title" content="IronTLA — TLA⁺ Arena">
+<meta property="og:description" content="IronTLA in the TLA⁺ Arena.">
+<meta property="og:url" content="https://tlaplus-arena.julin.ai/checkers/irontla/">
+<script>(function(){try{var t=localStorage.getItem("docs-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu">&#9776;</button>
+      <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+  <path d="M3 20h18" stroke="currentColor" stroke-width="2"/>
+  <path d="M6 20v-7M12 20V5M18 20v-10" stroke="var(--accent)" stroke-width="3"/>
+</svg><span>TLA⁺ Arena</span></a>
+      <nav class="top-nav" aria-label="Primary navigation"><a href="../../index.html">Overview</a><a href="../../conformance/index.html">Conformance</a><a href="../../coverage/index.html">Coverage</a><a href="../../real-specs/index.html">Real specs</a><a href="../../performance/index.html">Performance</a><a href="../../findings/index.html">Findings</a><a href="../../methodology/index.html">Methodology</a><a href="../../roadmap/index.html">Roadmap</a></nav>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">&#9790;</button>
+      <a class="icon-btn" href="https://github.com/soasme/tlaplus-arena" title="GitHub" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+</svg></a>
+    </div>
+  </div>
+</header>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Pages"><div class="nav-group"><div class="nav-group-title">Overview</div><ul class="nav-list"><li><a href="../../index.html">Overview</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">Tracks</div><ul class="nav-list"><li><a href="../../conformance/index.html">Conformance</a></li><li><a href="../../coverage/index.html">Coverage</a></li><li><a href="../../real-specs/index.html">Real specs</a></li><li><a href="../../performance/index.html">Performance</a></li><li><a href="../../findings/index.html">Findings</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">Checkers</div><ul class="nav-list"><li><a href="../../checkers/tlc/index.html">TLC</a></li><li><a href="../../checkers/apalache/index.html">Apalache</a></li><li><a href="../../checkers/manyan/index.html">Manyan</a></li><li><a href="../../checkers/everystate/index.html">everystate</a></li><li><a href="../../checkers/tlx/index.html">tlx</a></li><li><a href="../../checkers/tla-rs/index.html">tla-rs</a></li><li><a href="../../checkers/warpspec/index.html">WarpSpec</a></li><li><a href="../../checkers/ttla/index.html">ttla</a></li><li><a href="../../checkers/irontla/index.html" class="active">IronTLA</a></li><li><a href="../../checkers/bboxy450-tlc/index.html">bboxy450-tlc</a></li><li><a href="../../checkers/tla-ts/index.html">tla-ts</a></li><li><a href="../../checkers/tlc-rs/index.html">tlc-rs</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">About</div><ul class="nav-list"><li><a href="../../methodology/index.html">Methodology</a></li><li><a href="../../roadmap/index.html">Roadmap</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">Sources</div><ul class="nav-list"><li><a href="https://tlaplus.github.io/model-checker-hardening/">FuzzTLA &nearr;</a></li><li><a href="https://github.com/tlaplus/Examples">TLA⁺ Examples &nearr;</a></li></ul></div></nav>
+  <main class="content-col">
+    <article class="content-inner">
+      <div class="breadcrumbs">Checkers</div>
+      <h1>IronTLA</h1>
+      <p class="lead"><a href="https://github.com/miolini/irontla">github.com/miolini/irontla</a>, in LLVM IR.</p><p>Not measured yet.</p><h2 id="findings">Findings</h2><div class="tabs"><div role="tablist"><button type="button" role="tab" id="findings-open-tab" aria-controls="findings-open" aria-selected="true">Open <span class="muted">15</span></button><button type="button" role="tab" id="findings-closed-tab" aria-controls="findings-closed" aria-selected="false" tabindex="-1">Closed <span class="muted">0</span></button></div><div role="tabpanel" id="findings-open" aria-labelledby="findings-open-tab"><div class="table-wrap"><table><thead><tr><th data-sort="0">Finding</th><th data-sort="1">Title</th></tr></thead><tbody><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-001.md"><code>irontla-001</code></a></td><td class="wrap">IronTLA reads <code>[A]_c</code> with a constant subscript <code>c</code> as <code>FALSE</code>, and loses states</td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-002.md"><code>irontla-002</code></a></td><td class="wrap">IronTLA does not check the state-level part of a property</td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-003.md"><code>irontla-003</code></a></td><td class="wrap">IronTLA cannot evaluate <code>ENABLED A</code> when <code>A</code> leaves a variable unassigned</td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-004.md"><code>irontla-004</code></a></td><td class="wrap">IronTLA does not parse labels with parameters</td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-005.md"><code>irontla-005</code></a></td><td class="wrap">IronTLA rejects properties with nested temporal operators</td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-006.md"><code>irontla-006</code></a></td><td class="wrap">IronTLA checks a constant <code>FALSE</code> invariant and a tautological property, which TLC rejects</td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-007.md"><code>irontla-007</code></a></td><td class="wrap">IronTLA evaluates <code>0^0</code>, negative exponents and integers outside TLC&#x27;s range</td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-008.md"><code>irontla-008</code></a></td><td class="wrap">IronTLA reports <code>Nat</code> and <code>Int</code> as undefined identifiers when used as values</td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-009.md"><code>irontla-009</code></a></td><td class="wrap">IronTLA evaluates operator arguments that the operator does not use</td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-010.md"><code>irontla-010</code></a></td><td class="wrap">IronTLA evaluates every disjunct of a state-level disjunction in <code>Init</code> and <code>Next</code></td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-011.md"><code>irontla-011</code></a></td><td class="wrap">IronTLA reads a <code>CASE</code> without a true arm as <code>FALSE</code> in <code>Init</code> and <code>Next</code></td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-012.md"><code>irontla-012</code></a></td><td class="wrap">IronTLA evaluates <code>A</code> of a property <code>[][A]_v</code> only on steps that change <code>v</code></td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-013.md"><code>irontla-013</code></a></td><td class="wrap">IronTLA evaluates liveness properties only after the search, so a later violation hides their errors</td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-014.md"><code>irontla-014</code></a></td><td class="wrap">IronTLA does not evaluate <code>S</code> in <code>{} \subseteq S</code></td></tr><tr><td><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-015.md"><code>irontla-015</code></a></td><td class="wrap">IronTLA does not parse a definition of the infix operator <code>:=</code></td></tr></tbody></table></div></div><div role="tabpanel" id="findings-closed" aria-labelledby="findings-closed-tab" hidden><p class="muted">None.</p></div></div>
+      <footer class="provenance">Built on 2026-12-19 from <a href="https://github.com/soasme/tlaplus-arena/commit/35f4ce55c0046aaa336975488c99664cac2c1a64"><code>35f4ce5</code></a> by <a href="https://github.com/soasme/tlaplus-arena/actions/runs/50482087779">workflow run 50482087779</a>. <a href="https://github.com/soasme/tlaplus-arena/tree/gh-pages/results">Raw results</a>.</footer>
+    </article>
+  </main>
+</div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

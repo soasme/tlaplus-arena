@@ -1,0 +1,1526 @@
+{
+ "fuzztla": "b8386c43d615",
+ "findings": [
+  {
+   "id": "sany-001",
+   "path": "findings/SANY/sany-001.md",
+   "state": "closed",
+   "labels": [
+    "sany"
+   ],
+   "title": "SANY crashes while formatting a level error for `%`"
+  },
+  {
+   "id": "sany-002",
+   "path": "findings/SANY/sany-002.md",
+   "state": "open",
+   "labels": [
+    "sany"
+   ],
+   "title": "SANY rejects labels inside `EXCEPT` clauses"
+  },
+  {
+   "id": "sany-003",
+   "path": "findings/SANY/sany-003.md",
+   "state": "open",
+   "labels": [
+    "sany"
+   ],
+   "title": "SANY rejects a negated quantifier formula as binary minus with one argument"
+  },
+  {
+   "id": "sany-004",
+   "path": "findings/SANY/sany-004.md",
+   "state": "open",
+   "labels": [
+    "sany"
+   ],
+   "title": "SANY rejects a tuple containing `<<A>>_v` after `[` or `{` when `\\in` follows a later `>>`"
+  },
+  {
+   "id": "tlc-001",
+   "path": "findings/TLC/tlc-001.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "An evaluation error in a lazy initial-state value escapes as TLC error 1000"
+  },
+  {
+   "id": "tlc-002",
+   "path": "findings/TLC/tlc-002.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "Diagnosed evaluation errors exit with generic status 255"
+  },
+  {
+   "id": "tlc-003",
+   "path": "findings/TLC/tlc-003.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "Set capability diagnostics can escape as TLC error 1000"
+  },
+  {
+   "id": "tlc-004",
+   "path": "findings/TLC/tlc-004.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "A function application makes a bounded CHOOSE keep its set elements lazy and exhaust the heap"
+  },
+  {
+   "id": "tlc-005",
+   "path": "findings/TLC/tlc-005.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "Action decomposition materializes a quantifier bound, ignoring the enumeration limit"
+  },
+  {
+   "id": "tlc-006",
+   "path": "findings/TLC/tlc-006.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "Bounded `CHOOSE`, `\\E` and set comparison materialize an interval, ignoring the enumeration limit"
+  },
+  {
+   "id": "tlc-007",
+   "path": "findings/TLC/tlc-007.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "An invariant evaluation error is reported with the call stack and exit status of a different error"
+  },
+  {
+   "id": "tlc-008",
+   "path": "findings/TLC/tlc-008.md",
+   "state": "closed",
+   "labels": [
+    "tlc"
+   ],
+   "title": "An evaluation error in an eventuality of the initial state exits with status 0"
+  },
+  {
+   "id": "tlc-009",
+   "path": "findings/TLC/tlc-009.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "An evaluation error in a constant eventuality escapes as TLC error 1000"
+  },
+  {
+   "id": "tlc-010",
+   "path": "findings/TLC/tlc-010.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "An evaluation error while checking liveness escapes as TLC error 1000"
+  },
+  {
+   "id": "tlc-011",
+   "path": "findings/TLC/tlc-011.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "An evaluation error under a bounded `\\E` around a temporal formula is reported as \"TLC cannot handle the temporal formula\""
+  },
+  {
+   "id": "tlc-012",
+   "path": "findings/TLC/tlc-012.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "`ENABLED UNCHANGED e` fails with a `WF_v(A)` message when `e` is not a variable or tuple"
+  },
+  {
+   "id": "tlc-013",
+   "path": "findings/TLC/tlc-013.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "A label on a top-level `[][A]_v` property makes TLC reject a formula it otherwise checks"
+  },
+  {
+   "id": "tlc-014",
+   "path": "findings/TLC/tlc-014.md",
+   "state": "closed",
+   "labels": [
+    "tlc"
+   ],
+   "title": "A double negation around a temporal subformula makes TLC report a spurious counterexample"
+  },
+  {
+   "id": "tlc-015",
+   "path": "findings/TLC/tlc-015.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "A state variable under `*` in an operator argument of a `RECURSIVE` operator is evaluated as a constant in a liveness property"
+  },
+  {
+   "id": "tlc-016",
+   "path": "findings/TLC/tlc-016.md",
+   "state": "closed",
+   "labels": [
+    "tlc"
+   ],
+   "title": "The `IsInjective` override of the Community Modules rejects records and unevaluated functions"
+  },
+  {
+   "id": "tlc-017",
+   "path": "findings/TLC/tlc-017.md",
+   "state": "closed",
+   "labels": [
+    "tlc"
+   ],
+   "title": "The `AntiFunction` override of the Community Modules fails on a non-injective function"
+  },
+  {
+   "id": "tlc-018",
+   "path": "findings/TLC/tlc-018.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "TLC's error call stack keeps every frame evaluated after an exception it discards"
+  },
+  {
+   "id": "tlc-019",
+   "path": "findings/TLC/tlc-019.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "A stack overflow while TLC reconstructs a liveness counterexample ends the JVM with `System.exit(1)`"
+  },
+  {
+   "id": "tlc-020",
+   "path": "findings/TLC/tlc-020.md",
+   "state": "closed",
+   "labels": [
+    "tlc"
+   ],
+   "title": "Workers that share the value of an action's `\\E` parameter sort it concurrently and corrupt it"
+  },
+  {
+   "id": "tlc-021",
+   "path": "findings/TLC/tlc-021.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "An evaluation error in a successor state two or more steps deep ends TLC with `System.exit(1)`"
+  },
+  {
+   "id": "tlc-022",
+   "path": "findings/TLC/tlc-022.md",
+   "state": "closed",
+   "labels": [
+    "tlc"
+   ],
+   "title": "Equality of function sets is wrong when a domain or co-domain is empty"
+  },
+  {
+   "id": "tlc-023",
+   "path": "findings/TLC/tlc-023.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "TLC rejects `[](F /\\ G)` for fairness formulas `F` and `G` but checks `[]F /\\ []G`"
+  },
+  {
+   "id": "tlc-024",
+   "path": "findings/TLC/tlc-024.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "An evaluation error in another successor cuts the trace of an invariant violation short"
+  },
+  {
+   "id": "tlc-025",
+   "path": "findings/TLC/tlc-025.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "The liveness translation evaluates constant operands that evaluation never reaches, and fails with error 1000"
+  },
+  {
+   "id": "tlc-026",
+   "path": "findings/TLC/tlc-026.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "An evaluation error in a temporal property on an initial state exits 75 or 255 depending on what the call-stack replay meets"
+  },
+  {
+   "id": "apalache-assignments-001",
+   "path": "findings/apalache-assignments/apalache-assignments-001.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`UNCHANGED` of an assigned variable is rejected as an assignment"
+  },
+  {
+   "id": "apalache-bmc-001",
+   "path": "findings/apalache-bmc/apalache-bmc-001.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`SetFilterRule` throws `NotImplementedError` for symbolic sets"
+  },
+  {
+   "id": "apalache-bmc-002",
+   "path": "findings/apalache-bmc/apalache-bmc-002.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "Empty-domain function sets violate reflexive equality"
+  },
+  {
+   "id": "apalache-bmc-003",
+   "path": "findings/apalache-bmc/apalache-bmc-003.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "Equality crashes on symbolic-set arena representations"
+  },
+  {
+   "id": "apalache-bmc-004",
+   "path": "findings/apalache-bmc/apalache-bmc-004.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "Symbolic exponentiation crashes while casting a Z3 real to an integer"
+  },
+  {
+   "id": "apalache-bmc-005",
+   "path": "findings/apalache-bmc/apalache-bmc-005.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "Quantification over `Int` escapes as `UnsupportedOperationException`"
+  },
+  {
+   "id": "apalache-bmc-006",
+   "path": "findings/apalache-bmc/apalache-bmc-006.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`CherryPick` cannot select symbolic-set values from a finite set"
+  },
+  {
+   "id": "apalache-bmc-007",
+   "path": "findings/apalache-bmc/apalache-bmc-007.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`IsFiniteSet` evaluates to `TRUE` for `Int` and `Nat`"
+  },
+  {
+   "id": "apalache-bmc-008",
+   "path": "findings/apalache-bmc/apalache-bmc-008.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "Integer division by a negative divisor follows SMT-LIB's Euclidean rule, not TLC's floor division"
+  },
+  {
+   "id": "apalache-bmc-009",
+   "path": "findings/apalache-bmc/apalache-bmc-009.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "Function sets over infinite domains escape as `IllegalArgumentException`"
+  },
+  {
+   "id": "apalache-bmc-010",
+   "path": "findings/apalache-bmc/apalache-bmc-010.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`UNION` rejects a powerset-valued operand during bounded checking"
+  },
+  {
+   "id": "apalache-bmc-011",
+   "path": "findings/apalache-bmc/apalache-bmc-011.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`LazyEquality` asserts on a function set with an undefined domain value"
+  },
+  {
+   "id": "apalache-bmc-012",
+   "path": "findings/apalache-bmc/apalache-bmc-012.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "Skolemizable `\\E` over an expression that evaluates to `Int` crashes `QuantRule`"
+  },
+  {
+   "id": "apalache-bmc-013",
+   "path": "findings/apalache-bmc/apalache-bmc-013.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`ApaFoldSet` feeds a raw arena cell into `x \\in {y}`, crashing `SetInRule`"
+  },
+  {
+   "id": "apalache-bmc-014",
+   "path": "findings/apalache-bmc/apalache-bmc-014.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`SetMapRule` throws `NotImplementedError` for a powerset"
+  },
+  {
+   "id": "apalache-bmc-015",
+   "path": "findings/apalache-bmc/apalache-bmc-015.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "A function over an infinite domain gets an empty `DOMAIN`"
+  },
+  {
+   "id": "apalache-bmc-016",
+   "path": "findings/apalache-bmc/apalache-bmc-016.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`\\union` with `Int` or `Nat` silently drops the infinite operand"
+  },
+  {
+   "id": "apalache-bmc-017",
+   "path": "findings/apalache-bmc/apalache-bmc-017.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "A computed empty function-set domain loses every initial state"
+  },
+  {
+   "id": "apalache-bmc-018",
+   "path": "findings/apalache-bmc/apalache-bmc-018.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "A computed empty co-domain crashes `CherryPick` on a function set"
+  },
+  {
+   "id": "apalache-bmc-019",
+   "path": "findings/apalache-bmc/apalache-bmc-019.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`ENABLED` in the guard of a `CASE` without `OTHER` makes a false invariant pass"
+  },
+  {
+   "id": "apalache-bmc-020",
+   "path": "findings/apalache-bmc/apalache-bmc-020.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "A fold whose combinator returns `SUBSET` evaluates to the empty set"
+  },
+  {
+   "id": "apalache-bmc-021",
+   "path": "findings/apalache-bmc/apalache-bmc-021.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "A symbolic set reaching its use site through an expression is encoded as empty"
+  },
+  {
+   "id": "apalache-bmc-022",
+   "path": "findings/apalache-bmc/apalache-bmc-022.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`VariantFilter` loses an element whose payload is `FALSE` or `0`"
+  },
+  {
+   "id": "apalache-bmc-023",
+   "path": "findings/apalache-bmc/apalache-bmc-023.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "A skolemized `\\E c \\in a..b` over a state-dependent range prunes every execution through an empty range"
+  },
+  {
+   "id": "apalache-bmc-024",
+   "path": "findings/apalache-bmc/apalache-bmc-024.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "A `CHOOSE` without a witness is free or fixed depending on whether the set's cells coincide"
+  },
+  {
+   "id": "apalache-bmc-025",
+   "path": "findings/apalache-bmc/apalache-bmc-025.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "A sequence applied past its end is free or fixed depending on how the index was computed"
+  },
+  {
+   "id": "apalache-builder-001",
+   "path": "findings/apalache-builder/apalache-builder-001.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`TlaCheckedBuilder.build` overflows on a long valid composition"
+  },
+  {
+   "id": "apalache-cli-001",
+   "path": "findings/apalache-cli/apalache-cli-001.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "Diagnosed errors exit with generic status 255"
+  },
+  {
+   "id": "apalache-json-001",
+   "path": "findings/apalache-json/apalache-json-001.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`JsonToTlaViaBuilder` cannot read `LABEL` written by `TlaToJson`"
+  },
+  {
+   "id": "apalache-json-002",
+   "path": "findings/apalache-json/apalache-json-002.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`DefaultType1Parser` exhausts the heap on nested JSON type tags"
+  },
+  {
+   "id": "apalache-json-003",
+   "path": "findings/apalache-json/apalache-json-003.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "JSON reader cannot read `ApalacheInternal` operators from Apalache's community-module wiring"
+  },
+  {
+   "id": "apalache-optimizer-001",
+   "path": "findings/apalache-optimizer/apalache-optimizer-001.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`ConstSimplifier` leaves an undeclared local operator"
+  },
+  {
+   "id": "apalache-optimizer-002",
+   "path": "findings/apalache-optimizer/apalache-optimizer-002.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`ConstSimplifier` folds `\\div` and `%` of a negative constant by truncation"
+  },
+  {
+   "id": "apalache-performance-001",
+   "path": "findings/apalache-performance/apalache-performance-001.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`LongestCommonPrefix(SubSeqs(s))` of a three-element sequence exhausts a 1 GB heap"
+  },
+  {
+   "id": "apalache-performance-002",
+   "path": "findings/apalache-performance/apalache-performance-002.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "Insertion sort by nested `ApaFoldSeqLeft` of nine integers exhausts a 1 GB heap"
+  },
+  {
+   "id": "apalache-performance-003",
+   "path": "findings/apalache-performance/apalache-performance-003.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "Reversing 240 integers by `\\o` in `ApaFoldSeqLeft` exhausts a 1 GB heap"
+  },
+  {
+   "id": "apalache-printer-001",
+   "path": "findings/apalache-printer/apalache-printer-001.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`PrettyWriter` uses incorrect precedence intervals for TLA+ operators"
+  },
+  {
+   "id": "apalache-printer-002",
+   "path": "findings/apalache-printer/apalache-printer-002.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`PrettyWriter` does not consistently group prefix, prime, and negative operands"
+  },
+  {
+   "id": "apalache-printer-003",
+   "path": "findings/apalache-printer/apalache-printer-003.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`PrettyWriter` renders unbounded binders as internal operator calls"
+  },
+  {
+   "id": "apalache-printer-004",
+   "path": "findings/apalache-printer/apalache-printer-004.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`PrettyWriter` emits malformed action and fairness syntax"
+  },
+  {
+   "id": "apalache-printer-005",
+   "path": "findings/apalache-printer/apalache-printer-005.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`PrettyWriter` does not delimit labels used inside larger expressions"
+  },
+  {
+   "id": "apalache-printer-006",
+   "path": "findings/apalache-printer/apalache-printer-006.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`PrettyWriter` does not delimit membership-valued set-map bodies"
+  },
+  {
+   "id": "apalache-printer-007",
+   "path": "findings/apalache-printer/apalache-printer-007.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`PrettyWriter` lets `LET` bodies absorb surrounding operators"
+  },
+  {
+   "id": "apalache-printer-008",
+   "path": "findings/apalache-printer/apalache-printer-008.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`PrettyWriter` does not delimit the `LET` it synthesizes for a lambda argument"
+  },
+  {
+   "id": "apalache-printer-009",
+   "path": "findings/apalache-printer/apalache-printer-009.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`PrettyWriter` lets a nested `CASE` absorb the enclosing `CASE`'s later arms"
+  },
+  {
+   "id": "apalache-printer-010",
+   "path": "findings/apalache-printer/apalache-printer-010.md",
+   "state": "closed",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`PrettyWriter` does not delimit a set-map body wrapped in a one-argument conjunction or disjunction"
+  },
+  {
+   "id": "apalache-printer-011",
+   "path": "findings/apalache-printer/apalache-printer-011.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`PrettyWriter` nests `LET` definitions of one name by moving them out of operator arguments"
+  },
+  {
+   "id": "apalache-rewiring-001",
+   "path": "findings/apalache-rewiring/apalache-rewiring-001.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "Apalache's `IndexFirstSubSeq` returns 0 for the empty needle"
+  },
+  {
+   "id": "apalache-rewiring-002",
+   "path": "findings/apalache-rewiring/apalache-rewiring-002.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "Apalache's `ExistsSurjection(S, {})` is `TRUE` for a non-empty `S`"
+  },
+  {
+   "id": "apalache-temporal-001",
+   "path": "findings/apalache-temporal/apalache-temporal-001.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "A leads-to nested in a leads-to fails `TemporalPass` with an empty diagnostic"
+  },
+  {
+   "id": "apalache-temporal-002",
+   "path": "findings/apalache-temporal/apalache-temporal-002.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "A nested one-conjunct list in a fold lambda fails type checking under `--temporal`"
+  },
+  {
+   "id": "apalache-temporal-003",
+   "path": "findings/apalache-temporal/apalache-temporal-003.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "A quantifier around a temporal formula leaves its bound variable unassigned"
+  },
+  {
+   "id": "apalache-temporal-004",
+   "path": "findings/apalache-temporal/apalache-temporal-004.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "A function constructor with two bound variables under `~>` crashes the renamer"
+  },
+  {
+   "id": "apalache-temporal-005",
+   "path": "findings/apalache-temporal/apalache-temporal-005.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "`[][A]_v` under a Boolean connective needs one more step than at the top level"
+  },
+  {
+   "id": "apalache-temporal-006",
+   "path": "findings/apalache-temporal/apalache-temporal-006.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "A conjunction with an `<>` operand under a temporal operator gets wrong verdicts"
+  },
+  {
+   "id": "apalache-temporal-007",
+   "path": "findings/apalache-temporal/apalache-temporal-007.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "An action formula under `~>` crashes the bounded checker"
+  },
+  {
+   "id": "apalache-typechecker-001",
+   "path": "findings/apalache-typechecker/apalache-typechecker-001.md",
+   "state": "open",
+   "labels": [
+    "apalache"
+   ],
+   "title": "Snowcat generalizes a parameter that only `LET` definitions constrain"
+  },
+  {
+   "id": "everystate-001",
+   "path": "findings/everystate/everystate-001.md",
+   "state": "closed",
+   "labels": [
+    "everystate"
+   ],
+   "title": "everystate cannot evaluate `UNCHANGED` of an expression that contains a `LET`"
+  },
+  {
+   "id": "everystate-002",
+   "path": "findings/everystate/everystate-002.md",
+   "state": "closed",
+   "labels": [
+    "everystate"
+   ],
+   "title": "everystate evaluates the consequent of `[]P ~> Q` when `[]P` never holds"
+  },
+  {
+   "id": "everystate-003",
+   "path": "findings/everystate/everystate-003.md",
+   "state": "closed",
+   "labels": [
+    "everystate"
+   ],
+   "title": "everystate evaluates `A` of `<<A>>_v` on steps that leave `v` unchanged"
+  },
+  {
+   "id": "everystate-004",
+   "path": "findings/everystate/everystate-004.md",
+   "state": "closed",
+   "labels": [
+    "everystate"
+   ],
+   "title": "everystate exits 255 on evaluation errors for which TLC exits 75"
+  },
+  {
+   "id": "everystate-005",
+   "path": "findings/everystate/everystate-005.md",
+   "state": "open",
+   "labels": [
+    "everystate"
+   ],
+   "title": "everystate evaluates a temporal property only after the search, so an error in it exits 255 or yields to an invariant violation"
+  },
+  {
+   "id": "everystate-006",
+   "path": "findings/everystate/everystate-006.md",
+   "state": "open",
+   "labels": [
+    "everystate"
+   ],
+   "title": "everystate gives two different sets of integers the same state fingerprint and drops one of the states"
+  },
+  {
+   "id": "everystate-007",
+   "path": "findings/everystate/everystate-007.md",
+   "state": "open",
+   "labels": [
+    "everystate"
+   ],
+   "title": "everystate evaluates the body of a function constructor where TLC defers it, and defers it where TLC evaluates it"
+  },
+  {
+   "id": "everystate-008",
+   "path": "findings/everystate/everystate-008.md",
+   "state": "open",
+   "labels": [
+    "everystate"
+   ],
+   "title": "everystate simplifies `<>FALSE` in a temporal property, so a violation exits 12 instead of 13 and an error in `<>[]FALSE ~> Q` goes unreported"
+  },
+  {
+   "id": "irontla-001",
+   "path": "findings/irontla/irontla-001.md",
+   "state": "open",
+   "labels": [
+    "irontla"
+   ],
+   "title": "IronTLA reads `[A]_c` with a constant subscript `c` as `FALSE`, and loses states"
+  },
+  {
+   "id": "irontla-002",
+   "path": "findings/irontla/irontla-002.md",
+   "state": "open",
+   "labels": [
+    "irontla"
+   ],
+   "title": "IronTLA does not check the state-level part of a property"
+  },
+  {
+   "id": "irontla-003",
+   "path": "findings/irontla/irontla-003.md",
+   "state": "open",
+   "labels": [
+    "irontla"
+   ],
+   "title": "IronTLA cannot evaluate `ENABLED A` when `A` leaves a variable unassigned"
+  },
+  {
+   "id": "irontla-004",
+   "path": "findings/irontla/irontla-004.md",
+   "state": "open",
+   "labels": [
+    "irontla"
+   ],
+   "title": "IronTLA does not parse labels with parameters"
+  },
+  {
+   "id": "irontla-005",
+   "path": "findings/irontla/irontla-005.md",
+   "state": "open",
+   "labels": [
+    "irontla"
+   ],
+   "title": "IronTLA rejects properties with nested temporal operators"
+  },
+  {
+   "id": "irontla-006",
+   "path": "findings/irontla/irontla-006.md",
+   "state": "open",
+   "labels": [
+    "irontla"
+   ],
+   "title": "IronTLA checks a constant `FALSE` invariant and a tautological property, which TLC rejects"
+  },
+  {
+   "id": "irontla-007",
+   "path": "findings/irontla/irontla-007.md",
+   "state": "open",
+   "labels": [
+    "irontla"
+   ],
+   "title": "IronTLA evaluates `0^0`, negative exponents and integers outside TLC's range"
+  },
+  {
+   "id": "irontla-008",
+   "path": "findings/irontla/irontla-008.md",
+   "state": "open",
+   "labels": [
+    "irontla"
+   ],
+   "title": "IronTLA reports `Nat` and `Int` as undefined identifiers when used as values"
+  },
+  {
+   "id": "irontla-009",
+   "path": "findings/irontla/irontla-009.md",
+   "state": "open",
+   "labels": [
+    "irontla"
+   ],
+   "title": "IronTLA evaluates operator arguments that the operator does not use"
+  },
+  {
+   "id": "irontla-010",
+   "path": "findings/irontla/irontla-010.md",
+   "state": "open",
+   "labels": [
+    "irontla"
+   ],
+   "title": "IronTLA evaluates every disjunct of a state-level disjunction in `Init` and `Next`"
+  },
+  {
+   "id": "irontla-011",
+   "path": "findings/irontla/irontla-011.md",
+   "state": "open",
+   "labels": [
+    "irontla"
+   ],
+   "title": "IronTLA reads a `CASE` without a true arm as `FALSE` in `Init` and `Next`"
+  },
+  {
+   "id": "irontla-012",
+   "path": "findings/irontla/irontla-012.md",
+   "state": "open",
+   "labels": [
+    "irontla"
+   ],
+   "title": "IronTLA evaluates `A` of a property `[][A]_v` only on steps that change `v`"
+  },
+  {
+   "id": "irontla-013",
+   "path": "findings/irontla/irontla-013.md",
+   "state": "open",
+   "labels": [
+    "irontla"
+   ],
+   "title": "IronTLA evaluates liveness properties only after the search, so a later violation hides their errors"
+  },
+  {
+   "id": "irontla-014",
+   "path": "findings/irontla/irontla-014.md",
+   "state": "open",
+   "labels": [
+    "irontla"
+   ],
+   "title": "IronTLA does not evaluate `S` in `{} \\subseteq S`"
+  },
+  {
+   "id": "irontla-015",
+   "path": "findings/irontla/irontla-015.md",
+   "state": "open",
+   "labels": [
+    "irontla"
+   ],
+   "title": "IronTLA does not parse a definition of the infix operator `:=`"
+  },
+  {
+   "id": "manyan-001",
+   "path": "findings/manyan/manyan-001.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan rejects a Boolean literal or `STRING` as an action subscript"
+  },
+  {
+   "id": "manyan-002",
+   "path": "findings/manyan/manyan-002.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan requires a label in a later bound's set to take an earlier bound variable"
+  },
+  {
+   "id": "manyan-003",
+   "path": "findings/manyan/manyan-003.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan reports a tautology for a property that TLC checks"
+  },
+  {
+   "id": "manyan-004",
+   "path": "findings/manyan/manyan-004.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan applies an EXCEPT outside the domain when its result is applied at once"
+  },
+  {
+   "id": "manyan-005",
+   "path": "findings/manyan/manyan-005.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan exits 255 for a domain error in the next-state relation where TLC exits 75"
+  },
+  {
+   "id": "manyan-006",
+   "path": "findings/manyan/manyan-006.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan aborts in a set union with a function it has not yet built"
+  },
+  {
+   "id": "manyan-007",
+   "path": "findings/manyan/manyan-007.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan reads a freed string table when it interns an operator synonym"
+  },
+  {
+   "id": "manyan-008",
+   "path": "findings/manyan/manyan-008.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan evaluates a product of a variable under `<>` as a constant"
+  },
+  {
+   "id": "manyan-009",
+   "path": "findings/manyan/manyan-009.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan rejects `[]WF_v(A)` as a temporal formula of the wrong form"
+  },
+  {
+   "id": "manyan-010",
+   "path": "findings/manyan/manyan-010.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan cannot handle a `LET` whose body is temporal under a temporal operator"
+  },
+  {
+   "id": "manyan-011",
+   "path": "findings/manyan/manyan-011.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan loses the next state when an operator argument is applied to a primed expression"
+  },
+  {
+   "id": "manyan-012",
+   "path": "findings/manyan/manyan-012.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan omits an evaluation error in a selected tuple element of a constant definition"
+  },
+  {
+   "id": "manyan-013",
+   "path": "findings/manyan/manyan-013.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Formatting a function-domain error takes Manyan exponential time and memory in the nesting of failing lazy functions"
+  },
+  {
+   "id": "manyan-014",
+   "path": "findings/manyan/manyan-014.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan's tableau for nested `~>` grows exponentially where TLC's stays small"
+  },
+  {
+   "id": "manyan-015",
+   "path": "findings/manyan/manyan-015.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan gives an application the level of an operator argument that the operator ignores"
+  },
+  {
+   "id": "manyan-016",
+   "path": "findings/manyan/manyan-016.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan reports an evaluation error of the property instead of an invariant violation"
+  },
+  {
+   "id": "manyan-017",
+   "path": "findings/manyan/manyan-017.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan evaluates the consequent of `[]P ~> Q` and `[]P => Q` when `[]P` never holds"
+  },
+  {
+   "id": "manyan-018",
+   "path": "findings/manyan/manyan-018.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan drops the prime of a selection whose element is a function of a variable"
+  },
+  {
+   "id": "manyan-019",
+   "path": "findings/manyan/manyan-019.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan exits 255 for a standard-module error in a function value of the next state where TLC exits 75"
+  },
+  {
+   "id": "manyan-020",
+   "path": "findings/manyan/manyan-020.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan cannot evaluate a function set with an empty range over an infinite domain"
+  },
+  {
+   "id": "manyan-021",
+   "path": "findings/manyan/manyan-021.md",
+   "state": "closed",
+   "labels": [
+    "manyan"
+   ],
+   "title": "Manyan evaluates the subscript of `[A]_v` under `<>[]` when `A` holds"
+  },
+  {
+   "id": "tla-rs-001",
+   "path": "findings/tla-rs/tla-rs-001.md",
+   "state": "open",
+   "labels": [
+    "tla-rs"
+   ],
+   "title": "tla-rs stops on `EXCEPT` at an argument outside the function's domain"
+  },
+  {
+   "id": "tla-rs-002",
+   "path": "findings/tla-rs/tla-rs-002.md",
+   "state": "open",
+   "labels": [
+    "tla-rs"
+   ],
+   "title": "tla-rs cannot assign a variable in `Init` from an expression with `ENABLED`"
+  },
+  {
+   "id": "tla-rs-003",
+   "path": "findings/tla-rs/tla-rs-003.md",
+   "state": "open",
+   "labels": [
+    "tla-rs"
+   ],
+   "title": "tla-rs compares `Int` and `Nat` with finite sets and keeps them in states, where TLC stops"
+  },
+  {
+   "id": "tla-rs-004",
+   "path": "findings/tla-rs/tla-rs-004.md",
+   "state": "open",
+   "labels": [
+    "tla-rs"
+   ],
+   "title": "tla-rs evaluates `0^0` and integers outside TLC's 32-bit range, where TLC stops"
+  },
+  {
+   "id": "tla-rs-005",
+   "path": "findings/tla-rs/tla-rs-005.md",
+   "state": "open",
+   "labels": [
+    "tla-rs"
+   ],
+   "title": "tla-rs evaluates `A` of a property `[][A]_v` only on steps that change `v`"
+  },
+  {
+   "id": "tla-rs-006",
+   "path": "findings/tla-rs/tla-rs-006.md",
+   "state": "open",
+   "labels": [
+    "tla-rs"
+   ],
+   "title": "tla-rs evaluates `Q` of `FALSE ~> Q`, which TLC never evaluates"
+  },
+  {
+   "id": "tla-rs-007",
+   "path": "findings/tla-rs/tla-rs-007.md",
+   "state": "open",
+   "labels": [
+    "tla-rs"
+   ],
+   "title": "tla-rs evaluates the fairness of the specification when the property has no liveness part"
+  },
+  {
+   "id": "tlc-performance-001",
+   "path": "findings/tlc-performance/tlc-performance-001.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "A terminating fold over 220 elements exhausts TLC's Java stack"
+  },
+  {
+   "id": "tlc-performance-002",
+   "path": "findings/tlc-performance/tlc-performance-002.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "Formatting a function-domain error takes time exponential in the nesting of failing lazy functions"
+  },
+  {
+   "id": "tlc-performance-003",
+   "path": "findings/tlc-performance/tlc-performance-003.md",
+   "state": "open",
+   "labels": [
+    "tlc"
+   ],
+   "title": "Building the liveness tableau deduplicates particles by linear search and takes minutes for a property of 13 temporal operators"
+  },
+  {
+   "id": "tlx-001",
+   "path": "findings/tlx/tlx-001.md",
+   "state": "closed",
+   "labels": [
+    "tlx"
+   ],
+   "title": "tlx rejects `TRUE` and `FALSE` as the subscript of `WF_`, `SF_` and `[A]_`"
+  },
+  {
+   "id": "tlx-002",
+   "path": "findings/tlx/tlx-002.md",
+   "state": "closed",
+   "labels": [
+    "tlx"
+   ],
+   "title": "tlx stops on `ENABLED` in the initial predicate"
+  },
+  {
+   "id": "tlx-003",
+   "path": "findings/tlx/tlx-003.md",
+   "state": "closed",
+   "labels": [
+    "tlx"
+   ],
+   "title": "tlx's compiled tier does not finish on an `ApaFoldSet` conjunct before the primed assignments of `Next`"
+  },
+  {
+   "id": "tlx-004",
+   "path": "findings/tlx/tlx-004.md",
+   "state": "open",
+   "labels": [
+    "tlx"
+   ],
+   "title": "tlx takes time exponential in the nesting of folds when the innermost operator fails"
+  },
+  {
+   "id": "tlx-005",
+   "path": "findings/tlx/tlx-005.md",
+   "state": "closed",
+   "labels": [
+    "tlx"
+   ],
+   "title": "tlx checks a property with a constant `FALSE` conjunct, which TLC rejects"
+  },
+  {
+   "id": "tlx-006",
+   "path": "findings/tlx/tlx-006.md",
+   "state": "closed",
+   "labels": [
+    "tlx"
+   ],
+   "title": "tlx evaluates the eventuality of `FALSE ~> Q`, which TLC never evaluates"
+  },
+  {
+   "id": "tlx-007",
+   "path": "findings/tlx/tlx-007.md",
+   "state": "open",
+   "labels": [
+    "tlx"
+   ],
+   "title": "Under `ENABLED`, tlx applies a function constructor to an argument outside its domain"
+  },
+  {
+   "id": "tlx-008",
+   "path": "findings/tlx/tlx-008.md",
+   "state": "closed",
+   "labels": [
+    "tlx"
+   ],
+   "title": "tlx evaluates `(ENABLED P)'` in the current state"
+  },
+  {
+   "id": "tlx-009",
+   "path": "findings/tlx/tlx-009.md",
+   "state": "open",
+   "labels": [
+    "tlx"
+   ],
+   "title": "tlx's interpreter enumerates `Int` for `IsFiniteSet` of a set that holds a function over `Int`"
+  },
+  {
+   "id": "tlx-010",
+   "path": "findings/tlx/tlx-010.md",
+   "state": "open",
+   "labels": [
+    "tlx"
+   ],
+   "title": "tlx's compiled tier runs out of memory on long sequences that TLC checks in seconds"
+  },
+  {
+   "id": "ttla-001",
+   "path": "findings/ttla/ttla-001.md",
+   "state": "closed",
+   "labels": [
+    "ttla"
+   ],
+   "title": "ttla panics when an invariant fails to evaluate in a successor and a liveness property is checked"
+  },
+  {
+   "id": "ttla-002",
+   "path": "findings/ttla/ttla-002.md",
+   "state": "open",
+   "labels": [
+    "ttla"
+   ],
+   "title": "ttla evaluates a state-level property before the search and rejects it as constant when it is `FALSE`"
+  },
+  {
+   "id": "ttla-003",
+   "path": "findings/ttla/ttla-003.md",
+   "state": "open",
+   "labels": [
+    "ttla"
+   ],
+   "title": "ttla reports a set filter over the accumulator of an Apalache fold as not enumerable"
+  },
+  {
+   "id": "ttla-004",
+   "path": "findings/ttla/ttla-004.md",
+   "state": "open",
+   "labels": [
+    "ttla"
+   ],
+   "title": "ttla stops at the first true disjunct of a `RECURSIVE` operator in an action, where TLC evaluates every disjunct"
+  },
+  {
+   "id": "ttla-005",
+   "path": "findings/ttla/ttla-005.md",
+   "state": "open",
+   "labels": [
+    "ttla"
+   ],
+   "title": "ttla evaluates a property's state predicates after TLC does, so an invariant violation hides an error in the property"
+  },
+  {
+   "id": "ttla-006",
+   "path": "findings/ttla/ttla-006.md",
+   "state": "open",
+   "labels": [
+    "ttla"
+   ],
+   "title": "ttla evaluates the value of a variant where TLC defers it"
+  },
+  {
+   "id": "ttla-007",
+   "path": "findings/ttla/ttla-007.md",
+   "state": "closed",
+   "labels": [
+    "ttla"
+   ],
+   "title": "ttla fails on `IsFiniteSet` of an infinite set, which TLC evaluates to `FALSE`"
+  },
+  {
+   "id": "ttla-008",
+   "path": "findings/ttla/ttla-008.md",
+   "state": "open",
+   "labels": [
+    "ttla"
+   ],
+   "title": "ttla checks a property quantified over an empty or constant set, which TLC rejects as a tautology or as trivially false"
+  },
+  {
+   "id": "ttla-009",
+   "path": "findings/ttla/ttla-009.md",
+   "state": "closed",
+   "labels": [
+    "ttla"
+   ],
+   "title": "ttla does not evaluate the bound of `\\E q \\in S : P` when `P` is false and does not mention `q`"
+  },
+  {
+   "id": "ttla-010",
+   "path": "findings/ttla/ttla-010.md",
+   "state": "open",
+   "labels": [
+    "ttla"
+   ],
+   "title": "ttla computes every successor of a state before it checks one, so an error in a later disjunct hides an invariant violation"
+  },
+  {
+   "id": "warpspec-001",
+   "path": "findings/warpspec/warpspec-001.md",
+   "state": "closed",
+   "labels": [
+    "warpspec"
+   ],
+   "title": "WarpSpec evaluates `Tail` and `SubSeq` of constant sequences outside their domain"
+  },
+  {
+   "id": "warpspec-002",
+   "path": "findings/warpspec/warpspec-002.md",
+   "state": "closed",
+   "labels": [
+    "warpspec"
+   ],
+   "title": "WarpSpec keeps the domain of a tuple or record from Init and stops when Next changes it"
+  },
+  {
+   "id": "warpspec-003",
+   "path": "findings/warpspec/warpspec-003.md",
+   "state": "closed",
+   "labels": [
+    "warpspec"
+   ],
+   "title": "WarpSpec evaluates the body of a function constructor that TLC never evaluates"
+  },
+  {
+   "id": "warpspec-004",
+   "path": "findings/warpspec/warpspec-004.md",
+   "state": "closed",
+   "labels": [
+    "warpspec"
+   ],
+   "title": "WarpSpec compares `Nat`, `Int` and `Seq(S)` with finite sets where TLC stops"
+  },
+  {
+   "id": "warpspec-005",
+   "path": "findings/warpspec/warpspec-005.md",
+   "state": "closed",
+   "labels": [
+    "warpspec"
+   ],
+   "title": "WarpSpec reports a violation where TLC first stops on an evaluation error in the same level"
+  },
+  {
+   "id": "warpspec-006",
+   "path": "findings/warpspec/warpspec-006.md",
+   "state": "closed",
+   "labels": [
+    "warpspec"
+   ],
+   "title": "WarpSpec reports `SubSeq` outside the domain at run time as an encoding overflow"
+  },
+  {
+   "id": "warpspec-007",
+   "path": "findings/warpspec/warpspec-007.md",
+   "state": "open",
+   "labels": [
+    "warpspec"
+   ],
+   "title": "WarpSpec checks a labeled `[]P` and `[]~<>P` in another phase than TLC"
+  },
+  {
+   "id": "warpspec-008",
+   "path": "findings/warpspec/warpspec-008.md",
+   "state": "open",
+   "labels": [
+    "warpspec"
+   ],
+   "title": "WarpSpec folds an `IF` in a temporal property without evaluating its condition"
+  }
+ ]
+}
