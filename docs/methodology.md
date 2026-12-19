@@ -90,8 +90,8 @@ separately:
   each one with TLC and with the checker, which FuzzTLA runs as its
   [generic checker](https://github.com/tlaplus/model-checker-hardening/blob/main/docs/manual/generic-checker.md).
 - **GBT (graph-based testing)**: generates state-graph modules with known
-  ground-truth expected verdicts, testing every checker (including TLC)
-  directly against FuzzTLA's graph oracle.
+  ground-truth expected verdicts, testing every checker directly against
+  FuzzTLA's graph oracle.
 - **MT (metamorphic testing)**: applies proven semantic rewrites and checks
   whether every checker preserves equivalence without an external oracle.
 
@@ -113,11 +113,19 @@ its sorted module hashes), and the conformance page reports whether every
 checker ran on the same shared corpus.
 
 Every generated module is accounted for in the conformance tables (`Total`,
-`Excluded`, and `Compared`). A module on which TLC crashes or times out, or
-that was not checked by both sides, has nothing to compare with: it is reported
-as *excluded* and left out of the agreement bar and percentages so that TLC's
-failures do not penalize other checkers, while every checker's own failures and
-unsupported inputs remain in the `Compared` denominator. When FuzzTLA's exported
+`Excluded`, and `Compared`), where `Total = Compared + Excluded`:
+
+- `Compared` holds every module checked by both sides (or judged by the oracle
+  in GBT and MT), including every checker's own crashes, timeouts, out-of-memory
+  failures, unsupported inputs, and disputes. Agreement shares, `per_1k` rates,
+  and the segmented bars use `Compared` as the denominator.
+- `Excluded` holds modules where TLC crashed or timed out, or where only one
+  side produced a record. Because there is nothing to compare against, excluded
+  modules are reported in the table and prose only and are omitted from the
+  agreement bar and shares so TLC's failures do not lower another checker's
+  conformance percentage.
+
+When FuzzTLA's exported
 database includes expression-construct counts, the conformance page also
 reports which TLA⁺ constructs appear in the generated corpus and how many
 modules using each construct each checker marked unsupported. The checker pages

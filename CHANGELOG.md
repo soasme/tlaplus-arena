@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-19
+
+- Exclude TLC-excluded modules from conformance agreement shares, `per_1k` rates, and segmented bars while keeping `Total`, `Excluded`, and `Compared` in the tables.
+- Rewrite `README.md` in a formal technical style.
+
 ## 2026-12-18
 
 - Add a multi-worker correctness check (4 workers) and report verdict and state-count parity against single-worker runs.

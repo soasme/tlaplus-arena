@@ -43,6 +43,11 @@ by the task and do not require repeated confirmation.
   same commit.
 * Outcomes are defined once, in `outcome.py`, and both correctness tracks
   use them. A new track maps its verdicts to them; it does not add its own.
+* Conformance agreement shares, `per_1k` rates, and segmented bars use
+  `compared` modules as the denominator (including every checker's own crashes,
+  timeouts, out-of-memory failures, and unsupported inputs). Excluded modules
+  (where TLC could not check or only one side ran) are shown in the `Total` and
+  `Excluded` table columns only, never inside another checker's bar or share.
 * A checker's revision and build belong to FuzzTLA. Move them there, then move
   the `fuzztla` submodule here.
 * Say what a number does not show on the page that shows it, such as the
