@@ -57,13 +57,12 @@ def conformance(data: dict) -> dict:
 
 
 def tlc_conformance(campaigns: dict[str, dict]) -> dict | None:
-    """TLC's side of every campaign: the disputes settled against TLC, and those unresolved, per 1,000 compared modules."""
+    """TLC's side of every campaign: the disputes settled against TLC per 1,000 compared modules."""
     total = sum(sum(c["counts"].values()) for c in campaigns.values())
     if not total:
         return None
     defects = sum(c["judgments"]["TLC defect"] for c in campaigns.values())
-    unresolved = sum(c["judgments"]["unresolved"] for c in campaigns.values())
-    return {"total": total, "defects": defects, "per_1k": 1000 * defects / total, "unresolved_per_1k": 1000 * unresolved / total}
+    return {"total": total, "defects": defects, "per_1k": 1000 * defects / total}
 
 
 def coverage(data: dict) -> dict:

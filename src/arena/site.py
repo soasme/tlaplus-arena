@@ -86,13 +86,33 @@ def judgment_parts(judgments: dict[str, int]) -> dict[str, int]:
 def scores(c: Checker, data: dict) -> dict:
     """A checker's own numbers, None where it was not measured."""
     conf, ex = data["conformance"], data["examples"]
-    out: dict[str, float | None] = dict.fromkeys(("defects", "unresolved", "unsupported", "solved", "total", "cpu", "rss_mb"))
+    out: dict[str, int | float | None] = dict.fromkeys(
+        (
+            "agree",
+            "failed",
+            "failed_share",
+            "disputed",
+            "unresolved_count",
+            "defects",
+            "unresolved",
+            "solved",
+            "total",
+            "cpu",
+            "rss_mb",
+        )
+    )
     if c.id == "tlc" and (t := report.tlc_conformance(conf)):
-        out.update(defects=t["per_1k"], unresolved=t["unresolved_per_1k"])
+        out.update(defects=t["per_1k"])
     elif c.id in conf:
         s = report.conformance(conf[c.id])
         out.update(
-            defects=s["per_1k"]["checker defect"], unresolved=s["per_1k"]["unresolved"], unsupported=s["share"]["unsupported"]
+            agree=s["share"]["agree"],
+            failed=s["groups"]["failed"],
+            failed_share=s["share"]["failed"],
+            disputed=s["groups"]["disputed"],
+            unresolved_count=s["judgments"]["unresolved"],
+            defects=s["per_1k"]["checker defect"],
+            unresolved=s["per_1k"]["unresolved"],
         )
     if c.id in ex:
         s, p = report.examples(ex[c.id]), report.performance(ex)[1][c.id]
@@ -119,44 +139,86 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
             )
     inf = float("inf")
     measured.sort(
-        key=lambda m: (
-            m[1]["defects"] if m[1]["defects"] is not None else inf,
-            m[1]["unresolved"] if m[1]["unresolved"] is not None else inf,
-            m[0].name.lower(),
+        key=lambda item: (
+            item[1]["defects"] if item[1]["defects"] is not None else inf,
+            item[1]["failed_share"] if item[1]["failed_share"] is not None else (0.0 if item[0].id == "tlc" else inf),
+            item[1]["unresolved"] if item[1]["unresolved"] is not None else (0.0 if item[0].id == "tlc" else inf),
+            -item[1]["agree"] if item[1]["agree"] is not None else (0.0 if item[0].id == "tlc" else inf),
+            item[0].name.lower(),
         )
     )
     rows = []
     for c, m in measured:
         f = report.findings(data["findings"], c.findings)
+        agree = td("—", "") if m["agree"] is None else td(pct(m["agree"]), m["agree"])
+        if m["failed"] is None:
+            failed = td("—", "")
+        elif m["failed"]:
+            failed = td(f"{m['failed']:,} ({pct(m['failed_share'])})", m["failed"])
+        else:
+            failed = td("0", 0)
+        if m["disputed"] is None:
+            disputed = td("—", "")
+        elif m["unresolved_count"]:
+            disputed = td(f"{m['disputed']:,} ({m['unresolved_count']:,} unr.)", m["disputed"])
+        else:
+            disputed = td(f"{m['disputed']:,}", m["disputed"])
         solved = td("—", "") if m["total"] is None else td(f"{m['solved']}/{m['total']}", m["solved"] / (m["total"] or 1))
         rows.append(
             name_cell(c)
+            + agree
+            + failed
+            + disputed
             + number(m["defects"], ".2f")
-            + number(m["unresolved"], ".2f")
-            + (td("—", "") if m["unsupported"] is None else td(pct(m["unsupported"]), m["unsupported"]))
+            + td(f["open"], f["open"])
             + solved
             + number(m["cpu"], ".1f")
             + number(m["rss_mb"], ".0f")
-            + td(f["open"], f["open"])
         )
     head = [
         "Checker",
+        "Agree (PBT)",
+        "Failed (PBT)",
+        "Disputed (PBT)",
         "Defects / 1k",
-        "Unresolved / 1k",
-        "Unsupported",
-        "Recorded results",
+        "Open findings",
+        "Real specs",
         "CPU time (s)",
         "Memory (MB)",
-        "Open findings",
     ]
     shown = [(c.name, m) for c, m in measured]
     charts_html = ""
     if data["conformance"]:
         charts_html += charts.figure(
-            "Confirmed defects per 1,000 generated modules",
-            charts.bars([(n, m["defects"], "—" if m["defects"] is None else f"{m['defects']:.2f}") for n, m in shown], "Defects"),
-            "Disputes settled against the checker by a FuzzTLA finding. Lower is better.",
+            "Conformance outcomes per checker (FuzzTLA PBT)",
+            charts.segmented(
+                [(checkers[id].name, parts(report.conformance(c)["groups"])) for id, c in data["conformance"].items()],
+                GROUP_NAMES,
+                "Conformance outcomes",
+            ),
+            "Share of compared modules (including each checker's own failures and unsupported inputs; excluding TLC "
+            'crashes and timeouts). The number is the share that agree; see <a href="{ROOT}conformance/index.html">'
+            "Conformance</a> for outcome counts and disputes.",
+            charts.legend(GROUP_NAMES),
         )
+        charts_html += charts.figure(
+            "Conformance failures per checker (FuzzTLA PBT)",
+            charts.bars(
+                [(n, float(m["failed"]), f"{m['failed']:,}") for n, m in shown if m["failed"] is not None],
+                "Conformance failures",
+            ),
+            "Generated modules where the checker crashed, timed out, ran out of memory, or exited with an unconfirmed "
+            "error. Lower is better.",
+        )
+        if any((m["defects"] or 0) > 0 for _, m in shown):
+            charts_html += charts.figure(
+                "Confirmed defects per 1,000 generated modules",
+                charts.bars(
+                    [(n, m["defects"], "—" if m["defects"] is None else f"{m['defects']:.2f}") for n, m in shown],
+                    "Defects",
+                ),
+                "Disputes settled against the checker by a FuzzTLA finding. Lower is better.",
+            )
     if data["examples"]:
         charts_html += charts.figure(
             "tlaplus/Examples models that reach the recorded result",
@@ -176,18 +238,30 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         ) + cpu_time_figure(checkers, data["examples"])
     body = (
         f'<p class="lead">{e(theme.TAGLINE)}</p>'
-        "<p>A module two checkers disagree on is a <b>dispute</b>. It counts against a checker once a "
-        '<a href="{ROOT}findings/index.html">finding</a> settles it.</p><ul>'
-        "<li><b>Defects / 1k</b>: disputes settled against the checker, per 1,000 generated modules.</li>"
-        "<li><b>Unresolved / 1k</b>: disputes the checker is part of and no one has judged yet.</li>"
-        "<li><b>Unsupported</b>: the share of generated modules it cannot parse.</li>"
-        "<li><b>Recorded results</b>: tlaplus/Examples models on which it reaches the result Examples records.</li>"
-        "<li><b>CPU time</b> and <b>Memory</b>: its total CPU time and median peak memory on the Examples models "
-        "every timed checker solves, the same models for each. A checker that solves fewer than "
-        f"{report.TIMED_SHARE:.0%} of them is not timed.</li></ul>"
+        "<ul>"
+        "<li><b>Agree (PBT)</b>: share of compared FuzzTLA generated modules with the same verdict and distinct-state "
+        "count as TLC (excluding modules where TLC crashed or timed out).</li>"
+        "<li><b>Failed (PBT)</b>: compared modules where the checker crashed, timed out, ran out of memory, or exited "
+        "with an unconfirmed error.</li>"
+        "<li><b>Disputed (PBT)</b>: compared modules with different verdicts or state counts (<code>unr.</code> counts "
+        "disputes no finding or conformance note has settled yet).</li>"
+        "<li><b>Defects / 1k</b>: disputes in this campaign already settled against the checker by a "
+        '<a href="{ROOT}findings/index.html">finding</a>, per 1,000 compared modules. A <code>0.00</code> rate does not '
+        "mean zero bugs: crashes, unresolved disputes, and findings outside this campaign are reported separately.</li>"
+        "<li><b>Open findings</b>: open defects filed against the checker in FuzzTLA. Findings accumulate over "
+        "FuzzTLA's history, so checkers fuzzed longer (such as TLC and Apalache) have more filed findings than recently "
+        "added checkers.</li>"
+        "<li><b>Real specs</b>: tlaplus/Examples models on which it reaches the result Examples records.</li>"
+        "<li><b>CPU time</b> and <b>Memory</b>: total CPU time and median peak memory on the Examples models every timed "
+        f"checker solves (a checker solving fewer than {report.TIMED_SHARE:.0%} is not timed). Fast time on Examples "
+        "does not imply robustness on random inputs.</li></ul>"
         + table(head, rows)
-        + f'<p class="muted">{stamps(data)} Rows are ordered by defects, then unresolved disputes; click a column '
-        'to sort by it. <a href="{ROOT}methodology/index.html">How it is measured</a>.</p>' + charts_html
+        + f'<p class="muted">{stamps(data)} TLC is one side of every differential PBT campaign, so its PBT agree, failed, '
+        "and disputed cells are —; its Defects / 1k counts only disputes settled against TLC across all campaigns "
+        "(not other checkers' unresolved disputes). Rows are ordered by confirmed defects, then conformance failures, "
+        'then unresolved disputes; click a column to sort by it. See <a href="{ROOT}conformance/index.html">Conformance</a> '
+        'for outcome breakdowns and <a href="{ROOT}methodology/index.html">Methodology</a> for how each track is measured.</p>'
+        + charts_html
     )
     if pending:
         body += (
@@ -706,7 +780,9 @@ def findings_page(checkers: dict[str, Checker], data: dict) -> str:
     return (
         '<p class="lead">Defects FuzzTLA found and filed against each checker, each confirmed against TLA⁺\'s '
         "semantics.</p><p>A closed finding is fixed or answered; each checker's "
-        "page lists its findings. A checker FuzzTLA has no label for has none filed yet.</p>"
+        "page lists its findings. A checker FuzzTLA has no label for has none filed yet. "
+        "Findings accumulate over FuzzTLA's history, so checkers fuzzed longer (such as TLC and Apalache) "
+        "have more filed findings than recently added checkers.</p>"
         + charts.figure("Findings per checker", charts.counts(bars, names, "Findings"), key=charts.legend(names))
         + table(["Checker", "Open", "Closed"], rows)
     )

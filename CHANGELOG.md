@@ -2,6 +2,7 @@
 
 ## 2026-12-19
 
+- Surface PBT conformance agreement, failures, disputes, robustness charts, and metric caveats on the Overview page, and stop attributing other checkers' unresolved disputes to TLC.
 - Exclude TLC-excluded modules from conformance agreement shares, `per_1k` rates, and segmented bars while keeping `Total`, `Excluded`, and `Compared` in the tables.
 - Rewrite `README.md` in a formal technical style.
 

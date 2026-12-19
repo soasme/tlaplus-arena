@@ -7,7 +7,7 @@ checkers and who is right, which TLA⁺ does it support, and how fast is it? It 
 
 It is an arena, not a leaderboard: an in-depth analysis of each checker, not
 a contest. Its goal is a checker that is sound, and then fast. So conformance
-comes before performance. Checkers are ordered by their confirmed defects,
+comes before performance. Checkers are ordered by their confirmed defects, conformance failures, and unresolved disputes,
 and a checker is timed only on the models where it reaches the recorded
 result, and only once it reaches it on nearly all of them: a fast checker that
 misses states or verdicts is not fast at anything. Every number links to the
@@ -75,11 +75,16 @@ answer:
 | documented difference | a conformance document: TLA⁺ leaves the result open, or the tools knowingly differ |
 | unresolved | nothing yet: `NEW`, `STATE_COUNT`, or a finding against another tool |
 
-The overview orders checkers by checker defects per 1,000 modules, then by
-unresolved disputes. TLC's row counts the disputes settled against TLC across
-every campaign. An unresolved dispute is a question for a person, not a
-defect: judging it against TLA⁺'s semantics, and filing the finding, is how
-it becomes one.
+The overview orders checkers by confirmed checker defects per 1,000 compared
+modules, then by conformance failure share (`crash`, `timeout`, `out of memory`,
+or `unconfirmed`), then by unresolved disputes per 1,000 compared modules, and
+then by agreement share. TLC is one side of every differential PBT campaign, so
+its row leaves PBT agreement, failures, and disputes blank and counts only
+disputes settled against TLC across every campaign (not other checkers'
+unresolved disputes). Open findings accumulate over FuzzTLA's history, so
+checkers fuzzed longer have more filed findings than recently added ones. An
+unresolved dispute is a question for a person, not a defect: judging it against
+TLA⁺'s semantics, and filing the finding, is how it becomes one.
 
 ## Conformance
 

@@ -208,7 +208,6 @@ def test_tlc_is_scored_on_the_disputes_settled_against_it(tmp_path):
         "total": 1000,
         "defects": 1,
         "per_1k": 1.0,
-        "unresolved_per_1k": 0.0,
     }
     conf = report.conformance(data["conformance"]["manyan"])
     assert (conf["total"], conf["compared"], conf["excluded"]) == (1003, 1000, 3)
@@ -221,6 +220,7 @@ def test_site_shows_every_track(tmp_path, monkeypatch):
     site.build(results(tmp_path), out, load())
     home = (out / "index.html").read_text()
     assert "1.00" in home and "7.5" in home and "vs TLC" not in home  # defects per 1k, CPU time, no ratios
+    assert "Confirmed defects per 1,000 generated modules" in home
     assert "<svg" in home and "data-tip=" in home
     page = (out / "checkers" / "manyan" / "index.html").read_text()
     assert "MODULE FuzzInput" in page and "<code>x&#x27;</code>" in page and "manyan-001.md" in page
@@ -384,3 +384,46 @@ def test_checker_revision_reads_fuzztla_version_file(tmp_path, monkeypatch):
     staged.mkdir(parents=True)
     (staged / "VERSION").write_text("tag v0.16.0\ncommit 5b91dac5f619cbd7f8817953617c332ed7201331\n")
     assert load()["irontla"].revision() == "5b91dac5f619"
+
+
+def test_overview_highlights_robustness_and_is_fair_to_tlc(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    root = results(tmp_path)
+    base = json.loads((root / "conformance" / "manyan.json").read_text())
+    zero_judgments = {"checker defect": 0, "TLC defect": 0, "documented difference": 0, "unresolved": 0}
+    specs = {
+        "manyan": ({**dict.fromkeys(OUTCOMES, 0), "agree": 1000}, zero_judgments),
+        "ttla": (
+            {**dict.fromkeys(OUTCOMES, 0), "agree": 960, "crash": 39, "error disputed": 1},
+            {**zero_judgments, "unresolved": 1},
+        ),
+        "tlx": (
+            {**dict.fromkeys(OUTCOMES, 0), "agree": 820, "crash": 180},
+            zero_judgments,
+        ),
+        "tla-rs": (
+            {**dict.fromkeys(OUTCOMES, 0), "agree": 750, "unconfirmed": 150, "error disputed": 100},
+            {**zero_judgments, "unresolved": 100},
+        ),
+    }
+    for cid, (counts, judgments) in specs.items():
+        (root / "conformance" / f"{cid}.json").write_text(
+            json.dumps({**base, "checker": cid, "counts": counts, "judgments": judgments, "samples": {}})
+        )
+    out = tmp_path / "site"
+    site.build(root, out, load())
+    home = (out / "index.html").read_text()
+    assert "Agree (PBT)" in home and "Failed (PBT)" in home and "Disputed (PBT)" in home
+    assert "Conformance outcomes per checker (FuzzTLA PBT)" in home
+    assert "Conformance failures per checker (FuzzTLA PBT)" in home
+    assert "Confirmed defects per 1,000 generated modules" not in home  # omitted when all 0.00
+    assert "39 (3.9%)" in home and "180 (18.0%)" in home and "100 (100 unr.)" in home
+    # Order: Manyan (0 failures), TLC (0 defects, not blamed for tla-rs's unresolved disputes), ttla (39), tlx (180), tla-rs (150)
+    tbody = home.split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+    row_names = re.findall(r'checkers/([^/]+)/index\.html">([^<]+)</a>', tbody)
+    ids = [cid for cid, _ in row_names]
+    assert ids[:5] == ["manyan", "tlc", "ttla", "tla-rs", "tlx"]  # 0 < 39 < 150 < 180 failed
+    # TLC row leaves PBT agree/failed/disputed blank and shows 0.00 defects.
+    tlc_row = re.search(r"<tr><td><a href=\"checkers/tlc/index\.html\">TLC</a></td>.*?</tr>", tbody)
+    assert tlc_row is not None
+    assert tlc_row.group(0).count(">—<") >= 3 and ">0.00<" in tlc_row.group(0)
