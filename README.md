@@ -1,6 +1,11 @@
 # TLA⁺ Arena
 
-TLA⁺ Arena is an automated, reproducible evaluation harness and report generator for TLA⁺ model checkers, published at <https://tlaplus-arena.julin.ai>. It addresses [tlaplus/model-checker-hardening#435](https://github.com/tlaplus/model-checker-hardening/issues/435) by evaluating every checker on identical inputs across independent dimensions rather than collapsing results into a single score.
+Website: [tlaplus-arena.julin.ai](https://tlaplus-arena.julin.ai)
+
+TLA⁺ Arena is an automated, reproducible evaluation harness and report generator for TLA⁺ model checkers.
+It evaluates every supported TLA+ checkers on identical inputs across independent dimensions rather than collapsing results into a single score.
+
+Note: This arena is WIP and a prototype. If you have built your own TLA+ model checker and want to join, please onboard to <https://github.com/tlaplus/model-checker-hardening/> first. :)
 
 ## Evaluation Tracks
 
@@ -56,3 +61,7 @@ Set `FUZZTLA=/path/to/model-checker-hardening` to use an existing local FuzzTLA 
 ## Stability and License
 
 This project is pre-1.0; result schemas, CLI options, and site structure may change without notice. Released under the MIT License (see [`pyproject.toml`](pyproject.toml)).
+
+## References
+
+* <https://github.com/tlaplus/model-checker-hardening/issues/435>: @lemmy had initiated the discussion to create such a space for TLA+ MC.
