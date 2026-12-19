@@ -254,6 +254,10 @@ def test_charts_draw_the_winner_first():
         "a",
     ]
     assert order(charts.counts([("a", {"s-1": 3}), ("b", {"s-1": 1})], {"s-1": "n"}, "x")) == ["b", "a"]
+    ramped = charts.bars([("slow", 10.0, "10 s"), ("mid", 5.0, "5 s"), ("fast", 1.0, "1 s")], "x", scale=True)
+    assert "hsl(140, var(--ramp-s), var(--ramp-l))" in ramped
+    assert "hsl(70, var(--ramp-s), var(--ramp-l))" in ramped
+    assert "hsl(0, var(--ramp-s), var(--ramp-l))" in ramped
 
 
 def test_pages_name_the_ci_run_that_built_them(tmp_path, monkeypatch):

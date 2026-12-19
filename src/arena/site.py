@@ -217,25 +217,25 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
                 charts.bars(
                     [(n, m["defects"], "—" if m["defects"] is None else f"{m['defects']:.2f}") for n, m in shown],
                     "Defects",
+                    cls="g-disputed",
                 ),
                 "Disputes settled against the checker by a FuzzTLA finding. Lower is better.",
             )
     if data["examples"]:
+        example_names = {"g-agree": "recorded result", "g-unsupported": "did not match"}
         charts_html += charts.figure(
             "tlaplus/Examples models that reach the recorded result",
-            charts.bars(
+            charts.segmented(
                 [
-                    (
-                        n,
-                        m["solved"] / m["total"] if m["total"] else None,
-                        "—" if m["total"] is None else f"{m['solved']} of {m['total']}",
-                    )
+                    (n, {"g-agree": int(m["solved"]), "g-unsupported": int(m["total"] - m["solved"])})
                     for n, m in shown
+                    if m["total"]
                 ],
+                example_names,
                 "Recorded results",
-                higher=True,
             ),
-            "Higher is better.",
+            "Share of models reaching the recorded result. Higher is better.",
+            charts.legend(example_names),
         ) + cpu_time_figure(checkers, data["examples"])
     body = (
         f'<p class="lead">{e(theme.TAGLINE)}</p>'
@@ -628,7 +628,11 @@ def cpu_time_figure(checkers: dict[str, Checker], ex: dict) -> str:
     shared, perf = report.performance(ex)
     return charts.figure(
         "CPU time on tlaplus/Examples",
-        charts.bars([(checkers[id].name, p["cpu_seconds"], seconds(p["cpu_seconds"])) for id, p in perf.items()], "CPU time"),
+        charts.bars(
+            [(checkers[id].name, p["cpu_seconds"], seconds(p["cpu_seconds"])) for id, p in perf.items()],
+            "CPU time",
+            scale=True,
+        ),
         f"CPU seconds for the {shared} models every timed checker solves, all together. Lower is better. "
         "A model some checker does not solve is left out, so this says nothing of the models only some solve.",
     )
@@ -671,13 +675,13 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
     if any(v is not None for _, v, _ in gen_rates):
         rate_charts += charts.figure(
             "States generated per minute",
-            charts.bars(gen_rates, "States generated per minute", higher=True),
+            charts.bars(gen_rates, "States generated per minute", higher=True, scale=True),
             f"Total states generated divided by wall-clock minutes on the {shared_pass} shared exhaustive models. Higher is better.",
         )
     if any(v is not None for _, v, _ in dist_rates):
         rate_charts += charts.figure(
             "Distinct states per minute",
-            charts.bars(dist_rates, "Distinct states per minute", higher=True),
+            charts.bars(dist_rates, "Distinct states per minute", higher=True, scale=True),
             f"Total distinct states divided by wall-clock minutes on the {shared_pass} shared exhaustive models. Higher is better.",
         )
 
@@ -736,7 +740,7 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
         + cpu_time_figure(checkers, ex)
         + charts.figure(
             "Median peak memory",
-            charts.bars(memory, "Memory"),
+            charts.bars(memory, "Memory", scale=True),
             f"Peak resident memory, median over the {shared} models every timed checker solves. TLC's includes the JVM's.",
         )
         + rate_charts

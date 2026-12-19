@@ -52,6 +52,8 @@ CSS = r"""
   --muted-bar: #9ca3af;
   --warn-red: #ef4444;
   --deep-red: #991b1b;
+  --ramp-s: 68%;
+  --ramp-l: 44%;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -77,6 +79,8 @@ CSS = r"""
   --muted-bar: #78716c;
   --warn-red: #f87171;
   --deep-red: #b91c1c;
+  --ramp-s: 72%;
+  --ramp-l: 56%;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.65; }

@@ -91,22 +91,31 @@ def counts(rows: list[tuple[str, dict[str, int]]], names: dict[str, str], label:
     return _svg(len(rows) * ROW + 6, "".join(body), label)
 
 
-def bars(rows: list[tuple[str, float | None, str]], label: str, *, higher: bool = False, cls: str = "s-1") -> str:
+def bars(
+    rows: list[tuple[str, float | None, str]], label: str, *, higher: bool = False, cls: str = "s-1", scale: bool = False
+) -> str:
     """One bar per row from zero, its formatted value printed at its end; a row without a value is left out.
 
-    Rows go lowest first, or highest first when `higher` is better.
+    Rows go lowest first, or highest first when `higher` is better. When `scale` is true, bars shift from
+    green (best) to red (worst) by rank position.
     """
     rows = sorted((r for r in rows if r[1] is not None), key=lambda r: r[1] or 0, reverse=higher)
     top = max((v for _, v, _ in rows if v), default=0) or 1
     span = WIDTH - LABEL - 72
     body = []
+    n = len(rows)
     for i, (row, v, text) in enumerate(rows):
         y = 8 + i * ROW
         body.append(_name(y + 6, row))
         w = span * (v or 0) / top
         if v:  # a zero draws only its value
+            if scale:
+                hue = round(140 * (1 - (i / (n - 1) if n > 1 else 0)))
+                paint = f'class="mark" style="fill: hsl({hue}, var(--ramp-s), var(--ramp-l))"'
+            else:
+                paint = f'class="{cls} mark"'
             body.append(
-                f'<rect class="{cls} mark" x="{LABEL}" y="{y}" width="{max(w, 2):.1f}" height="12" rx="3" '
+                f'<rect {paint} x="{LABEL}" y="{y}" width="{max(w, 2):.1f}" height="12" rx="3" '
                 f'tabindex="0" data-tip="{e(f"{row}: {text}")}"/>'
             )
         body.append(f'<text class="t-value" x="{LABEL + w + 6:.1f}" y="{y + 6}" dominant-baseline="middle">{e(text)}</text>')
