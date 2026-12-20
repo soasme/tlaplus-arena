@@ -295,7 +295,7 @@ def stamps(data: dict) -> str:
     dates = sorted(
         {
             d["date"]
-            for track in ("conformance", "gbt", "mt", "coverage", "examples", "multiworker")
+            for track in ("conformance", "gbt", "mt", "coverage", "examples", "multiworker", "scaling")
             for d in data.get(track, {}).values()
         }
     )
@@ -656,6 +656,49 @@ def cpu_time_figure(checkers: dict[str, Checker], ex: dict) -> str:
     )
 
 
+def scaling_section(checkers: dict[str, Checker], scaling: dict[str, dict]) -> str:
+    """Speedup of each checker at 2, 4, and 8 workers over its own single worker: provisional."""
+    if not scaling:
+        return ""
+    stats = {id: report.scaling(d) for id, d in scaling.items()}
+    counts = sorted({n for s in stats.values() for n in s["speedup"]})
+    figures = "".join(
+        charts.figure(
+            f"Speedup with {n} workers",
+            charts.bars(
+                [
+                    (checkers[id].name, s["speedup"].get(n), f"{s['speedup'][n]:.2f}×" if s["speedup"].get(n) else "—")
+                    for id, s in stats.items()
+                ],
+                f"Speedup with {n} workers",
+                higher=True,
+                scale=True,
+            ),
+            "Wall-clock time with one worker divided by the time with this many. Higher is better; "
+            f"{n}× would be a perfect speedup.",
+        )
+        for n in counts[1:]
+    )
+    rows = [
+        name_cell(checkers[id])
+        + td(f"{s['models']}/{s['total']}", s["models"])
+        + "".join(td(f"{s['speedup'][n]:.2f}×", s["speedup"][n]) if s["speedup"].get(n) else td("—", "") for n in counts)
+        for id, s in stats.items()
+    ]
+    machines = sorted({d["machine"] for d in scaling.values()})
+    return (
+        '<h2 id="scaling">CPU scaling (provisional)</h2>'
+        f"<p>Each checker that supports workers checks {max(s['total'] for s in stats.values())} fixed models of "
+        f"tlaplus/Examples with {', '.join(map(str, counts))} workers, on a GitHub-hosted runner ({e(', '.join(machines))}). "
+        "A model counts only if the checker reaches the recorded result at every worker count, so a failure "
+        "neither adds time nor saves it. Hosted runners are shared and noisy, and a run with more workers than "
+        "CPUs competes with itself, so treat these numbers as provisional until the arena moves to dedicated "
+        "hardware. They show how each checker uses extra workers here, not how it scales on larger machines.</p>"
+        + figures
+        + table(["Checker", "Models", *(f"{n} worker{'s' if n > 1 else ''}" for n in counts)], rows)
+    )
+
+
 def performance_page(checkers: dict[str, Checker], data: dict) -> str:
     ex = data["examples"]
     if not ex:
@@ -786,6 +829,7 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
             rows,
         )
         + counterexample_section
+        + scaling_section(checkers, data.get("scaling", {}))
         + '<h2 id="models">Every model</h2><p>CPU time, peak memory, depth, state counts, and states per minute '
         "of each run that reaches the recorded result.</p>" + examples_matrix(checkers, data, cell)
     )

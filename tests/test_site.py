@@ -437,3 +437,25 @@ def test_overview_highlights_robustness_and_is_fair_to_tlc(tmp_path, monkeypatch
         "100.0%<sup>*</sup>" in tlc_row.group(0) and tlc_row.group(0).count("0<sup>*</sup>") == 2 and ">0.00<" in tlc_row.group(0)
     )
     assert "3 in this campaign" in home
+
+
+def test_scaling_speeds_up_only_models_that_agree_at_every_worker_count(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+
+    def run(model, workers, seconds, outcome="agree"):
+        return {"model": model, "workers": workers, "seconds": seconds, "outcome": outcome}
+
+    data = {
+        "machine": "Linux x86_64, 4 CPUs",
+        "date": "2026-12-21",
+        "runs": [run("A", 1, 8), run("A", 2, 4), run("B", 1, 4), run("B", 2, 2), run("C", 1, 90), run("C", 2, 1, "timeout")],
+    }
+    assert report.scaling(data) == {"models": 2, "total": 3, "seconds": {1: 12, 2: 6}, "speedup": {1: 1, 2: 2}}
+    root = results(tmp_path)
+    (root / "scaling").mkdir()
+    (root / "scaling" / "manyan.json").write_text(json.dumps(data))
+    out = tmp_path / "site"
+    site.build(root, out, load())
+    html = (out / "performance" / "index.html").read_text()
+    assert 'id="scaling">CPU scaling (provisional)' in html
+    assert "2.00×" in html

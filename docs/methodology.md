@@ -187,6 +187,15 @@ the same suite with 4 workers (`make multiworker`), and the real-specs page
 checks verdict and distinct-state parity against its single-worker run to catch
 concurrency defects.
 
+Each of these checkers also runs six fixed Examples models (`MODELS` in `scaling.py`)
+with 1, 2, 4, and 8 workers (`make scaling`), each in a job of its own. The
+performance page shows the speedup, the wall-clock time at one worker divided
+by the time at this many, over the models the checker brings to the recorded
+result at every worker count. It is provisional: hosted runners are shared and
+noisy and have four CPUs, so eight workers compete with each other, and the
+numbers say nothing about larger machines. The roadmap plans dedicated
+hardware.
+
 ## Performance
 
 Each checker is timed on its own: no number is a ratio to another checker.

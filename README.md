@@ -39,6 +39,7 @@ make mt CHECKER=manyan ENTRIES=500             # Metamorphic campaign
 make coverage CHECKER=manyan                   # Targeted feature suite
 make examples CHECKER=manyan MAX_RUNTIME=00:00:05
 make multiworker CHECKER=manyan WORKERS=4 MAX_RUNTIME=00:00:05
+make scaling CHECKER=manyan                    # Fixed models at 1, 2, 4, 8 workers
 make findings                                  # Aggregate FuzzTLA findings
 make site                                      # Build static site into .obj/site
 make check                                     # Run pytest, ruff, and pyright
