@@ -1,5 +1,5 @@
 # Targeted tests for TLC's supported TLA+ fragment, grouped by category.
-# Every spec is verified against TLC and Manyan for verdict and distinct-state count.
+# Every spec is verified against TLC, the arena's oracle, for verdict and distinct-state count.
 
 [quantifiers]
 category = "Language constructs"
@@ -105,6 +105,45 @@ config = "ModTLC.cfg"
 expected = "pass"
 states = 2
 
+[mod_tlcext]
+category = "Standard modules"
+name = "TLCExt (AssertEq, TLCNoOp)"
+module = "ModTLCExt.tla"
+config = "ModTLCExt.cfg"
+expected = "pass"
+states = 2
+
+[mod_randomization_subset]
+category = "Standard modules"
+name = "Randomization (RandomSubset)"
+module = "ModRandomSubset.tla"
+config = "ModRandomSubset.cfg"
+expected = "pass"
+states = 2
+
+[mod_randomization_subsets]
+category = "Standard modules"
+name = "Randomization (RandomSetOfSubsets)"
+module = "ModRandomSetOfSubsets.tla"
+config = "ModRandomSetOfSubsets.cfg"
+expected = "pass"
+states = 2
+
+[mod_realtime]
+category = "Standard modules"
+name = "RealTime (now as a variable)"
+module = "ModRealTime.tla"
+config = "ModRealTime.cfg"
+expected = "pass"
+states = 2
+
+[mod_realtime_bound]
+category = "Standard modules"
+name = "RealTime (RTnow)"
+module = "ModRealTimeBound.tla"
+config = "ModRealTimeBound.cfg"
+expected = "unsupported"
+
 [temporal_eventually]
 category = "Temporal and fairness"
 name = "Eventually (<>P) with WF"
@@ -126,6 +165,66 @@ category = "Temporal and fairness"
 name = "Action property ([][A]_v)"
 module = "ActionProperty.tla"
 config = "ActionProperty.cfg"
+expected = "pass"
+states = 3
+
+[live_no_fairness]
+category = "Temporal and fairness"
+name = "Eventually fails under stuttering"
+module = "LiveNoFairness.tla"
+config = "LiveNoFairness.cfg"
+expected = "violation"
+
+[live_weak_insufficient]
+category = "Temporal and fairness"
+name = "WF does not force an intermittent action"
+module = "LiveWeakInsufficient.tla"
+config = "LiveWeakInsufficient.cfg"
+expected = "violation"
+
+[live_strong_sufficient]
+category = "Temporal and fairness"
+name = "SF forces an intermittent action"
+module = "LiveStrongSufficient.tla"
+config = "LiveStrongSufficient.cfg"
+expected = "pass"
+states = 4
+
+[live_infinitely_often]
+category = "Temporal and fairness"
+name = "Infinitely often ([]<>P)"
+module = "LiveInfinitelyOften.tla"
+config = "LiveInfinitelyOften.cfg"
+expected = "pass"
+states = 2
+
+[live_eventually_always]
+category = "Temporal and fairness"
+name = "Eventually always (<>[]P)"
+module = "LiveEventuallyAlways.tla"
+config = "LiveEventuallyAlways.cfg"
+expected = "pass"
+states = 3
+
+[live_eventually_always_fails]
+category = "Temporal and fairness"
+name = "Eventually always (<>[]P) fails"
+module = "LiveEventuallyAlwaysFails.tla"
+config = "LiveEventuallyAlwaysFails.cfg"
+expected = "violation"
+
+[live_leads_to_stutter]
+category = "Temporal and fairness"
+name = "Leads-to (~>) fails under stuttering"
+module = "LiveLeadsToStutter.tla"
+config = "LiveLeadsToStutter.cfg"
+expected = "violation"
+
+[live_fairness_quantified]
+category = "Temporal and fairness"
+name = "Quantified WF"
+module = "LiveFairnessQuantified.tla"
+config = "LiveFairnessQuantified.cfg"
 expected = "pass"
 states = 3
 
@@ -176,3 +275,65 @@ module = "CfgDeadlock.tla"
 config = "CfgDeadlock.cfg"
 expected = "pass"
 states = 3
+
+[cfg_alias]
+category = "Configuration options"
+name = "ALIAS"
+module = "CfgAlias.tla"
+config = "CfgAlias.cfg"
+expected = "pass"
+states = 2
+
+[cfg_postcondition]
+category = "Configuration options"
+name = "POSTCONDITION holds"
+module = "CfgPostcondition.tla"
+config = "CfgPostcondition.cfg"
+expected = "pass"
+states = 3
+
+[cfg_postcondition_fails]
+category = "Configuration options"
+name = "POSTCONDITION fails"
+module = "CfgPostconditionFails.tla"
+config = "CfgPostconditionFails.cfg"
+expected = "violation"
+
+[cfg_deadlock_default]
+category = "Configuration options"
+name = "Deadlock checked by default"
+module = "CfgDeadlockDefault.tla"
+config = "CfgDeadlockDefault.cfg"
+expected = "violation"
+
+[cfg_action_constraint_view]
+category = "Configuration options"
+name = "ACTION_CONSTRAINT with VIEW"
+module = "CfgActionConstraintView.tla"
+config = "CfgActionConstraintView.cfg"
+expected = "pass"
+states = 4
+
+[cfg_model_value]
+category = "Configuration options"
+name = "Model value as a constant"
+module = "CfgModelValue.tla"
+config = "CfgModelValue.cfg"
+expected = "pass"
+states = 2
+
+[mod_json_object]
+category = "Community modules"
+name = "Json (ToJsonObject)"
+module = "ModJsonObject.tla"
+config = "ModJsonObject.cfg"
+expected = "pass"
+states = 2
+
+[mod_json_array]
+category = "Community modules"
+name = "Json (ToJsonArray)"
+module = "ModJsonArray.tla"
+config = "ModJsonArray.cfg"
+expected = "pass"
+states = 2
