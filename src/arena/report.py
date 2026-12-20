@@ -13,7 +13,7 @@ def load(results: Path) -> dict:
     """Every result file, keyed by track and checker."""
     tracks = {
         track: {p.stem: json.loads(p.read_text()) for p in sorted((results / track).glob("*.json"))}
-        for track in ("conformance", "gbt", "mt", "coverage", "examples", "multiworker")
+        for track in ("conformance", "gbt", "mt", "coverage", "examples", "multiworker", "scaling")
     }
     findings = results / "findings.json"
     tracks["findings"] = json.loads(findings.read_text()) if findings.exists() else {"fuzztla": "", "findings": []}
@@ -70,6 +70,18 @@ def coverage(data: dict) -> dict:
     runs = data["runs"]
     counts = tally([r["outcome"] for r in runs])
     return {"total": len(runs), "counts": counts, "groups": groups(counts), "supported": counts["agree"]}
+
+
+def scaling(data: dict) -> dict:
+    """Speedup per worker count, over the models that reach the recorded result at every worker count."""
+    by_model: dict[str, dict[int, dict]] = {}
+    for r in data["runs"]:
+        by_model.setdefault(r["model"], {})[r["workers"]] = r
+    counts = sorted({r["workers"] for r in data["runs"]})
+    kept = [runs for runs in by_model.values() if all(runs.get(n, {}).get("outcome") == "agree" for n in counts)]
+    seconds = {n: sum(runs[n]["seconds"] for runs in kept) for n in counts}
+    speedup = {n: seconds[counts[0]] / seconds[n] if seconds[n] else None for n in counts}
+    return {"models": len(kept), "total": len(by_model), "seconds": seconds, "speedup": speedup}
 
 
 def multiworker_parity(single: dict | None, multi: dict) -> dict:

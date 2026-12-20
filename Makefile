@@ -32,7 +32,7 @@ WORKERS ?= 4
 MAX_RUNTIME ?= 00:01:00
 TIMEOUT ?= 300
 
-.PHONY: check test lint typecheck fuzztla libraries checker conformance gbt mt coverage examples multiworker findings site
+.PHONY: check test lint typecheck fuzztla libraries checker conformance gbt mt coverage examples multiworker scaling findings site
 
 check: test lint typecheck
 
@@ -87,6 +87,10 @@ multiworker: checker libraries $(EXAMPLES) $(TLAPM)
 	$(ARENA) examples $(CHECKER) --examples $(EXAMPLES) --tool community=$(COMMUNITY) --tool mailapi=$(MAILAPI) \
 		--library $(COMMUNITY) --library $(TLAPM)/library --workers $(WORKERS) \
 		--max-runtime $(MAX_RUNTIME) --timeout $(TIMEOUT) --out results/multiworker/$(CHECKER).json
+
+scaling: checker libraries $(EXAMPLES) $(TLAPM)
+	$(ARENA) scaling $(CHECKER) --examples $(EXAMPLES) --tool community=$(COMMUNITY) --tool mailapi=$(MAILAPI) \
+		--library $(COMMUNITY) --library $(TLAPM)/library --timeout $(TIMEOUT)
 
 findings: | $(FUZZTLA)
 	$(ARENA) findings

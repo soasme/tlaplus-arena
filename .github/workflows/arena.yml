@@ -210,8 +210,32 @@ jobs:
           name: multiworker-${{ matrix.checker }}
           path: results/multiworker/${{ matrix.checker }}.json
 
+  scaling:
+    needs: [plan, fuzztla]
+    if: needs.plan.outputs.parallel != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        checker: ${{ fromJSON(needs.plan.outputs.parallel) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          checker: ${{ matrix.checker }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: fuzztla
+      - run: tar --zstd -xf fuzztla.tar.zst
+      - run: make scaling CHECKER=${{ matrix.checker }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scaling-${{ matrix.checker }}
+          path: results/scaling/${{ matrix.checker }}.json
+
   publish:
-    needs: [plan, fuzztla, conformance, gbt, mt, coverage, examples, multiworker]
+    needs: [plan, fuzztla, conformance, gbt, mt, coverage, examples, multiworker, scaling]
     if: always() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -253,6 +277,11 @@ jobs:
         with:
           pattern: multiworker-*
           path: results/multiworker
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scaling-*
+          path: results/scaling
           merge-multiple: true
       - name: Count findings
         if: github.event_name != 'push'

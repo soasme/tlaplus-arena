@@ -3,6 +3,7 @@
 ## 2026-12-21
 
 - Grow the feature suite from 22 to 43 specs: `ALIAS`, `POSTCONDITION`, default deadlock, `ACTION_CONSTRAINT` with `VIEW`, model values, `WF` and `SF` limits, `[]<>`, `<>[]`, leads-to under stuttering, `TLCExt`, `Randomization`, `RealTime`, and `Json`.
+- Add a provisional CPU scaling track: six fixed models at 1, 2, 4, and 8 workers per checker, with speedup charts on the Performance page.
 
 ## 2026-12-20
 
