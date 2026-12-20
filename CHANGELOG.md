@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21
+
+- Grow the feature suite from 22 to 43 specs: `ALIAS`, `POSTCONDITION`, default deadlock, `ACTION_CONSTRAINT` with `VIEW`, model values, `WF` and `SF` limits, `[]<>`, `<>[]`, leads-to under stuttering, `TLCExt`, `Randomization`, `RealTime`, and `Json`.
+
 ## 2026-12-20
 
 - Pin TLC to the top of the Overview table with footnoted PBT baseline cells (`100.0%*`, `0*`, `0*`), and add [`docs/roadmap.md`](docs/roadmap.md) with a private held-out dataset plan to prevent benchmark gaming.

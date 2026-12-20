@@ -144,12 +144,17 @@ and judgment, so that anyone can reproduce and judge it.
 
 Coverage of TLC's supported TLA⁺ fragment is measured in two ways:
 
-- **Feature coverage**: targeted specs in `features/` covering language
-  constructs, standard modules (`Integers`, `Sequences`, `FiniteSets`, `Bags`,
-  `TLC`), temporal properties and fairness (`<>`, `~>`, `[][A]_v`, `WF`, `SF`),
-  and configuration options (`CONSTANT`, `CONSTRAINT`, `ACTION_CONSTRAINT`,
-  `SYMMETRY`, `VIEW`, `CHECK_DEADLOCK`). Each spec is checked with the same
-  runner and outcome classification as the real-specs track.
+- **Feature coverage**: targeted specs in `features/`, each testing one thing:
+  language constructs, standard modules (`Integers`, `Sequences`, `FiniteSets`,
+  `Bags`, `TLC`, `TLCExt`, `Randomization`, `RealTime`), the community `Json`
+  module, temporal properties and fairness (`<>`, `[]<>`, `<>[]`, `~>`,
+  `[][A]_v`, `WF`, `SF`, and their failures under stuttering), and
+  configuration options (`CONSTANT` model values, `CONSTRAINT`,
+  `ACTION_CONSTRAINT`, `SYMMETRY`, `VIEW`, `ALIAS`, `POSTCONDITION`,
+  `CHECK_DEADLOCK`). A spec expects a pass, a violation, or an unsupported
+  spec, as TLC gives it, and the distinct states of a pass. Each spec is
+  checked with the same runner and outcome classification as the real-specs
+  track.
 - **Practical coverage**: the share of `tlaplus/Examples` models each checker
   completes with the recorded result, paired with its unsupported share on
   FuzzTLA conformance modules.

@@ -2,7 +2,7 @@ import json
 import re
 
 from arena import charts, coverage, report, site
-from arena.outcome import OUTCOMES
+from arena.outcome import OUTCOMES, VERDICTS
 from arena.registry import load
 
 
@@ -318,6 +318,7 @@ def test_feature_manifest_and_coverage_page(tmp_path, monkeypatch):
     for f in feats:
         assert (coverage.FEATURES_DIR / f.module).exists()
         assert (coverage.FEATURES_DIR / f.config).exists()
+        assert f.expected in VERDICTS
     root = results(tmp_path)
     (root / "coverage").mkdir()
     (root / "coverage" / "manyan.json").write_text(

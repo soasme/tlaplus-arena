@@ -24,7 +24,7 @@ class Feature:
     module: str
     config: str
     expected: str
-    states: int | None
+    states: int | None = None
 
 
 def load_features(directory: Path = FEATURES_DIR) -> list[Feature]:

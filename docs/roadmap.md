@@ -44,6 +44,3 @@ the rankings.
 
 - Onboard additional TLA⁺ checkers through FuzzTLA build recipes as they become
   available.
-- Expand the targeted feature coverage suite in `features/` to cover additional
-  standard modules, temporal and liveness edge cases, and TLC configuration
-  directives.
