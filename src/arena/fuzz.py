@@ -79,6 +79,8 @@ def configure(config: Path, *, entries: int, seed: int, timeout: int, cpus: int,
         ("mutator", "feedback_ratio", 0.0),
         ("workflow.tlc", "timeout_sec", timeout),
     ]
+    if '"tlc"' not in checkers:
+        settings.append(("mutator", "enabled", "false"))
     if '"generic"' in checkers:
         settings.extend(
             [
