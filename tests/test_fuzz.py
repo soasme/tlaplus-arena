@@ -23,6 +23,7 @@ timeout_sec = 30
 max_heap_mb = 2048
 workers = 4
 [mutator]
+enabled = true
 feedback_ratio = 0.5
 """
 
@@ -34,7 +35,7 @@ def test_configure_sets_each_key_in_its_table(tmp_path):
     text = path.read_text()
     assert "generator = 262\ntlc_fp = 0\ntlc_seed = 262" in text
     assert "max_entries = 500" in text and 'checkers = ["tlc", "generic"]' in text
-    assert "known_defects = []" in text and "feedback_ratio = 0.0" in text
+    assert "known_defects = []" in text and "enabled = true\nfeedback_ratio = 0.0" in text
     assert "[workflow.parser]\ntimeout_sec = 30" in text  # untouched
     assert "[workflow.tlc]\ntimeout_sec = 60\nmax_heap_mb = 512" in text
     assert "[workflow.generic]\ntimeout_sec = 60\nmax_heap_mb = 0\nworkers = 2" in text
@@ -137,10 +138,20 @@ def test_summarize_oracle_judges_gbt_and_mt(tmp_path):
 
 def test_configure_tlc_only_skips_generic_table(tmp_path):
     path = tmp_path / "config.toml"
-    path.write_text(CONFIG.split("[workflow.generic]")[0] + "[mutator]\nfeedback_ratio = 0.5\n")
+    path.write_text(CONFIG.split("[workflow.generic]")[0] + "[mutator]\nenabled = true\nfeedback_ratio = 0.5\n")
     configure(path, entries=200, seed=7, timeout=30, cpus=2, checkers='["tlc"]')
     text = path.read_text()
     assert 'checkers = ["tlc"]' in text and "max_entries = 200" in text
+    assert "enabled = true\nfeedback_ratio = 0.0" in text
+
+
+def test_configure_disables_mutator_without_tlc(tmp_path):
+    path = tmp_path / "config.toml"
+    path.write_text(CONFIG)
+    configure(path, entries=200, seed=7, timeout=30, cpus=2, checkers='["generic"]')
+    text = path.read_text()
+    assert 'checkers = ["generic"]' in text
+    assert "enabled = false\nfeedback_ratio = 0.0" in text
 
 
 def test_corpus_id_is_order_independent_hash(tmp_path):
