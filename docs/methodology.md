@@ -151,8 +151,8 @@ Coverage of TLC's supported TLA⁺ fragment is measured in two ways:
   `[][A]_v`, `WF`, `SF`, and their failures under stuttering), and
   configuration options (`CONSTANT` model values, `CONSTRAINT`,
   `ACTION_CONSTRAINT`, `SYMMETRY`, `VIEW`, `ALIAS`, `POSTCONDITION`,
-  `CHECK_DEADLOCK`). A spec expects a pass, a violation, or an unsupported
-  spec, as TLC gives it, and the distinct states of a pass. Each spec is
+  `CHECK_DEADLOCK`). A spec expects a pass, a violation, an error, or an
+  unsupported spec, as TLC gives it, and the distinct states of a pass. Each spec is
   checked with the same runner and outcome classification as the real-specs
   track.
 - **Practical coverage**: the share of `tlaplus/Examples` models each checker

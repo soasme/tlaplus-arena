@@ -65,6 +65,14 @@ config = "EnabledAction.cfg"
 expected = "pass"
 states = 3
 
+[decl_duplicate]
+category = "Language constructs"
+name = "Duplicate declaration is a warning"
+module = "DeclDuplicate.tla"
+config = "DeclDuplicate.cfg"
+expected = "pass"
+states = 1
+
 [mod_integers]
 category = "Standard modules"
 name = "Integers (\\div, %, ..)"
@@ -142,7 +150,7 @@ category = "Standard modules"
 name = "RealTime (RTnow)"
 module = "ModRealTimeBound.tla"
 config = "ModRealTimeBound.cfg"
-expected = "unsupported"
+expected = "error"
 
 [temporal_eventually]
 category = "Temporal and fairness"
