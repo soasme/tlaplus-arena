@@ -11,7 +11,7 @@ from pathlib import Path
 
 import markdown
 
-from . import charts, report, theme
+from . import charts, examples, report, theme
 from .outcome import GROUPS, JUDGMENTS, OUTCOMES
 from .registry import ROOT, Checker, ci_run
 
@@ -277,6 +277,7 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         "does not imply robustness on random inputs.</li></ul>"
         + table(head, rows)
         + tlc_note
+        + skipped_note(data)
         + f'<p class="muted">{stamps(data)} Other rows are ordered by confirmed defects, then conformance failures, '
         'then unresolved disputes; click a column to sort by it. See <a href="{ROOT}conformance/index.html">Conformance</a> '
         'for outcome breakdowns and <a href="{ROOT}methodology/index.html">Methodology</a> for how each track is measured.</p>'
@@ -456,6 +457,17 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
     )
 
 
+def skipped_note(data: dict) -> str:
+    """The Examples models left out for every checker, each with its reason."""
+    tlc = data["examples"].get("tlc", {}).get("revision")
+    items = "".join(
+        f"<li><code>{e(path.removeprefix('specifications/').removesuffix('.cfg'))}</code>: {e(reason)}</li>"
+        for path, reason in examples.SKIP.items()
+    )
+    at = f" TLC here is at <code>{e(tlc)}</code>." if tlc else ""
+    return f'<p class="muted">Left out of the real-specs track for every checker:{at}</p><ul class="muted">{items}</ul>'
+
+
 def examples_matrix(checkers: dict[str, Checker], data: dict, cell) -> str:
     ids = list(data["examples"])
     by_model: dict[str, dict[str, dict]] = {}
@@ -616,6 +628,7 @@ def real_specs_page(checkers: dict[str, Checker], data: dict) -> str:
             charts.legend(GROUP_NAMES),
         )
         + table(["Checker", "Models", *(o.capitalize() for o in OUTCOMES)], rows)
+        + skipped_note(data)
         + mw_html
         + '<h2 id="models">Every model</h2>'
         + examples_matrix(checkers, data, cell)

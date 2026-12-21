@@ -459,3 +459,12 @@ def test_scaling_speeds_up_only_models_that_agree_at_every_worker_count(tmp_path
     html = (out / "performance" / "index.html").read_text()
     assert 'id="scaling">CPU scaling (provisional)' in html
     assert "2.00×" in html
+
+
+def test_left_out_models_are_listed_with_their_reason(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    out = tmp_path / "site"
+    site.build(results(tmp_path), out, load())
+    for page in ("index.html", "real-specs/index.html"):
+        html = (out / page).read_text()
+        assert "<code>ewd840/EWD840_json</code>" in html and "3ebc60ced" in html
