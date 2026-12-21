@@ -2,6 +2,7 @@
 
 ## 2026-12-21
 
+- Leave `ewd840/EWD840_json` out of the real-specs track for every checker, because it uses `TLCExt!Trace`, which TLC removed, and list the left-out models with their reasons on the Overview and Real specs pages.
 - Fix the `RealTime` feature specs so they use `RealTime`'s own `now`, record TLC's real error on `RTnow`, and add a duplicate-declaration spec (44 in total).
 - Grow the feature suite from 22 to 43 specs: `ALIAS`, `POSTCONDITION`, default deadlock, `ACTION_CONSTRAINT` with `VIEW`, model values, `WF` and `SF` limits, `[]<>`, `<>[]`, leads-to under stuttering, `TLCExt`, `Randomization`, `RealTime`, and `Json`.
 - Add a provisional CPU scaling track: six fixed models at 1, 2, 4, and 8 workers per checker, with speedup charts on the Performance page.

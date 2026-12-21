@@ -164,8 +164,11 @@ Coverage of TLC's supported TLA⁺ fragment is measured in two ways:
 Every model of [tlaplus/Examples](https://github.com/tlaplus/Examples) whose
 manifest records an exhaustive search, its result, and a runtime of at most
 one minute on Examples' CI. Models that need TLC's action composition flag are
-left out, and so are the models in `SKIP` (`examples.py`), which need a setup
-Examples' CI gives them, such as a trace file another workflow writes. Each
+left out, and so are the models in `SKIP` (`examples.py`), each with its reason:
+one needs a setup Examples' CI gives it, such as a trace file another workflow
+writes, and `ewd840/EWD840_json` uses `TLCExt!Trace`, which TLC removed in
+3ebc60ced, so the recorded result is one TLC no longer reaches. The site lists
+them with the TLC revision. Each
 checker is compared with the result the manifest records, and
 the distinct states when it records them. That result is what the spec's
 authors expect and what TLC reached in Examples' CI, so a difference is a

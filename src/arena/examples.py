@@ -30,10 +30,15 @@ DEPTH = re.compile(r"The depth of the complete state graph search is ([\d,]+)\."
 PROGRESS_DEPTH = re.compile(r"Progress\((\d+)\)")
 TAIL = 40  # lines of output kept from a run that does not agree
 EXPECTED = {"success": "pass", "safety failure": "violation", "liveness failure": "violation"}
-# Models that need a setup Examples' CI gives them, and this harness does not.
+# Models left out for every checker, each with its reason, which the site shows.
 SKIP = {
-    # Its trace, named by the JSON variable, is written by another workflow first.
-    "specifications/ewd998/EWD998ChanTrace.cfg",
+    "specifications/ewd998/EWD998ChanTrace.cfg": (
+        "It needs a setup Examples' CI gives it: its trace, named by the JSON variable, is written by another workflow first."
+    ),
+    "specifications/ewd840/EWD840_json.cfg": (
+        "It uses TLCExt!Trace, which TLC removed in tlaplus/tlaplus 3ebc60ced (2026-12-12). "
+        "The recorded result comes from an older TLC, and TLC now stops with an unknown operator."
+    ),
 }
 # Modules every checker provides, which a library must not shadow.
 STANDARD = {
