@@ -31,7 +31,10 @@ def test_verdict_of_status(status, nonzero, verdict):
         ("pass", "pass", (5, None), False, "agree"),
         ("pass", "pass", (5, 6), False, "state count"),
         ("violation", "violation", (5, 6), False, "agree"),
-        ("error", "unsupported", (None, None), False, "agree"),
+        ("error", "unsupported", (None, None), False, "unsupported"),
+        ("unsupported", "unsupported", (None, None), False, "agree"),
+        ("unsupported", "error", (None, None), False, "kind differs"),
+        ("unsupported", "error", (None, None), True, "agree"),
         # Violation disputes keep direction: missed (unsound) vs false violation.
         ("violation", "pass", (None, None), False, "missed violation"),
         ("pass", "violation", (None, None), False, "false violation"),
@@ -48,6 +51,21 @@ def test_verdict_of_status(status, nonzero, verdict):
 )
 def test_classify(other, got, states, nonzero, outcome):
     assert classify(other, got, *states, nonzero=nonzero) == outcome
+
+
+@pytest.mark.parametrize(
+    ("verdict", "statuses", "nonzero", "outcome"),
+    [
+        ("violation", (12, 12), False, "agree"),
+        ("violation", (13, 12), False, "kind differs"),
+        ("violation", (11, None), False, "agree"),
+        ("error", (75, 255), False, "kind differs"),
+        ("error", (75, 1), True, "agree"),
+    ],
+)
+def test_classify_compares_the_exit_status(verdict, statuses, nonzero, outcome):
+    other, got = statuses
+    assert classify(verdict, verdict, nonzero=nonzero, other_status=other, got_status=got) == outcome
 
 
 def test_every_outcome_has_one_group():

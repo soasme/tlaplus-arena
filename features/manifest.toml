@@ -151,6 +151,7 @@ name = "RealTime (RTnow)"
 module = "ModRealTimeBound.tla"
 config = "ModRealTimeBound.cfg"
 expected = "error"
+status = 75
 
 [temporal_eventually]
 category = "Temporal and fairness"
@@ -182,6 +183,7 @@ name = "Eventually fails under stuttering"
 module = "LiveNoFairness.tla"
 config = "LiveNoFairness.cfg"
 expected = "violation"
+status = 13
 
 [live_weak_insufficient]
 category = "Temporal and fairness"
@@ -189,6 +191,7 @@ name = "WF does not force an intermittent action"
 module = "LiveWeakInsufficient.tla"
 config = "LiveWeakInsufficient.cfg"
 expected = "violation"
+status = 13
 
 [live_strong_sufficient]
 category = "Temporal and fairness"
@@ -220,6 +223,7 @@ name = "Eventually always (<>[]P) fails"
 module = "LiveEventuallyAlwaysFails.tla"
 config = "LiveEventuallyAlwaysFails.cfg"
 expected = "violation"
+status = 13
 
 [live_leads_to_stutter]
 category = "Temporal and fairness"
@@ -227,6 +231,7 @@ name = "Leads-to (~>) fails under stuttering"
 module = "LiveLeadsToStutter.tla"
 config = "LiveLeadsToStutter.cfg"
 expected = "violation"
+status = 13
 
 [live_fairness_quantified]
 category = "Temporal and fairness"
@@ -306,6 +311,7 @@ name = "POSTCONDITION fails"
 module = "CfgPostconditionFails.tla"
 config = "CfgPostconditionFails.cfg"
 expected = "violation"
+status = 10
 
 [cfg_deadlock_default]
 category = "Configuration options"
@@ -313,6 +319,7 @@ name = "Deadlock checked by default"
 module = "CfgDeadlockDefault.tla"
 config = "CfgDeadlockDefault.cfg"
 expected = "violation"
+status = 11
 
 [cfg_action_constraint_view]
 category = "Configuration options"

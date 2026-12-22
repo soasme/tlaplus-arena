@@ -2,6 +2,7 @@
 
 ## 2026-12-23
 
+- Compare the kind of a violation or a rejection, not only that there is one: a different exit status is the new `kind differs` outcome.
 - Disclose that the arena's author also writes Manyan, and ask for a third-party reproduction.
 - Generate the PBT, GBT, and MT corpora from a new seed each run, record it, and repeat a campaign with `SEED`.
 - Stop running GBT for tla-rs, which FuzzTLA refuses, so that a full arena run can pass.

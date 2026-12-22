@@ -15,7 +15,7 @@ GROUPS = {
     "agree": ("agree",),
     "unsupported": ("unsupported",),
     "failed": ("crash", "timeout", "out of memory", "unconfirmed"),
-    "disputed": ("missed violation", "false violation", "error disputed", "state count"),
+    "disputed": ("missed violation", "false violation", "error disputed", "kind differs", "state count"),
 }
 OUTCOMES = tuple(o for group in GROUPS.values() for o in group)
 GROUP_OF = {o: group for group, outcomes in GROUPS.items() for o in outcomes}
@@ -48,21 +48,32 @@ def verdict_of_status(status: int, *, nonzero: bool = False) -> str:
 
 
 def classify(
-    other: str, got: str, other_states: int | None = None, got_states: int | None = None, *, nonzero: bool = False
+    other: str,
+    got: str,
+    other_states: int | None = None,
+    got_states: int | None = None,
+    *,
+    nonzero: bool = False,
+    other_status: int | None = None,
+    got_status: int | None = None,
 ) -> str:
     """The outcome of a checker that gave `got` where the other side gave `other`.
 
     The other side is TLC in a campaign, or the result a spec records. A crash,
     a timeout, running out of memory and an unsupported spec are the checker's own; every other
-    difference is a dispute. With `nonzero`, the checker's violations are
-    errors, so an error against a violation is unconfirmed.
+    difference is a dispute. Two violations, or two rejections, agree only on the same kind: the
+    verdict's name and, where both exit statuses are known, the status. With `nonzero`, the
+    checker's statuses say nothing about the kind, and its violations are errors, so an error
+    against a violation is unconfirmed.
     """
+    if got in ("crash", "timeout", "out of memory", "unsupported") and got != other:
+        return got
     if other == got or other in REJECTS and got in REJECTS:
+        if not nonzero and (other != got or None not in (other_status, got_status) and other_status != got_status):
+            return "kind differs"
         if got == "pass" and None not in (other_states, got_states) and other_states != got_states:
             return "state count"
         return "agree"
-    if got in ("crash", "timeout", "out of memory", "unsupported"):
-        return got
     if nonzero and got == "error" and other == "violation":
         return "unconfirmed"
     if other == "violation" and got == "pass":

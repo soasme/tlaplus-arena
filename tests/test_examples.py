@@ -1,6 +1,7 @@
 import json
 import stat
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -62,6 +63,9 @@ def test_check_compares_result_and_states(tmp_path):
     wrong = fake(tmp_path, 'echo "20 states generated, 13 distinct states found, 0 states left on queue."\n')
     assert check(wrong, model, root, [], {}, 1, 10, 8192).outcome == "state count"
     assert check(fake(tmp_path, "exit 12\n"), model, root, [], {}, 1, 10, 8192).outcome == "false violation"
+    liveness = replace(model, expected="violation", status=13)
+    assert check(fake(tmp_path, "exit 13\n"), liveness, root, [], {}, 1, 10, 8192).outcome == "agree"
+    assert check(fake(tmp_path, "exit 12\n"), liveness, root, [], {}, 1, 10, 8192).outcome == "kind differs"
 
 
 def test_measure_kills_at_the_timeout(tmp_path):

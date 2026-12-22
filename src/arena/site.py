@@ -323,6 +323,8 @@ def outcome_definitions() -> str:
         "<li><b>Missed violation</b>: the checker passes where the other side finds a violation.</li>"
         "<li><b>False violation</b>: the checker finds a violation where the other side passes.</li>"
         "<li><b>Error disputed</b>: one side reports an error, such as an evaluation error, and the other does not.</li>"
+        "<li><b>Kind differs</b>: both find a violation or both reject the spec, but of different kinds, such as an "
+        "invariant against a liveness property, or a parse error against an evaluation error.</li>"
         "<li><b>State count</b>: both pass, with different numbers of distinct states.</li></ul>"
         "<p>A dispute does not say which side is wrong; that takes a judgment against TLA⁺'s semantics.</p>"
     )

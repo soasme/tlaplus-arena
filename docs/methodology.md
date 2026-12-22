@@ -54,7 +54,14 @@ Both correctness tracks compare two results: TLC's and the checker's in a
 conformance campaign, or the checker's and the result tlaplus/Examples records
 for a model. A verdict comes from the exit status, as TLC defines it: 0 pass,
 10 to 14 a violation, 150 and 151 a spec or configuration that cannot be
-parsed, and any other status an error. A signal is a crash. When the checker
+parsed, and any other status an error. A signal is a crash. Two violations, or
+two rejections, agree only when they are of the same kind: the same exit status,
+so an invariant violation (12) is not a liveness violation (13), and a parse
+error (150) is not an evaluation error (75 or 255). The expected status of a
+real spec is 12 for a recorded safety failure and 13 for a liveness failure, and
+`features/manifest.toml` records each feature's. A checker with
+`errors = "nonzero"` exits 1 for every failure, so its kinds are not compared.
+When the checker
 prints TLC's statistics line (`N states generated, M distinct states found`),
 the distinct-state count is compared too.
 
@@ -67,6 +74,7 @@ the distinct-state count is compared too.
 | missed violation | disputed | the checker passes where the other side finds a violation |
 | false violation | disputed | the checker finds a violation where the other side passes |
 | error disputed | disputed | one side reports an error, the other does not |
+| kind differs | disputed | both find a violation or both reject, with different kinds |
 | state count | disputed | both pass, with different numbers of distinct states |
 
 Unsupported features are counted apart from disputes.

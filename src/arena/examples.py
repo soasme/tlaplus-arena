@@ -29,7 +29,8 @@ COUNTS = re.compile(r"([\d,]+) states? generated(?:\s*\([^)]*\))?,\s*([\d,]+) di
 DEPTH = re.compile(r"The depth of the complete state graph search is ([\d,]+)\.")
 PROGRESS_DEPTH = re.compile(r"Progress\((\d+)\)")
 TAIL = 40  # lines of output kept from a run that does not agree
-EXPECTED = {"success": "pass", "safety failure": "violation", "liveness failure": "violation"}
+# The recorded results the track runs, each with the exit status TLC gives it.
+EXPECTED = {"success": 0, "safety failure": 12, "liveness failure": 13}
 # Models left out for every checker, each with its reason, which the site shows.
 SKIP = {
     "specifications/ewd998/EWD998ChanTrace.cfg": (
@@ -63,6 +64,7 @@ class Model:
     runtime: str  # hh:mm:ss on Examples' CI
     expected: str
     states: int | None
+    status: int | None = None  # the exit status of the expected result
 
 
 @dataclass(frozen=True)
@@ -107,8 +109,9 @@ def models(examples: Path, max_runtime: str, only: str = "") -> list[Model]:
                             model["path"],
                             module["path"],
                             model["runtime"],
-                            EXPECTED[model["result"]],
+                            verdict_of_status(EXPECTED[model["result"]]),
                             model.get("distinctStates"),
+                            EXPECTED[model["result"]],
                         )
                     )
     return found
@@ -193,7 +196,9 @@ def check(
         status, killed, seconds, cpu_seconds, rss_mb, output = measure(command, directory, timeout, memory_mb)
     generated, states, depth = parse_metrics(output)
     got = killed or verdict_of_status(status or 0, nonzero=checker.nonzero)
-    outcome = classify(model.expected, got, model.states, states, nonzero=checker.nonzero)
+    outcome = classify(
+        model.expected, got, model.states, states, nonzero=checker.nonzero, other_status=model.status, got_status=status
+    )
     return Run(
         model.path.removeprefix("specifications/").removesuffix(".cfg"),
         status,
