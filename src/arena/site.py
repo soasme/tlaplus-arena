@@ -92,7 +92,7 @@ def judgment_parts(judgments: dict[str, int]) -> dict[str, int]:
 def scores(c: Checker, data: dict) -> dict:
     """A checker's own numbers, None where it was not measured."""
     conf, ex = data["conformance"], data["examples"]
-    out: dict[str, int | float | None] = dict.fromkeys(
+    out: dict = dict.fromkeys(
         (
             "agree",
             "failed",
@@ -104,6 +104,8 @@ def scores(c: Checker, data: dict) -> dict:
             "solved",
             "total",
             "cpu",
+            "cpu_range",
+            "cpu_place",
             "rss_mb",
         )
     )
@@ -121,8 +123,10 @@ def scores(c: Checker, data: dict) -> dict:
             unresolved=s["per_1k"]["unresolved"],
         )
     if c.id in ex:
-        s, p = report.examples(ex[c.id]), report.performance(data["timing"])[1][c.id]
-        out.update(solved=s["solved"], total=s["total"], cpu=p["cpu_seconds"], rss_mb=p["rss_mb"])
+        s, perf = report.examples(ex[c.id]), report.performance(data["timing"])[1]
+        p, place = perf[c.id], report.ranks(perf, "cpu_range").get(c.id)
+        out.update(solved=s["solved"], total=s["total"], rss_mb=p["rss_mb"])
+        out.update(cpu=p["cpu_seconds"], cpu_range=p["cpu_range"], cpu_place=place)
     return out
 
 
@@ -184,7 +188,7 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
             + number(m["defects"], ".2f")
             + td(f["open"], f["open"])
             + solved
-            + number(m["cpu"], ".1f")
+            + ranged(m["cpu"], m["cpu_range"], ".1f", place=m["cpu_place"])
             + number(m["rss_mb"], ".0f")
         )
     head = [
@@ -279,7 +283,9 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         "added checkers.</li>"
         "<li><b>Real specs</b>: tlaplus/Examples models on which it reaches the result Examples records.</li>"
         "<li><b>CPU time</b> and <b>Memory</b>: total CPU time and median peak memory on the Examples models every timed "
-        f"checker solves (a checker solving fewer than {report.TIMED_SHARE:.0%} is not timed). Fast time on Examples "
+        f"checker solves (a checker solving fewer than {report.TIMED_SHARE:.0%} is not timed). Under a CPU time are the "
+        "checker's place and the range over the timing rounds; checkers whose ranges overlap share a place (2=). "
+        "Fast time on Examples "
         "does not imply robustness on random inputs.</li></ul>"
         + table(head, rows)
         + tlc_note
@@ -708,12 +714,14 @@ def metric(x: float | None, fmt: str | None, *, exposed: bool | None) -> str:
     return td('<span class="muted">not exposed</span>', "") if exposed is False else td("—", "")
 
 
-def ranged(x: float | None, spread: tuple[float, float] | None, fmt: str) -> str:
-    """A cell with the median of the rounds and, below it, the least and most."""
+def ranged(x: float | None, spread: tuple[float, float] | None, fmt: str, *, place: str | None = None) -> str:
+    """A cell with the median of the rounds and, below it, the least and most, and the checker's place."""
     if x is None:
         return td("—", "")
-    below = f'<br><span class="muted">{spread[0]:{fmt}} to {spread[1]:{fmt}}</span>' if spread else ""
-    return td(f"{x:{fmt}}{below}", x)
+    below = [f"#{place}"] if place else []
+    if spread:
+        below.append(f"{spread[0]:{fmt}} to {spread[1]:{fmt}}")
+    return td(f"{x:{fmt}}" + (f'<br><span class="muted">{" · ".join(below)}</span>' if below else ""), x)
 
 
 def cpu_time_figure(checkers: dict[str, Checker], timing: dict) -> str:

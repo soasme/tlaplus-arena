@@ -506,6 +506,8 @@ def test_timing_rounds_give_medians_spread_and_shared_places(tmp_path, monkeypat
     site.build(root, out, load())
     html = (out / "performance" / "index.html").read_text()
     assert "for 3 rounds" in html and "#1= · " in html
+    home = (out / "index.html").read_text()
+    assert "#1=" in home and f"{shared:.1f} to {2.0 * shared:.1f}" in home
 
 
 def test_left_out_models_are_listed_with_their_reason(tmp_path, monkeypatch):
