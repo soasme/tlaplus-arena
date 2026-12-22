@@ -446,12 +446,18 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
         if setup
         else ""
     )
+    ungraphed = [e(c.name) for c in checkers.values() if c.nonzero]
     gbt_html = oracle_section(
         checkers,
         gbt,
         id="gbt",
         title="Graph-based testing (GBT)",
-        lead="Verified correctness against expected outcomes computed from FuzzTLA's generated state graphs, without comparing to TLC.",
+        lead="Verified correctness against expected outcomes computed from FuzzTLA's generated state graphs, without comparing to TLC."
+        + (
+            f" Not run for {', '.join(ungraphed)}: a checker that exits 1 for every failure cannot report a counterexample."
+            if ungraphed
+            else ""
+        ),
     )
     mt_html = oracle_section(
         checkers,

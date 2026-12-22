@@ -107,8 +107,10 @@ separately:
   each one with TLC and with the checker, which FuzzTLA runs as its
   [generic checker](https://github.com/tlaplus/model-checker-hardening/blob/main/docs/manual/generic-checker.md).
 - **GBT (graph-based testing)**: generates state-graph modules with known
-  ground-truth expected verdicts, testing every checker directly against
-  FuzzTLA's graph oracle.
+  ground-truth expected verdicts, testing checkers directly against
+  FuzzTLA's graph oracle. FuzzTLA does not run it for a checker that exits 1
+  for every failure (`errors = "nonzero"`): such a checker cannot report a
+  counterexample.
 - **MT (metamorphic testing)**: applies proven semantic rewrites and checks
   whether every checker preserves equivalence without an external oracle.
 

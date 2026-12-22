@@ -38,6 +38,7 @@ jobs:
       measured: ${{ steps.plan.outputs.measured }}
       fuzzed: ${{ steps.plan.outputs.fuzzed }}
       parallel: ${{ steps.plan.outputs.parallel }}
+      graphed: ${{ steps.plan.outputs.graphed }}
       seed: ${{ steps.plan.outputs.seed }}
     steps:
       - uses: actions/checkout@v4
@@ -60,6 +61,7 @@ jobs:
           print(f"seed={int(os.environ['SEED'])}")  # one corpus for every checker of this run
           print("measured=" + json.dumps(measured))
           print("fuzzed=" + json.dumps([id for id in measured if "preset" in checkers[id]]))
+          print("graphed=" + json.dumps([id for id in measured if checkers[id].get("errors") != "nonzero"]))
           print("parallel=" + json.dumps([id for id in measured if any("{workers}" in a for a in checkers[id]["run"])]))
           EOF
 
@@ -108,10 +110,11 @@ jobs:
 
   gbt:
     needs: [plan, fuzztla]
+    if: needs.plan.outputs.graphed != '[]'
     strategy:
       fail-fast: false
       matrix:
-        checker: ${{ fromJSON(needs.plan.outputs.measured) }}
+        checker: ${{ fromJSON(needs.plan.outputs.graphed) }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:

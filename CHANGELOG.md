@@ -4,6 +4,7 @@
 
 - Disclose that the arena's author also writes Manyan, and ask for a third-party reproduction.
 - Generate the PBT, GBT, and MT corpora from a new seed each run, record it, and repeat a campaign with `SEED`.
+- Stop running GBT for tla-rs, which FuzzTLA refuses, so that a full arena run can pass.
 - Pin FuzzTLA `186af4ee`: Manyan v0.33.1, IronTLA v1.0.11, everystate v0.4.13, tlx `97da948` (after v0.3.3), and tla-rs `ddadc76`. Manyan v0.33.2 and `ttla` v0.16.0 are released but not pinned by FuzzTLA yet.
 
 ## 2026-12-21
