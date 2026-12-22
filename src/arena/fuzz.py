@@ -204,27 +204,34 @@ def summarize_oracle(
 ) -> dict:
     """Counts per outcome for oracle-backed campaigns (GBT graph oracle and MT metamorphic oracle).
 
-    A module TLC cannot check has no ground truth, and is left out. The oracle
-    judges TLC and the checker together, so where it fails and they differ,
-    outcome.classify names the difference.
+    TLC checks the same modules. The oracle judges both together and accepts an
+    evaluation error, so where it fails and the two differ, outcome.classify
+    names the difference. Where TLC exits 255, FuzzTLA judges nothing, and
+    TLC's error is what the checker is compared with.
     """
     outcomes, judged = [], []
-    excluded, samples = {"TLC could not check": 0, "not checked": 0, "not judged": 0}, {}
+    excluded, samples = {"TLC crashed or timed out": 0, "not checked": 0, "not judged": 0}, {}
     for hash, record in stages(database).items():
         tlc = record.get("tlc")
-        if tlc and tlc[0] not in ("pass", "violation"):
-            excluded["TLC could not check"] += 1
+        if tlc and tlc[0] in ("crash", "timeout", "out of memory"):
+            excluded["TLC crashed or timed out"] += 1
             continue
         if stage not in record:
             excluded["not checked"] += 1
             continue
-        got, _, got_states, detail, directory = record[stage]
-        differs = classify(tlc[0], got, tlc[2], got_states, nonzero=nonzero) if tlc else "agree"
+        got, got_status, got_states, detail, directory = record[stage]
+        differs = (
+            classify(tlc[0], got, tlc[2], got_states, nonzero=nonzero, other_status=tlc[1], got_status=got_status)
+            if tlc
+            else "agree"
+        )
         if got in ("unsupported", "crash", "timeout", "out of memory"):
             outcome = got
         elif "aggregator" not in record:
-            excluded["not judged"] += 1
-            continue
+            if not tlc:
+                excluded["not judged"] += 1
+                continue
+            outcome = differs
         elif record["aggregator"][0] == "pass":
             outcome = "agree"
         elif differs != "agree":

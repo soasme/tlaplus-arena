@@ -2,7 +2,7 @@
 
 ## 2026-12-23
 
-- Count exit 255 as an error, not a crash, and leave a module TLC cannot check out of GBT and MT.
+- Count exit 255 as an error, not a crash, and compare GBT and MT with TLC where FuzzTLA judges nothing.
 - Compare the kind of a violation or a rejection, not only that there is one: a different exit status is the new `kind differs` outcome.
 - Disclose that the arena's author also writes Manyan, and ask for a third-party reproduction.
 - Generate the PBT, GBT, and MT corpora from a new seed each run, record it, and repeat a campaign with `SEED`.

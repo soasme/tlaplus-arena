@@ -150,7 +150,7 @@ def test_summarize_oracle_judges_gbt_and_mt(tmp_path):
     }
 
 
-def test_summarize_oracle_leaves_out_what_tlc_cannot_check(tmp_path):
+def test_summarize_oracle_compares_with_tlc_where_the_oracle_cannot(tmp_path):
     path = tmp_path / "gbt.sqlite"
     database(
         path,
@@ -160,13 +160,19 @@ def test_summarize_oracle_leaves_out_what_tlc_cannot_check(tmp_path):
             ("b", "03aggregator-fail", "tlc", "pass", None, None, 4),
             ("b", "03aggregator-fail", "generic", "pass", None, None, 3),
             ("b", "03aggregator-fail", "aggregator", "fail", None, None, None),
+            ("c", "02tlc-crash", "tlc", "crashed", None, None, None),
+            ("c", "02gen-pass", "generic", "pass", None, None, 1),
+            ("d", "02tlc-crash", "tlc", "crashed", None, None, None),
+            ("d", "02gen-pass", "generic", "pass", None, None, 1),
         ],
     )
-    (tmp_path / "02tlc-crash").mkdir()
-    (tmp_path / "02tlc-crash" / "a.stacktrace").write_text("TLC error code 1000 mapped to exit status 255\n")
+    for directory, hash, status in (("02tlc-crash", "a", 255), ("02gen-crash", "a", 255), ("02tlc-crash", "c", 255)):
+        (tmp_path / directory).mkdir(exist_ok=True)
+        (tmp_path / directory / f"{hash}.stacktrace").write_text(f"mapped to exit status {status}\n")
+    (tmp_path / "02tlc-crash" / "d.stacktrace").write_text("TLC timed out\n")
     summary = summarize_oracle(path, stage="generic", nonzero=False)
-    assert {k: v for k, v in summary["counts"].items() if v} == {"state count": 1}
-    assert summary["excluded"]["TLC could not check"] == 1
+    assert {k: v for k, v in summary["counts"].items() if v} == {"agree": 1, "error disputed": 1, "state count": 1}
+    assert summary["excluded"]["TLC crashed or timed out"] == 1
 
 
 def test_configure_tlc_only_skips_generic_table(tmp_path):

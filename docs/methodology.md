@@ -124,12 +124,13 @@ separately:
 - **MT (metamorphic testing)**: applies proven semantic rewrites and checks
   whether every checker preserves equivalence without an external oracle.
 
-GBT and MT run TLC on the same modules. A module TLC cannot check has no ground
-truth, so it is left out for every checker. A generated graph module can raise
-an evaluation error, such as `Head` of an empty sequence, where TLC exits 255.
+GBT and MT also run TLC on the same modules. A generated graph module can raise
+an evaluation error, such as `Head` of an empty sequence, and most do. The graph
+oracle accepts an error, so those modules test that a checker reports it. TLC
+exits 75 on most of them, and 255 on some. FuzzTLA records 255 as a crash and
+judges nothing, so the arena compares the checker's result with TLC's there.
 That is why Manyan and everystate both showed 47 GBT "crashes" on 2026-12-21:
-they exit 255 as TLC does, FuzzTLA records that status as a crash, and both ran
-the same corpus.
+both exit 255 where TLC does, on the same corpus.
 
 Each checker gets its own corpus with the same settings, so each sees the same
 stream of modules:
@@ -175,7 +176,7 @@ Every generated module is accounted for in the conformance tables (`Total`,
 - `Excluded` holds modules where TLC crashed or timed out, or where only one
   side produced a record. In other words, PBT drops modules where TLC itself
   crashes (a signal or a stack overflow), runs out of memory or times out, and
-  GBT and MT also drop those where TLC reports an error. The conformance page
+  GBT and MT drop them too. The conformance page
   counts them. Because there is nothing to compare against, excluded
   modules are reported in the table and prose only and are omitted from the
   agreement bar and shares so TLC's failures do not lower another checker's
