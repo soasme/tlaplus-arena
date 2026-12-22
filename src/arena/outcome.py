@@ -20,6 +20,9 @@ GROUPS = {
 OUTCOMES = tuple(o for group in GROUPS.values() for o in group)
 GROUP_OF = {o: group for group, outcomes in GROUPS.items() for o in outcomes}
 
+# The disputes that say a checker is unsound, or that it reports a bug that is not there.
+VIOLATION_DISPUTES = ("missed violation", "false violation")
+
 # How a dispute was settled: by a finding against the checker or against TLC,
 # by a document of a known difference where TLA+ leaves the result open, or not yet.
 JUDGMENTS = ("checker defect", "TLC defect", "documented difference", "unresolved")

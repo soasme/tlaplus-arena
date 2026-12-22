@@ -95,8 +95,11 @@ def scores(c: Checker, data: dict) -> dict:
     out: dict = dict.fromkeys(
         (
             "agree",
+            "place",
+            "violations",
+            "unsound",
+            "unsound_share",
             "failed",
-            "failed_share",
             "disputed",
             "unresolved_count",
             "defects",
@@ -116,12 +119,13 @@ def scores(c: Checker, data: dict) -> dict:
         out.update(
             agree=s["share"]["agree"],
             failed=s["groups"]["failed"],
-            failed_share=s["share"]["failed"],
             disputed=s["groups"]["disputed"],
             unresolved_count=s["judgments"]["unresolved"],
             defects=s["per_1k"]["checker defect"],
             unresolved=s["per_1k"]["unresolved"],
         )
+    if r := report.ranking(data).get(c.id):
+        out.update(place=r["place"], violations=r["violations"], unsound=r["failed"], unsound_share=r["failed_share"])
     if c.id in ex:
         s, perf = report.examples(ex[c.id]), report.performance(data["timing"])[1]
         p, place = perf[c.id], report.ranks(perf, "cpu_range").get(c.id)
@@ -147,14 +151,10 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
                 + f'<td><a href="{e(c.repo)}">{e(c.repo.removeprefix("https://github.com/"))}</a></td>'
                 + td(f["open"], f["open"])
             )
-    inf = float("inf")
     measured.sort(
         key=lambda item: (
-            0 if item[0].id == "tlc" else 1,
-            item[1]["defects"] if item[1]["defects"] is not None else inf,
-            item[1]["failed_share"] if item[1]["failed_share"] is not None else inf,
-            item[1]["unresolved"] if item[1]["unresolved"] is not None else inf,
-            -item[1]["agree"] if item[1]["agree"] is not None else inf,
+            item[0].id != "tlc",
+            int(item[1]["place"].rstrip("=")) if item[1]["place"] else float("inf"),
             item[0].name.lower(),
         )
     )
@@ -163,16 +163,17 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         f = report.findings(data["findings"], c.findings)
         if c.id == "tlc" and data["conformance"]:
             agree = td("100.0%<sup>*</sup>", 1.0)
-            failed = td("0<sup>*</sup>", 0)
+            violations = unsound = td("0<sup>*</sup>", 0)
             disputed = td("0<sup>*</sup>", 0)
         else:
             agree = td("—", "") if m["agree"] is None else td(pct(m["agree"]), m["agree"])
-            if m["failed"] is None:
-                failed = td("—", "")
-            elif m["failed"]:
-                failed = td(f"{m['failed']:,} ({pct(m['failed_share'])})", m["failed"])
+            violations = number(m["violations"], ",d")
+            if m["unsound"] is None:
+                unsound = td("—", "")
+            elif m["unsound"]:
+                unsound = td(f"{m['unsound']:,} ({100 * m['unsound_share']:.2f}%)", m["unsound_share"])
             else:
-                failed = td("0", 0)
+                unsound = td("0", 0)
             if m["disputed"] is None:
                 disputed = td("—", "")
             elif m["unresolved_count"]:
@@ -182,8 +183,10 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         solved = td("—", "") if m["total"] is None else td(f"{m['solved']}/{m['total']}", m["solved"] / (m["total"] or 1))
         rows.append(
             name_cell(c)
+            + td(m["place"] or "—", (m["place"] or "").rstrip("="))
+            + violations
+            + unsound
             + agree
-            + failed
             + disputed
             + number(m["defects"], ".2f")
             + td(f["open"], f["open"])
@@ -193,8 +196,10 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         )
     head = [
         "Checker",
+        "Rank",
+        "Missed + false violations",
+        "Unsupported + failed",
         "Agree (PBT)",
-        "Failed (PBT)",
         "Disputed (PBT)",
         "Defects / 1k",
         "Open findings",
@@ -258,7 +263,7 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
     )
     tlc_note = (
         '<p class="muted"><sup>*</sup> TLC is pinned at the top as the differential baseline of PBT: by construction '
-        "it agrees with itself on 100.0% of compared modules (0 failed, 0 disputed); modules where TLC crashed or timed "
+        "it agrees with itself on 100.0% of compared modules (0 violations, failures, and disputes); modules where TLC crashed or timed "
         f"out{f' ({tlc_excluded:,} in this campaign)' if tlc_excluded else ''} are excluded from the compared set and "
         'reported on <a href="{ROOT}conformance/index.html">Conformance</a>. Its Defects / 1k counts only disputes '
         "settled against TLC across all campaigns (not other checkers' unresolved disputes).</p>"
@@ -269,10 +274,18 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         f'<p class="lead">{e(theme.TAGLINE)}</p>'
         f"<p><b>Disclosure.</b> {e(DISCLOSURE)}</p>"
         "<ul>"
+        "<li><b>Rank</b>: by missed and false violations first, then by the share of unsupported and failed modules; "
+        "equal numbers share a place (1=). Not ranked: TLC, the reference of PBT, and a checker without a result on "
+        "every ranked track for the same modules as the others, such as one that exits 1 for every failure, which GBT "
+        "cannot run.</li>"
+        "<li><b>Missed + false violations</b>: PBT and GBT modules where the checker passes against a violation or "
+        "reports one against a pass, less those a judgment settled for the checker. One that no finding has settled "
+        "is a dispute, not yet a proven defect.</li>"
+        "<li><b>Unsupported + failed</b>: compared PBT and GBT modules the checker cannot parse, crashes on, times out "
+        "or runs out of memory on, or fails with an unconfirmed error. Other disputes, such as a different kind of "
+        "error or state count, do not move the rank.</li>"
         "<li><b>Agree (PBT)</b>: share of compared FuzzTLA generated modules with the same verdict and distinct-state "
         "count as TLC (excluding modules where TLC crashed or timed out).</li>"
-        "<li><b>Failed (PBT)</b>: compared modules where the checker crashed, timed out, ran out of memory, or exited "
-        "with an unconfirmed error.</li>"
         "<li><b>Disputed (PBT)</b>: compared modules with different verdicts or state counts (<code>unr.</code> counts "
         "disputes no finding or conformance note has settled yet).</li>"
         "<li><b>Defects / 1k</b>: disputes in this campaign already settled against the checker by a "
@@ -290,8 +303,8 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         + table(head, rows)
         + tlc_note
         + skipped_note(data)
-        + f'<p class="muted">{stamps(data)} Other rows are ordered by confirmed defects, then conformance failures, '
-        'then unresolved disputes; click a column to sort by it. See <a href="{ROOT}conformance/index.html">Conformance</a> '
+        + f'<p class="muted">{stamps(data)} Rows are in rank order, unranked checkers last; click a column to sort by it.'
+        ' See <a href="{ROOT}conformance/index.html">Conformance</a> '
         'for outcome breakdowns and <a href="{ROOT}methodology/index.html">Methodology</a> for how each track is measured.</p>'
         + charts_html
     )

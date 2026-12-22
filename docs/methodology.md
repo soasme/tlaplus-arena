@@ -7,10 +7,11 @@ checkers and who is right, which TLA⁺ does it support, and how fast is it? It 
 
 It is an arena, not a leaderboard: an in-depth analysis of each checker, not
 a contest. Its goal is a checker that is sound, and then fast. So conformance
-comes before performance. Checkers are ordered by their confirmed defects, conformance failures, and unresolved disputes,
-and a checker is timed only on the models where it reaches the recorded
-result, and only once it reaches it on nearly all of them: a fast checker that
-misses states or verdicts is not fast at anything. Every number links to the
+comes before performance. Checkers are ranked by their missed and false
+violations, then by the modules they cannot check, and a checker is timed only
+on the models where it reaches the recorded result, and only once it reaches it
+on nearly all of them: a fast checker that misses states or verdicts is not fast
+at anything. Every number links to the
 result it comes from, and a run that fails to its output, so that a checker's
 maintainers can take it further.
 
@@ -43,7 +44,7 @@ modules, and the CommunityModules release are pinned in the `Makefile`.
 
 No checker is an oracle. Where two results differ,
 the arena does not decide who is right; it records a **dispute**, named
-for what differs. A dispute counts against a checker only when it is judged
+for what differs. A dispute is a defect of a checker only when it is judged
 against TLA⁺'s semantics and FuzzTLA files a
 [finding](../findings/index.html) against that checker. A finding against TLC
 counts against TLC.
@@ -104,19 +105,35 @@ answer:
 | documented difference | a conformance document: TLA⁺ leaves the result open, or the tools knowingly differ |
 | unresolved | nothing yet: `NEW`, `STATE_COUNT`, or a finding against another tool |
 
-On the overview page, TLC is pinned at the top as the differential baseline of
-PBT: by construction its PBT cells show `100.0%*` agreement, `0*` failed, and
-`0*` disputed on the compared set, while modules where TLC crashed or timed out
-are excluded and reported on the Conformance page. TLC's `Defects / 1k` counts
-only disputes settled against TLC across every campaign (not other checkers'
-unresolved disputes). Other checkers are ordered by confirmed checker defects
-per 1,000 compared modules, then by conformance failure share (`crash`,
-`timeout`, `out of memory`, or `unconfirmed`), then by unresolved disputes per
-1,000 compared modules, and then by agreement share. Open findings accumulate
-over FuzzTLA's history, so checkers fuzzed longer have more filed findings than
-recently added ones. An unresolved dispute is a question for a person, not a
-defect: judging it against TLA⁺'s semantics, and filing the finding, is how it
-becomes one.
+## Ranking
+
+The overview ranks checkers on PBT and GBT, pooled, by two numbers:
+
+1. **Missed and false violations**, as a count. A checker that passes a broken
+   spec, or reports a bug that is not there, ranks below one that does not,
+   whatever else they do. These count before anyone has judged them, so a
+   checker's rank does not wait for a finding to be filed. A judgment that
+   settles one for the checker (a TLC defect or a documented difference) takes
+   it out. In PBT the other side is TLC, so until judged, TLC's verdict stands.
+2. **The share of compared modules the checker cannot check**: `unsupported`,
+   `crash`, `timeout`, `out of memory` and `unconfirmed`, to 0.01%.
+
+Checkers with equal numbers share a place (`2=`), and are listed by name. Other
+disputes, `error disputed`, `kind differs` and `state count`, are shown and do
+not move the rank. MT is left out: it compares a checker with itself. A checker
+is not ranked if it lacks a result on PBT or GBT for the same corpus as most, so
+that every ranked number covers the same modules: a checker that exits 1 for
+every failure, which GBT cannot run, or one whose job failed.
+
+TLC is the reference of PBT, so it is pinned at the top and not ranked: by
+construction its PBT cells show `100.0%*` agreement and `0*` violations,
+failures and disputes, while modules where TLC crashed or timed out are excluded
+and reported on the Conformance page. TLC's `Defects / 1k` counts only disputes
+settled against TLC across every campaign (not other checkers' unresolved
+disputes). Open findings accumulate over FuzzTLA's history, so checkers fuzzed
+longer have more filed findings than recently added ones. An unresolved dispute
+is a question for a person, not a defect: judging it against TLA⁺'s semantics,
+and filing the finding, is how it becomes one.
 
 ## Conformance
 

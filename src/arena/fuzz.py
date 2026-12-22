@@ -24,7 +24,7 @@ from pathlib import Path
 
 from .findings import all_findings
 from .kinds import exit_statuses
-from .outcome import GROUP_OF, JUDGMENTS, OUTCOMES, classify, tally, verdict_of_status
+from .outcome import GROUP_OF, JUDGMENTS, OUTCOMES, VIOLATION_DISPUTES, classify, tally, verdict_of_status
 from .registry import RESULTS, Checker, ci_run, fuzztla, tlc_revision
 
 SAMPLES = 3
@@ -149,6 +149,11 @@ def judgment(document: str, checker_labels: tuple[str, ...], findings: dict[str,
     return "unresolved"
 
 
+def clears(outcome: str, judgment: str) -> bool:
+    """Whether a judgment settled a missed or false violation for the checker."""
+    return outcome in VIOLATION_DISPUTES and judgment in ("TLC defect", "documented difference")
+
+
 def summarize(
     database: Path,
     nonzero: bool,
@@ -161,7 +166,7 @@ def summarize(
     counts, for the entries left out because TLC gave no verdict, what the checker gave.
     `statuses` holds the exit statuses kinds.exit_statuses found for an entry.
     """
-    outcomes, judged = [], []
+    outcomes, judged, cleared = [], [], 0
     excluded, samples = {"TLC crashed or timed out": 0, "not checked by both": 0}, {}
     excluded_verdicts: dict[str, dict[str, int]] = {}
     for hash, record in stages(database).items():
@@ -181,6 +186,7 @@ def summarize(
         settled = judge(hash) if GROUP_OF[outcome] == "disputed" else ""
         if settled:
             judged.append(settled)
+            cleared += clears(outcome, settled)
         if outcome != "agree" and len(samples.setdefault(outcome, [])) < SAMPLES:
             samples[outcome].append(
                 {
@@ -197,6 +203,7 @@ def summarize(
     return {
         "counts": tally(outcomes),
         "judgments": {j: judged.count(j) for j in JUDGMENTS},
+        "cleared": cleared,
         "excluded": excluded,
         "excluded_verdicts": excluded_verdicts,
         "samples": {o: samples[o] for o in OUTCOMES if o in samples},
@@ -217,7 +224,7 @@ def summarize_oracle(
     names the difference. Where TLC exits 255, FuzzTLA judges nothing, and
     TLC's error is what the checker is compared with.
     """
-    outcomes, judged = [], []
+    outcomes, judged, cleared = [], [], 0
     excluded, samples = {"TLC crashed or timed out": 0, "not checked": 0, "not judged": 0}, {}
     for hash, record in stages(database).items():
         tlc = record.get("tlc")
@@ -256,6 +263,7 @@ def summarize_oracle(
         settled = judge(hash) if GROUP_OF[outcome] == "disputed" else ""
         if settled:
             judged.append(settled)
+            cleared += clears(outcome, settled)
         if outcome != "agree" and len(samples.setdefault(outcome, [])) < SAMPLES:
             samples[outcome].append(
                 {
@@ -272,6 +280,7 @@ def summarize_oracle(
     return {
         "counts": tally(outcomes),
         "judgments": {j: judged.count(j) for j in JUDGMENTS},
+        "cleared": cleared,
         "excluded": excluded,
         "samples": {o: samples[o] for o in OUTCOMES if o in samples},
     }

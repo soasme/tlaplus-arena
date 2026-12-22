@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from pathlib import Path
 from statistics import median
 
-from .outcome import GROUP_OF, GROUPS, OUTCOMES, tally
+from .outcome import GROUP_OF, GROUPS, OUTCOMES, VIOLATION_DISPUTES, tally
 
 
 def load(results: Path) -> dict:
@@ -80,6 +81,44 @@ def conformance(data: dict) -> dict:
         "share": {k: v / compared if compared else 0 for k, v in g.items()},
         "per_1k": {k: 1000 * v / compared if compared else 0 for k, v in judgments.items()},
     }
+
+
+# The tracks a checker is ranked on. MT compares a checker with itself.
+RANKED = ("conformance", "gbt")
+
+
+def ranking(data: dict) -> dict[str, dict]:
+    """Each checker's place, on its missed and false violations, then its share of unsupported and failed modules.
+
+    Both are pooled over the ranked tracks. A violation dispute that a judgment
+    settled for the checker is left out. `place` is None for a checker without a
+    result on every ranked track for the same corpus as most: its numbers cover
+    other modules. TLC, the reference, is not ranked. Equal numbers share a
+    place, shown as "2=".
+    """
+    tracks = [{id: c for id, c in data.get(track, {}).items() if id != "tlc"} for track in RANKED]
+    tracks = [(t, Counter(c.get("corpus_id") for c in t.values()).most_common(1)[0][0]) for t in tracks if t]
+    out = {}
+    for id in {id for t, _ in tracks for id in t}:
+        mine = [(t[id], corpus) for t, corpus in tracks if id in t]
+        counts = [c["counts"] for c, _ in mine]
+        compared = sum(sum(c.values()) for c in counts)
+        failed = sum(g["unsupported"] + g["failed"] for g in map(groups, counts))
+        out[id] = {
+            "violations": sum(c.get(o, 0) for c in counts for o in VIOLATION_DISPUTES)
+            - sum(c.get("cleared", 0) for c, _ in mine),
+            "failed": failed,
+            "failed_share": failed / compared if compared else 0,
+            "complete": len(mine) == len(tracks) and all(c.get("corpus_id") == corpus for c, corpus in mine),
+        }
+    # The share to the 0.01% the site shows, so that equal figures tie.
+    keys = {id: (r["violations"], round(r["failed_share"], 4)) for id, r in out.items() if r["complete"]}
+    for id, r in out.items():
+        r["place"] = None
+        if id in keys:
+            n = 1 + sum(key < keys[id] for key in keys.values())
+            r["place"] = f"{n}{'=' if list(keys.values()).count(keys[id]) > 1 else ''}"
+    return out
 
 
 def tlc_conformance(campaigns: dict[str, dict]) -> dict | None:
