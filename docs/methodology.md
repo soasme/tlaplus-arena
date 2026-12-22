@@ -63,6 +63,16 @@ and counts it as an error. A stack overflow stays a crash. The expected status o
 real spec is 12 for a recorded safety failure and 13 for a liveness failure, and
 `features/manifest.toml` records each feature's. A checker with
 `errors = "nonzero"` exits 1 for every failure, so its kinds are not compared.
+
+In PBT, FuzzTLA records that a checker finds a violation, not which, and one
+code for every evaluation error. So wherever TLC and the checker both find a
+violation or both reject a module, the arena runs TLC's command line and the
+checker again on the files FuzzTLA writes for it (`src/arena/kinds.py`) and
+compares the exit statuses. A rerun that does not give the campaign's verdict
+leaves the kind unknown: such a module counts as agreeing, and the conformance
+page says how many there are. GBT and MT do not rerun, so there a violation's
+kind is not compared.
+
 When the checker
 prints TLC's statistics line (`N states generated, M distinct states found`),
 the distinct-state count is compared too.

@@ -59,7 +59,7 @@ Set `FUZZTLA=/path/to/model-checker-hardening` to use an existing local FuzzTLA 
 | [`checkers.toml`](checkers.toml) | Registry of checkers, commands, presets, and findings labels |
 | [`fuzztla`](.gitmodules) | Git submodule pinning `tlaplus/model-checker-hardening` |
 | [`features/`](features/manifest.toml) | Targeted TLA⁺ feature coverage specifications and manifest |
-| [`src/arena/`](src/arena/) | Runners (`fuzz.py`, `examples.py`, `coverage.py`, `timing.py`, `findings.py`), aggregation (`report.py`), and site generator (`site.py`) |
+| [`src/arena/`](src/arena/) | Runners (`fuzz.py`, `kinds.py`, `examples.py`, `coverage.py`, `timing.py`, `findings.py`), aggregation (`report.py`), and site generator (`site.py`) |
 | [`tests/`](tests/) | Unit tests for outcome classification, runners, aggregation, and site rendering |
 | [`docs/methodology.md`](docs/methodology.md) | Evaluation methodology, joining instructions, and appeals process |
 | [`docs/roadmap.md`](docs/roadmap.md) | Planned improvements, including private held-out datasets and scaling tracks |

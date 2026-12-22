@@ -2,6 +2,7 @@
 
 ## 2026-12-23
 
+- Rerun TLC and the checker where a PBT module fails in both, to compare the kinds of their violations and errors.
 - Count exit 255 as an error, not a crash, and compare GBT and MT with TLC where FuzzTLA judges nothing.
 - Compare the kind of a violation or a rejection, not only that there is one: a different exit status is the new `kind differs` outcome.
 - Disclose that the arena's author also writes Manyan, and ask for a third-party reproduction.

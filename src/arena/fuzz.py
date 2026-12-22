@@ -23,6 +23,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from .findings import all_findings
+from .kinds import exit_statuses
 from .outcome import GROUP_OF, JUDGMENTS, OUTCOMES, classify, tally, verdict_of_status
 from .registry import RESULTS, Checker, ci_run, fuzztla, tlc_revision
 
@@ -148,11 +149,17 @@ def judgment(document: str, checker_labels: tuple[str, ...], findings: dict[str,
     return "unresolved"
 
 
-def summarize(database: Path, nonzero: bool, judge: Callable[[str], str] = lambda _: "unresolved") -> dict:
+def summarize(
+    database: Path,
+    nonzero: bool,
+    judge: Callable[[str], str] = lambda _: "unresolved",
+    statuses: dict[str, tuple[int, int]] | None = None,
+) -> dict:
     """Counts per outcome and per judgment, entries left out, and samples of each dispute.
 
     `judge` maps an entry's hash to the judgment of its dispute. `excluded_verdicts`
     counts, for the entries left out because TLC gave no verdict, what the checker gave.
+    `statuses` holds the exit statuses kinds.exit_statuses found for an entry.
     """
     outcomes, judged = [], []
     excluded, samples = {"TLC crashed or timed out": 0, "not checked by both": 0}, {}
@@ -168,6 +175,7 @@ def summarize(database: Path, nonzero: bool, judge: Callable[[str], str] = lambd
             gave = excluded_verdicts.setdefault(tlc, {})
             gave[got] = gave.get(got, 0) + 1
             continue
+        tlc_status, got_status = (statuses or {}).get(hash, (tlc_status, got_status))
         outcome = classify(tlc, got, tlc_states, got_states, nonzero=nonzero, other_status=tlc_status, got_status=got_status)
         outcomes.append(outcome)
         settled = judge(hash) if GROUP_OF[outcome] == "disputed" else ""
@@ -347,7 +355,15 @@ def run(
     findings = {Path(f["path"]).name: f["labels"] for f in all_findings()}
     stage = "tlc" if tlc_only else "generic"
     if how == "pbt":
-        summary = summarize(database, checker.nonzero, lambda h: judgment(issues.get(h, "NEW"), checker.findings, findings))
+        # A checker that exits 1 for every failure has no kinds to compare.
+        statuses, unknown = {}, 0
+        if not checker.nonzero:
+            table = tomllib.loads((corpora / f"{checker.id}.toml").read_text())["generic"]
+            statuses, unknown = exit_statuses(corpus, stages(database), table, timeout=timeout, cpus=max_cpus)
+        summary = summarize(
+            database, checker.nonzero, lambda h: judgment(issues.get(h, "NEW"), checker.findings, findings), statuses
+        )
+        summary["unknown_kinds"] = unknown
     else:
         summary = summarize_oracle(
             database,

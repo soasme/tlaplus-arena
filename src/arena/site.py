@@ -390,7 +390,8 @@ def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label
             + td(f"{s['total']:,}", s["total"])
             + td(f"{s['excluded']:,}", s["excluded"])
             + td(f"{s['compared']:,}", s["compared"])
-            + "".join(td(s["counts"][o], s["counts"][o]) for o in OUTCOMES)
+            # A result measured before an outcome existed says nothing about it.
+            + "".join(number(c["counts"].get(o), "d") for o in OUTCOMES)
         )
     return charts.figure(
         label,
@@ -425,6 +426,14 @@ def oracle_section(checkers: dict[str, Checker], conf: dict[str, dict], *, id: s
     )
 
 
+def unknown_kinds(checkers: dict[str, Checker], conf: dict[str, dict]) -> str:
+    """The modules whose two kinds could not be compared, which count as agreeing."""
+    counts = [f"{e(checkers[id].name)} {c['unknown_kinds']:,}" for id, c in conf.items() if c.get("unknown_kinds")]
+    return (
+        f" Modules where a rerun did not give the recorded verdict, counted as agreeing: {', '.join(counts)}." if counts else ""
+    )
+
+
 def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
     conf, gbt, mt = data["conformance"], data.get("gbt", {}), data.get("mt", {})
     setup = next(iter(conf.values()), None)
@@ -445,7 +454,9 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
             f"<p>Each campaign has {setup['entries']:,} modules, {seed_text(conf)}, FuzzTLA "
             f"<code>{e(setup['fuzztla'])}</code> and TLC <code>{e(setup['tlc'])}</code>{corpus_badge(conf)}; each check is killed after "
             f"{setup['timeout']} s. Modules where TLC crashes or times out, or that were not checked by both, "
-            "are reported apart as excluded and left out of the agreement share.</p>"
+            "are reported apart as excluded and left out of the agreement share. Where TLC and a checker both find a "
+            "violation or both reject a module, both run again from the command line and their exit statuses are "
+            f"compared.{unknown_kinds(checkers, conf)}</p>"
             + campaign_block(checkers, conf, label="PBT: outcomes per checker")
             + '<h2 id="disputes">How disputes were settled</h2>'
             "<p>FuzzTLA's triager names, for each dispute, the document that explains it:</p><ul>"
@@ -474,7 +485,8 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
         gbt,
         id="gbt",
         title="Graph-based testing (GBT)",
-        lead="Verified correctness against expected outcomes computed from FuzzTLA's generated state graphs, without comparing to TLC."
+        lead="Checks each checker against expected outcomes computed from FuzzTLA's generated state graphs. The oracle accepts "
+        "an evaluation error, so TLC checks the same modules, and where the oracle fails or cannot judge, the two are compared."
         + (
             f" Not run for {', '.join(ungraphed)}: a checker that exits 1 for every failure cannot report a counterexample."
             if ungraphed
