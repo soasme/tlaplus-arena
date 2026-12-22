@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23
+
+- Pin FuzzTLA `186af4ee`: Manyan v0.33.1, IronTLA v1.0.11, everystate v0.4.13, tlx `97da948` (after v0.3.3), and tla-rs `ddadc76`. Manyan v0.33.2 and `ttla` v0.16.0 are released but not pinned by FuzzTLA yet.
+
 ## 2026-12-21
 
 - Leave `ewd840/EWD840_json` out of the real-specs track for every checker, because it uses `TLCExt!Trace`, which TLC removed, and list the left-out models with their reasons on the Overview and Real specs pages.
