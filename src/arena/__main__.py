@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import secrets
 from pathlib import Path
 
 from . import coverage, examples, findings, fuzz, scaling, site
@@ -19,7 +20,7 @@ def main() -> None:
     p.add_argument("--corpora", type=Path, required=True, help="where the corpus goes")
     p.add_argument("--how", choices=fuzz.TECHNIQUES, default="pbt", help="FuzzTLA technique: pbt, gbt, or mt")
     p.add_argument("--entries", type=int, default=10000)
-    p.add_argument("--seed", type=int, default=20261211)
+    p.add_argument("--seed", type=int, help="the corpus's seed; a fresh one when omitted")
     p.add_argument("--timeout", type=int, default=60, help="seconds per check")
     p.add_argument("--max-cpus", type=int, default=os.cpu_count())
 
@@ -64,7 +65,7 @@ def main() -> None:
                 checkers[args.checker],
                 args.corpora,
                 entries=args.entries,
-                seed=args.seed,
+                seed=secrets.randbits(31) if args.seed is None else args.seed,
                 timeout=args.timeout,
                 max_cpus=args.max_cpus,
                 how=args.how,

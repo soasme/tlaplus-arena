@@ -115,7 +115,9 @@ separately:
 Each checker gets its own corpus with the same settings, so each sees the same
 stream of modules:
 
-- a fixed seed (`pbt`, `gbt`, or `mt`), including TLC's `-fp` and `-seed`;
+- one seed for the whole run, a new one each run, so that the generated corpus
+  cannot be tuned to; TLC's `-fp` and `-seed` derive from it. A run of only
+  some checkers reuses the published seed;
 - no mutation feedback (`feedback_ratio = 0`): what is generated does not depend
   on the verdicts;
 - no known-defect quarantine: every checker is judged on every module, even the
@@ -125,9 +127,24 @@ stream of modules:
 - the checker's own preset from FuzzTLA otherwise, with its arguments and its
   `fairness` setting.
 
-Each campaign records a content-addressed `corpus_id` (the SHA-256 prefix of
-its sorted module hashes), and the conformance page reports whether every
-checker ran on the same shared corpus.
+Each campaign records its seed and a content-addressed `corpus_id` (the SHA-256
+prefix of its sorted module hashes), and the conformance page shows both, so it
+says when checkers did not run on the same corpus. A checker whose job failed
+keeps its older results, with their older seed. TLC's own GBT and MT campaigns
+run no generic checker, so FuzzTLA's preset does not shape their corpus, and it
+differs from the others'.
+
+To repeat a campaign, check out the commit that published it and pass the seed
+of its result file, with the CPU count of its machine (FuzzTLA's corpus depends
+on it):
+
+```sh
+make conformance CHECKER=manyan SEED=20261211 MAX_CPUS=4
+```
+
+The `corpus_id` it records should equal the published one.
+
+The feature specs and the real specs do not change from run to run.
 
 Every generated module is accounted for in the conformance tables (`Total`,
 `Excluded`, and `Compared`), where `Total = Compared + Excluded`:
@@ -254,7 +271,7 @@ You need JDK 25, Maven, Python with [uv](https://docs.astral.sh/uv/), and the
 toolchain of the checker (cargo, a C compiler, Zig, or LLVM/lld).
 
 ```sh
-make conformance CHECKER=manyan ENTRIES=1000   # FuzzTLA campaign
+make conformance CHECKER=manyan ENTRIES=1000   # FuzzTLA campaign, with a new seed
 make examples CHECKER=manyan                   # tlaplus/Examples
 make findings                                  # FuzzTLA's findings
 make site                                      # the site, into .obj/site

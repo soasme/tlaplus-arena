@@ -353,12 +353,19 @@ def corpus_section(checkers: dict[str, Checker], conf: dict[str, dict]) -> str:
     )
 
 
+def seed_text(conf: dict[str, dict]) -> str:
+    """The seed of the campaigns, or all of them when a checker kept an older run's results."""
+    seeds = sorted({c["seed"] for c in conf.values()})
+    return f"seed{'s' if len(seeds) > 1 else ''} {', '.join(f'<code>{s}</code>' for s in seeds)}"
+
+
 def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label: str) -> str:
     rows = []
     for id, c in conf.items():
         s = report.conformance(c)
         rows.append(
             name_cell(checkers[id])
+            + td(c["seed"], c["seed"])
             + td(f"{s['total']:,}", s["total"])
             + td(f"{s['excluded']:,}", s["excluded"])
             + td(f"{s['compared']:,}", s["compared"])
@@ -373,7 +380,7 @@ def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label
         ),
         "Share of compared modules (including the checker's own failures and unsupported inputs); the number is the share that agree.",
         charts.legend(GROUP_NAMES),
-    ) + table(["Checker", "Total", "Excluded", "Compared", *(o.capitalize() for o in OUTCOMES)], rows)
+    ) + table(["Checker", "Seed", "Total", "Excluded", "Compared", *(o.capitalize() for o in OUTCOMES)], rows)
 
 
 def corpus_badge(conf: dict[str, dict]) -> str:
@@ -391,7 +398,7 @@ def oracle_section(checkers: dict[str, Checker], conf: dict[str, dict], *, id: s
         return ""
     return (
         f'<h2 id="{id}">{e(title)}</h2>'
-        f"<p>{lead} Each campaign has {setup['entries']:,} modules, seed <code>{setup['seed']}</code>, "
+        f"<p>{lead} Each campaign has {setup['entries']:,} modules, {seed_text(conf)}, "
         f"FuzzTLA <code>{e(setup['fuzztla'])}</code>{corpus_badge(conf)}; each check is killed after {setup['timeout']} s.</p>"
         + campaign_block(checkers, conf, label=f"{title}: outcomes per checker")
     )
@@ -414,7 +421,7 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
     pbt_html = (
         (
             '<h2 id="pbt">Differential conformance (PBT)</h2>'
-            f"<p>Each campaign has {setup['entries']:,} modules, seed <code>{setup['seed']}</code>, FuzzTLA "
+            f"<p>Each campaign has {setup['entries']:,} modules, {seed_text(conf)}, FuzzTLA "
             f"<code>{e(setup['fuzztla'])}</code> and TLC <code>{e(setup['tlc'])}</code>{corpus_badge(conf)}; each check is killed after "
             f"{setup['timeout']} s. Modules where TLC crashes or times out, or that were not checked by both, "
             "are reported apart as excluded and left out of the agreement share.</p>"

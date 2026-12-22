@@ -17,6 +17,9 @@ on:
       checkers:
         description: Checkers to measure, space-separated (all when empty)
         default: ""
+      seed:
+        description: Corpus seed, to repeat a campaign (when empty, a new one, or the published one if only some checkers run)
+        default: ""
   push:
     branches: [main]
 
@@ -35,17 +38,26 @@ jobs:
       measured: ${{ steps.plan.outputs.measured }}
       fuzzed: ${{ steps.plan.outputs.fuzzed }}
       parallel: ${{ steps.plan.outputs.parallel }}
+      seed: ${{ steps.plan.outputs.seed }}
     steps:
       - uses: actions/checkout@v4
       - id: plan
         env:
           ONLY: ${{ inputs.checkers }}
+          SEED: ${{ inputs.seed }}
         run: |
+          # A run of only some checkers must see the corpus the others were measured on.
+          if [ -z "$SEED" ] && [ -n "$ONLY" ] && git fetch -q --depth 1 origin gh-pages; then
+            published=$(git ls-tree --name-only FETCH_HEAD results/conformance/ | head -n 1)
+            SEED=$(git show "FETCH_HEAD:$published" | python3 -c 'import json, sys; print(json.load(sys.stdin)["seed"])')
+          fi
+          export SEED=${SEED:-$GITHUB_RUN_ID}
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import json, os, tomllib
           checkers = tomllib.load(open("checkers.toml", "rb"))
           only = os.environ["ONLY"].split()
           measured = [id for id, c in checkers.items() if "run" in c and (not only or id in only)]
+          print(f"seed={int(os.environ['SEED'])}")  # one corpus for every checker of this run
           print("measured=" + json.dumps(measured))
           print("fuzzed=" + json.dumps([id for id in measured if "preset" in checkers[id]]))
           print("parallel=" + json.dumps([id for id in measured if any("{workers}" in a for a in checkers[id]["run"])]))
@@ -88,7 +100,7 @@ jobs:
         with:
           name: fuzztla
       - run: tar --zstd -xf fuzztla.tar.zst
-      - run: make conformance CHECKER=${{ matrix.checker }} ENTRIES=${{ inputs.entries || '10000' }}
+      - run: make conformance CHECKER=${{ matrix.checker }} ENTRIES=${{ inputs.entries || '10000' }} SEED=${{ needs.plan.outputs.seed }}
       - uses: actions/upload-artifact@v4
         with:
           name: conformance-${{ matrix.checker }}
@@ -111,7 +123,7 @@ jobs:
         with:
           name: fuzztla
       - run: tar --zstd -xf fuzztla.tar.zst
-      - run: make gbt CHECKER=${{ matrix.checker }} ENTRIES=2000
+      - run: make gbt CHECKER=${{ matrix.checker }} ENTRIES=2000 SEED=${{ needs.plan.outputs.seed }}
       - uses: actions/upload-artifact@v4
         with:
           name: gbt-${{ matrix.checker }}
@@ -134,7 +146,7 @@ jobs:
         with:
           name: fuzztla
       - run: tar --zstd -xf fuzztla.tar.zst
-      - run: make mt CHECKER=${{ matrix.checker }} ENTRIES=2000
+      - run: make mt CHECKER=${{ matrix.checker }} ENTRIES=2000 SEED=${{ needs.plan.outputs.seed }}
       - uses: actions/upload-artifact@v4
         with:
           name: mt-${{ matrix.checker }}

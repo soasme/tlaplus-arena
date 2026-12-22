@@ -351,9 +351,12 @@ def test_conformance_page_verifies_shared_corpus_id(tmp_path, monkeypatch):
     site.build(root, out, load())
     assert "shared corpus <code>deadbeef1234</code>" in (out / "conformance" / "index.html").read_text()
 
-    (root / "conformance" / "tlx.json").write_text(json.dumps({**conf, "checker": "tlx", "corpus_id": "cafebabe5678"}))
+    (root / "conformance" / "tlx.json").write_text(
+        json.dumps({**conf, "checker": "tlx", "corpus_id": "cafebabe5678", "seed": 99999999})
+    )
     site.build(root, out, load())
-    assert "not identical across checkers" in (out / "conformance" / "index.html").read_text()
+    html = (out / "conformance" / "index.html").read_text()
+    assert "not identical across checkers" in html and f"seeds <code>{conf['seed']}</code>, <code>99999999</code>" in html
 
 
 def test_conformance_page_renders_gbt_and_mt_separately(tmp_path, monkeypatch):
