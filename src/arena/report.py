@@ -343,12 +343,18 @@ def performance(ex: dict[str, dict], *, kind: str = "") -> tuple[int, dict[str, 
 
 
 def ranks(perf: dict[str, dict], range_key: str) -> dict[str, str]:
-    """Each timed checker's place, best first: one more than the checkers whose whole spread is below its own.
+    """Each timed checker's place, best first, with overlapping spreads tied.
 
-    Checkers whose spreads overlap none of those share a place, shown as "2=".
+    A new place starts only where a spread lies wholly above every one before it,
+    so two checkers whose spreads overlap never get different places. A shared
+    place is shown as "2=".
     """
-    ranges = {id: p[range_key] for id, p in perf.items() if p.get(range_key)}
-    places = {id: 1 + sum(other[1] < low for other in ranges.values()) for id, (low, _) in ranges.items()}
+    ranges = sorted((p[range_key], id) for id, p in perf.items() if p.get(range_key))
+    places, place, top = {}, 0, float("-inf")
+    for i, ((low, high), id) in enumerate(ranges, 1):
+        if low > top:
+            place = i
+        places[id], top = place, max(top, high)
     return {id: f"{n}{'=' if list(places.values()).count(n) > 1 else ''}" for id, n in places.items()}
 
 

@@ -301,10 +301,12 @@ if it reaches the recorded result in every round.
   rates divide the summed state counts by the summed wall-clock minutes. A
   checker whose output omits them is reported as not exposing these metrics.
 
-Each number is taken per round, and the page shows the median of the rounds with
-the least and most of them. Checkers whose ranges overlap are tied: a checker's
-place is one more than the number of checkers whose whole range is below its
-own, so checkers that share a place are shown as "2=". The range covers one
+CPU time, wall time and memory are taken per round, and the page shows the
+median of the rounds with the least and most of them. The states per minute
+derive from the median wall time and show no range. Checkers are placed by CPU
+time. Checkers whose ranges overlap are tied, and so is a chain of them: a new
+place starts only where a range lies wholly above every range before it. A
+shared place is shown as "2=". The range covers one
 machine on one day. It says nothing about another machine, and three rounds are
 few. Small models mostly measure startup, which for TLC includes starting the
 JVM.

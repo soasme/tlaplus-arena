@@ -510,6 +510,11 @@ def test_timing_rounds_give_medians_spread_and_shared_places(tmp_path, monkeypat
     assert "#1=" in home and f"{shared:.1f} to {2.0 * shared:.1f}" in home
 
 
+def test_overlapping_ranges_never_get_different_places():
+    perf = {id: {"r": r} for id, r in {"a": (1, 3), "b": (2, 5), "c": (4, 6), "d": (7, 8)}.items()}
+    assert report.ranks(perf, "r") == {"a": "1=", "b": "1=", "c": "1=", "d": "4"}
+
+
 def test_left_out_models_are_listed_with_their_reason(tmp_path, monkeypatch):
     monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
     out = tmp_path / "site"
