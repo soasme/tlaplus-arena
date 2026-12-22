@@ -57,7 +57,9 @@ for a model. A verdict comes from the exit status, as TLC defines it: 0 pass,
 parsed, and any other status an error. A signal is a crash. Two violations, or
 two rejections, agree only when they are of the same kind: the same exit status,
 so an invariant violation (12) is not a liveness violation (13), and a parse
-error (150) is not an evaluation error (75 or 255). The expected status of a
+error (150) is not an evaluation error (75 or 255). FuzzTLA records exit 255,
+TLC's status for a general error, as a crash; the arena reads the crash report
+and counts it as an error. A stack overflow stays a crash. The expected status of a
 real spec is 12 for a recorded safety failure and 13 for a liveness failure, and
 `features/manifest.toml` records each feature's. A checker with
 `errors = "nonzero"` exits 1 for every failure, so its kinds are not compared.
@@ -122,6 +124,13 @@ separately:
 - **MT (metamorphic testing)**: applies proven semantic rewrites and checks
   whether every checker preserves equivalence without an external oracle.
 
+GBT and MT run TLC on the same modules. A module TLC cannot check has no ground
+truth, so it is left out for every checker. A generated graph module can raise
+an evaluation error, such as `Head` of an empty sequence, where TLC exits 255.
+That is why Manyan and everystate both showed 47 GBT "crashes" on 2026-12-21:
+they exit 255 as TLC does, FuzzTLA records that status as a crash, and both ran
+the same corpus.
+
 Each checker gets its own corpus with the same settings, so each sees the same
 stream of modules:
 
@@ -164,7 +173,10 @@ Every generated module is accounted for in the conformance tables (`Total`,
   failures, unsupported inputs, and disputes. Agreement shares, `per_1k` rates,
   and the segmented bars use `Compared` as the denominator.
 - `Excluded` holds modules where TLC crashed or timed out, or where only one
-  side produced a record. Because there is nothing to compare against, excluded
+  side produced a record. In other words, PBT drops modules where TLC itself
+  crashes (a signal or a stack overflow), runs out of memory or times out, and
+  GBT and MT also drop those where TLC reports an error. The conformance page
+  counts them. Because there is nothing to compare against, excluded
   modules are reported in the table and prose only and are omitted from the
   agreement bar and shares so TLC's failures do not lower another checker's
   conformance percentage.

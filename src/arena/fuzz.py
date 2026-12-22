@@ -23,7 +23,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from .findings import all_findings
-from .outcome import GROUP_OF, JUDGMENTS, OUTCOMES, classify, tally
+from .outcome import GROUP_OF, JUDGMENTS, OUTCOMES, classify, tally, verdict_of_status
 from .registry import RESULTS, Checker, ci_run, fuzztla, tlc_revision
 
 SAMPLES = 3
@@ -36,13 +36,43 @@ ORDER BY e.hash
 """
 
 
-def verdict(verdict: str, code: int | None, detail: str | None) -> str:
-    """The verdict of a FuzzTLA stage record."""
+def verdict(verdict: str, code: int | None, report: str = "") -> tuple[str, int | None]:
+    """The verdict of a FuzzTLA stage record, and its exit status where known.
+
+    FuzzTLA records every exit status it does not list as a crash, TLC's 255 for
+    a general error among them. The first line of the crash's `report` says which
+    it was.
+    """
     if verdict == "crashed":
-        return "timeout" if detail and "timed out" in detail else "crash"
+        head = report.split("\n", 1)[0]
+        status = re.search(r"exit(?:ed with)? status (\d+)", head)
+        if "timed out" in head:
+            return "timeout", None
+        if "OutOfMemoryError" in report:
+            return "out of memory", None
+        if status and "StackOverflowError" not in report and verdict_of_status(int(status[1])) == "error":
+            return "error", int(status[1])
+        return "crash", None
     if verdict == "fail":
-        return "unsupported" if code == 150 else "error"
-    return {"pass": "pass", "counterexample": "violation"}[verdict]
+        # FuzzTLA's code for an error is its exit status, except 1, which is any error.
+        return "unsupported" if code == 150 else "error", None if code == 1 else code
+    return {"pass": ("pass", 0), "counterexample": ("violation", None)}[verdict]
+
+
+def stages(database: Path) -> dict[str, dict[str, tuple]]:
+    """Each entry's stages: verdict, exit status, distinct states, detail and directory."""
+    out: dict[str, dict[str, tuple]] = {}
+    with sqlite3.connect(database) as db:
+        for hash, directory, stage, v, code, detail, states in db.execute(QUERY):
+            report = ""
+            if v == "crashed":
+                path = database.parent / directory / f"{hash}.stacktrace"
+                if path.exists():
+                    report = path.read_text(errors="replace")
+                    detail = detail or "\n".join(report.splitlines()[:5])
+            got, status = verdict(v, code, report)
+            out.setdefault(hash, {})[stage] = (got, status, states, detail, directory)
+    return out
 
 
 def toml_value(value: object) -> str:
@@ -123,21 +153,18 @@ def summarize(database: Path, nonzero: bool, judge: Callable[[str], str] = lambd
 
     `judge` maps an entry's hash to the judgment of its dispute.
     """
-    stages: dict[str, dict[str, tuple]] = {}
-    with sqlite3.connect(database) as db:
-        for hash, directory, stage, v, code, detail, states in db.execute(QUERY):
-            stages.setdefault(hash, {})[stage] = (verdict(v, code, detail), states, detail, directory)
     outcomes, judged = [], []
     excluded, samples = {"TLC crashed or timed out": 0, "not checked by both": 0}, {}
-    for hash, record in stages.items():
+    for hash, record in stages(database).items():
         if "tlc" not in record or "generic" not in record:
             excluded["not checked by both"] += 1
             continue
-        (tlc, tlc_states, tlc_detail, _), (got, got_states, detail, directory) = record["tlc"], record["generic"]
-        if tlc in ("crash", "timeout"):
+        tlc, tlc_status, tlc_states, tlc_detail, _ = record["tlc"]
+        got, got_status, got_states, detail, directory = record["generic"]
+        if tlc in ("crash", "timeout", "out of memory"):
             excluded["TLC crashed or timed out"] += 1
             continue
-        outcome = classify(tlc, got, tlc_states, got_states, nonzero=nonzero)
+        outcome = classify(tlc, got, tlc_states, got_states, nonzero=nonzero, other_status=tlc_status, got_status=got_status)
         outcomes.append(outcome)
         settled = judge(hash) if GROUP_OF[outcome] == "disputed" else ""
         if settled:
@@ -170,25 +197,33 @@ def summarize_oracle(
     nonzero: bool,
     judge: Callable[[str], str] = lambda _: "unresolved",
 ) -> dict:
-    """Counts per outcome for oracle-backed campaigns (GBT graph oracle and MT metamorphic oracle)."""
-    stages: dict[str, dict[str, tuple]] = {}
-    with sqlite3.connect(database) as db:
-        for hash, directory, s, v, code, detail, states in db.execute(QUERY):
-            stages.setdefault(hash, {})[s] = (verdict(v, code, detail), states, detail, directory)
+    """Counts per outcome for oracle-backed campaigns (GBT graph oracle and MT metamorphic oracle).
+
+    A module TLC cannot check has no ground truth, and is left out. The oracle
+    judges TLC and the checker together, so where it fails and they differ,
+    outcome.classify names the difference.
+    """
     outcomes, judged = [], []
-    excluded, samples = {"not checked": 0, "not judged": 0}, {}
-    for hash, record in stages.items():
+    excluded, samples = {"TLC could not check": 0, "not checked": 0, "not judged": 0}, {}
+    for hash, record in stages(database).items():
+        tlc = record.get("tlc")
+        if tlc and tlc[0] not in ("pass", "violation"):
+            excluded["TLC could not check"] += 1
+            continue
         if stage not in record:
             excluded["not checked"] += 1
             continue
-        got, got_states, detail, directory = record[stage]
-        if got in ("unsupported", "crash", "timeout"):
+        got, _, got_states, detail, directory = record[stage]
+        differs = classify(tlc[0], got, tlc[2], got_states, nonzero=nonzero) if tlc else "agree"
+        if got in ("unsupported", "crash", "timeout", "out of memory"):
             outcome = got
         elif "aggregator" not in record:
             excluded["not judged"] += 1
             continue
         elif record["aggregator"][0] == "pass":
             outcome = "agree"
+        elif differs != "agree":
+            outcome = differs
         elif got == "pass":
             outcome = "missed violation"
         elif got == "violation":
@@ -291,7 +326,7 @@ def run(
     if not tlc_only:
         init_args.append(f"--generic={preset(checker, corpora)}")
     fuzztla_run(*init_args)
-    checkers_cfg = '["tlc", "generic"]' if how == "pbt" else ('["tlc"]' if tlc_only else '["generic"]')
+    checkers_cfg = '["tlc"]' if tlc_only else '["tlc", "generic"]'
     configure(corpus / "config.toml", entries=entries, seed=seed, timeout=timeout, cpus=max_cpus, checkers=checkers_cfg)
     fuzztla_run("run", f"--corpus={corpus}", f"--max-cpus={max_cpus}")
     database = corpus / "corpus.sqlite"

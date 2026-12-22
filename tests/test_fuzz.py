@@ -1,5 +1,7 @@
 import sqlite3
 
+import pytest
+
 from arena.fuzz import configure, corpus_id, corpus_profile, judgment, summarize, summarize_oracle, verdict
 
 CONFIG = """\
@@ -41,12 +43,23 @@ def test_configure_sets_each_key_in_its_table(tmp_path):
     assert "[workflow.generic]\ntimeout_sec = 60\nmax_heap_mb = 0\nworkers = 2" in text
 
 
-def test_verdict():
-    assert verdict("crashed", None, "Manyan timed out after PT1M") == "timeout"
-    assert verdict("crashed", None, "status 139") == "crash"
-    assert verdict("fail", 150, "") == "unsupported"
-    assert verdict("fail", 75, "") == "error"
-    assert verdict("counterexample", None, None) == "violation"
+@pytest.mark.parametrize(
+    ("stage", "code", "report", "expected"),
+    [
+        ("crashed", None, "Manyan timed out after PT1M", ("timeout", None)),
+        ("crashed", None, "Manyan exited with status 139", ("crash", None)),
+        ("crashed", None, "Manyan exited with status 255\nError: Head", ("error", 255)),
+        ("crashed", None, "TLC error code 1000 mapped to exit status 255", ("error", 255)),
+        ("crashed", None, "Manyan exited with status 255\njava.lang.StackOverflowError", ("crash", None)),
+        ("crashed", None, "", ("crash", None)),
+        ("fail", 150, "", ("unsupported", 150)),
+        ("fail", 75, "", ("error", 75)),
+        ("fail", 1, "", ("error", None)),
+        ("counterexample", None, "", ("violation", None)),
+    ],
+)
+def test_verdict(stage, code, report, expected):
+    assert verdict(stage, code, report) == expected
 
 
 def database(path, rows):
@@ -134,6 +147,25 @@ def test_summarize_oracle_judges_gbt_and_mt(tmp_path):
         "false violation": 1,
         "unsupported": 1,
     }
+
+
+def test_summarize_oracle_leaves_out_what_tlc_cannot_check(tmp_path):
+    path = tmp_path / "gbt.sqlite"
+    database(
+        path,
+        [
+            ("a", "02tlc-crash", "tlc", "crashed", None, None, None),
+            ("a", "02gen-crash", "generic", "crashed", None, None, None),
+            ("b", "03aggregator-fail", "tlc", "pass", None, None, 4),
+            ("b", "03aggregator-fail", "generic", "pass", None, None, 3),
+            ("b", "03aggregator-fail", "aggregator", "fail", None, None, None),
+        ],
+    )
+    (tmp_path / "02tlc-crash").mkdir()
+    (tmp_path / "02tlc-crash" / "a.stacktrace").write_text("TLC error code 1000 mapped to exit status 255\n")
+    summary = summarize_oracle(path, stage="generic", nonzero=False)
+    assert {k: v for k, v in summary["counts"].items() if v} == {"state count": 1}
+    assert summary["excluded"]["TLC could not check"] == 1
 
 
 def test_configure_tlc_only_skips_generic_table(tmp_path):
