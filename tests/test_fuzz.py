@@ -95,6 +95,7 @@ def test_summarize_joins_the_copies_of_an_entry(tmp_path):
     assert {k: v for k, v in summary["counts"].items() if v} == {"agree": 1, "missed violation": 1, "unsupported": 1}
     assert summary["judgments"] == {"checker defect": 0, "TLC defect": 1, "documented difference": 0, "unresolved": 0}
     assert summary["excluded"] == {"TLC crashed or timed out": 1, "not checked by both": 1}
+    assert summary["excluded_verdicts"] == {"crash": {"pass": 1}}
     disputed = summary["samples"]["missed violation"][0]
     assert (disputed["directory"], disputed["judgment"]) == ("03aggregator-fail", "TLC defect")
     assert summary["samples"]["unsupported"][0]["detail"] == "unknown operator"

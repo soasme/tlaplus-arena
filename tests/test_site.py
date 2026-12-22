@@ -390,11 +390,13 @@ def test_conformance_page_shows_corpus_constructs_when_present(tmp_path, monkeyp
     root = results(tmp_path)
     conf = json.loads((root / "conformance" / "manyan.json").read_text())
     conf["corpus"] = {"constructs": {"SetEnum": 500, "Choose": 120}, "unsupported": {"Choose": 4}}
+    conf["excluded_verdicts"] = {"crash": {"pass": 2, "error": 1}}
     (root / "conformance" / "manyan.json").write_text(json.dumps(conf))
     out = tmp_path / "site"
     site.build(root, out, load())
     html = (out / "conformance" / "index.html").read_text()
     assert 'id="corpus">Corpus coverage' in html
+    assert 'id="excluded">Modules left out' in html
     assert "<code>SetEnum</code>" in html and "<code>Choose</code>" in html
 
 

@@ -12,7 +12,7 @@ from pathlib import Path
 import markdown
 
 from . import charts, examples, report, theme
-from .outcome import GROUPS, JUDGMENTS, OUTCOMES
+from .outcome import GROUPS, JUDGMENTS, OUTCOMES, VERDICTS
 from .registry import ROOT, Checker, ci_run
 
 FINDINGS_URL = "https://github.com/tlaplus/model-checker-hardening/blob/main/"
@@ -361,6 +361,25 @@ def seed_text(conf: dict[str, dict]) -> str:
     return f"seed{'s' if len(seeds) > 1 else ''} {', '.join(f'<code>{s}</code>' for s in seeds)}"
 
 
+def excluded_section(checkers: dict[str, Checker], conf: dict[str, dict]) -> str:
+    """What each checker gave on the modules left out of PBT because TLC gave no verdict: information only."""
+    found = [(id, tlc, gave) for id, c in conf.items() for tlc, gave in c.get("excluded_verdicts", {}).items()]
+    if not found:
+        return ""
+    verdicts = [v for v in VERDICTS if any(v in gave for _, _, gave in found)]
+    rows = [
+        name_cell(checkers[id]) + td(e(tlc), None, "") + "".join(td(gave.get(v, 0), gave.get(v, 0)) for v in verdicts)
+        for id, tlc, gave in found
+    ]
+    return (
+        '<h2 id="excluded">Modules left out because TLC gave no verdict</h2>'
+        "<p>PBT compares a checker with TLC, so it drops the modules where TLC itself crashes, runs out of memory or times out. This is "
+        "what each checker gave on them. It is information, not a score: there is nothing here to compare with, and "
+        "no share, rate or ranking counts these modules.</p>"
+        + table(["Checker", "TLC", *(v.capitalize() for v in verdicts)], rows, text=2)
+    )
+
+
 def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label: str) -> str:
     rows = []
     for id, c in conf.items():
@@ -443,6 +462,7 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
                 key=charts.legend(JUDGMENT_NAMES),
             )
             + table(["Checker", "Disputes", *(j.capitalize() for j in JUDGMENTS)], judged)
+            + excluded_section(checkers, conf)
             + corpus_section(checkers, conf)
         )
         if setup

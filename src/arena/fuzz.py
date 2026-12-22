@@ -151,10 +151,12 @@ def judgment(document: str, checker_labels: tuple[str, ...], findings: dict[str,
 def summarize(database: Path, nonzero: bool, judge: Callable[[str], str] = lambda _: "unresolved") -> dict:
     """Counts per outcome and per judgment, entries left out, and samples of each dispute.
 
-    `judge` maps an entry's hash to the judgment of its dispute.
+    `judge` maps an entry's hash to the judgment of its dispute. `excluded_verdicts`
+    counts, for the entries left out because TLC gave no verdict, what the checker gave.
     """
     outcomes, judged = [], []
     excluded, samples = {"TLC crashed or timed out": 0, "not checked by both": 0}, {}
+    excluded_verdicts: dict[str, dict[str, int]] = {}
     for hash, record in stages(database).items():
         if "tlc" not in record or "generic" not in record:
             excluded["not checked by both"] += 1
@@ -163,6 +165,8 @@ def summarize(database: Path, nonzero: bool, judge: Callable[[str], str] = lambd
         got, got_status, got_states, detail, directory = record["generic"]
         if tlc in ("crash", "timeout", "out of memory"):
             excluded["TLC crashed or timed out"] += 1
+            gave = excluded_verdicts.setdefault(tlc, {})
+            gave[got] = gave.get(got, 0) + 1
             continue
         outcome = classify(tlc, got, tlc_states, got_states, nonzero=nonzero, other_status=tlc_status, got_status=got_status)
         outcomes.append(outcome)
@@ -186,6 +190,7 @@ def summarize(database: Path, nonzero: bool, judge: Callable[[str], str] = lambd
         "counts": tally(outcomes),
         "judgments": {j: judged.count(j) for j in JUDGMENTS},
         "excluded": excluded,
+        "excluded_verdicts": excluded_verdicts,
         "samples": {o: samples[o] for o in OUTCOMES if o in samples},
     }
 

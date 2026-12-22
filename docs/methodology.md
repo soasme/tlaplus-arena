@@ -179,7 +179,9 @@ Every generated module is accounted for in the conformance tables (`Total`,
   counts them. Because there is nothing to compare against, excluded
   modules are reported in the table and prose only and are omitted from the
   agreement bar and shares so TLC's failures do not lower another checker's
-  conformance percentage.
+  conformance percentage. In PBT the conformance page still shows what each
+  checker gave on the modules TLC gave no verdict on, as information that no
+  share, rate or ranking counts.
 
 When FuzzTLA's exported
 database includes expression-construct counts, the conformance page also
