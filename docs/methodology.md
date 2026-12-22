@@ -148,8 +148,10 @@ separately:
   FuzzTLA's graph oracle. FuzzTLA does not run it for a checker that exits 1
   for every failure (`errors = "nonzero"`): such a checker cannot report a
   counterexample.
-- **MT (metamorphic testing)**: applies proven semantic rewrites and checks
-  whether every checker preserves equivalence without an external oracle.
+- **MT (metamorphic testing)**, a self-consistency check: applies proven
+  semantic rewrites and checks whether each checker gives the same result for a
+  module and its rewrite. A checker that is consistently wrong passes it, so it
+  does not count in the rank.
 
 GBT and MT also run TLC on the same modules. A generated graph module can raise
 an evaluation error, such as `Head` of an empty sequence, and most do. The graph

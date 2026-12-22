@@ -516,8 +516,9 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
         checkers,
         mt,
         id="mt",
-        title="Metamorphic testing (MT)",
-        lead="Checks whether each checker preserves proven TLA⁺ rewrite equivalences without an external oracle.",
+        title="Metamorphic testing (MT), a self-consistency check",
+        lead="Checks whether each checker gives the same result for a module and a rewrite of it that TLA⁺ proves equivalent. "
+        "This compares a checker with itself: one that is consistently wrong passes, so MT does not count in the rank.",
     )
     return (
         '<p class="lead">FuzzTLA evaluates every checker with differential property-based testing (PBT), '
