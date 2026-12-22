@@ -20,6 +20,15 @@ the `gh-pages` branch. The result files keep the revision, date and machine of
 each run, and the CI run that measured it. Every page names the commit and the
 CI run that built it, and links the raw results.
 
+## Who runs the arena
+
+Ju Lin (soasme) writes the arena and also writes
+[Manyan](https://github.com/soasme/manyan), one of the checkers it measures.
+The harness, the feature specs and the real specs are public and fixed, so
+Manyan could be tuned to them. Nobody else has reproduced Manyan's numbers
+yet, and a third-party reproduction is wanted (see
+[Running it yourself](#running-it-yourself)).
+
 ## Pins
 
 The arena pins one commit of

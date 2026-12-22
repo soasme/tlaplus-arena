@@ -23,6 +23,11 @@ GROUP_NAMES = {
     "g-disputed": "disputed",
 }
 JUDGMENT_NAMES = {f"j-{i}": j for i, j in enumerate(JUDGMENTS)}
+# Shown on the overview and on Manyan's page; the README and docs/methodology.md say it too.
+DISCLOSURE = (
+    "The arena's author, Ju Lin (soasme), also writes Manyan, one of the checkers measured here. "
+    "Nobody else has reproduced Manyan's numbers yet, and a third-party reproduction is wanted."
+)
 TABS = [
     ("", "Overview"),
     ("conformance", "Conformance"),
@@ -258,6 +263,7 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
     )
     body = (
         f'<p class="lead">{e(theme.TAGLINE)}</p>'
+        f"<p><b>Disclosure.</b> {e(DISCLOSURE)}</p>"
         "<ul>"
         "<li><b>Agree (PBT)</b>: share of compared FuzzTLA generated modules with the same verdict and distinct-state "
         "count as TLC (excluding modules where TLC crashed or timed out).</li>"
@@ -930,6 +936,8 @@ def run_details(r: dict) -> str:
 def checker_page(c: Checker, data: dict) -> str:
     out = [f'<p class="lead"><a href="{e(c.repo)}">{e(c.repo.removeprefix("https://"))}</a>, in {e(c.language)}.</p>']
     conf, ex = data["conformance"].get(c.id), data["examples"].get(c.id)
+    if c.id == "manyan":
+        out.append(f"<p><b>Disclosure.</b> {e(DISCLOSURE)}</p>")
     tlc = report.tlc_conformance(data["conformance"])
     if c.id == "tlc" and tlc:
         out.append(

@@ -7,6 +7,10 @@ It evaluates every supported TLA+ checkers on identical inputs across independen
 
 Note: This arena is WIP and a prototype. If you have built your own TLA+ model checker and want to join, please onboard to <https://github.com/tlaplus/model-checker-hardening/> first. :)
 
+## Disclosure
+
+The arena's author, Ju Lin ([soasme](https://github.com/soasme)), also writes [Manyan](https://github.com/soasme/manyan), one of the checkers measured here. Nobody else has reproduced Manyan's numbers yet. A third-party reproduction is wanted: see [Running it yourself](docs/methodology.md#running-it-yourself), and report what you find in an issue.
+
 ## Evaluation Tracks
 
 - **Conformance**: Automated testing via [FuzzTLA](https://github.com/tlaplus/model-checker-hardening) across three separately reported techniques: differential property-based testing (PBT), graph-based ground-truth testing (GBT), and metamorphic testing (MT). No checker is treated as an oracle; disagreements remain disputes until settled against TLA⁺ semantics by a FuzzTLA finding. Missed violations, false violations, unsupported inputs, crashes, and timeouts are accounted for in the compared denominator, while modules where TLC could not run are reported apart as excluded; each campaign records a content-addressed `corpus_id` and per-construct coverage profile.

@@ -229,6 +229,7 @@ def test_site_shows_every_track(tmp_path, monkeypatch):
     assert '<details id="run-B/B">' in page and "Error: x is undefined" in page
     assert 'href="../checkers/manyan/index.html#run-B/B"' in (out / "real-specs" / "index.html").read_text()
     assert "Built locally on" in home
+    assert "author, Ju Lin (soasme), also writes Manyan" in home and "also writes Manyan" in page
     assert (out / "results" / "findings.json").exists() and (out / "CNAME").exists()
     for slug in (
         "conformance",
