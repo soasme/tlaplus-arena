@@ -121,7 +121,7 @@ def scores(c: Checker, data: dict) -> dict:
             unresolved=s["per_1k"]["unresolved"],
         )
     if c.id in ex:
-        s, p = report.examples(ex[c.id]), report.performance(ex)[1][c.id]
+        s, p = report.examples(ex[c.id]), report.performance(data["timing"])[1][c.id]
         out.update(solved=s["solved"], total=s["total"], cpu=p["cpu_seconds"], rss_mb=p["rss_mb"])
     return out
 
@@ -248,7 +248,7 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
             ),
             "Share of models reaching the recorded result. Higher is better.",
             charts.legend(example_names),
-        ) + cpu_time_figure(checkers, data["examples"])
+        ) + cpu_time_figure(checkers, data["timing"])
     tlc_excluded = max(
         (c.get("excluded", {}).get("TLC crashed or timed out", 0) for c in data["conformance"].values()), default=0
     )
@@ -302,7 +302,7 @@ def stamps(data: dict) -> str:
     dates = sorted(
         {
             d["date"]
-            for track in ("conformance", "gbt", "mt", "coverage", "examples", "multiworker", "scaling")
+            for track in ("conformance", "gbt", "mt", "coverage", "examples", "multiworker", "scaling", "timing")
             for d in data.get(track, {}).values()
         }
     )
@@ -676,12 +676,28 @@ def metric(x: float | None, fmt: str | None, *, exposed: bool | None) -> str:
     return td('<span class="muted">not exposed</span>', "") if exposed is False else td("—", "")
 
 
-def cpu_time_figure(checkers: dict[str, Checker], ex: dict) -> str:
-    shared, perf = report.performance(ex)
+def ranged(x: float | None, spread: tuple[float, float] | None, fmt: str) -> str:
+    """A cell with the median of the rounds and, below it, the least and most."""
+    if x is None:
+        return td("—", "")
+    below = f'<br><span class="muted">{spread[0]:{fmt}} to {spread[1]:{fmt}}</span>' if spread else ""
+    return td(f"{x:{fmt}}{below}", x)
+
+
+def cpu_time_figure(checkers: dict[str, Checker], timing: dict) -> str:
+    shared, perf = report.performance(timing)
+    places = report.ranks(perf, "cpu_range")
+
+    def label(id: str, p: dict) -> str:
+        if not p.get("cpu_range"):
+            return seconds(p["cpu_seconds"])
+        low, high = p["cpu_range"]
+        return f"#{places[id]} · {seconds(p['cpu_seconds'])} ({low:.1f} to {high:.1f})"
+
     return charts.figure(
         "CPU time on tlaplus/Examples",
         charts.bars(
-            [(checkers[id].name, p["cpu_seconds"], seconds(p["cpu_seconds"])) for id, p in perf.items()],
+            [(checkers[id].name, p["cpu_seconds"], label(id, p)) for id, p in perf.items()],
             "CPU time",
             scale=True,
         ),
@@ -691,65 +707,66 @@ def cpu_time_figure(checkers: dict[str, Checker], ex: dict) -> str:
 
 
 def scaling_section(checkers: dict[str, Checker], scaling: dict[str, dict]) -> str:
-    """Speedup of each checker at 2, 4, and 8 workers over its own single worker: provisional."""
+    """Each checker's wall-clock time at each worker count: no speedup is claimed."""
     if not scaling:
         return ""
     stats = {id: report.scaling(d) for id, d in scaling.items()}
-    counts = sorted({n for s in stats.values() for n in s["speedup"]})
-    figures = "".join(
-        charts.figure(
-            f"Speedup with {n} workers",
-            charts.bars(
-                [
-                    (checkers[id].name, s["speedup"].get(n), f"{s['speedup'][n]:.2f}×" if s["speedup"].get(n) else "—")
-                    for id, s in stats.items()
-                ],
-                f"Speedup with {n} workers",
-                higher=True,
-                scale=True,
-            ),
-            "Wall-clock time with one worker divided by the time with this many. Higher is better; "
-            f"{n}× would be a perfect speedup.",
-        )
-        for n in counts[1:]
-    )
+    counts = sorted({n for s in stats.values() for n in s["seconds"]})
+    rounds = min(d.get("rounds", 1) for d in scaling.values())
+
+    def cell(s: dict, n: int) -> str:
+        if n not in s["seconds"]:
+            return td("—", "")
+        mid, low, high = s["seconds"][n]
+        if rounds == 1:
+            return td(f"{mid:.1f}", mid)
+        _, one_low, one_high = s["seconds"][counts[0]]
+        tie = " (tie)" if n != counts[0] and low <= one_high and one_low <= high else ""
+        return td(f'{mid:.1f}{tie}<br><span class="muted">{low:.1f} to {high:.1f}</span>', mid)
+
     rows = [
-        name_cell(checkers[id])
-        + td(f"{s['models']}/{s['total']}", s["models"])
-        + "".join(td(f"{s['speedup'][n]:.2f}×", s["speedup"][n]) if s["speedup"].get(n) else td("—", "") for n in counts)
+        name_cell(checkers[id]) + td(f"{s['models']}/{s['total']}", s["models"]) + "".join(cell(s, n) for n in counts)
         for id, s in stats.items()
     ]
     machines = sorted({d["machine"] for d in scaling.values()})
+    method = (
+        f"One job runs every checker in turn on one runner, {rounds} times. A cell is the median of the rounds, with "
+        "the least and most below it; (tie) marks a time whose range overlaps the same checker's one-worker range."
+        if rounds > 1
+        else "These results hold one run of each, so they show no spread: small differences are noise."
+    )
     return (
-        '<h2 id="scaling">CPU scaling (provisional)</h2>'
-        f"<p>Each checker that supports workers checks {max(s['total'] for s in stats.values())} fixed models of "
-        f"tlaplus/Examples with {', '.join(map(str, counts))} workers, on a GitHub-hosted runner ({e(', '.join(machines))}). "
-        "A model counts only if the checker reaches the recorded result at every worker count, so a failure "
-        "neither adds time nor saves it. Hosted runners are shared and noisy, and a run with more workers than "
-        "CPUs competes with itself, so treat these numbers as provisional until the arena moves to dedicated "
-        "hardware. They show how each checker uses extra workers here, not how it scales on larger machines.</p>"
-        + figures
-        + table(["Checker", "Models", *(f"{n} worker{'s' if n > 1 else ''}" for n in counts)], rows)
+        '<h2 id="scaling">Time by worker count (provisional)</h2>'
+        f"<p>Wall-clock seconds for {max(s['total'] for s in stats.values())} fixed models of tlaplus/Examples at "
+        f"{', '.join(map(str, counts))} workers, summed, on a GitHub-hosted runner ({e(', '.join(machines))}). "
+        f"{method} A model counts only if the checker reaches the recorded result in every run, so checkers with "
+        "different counts in the Models column did not run the same work.</p>"
+        "<p>This is not a speedup measurement. The models take seconds or less, so for the faster checkers much of "
+        "a time is startup, and a hosted runner has four CPUs. It does not show how a checker scales on larger "
+        "models or machines.</p>" + table(["Checker", "Models", *(f"{n} worker{'s' if n > 1 else ''} (s)" for n in counts)], rows)
     )
 
 
 def performance_page(checkers: dict[str, Checker], data: dict) -> str:
-    ex = data["examples"]
+    ex = data["timing"]
     if not ex:
         return "<p>No run yet.</p>"
+    rounds = min((d["rounds"] for d in ex.values() if "rounds" in d), default=1)
     shared, perf = report.performance(ex)
     shared_pass, perf_pass = report.performance(ex, kind="pass")
+    places = report.ranks(perf_pass, "cpu_range")
     shared_viol, perf_viol = report.performance(ex, kind="violation")
     rows, viol_rows, memory, gen_rates, dist_rates = [], [], [], [], []
-    for id, d in ex.items():
-        s, p, ep, vp = report.examples(d), perf[id], perf_pass[id], perf_viol[id]
+    for id in ex:
+        s, p, ep, vp = report.examples(data["examples"][id]), perf[id], perf_pass[id], perf_viol[id]
         exposed = ep["exposes_metrics"]
         rows.append(
             name_cell(checkers[id])
+            + (td(places[id], places[id].rstrip("=")) if id in places else td("—", ""))
             + td(f"{s['solved']}/{s['total']}", s["solved"])
-            + number(ep["cpu_seconds"], ".1f")
-            + number(ep["seconds"], ".1f")
-            + number(ep["rss_mb"], ".0f")
+            + ranged(ep["cpu_seconds"], ep.get("cpu_range"), ".1f")
+            + ranged(ep["seconds"], ep.get("seconds_range"), ".1f")
+            + ranged(ep["rss_mb"], ep.get("rss_range"), ".0f")
             + metric(ep["depth"], ",", exposed=exposed)
             + metric(ep["generated"], ",", exposed=exposed)
             + metric(ep["states"], ",", exposed=exposed)
@@ -758,9 +775,9 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
         )
         viol_rows.append(
             name_cell(checkers[id])
-            + number(vp["cpu_seconds"], ".1f")
-            + number(vp["seconds"], ".1f")
-            + number(vp["rss_mb"], ".0f")
+            + ranged(vp["cpu_seconds"], vp.get("cpu_range"), ".1f")
+            + ranged(vp["seconds"], vp.get("seconds_range"), ".1f")
+            + ranged(vp["rss_mb"], vp.get("rss_range"), ".0f")
         )
         memory.append((checkers[id].name, p["rss_mb"], "—" if p["rss_mb"] is None else f"{p['rss_mb']:.0f} MB"))
         gen_rates.append((checkers[id].name, ep["generated_per_min"], f"{compact(ep['generated_per_min'])}/min"))
@@ -802,10 +819,13 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
             extra = '<br><span class="muted">not exposed</span>'
         else:
             extra = ""
+        if "rounds" in r:
+            each = [one["cpu_seconds"] for one in r["rounds"]]
+            extra = f'<br><span class="muted">{min(each):.1f} to {max(each):.1f} s</span>{extra}'
         return td(f'{seconds(cpu)} <span class="muted">{r["rss_mb"]:.0f} MB</span>{extra}', "" if cpu is None else cpu)
 
     machines = sorted({d["machine"] for d in ex.values()})
-    untimed = [checkers[id].name for id, d in ex.items() if not report.timed(d)]
+    untimed = [checkers[id].name for id, d in data["examples"].items() if not report.timed(d)]
     unexposed = [checkers[id].name for id, p in perf.items() if p["exposes_metrics"] is False]
     counterexample_section = (
         f'<h2 id="counterexamples">Counterexample discovery</h2>'
@@ -817,10 +837,17 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
     )
     return (
         '<p class="lead">Each checker\'s time, memory, and state-exploration throughput on tlaplus/Examples.</p>'
-        f"<p>Each checker runs in its own job on a GitHub-hosted runner ({e(', '.join(machines))}), with one "
-        "worker. Hosted runners are shared machines, so times vary between runs; CPU time varies less than "
-        "wall-clock time, but treat differences of less than about 20% as noise. On small models the times mostly "
-        "measure startup, which for TLC includes starting the JVM. A dedicated machine is on the roadmap.</p>"
+        + (
+            f"<p>One job on one GitHub-hosted runner ({e(', '.join(machines))}) times every timed checker, with one "
+            f"worker. They take turns on each model, for {rounds} rounds, each round starting with the next checker. "
+            "A number is the median of the rounds, with the least and most below it. Checkers whose CPU time ranges "
+            "overlap share a place (2=). The range shows the noise of one machine on one day, not how another "
+            "machine would rank the checkers.</p>"
+            if rounds > 1
+            else f"<p>These results hold one run per model, each checker on its own GitHub-hosted runner "
+            f"({e(', '.join(machines))}), so they show no spread: small differences are noise.</p>"
+        )
+        + "<p>On small models the times mostly measure startup, which for TLC includes starting the JVM.</p>"
         f"<p>Every number below is taken over the same {shared} models ({shared_pass} exhaustive, {shared_viol} "
         f"counterexample): those every timed checker solves. A checker that solves fewer than {report.TIMED_SHARE:.0%} "
         "of the models is not timed"
@@ -850,6 +877,7 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
         + table(
             [
                 "Checker",
+                "CPU place",
                 "Solved",
                 "CPU time (s)",
                 "Wall time (s)",
@@ -865,7 +893,7 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
         + counterexample_section
         + scaling_section(checkers, data.get("scaling", {}))
         + '<h2 id="models">Every model</h2><p>CPU time, peak memory, depth, state counts, and states per minute '
-        "of each run that reaches the recorded result.</p>" + examples_matrix(checkers, data, cell)
+        "of each run that reaches the recorded result.</p>" + examples_matrix(checkers, {**data, "examples": ex}, cell)
     )
 
 
@@ -983,7 +1011,7 @@ def checker_page(c: Checker, data: dict) -> str:
     if ex:
         s = report.examples(ex)
         differ = [r for r in ex["runs"] if r["outcome"] != "agree"]
-        shared, perf = report.performance(data["examples"])
+        shared, perf = report.performance(data["timing"])
         p = perf[c.id]
         if not report.timed(ex):
             versus = f" That is fewer than {report.TIMED_SHARE:.0%}, so it is not timed."

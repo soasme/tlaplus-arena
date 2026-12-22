@@ -226,29 +226,24 @@ the same suite with 4 workers (`make multiworker`), and the real-specs page
 checks verdict and distinct-state parity against its single-worker run to catch
 concurrency defects.
 
-Each of these checkers also runs six fixed Examples models (`MODELS` in `scaling.py`)
-with 1, 2, 4, and 8 workers (`make scaling`), each in a job of its own. The
-performance page shows the speedup, the wall-clock time at one worker divided
-by the time at this many, over the models the checker brings to the recorded
-result at every worker count. It is provisional: hosted runners are shared and
-noisy and have four CPUs, so eight workers compete with each other, and the
-numbers say nothing about larger machines. The roadmap plans dedicated
-hardware.
-
 ## Performance
 
-Each checker is timed on its own: no number is a ratio to another checker.
-Each checker runs every model of the real-specs track in its own
-job, with one worker.
+No number is a ratio to another checker.
 
-A checker is timed when it solves at least 90% of the models, that is,
-reaches the recorded result on them within the timeout. Every number is taken
-over the same models for every timed checker: those every timed checker
-solves. A model one timed checker fails is left out for all, so a failure
-neither adds time nor saves it. A checker that solves models the others do
-not gets no credit for them here; the real-specs track counts them. A checker
-that solves fewer is not timed at all, so that one weak checker does not
-narrow the models every other checker is timed on.
+A checker is timed when it solves at least 90% of the models of the real-specs
+track, that is, reaches the recorded result on them within the timeout. Every
+number is taken over the same models for every timed checker: those every timed
+checker solves. A model one timed checker fails is left out for all, so a
+failure neither adds time nor saves it. A checker that solves models the others
+do not gets no credit for them here; the real-specs track counts them. A checker
+that solves fewer is not timed at all, so that one weak checker does not narrow
+the models every other checker is timed on.
+
+One job on one GitHub-hosted runner times every timed checker (`make timing`),
+with one worker. The checkers take turns on each model, so that a slow spell of
+the machine falls on all of them, and each of the three rounds starts with the
+next checker, so that none always runs first. A model counts for a checker only
+if it reaches the recorded result in every round.
 
 - *CPU time* is the user and system time of the checker's process, every
   thread included, summed over those models. It is the time the overview shows.
@@ -262,18 +257,32 @@ narrow the models every other checker is timed on.
   rates divide the summed state counts by the summed wall-clock minutes. A
   checker whose output omits them is reported as not exposing these metrics.
 
+Each number is taken per round, and the page shows the median of the rounds with
+the least and most of them. Checkers whose ranges overlap are tied: a checker's
+place is one more than the number of checkers whose whole range is below its
+own, so checkers that share a place are shown as "2=". The range covers one
+machine on one day. It says nothing about another machine, and three rounds are
+few. Small models mostly measure startup, which for TLC includes starting the
+JVM.
+
 On the performance page, summary tables separate *exhaustive verification*
 (passing models that explore the complete state graph) from *counterexample
 discovery* (models where a violation is expected and search stops early).
-The performance page also gives every model's CPU time, peak memory, depth,
-state counts, and states per minute for every checker.
+The performance page also gives every timed model's CPU time, peak memory,
+depth, state counts, and states per minute for every timed checker.
 
-Every run is on a GitHub-hosted runner: a shared virtual machine, a
-different one for each checker. CPU time varies less from run to run than
-wall-clock time, since it does not count the time another tenant holds the
-machine, but it still varies. Small models mostly measure startup, which for
-TLC includes starting the JVM. Treat differences of less than about 20% as
-noise.
+### Time by worker count
+
+Each checker whose command supports workers also runs six fixed Examples models
+(`SCALING_MODELS` in `timing.py`) with 1, 2, and 4 workers (`make scaling`), in
+one job on one runner, taking turns for three rounds in the same way. The page
+shows the summed wall-clock time at each worker count with its range, over the
+models the checker brings to the recorded result in every run, and marks a time
+that overlaps the checker's one-worker range as a tie.
+
+It claims no speedup. The models take seconds or less, so for the faster
+checkers much of a time is startup, and a hosted runner has four CPUs. The
+roadmap plans dedicated hardware and larger models.
 
 ## Running it yourself
 
@@ -283,6 +292,8 @@ toolchain of the checker (cargo, a C compiler, Zig, or LLVM/lld).
 ```sh
 make conformance CHECKER=manyan ENTRIES=1000   # FuzzTLA campaign, with a new seed
 make examples CHECKER=manyan                   # tlaplus/Examples
+make timing                                    # time the checkers results/examples lets it
+make scaling CHECKERS="manyan tlc"             # fixed models at 1, 2, 4 workers
 make findings                                  # FuzzTLA's findings
 make site                                      # the site, into .obj/site
 ```
@@ -337,5 +348,5 @@ agreement or recorded results.
 ## Roadmap
 
 - A dedicated bare-metal machine as the CI runner, so that every checker runs
-  on the same unshared hardware. Until then, every number comes from
-  GitHub's hosted runners, with the noise above.
+  on unshared hardware. Until then, every number comes from GitHub's hosted
+  runners, which are shared virtual machines.

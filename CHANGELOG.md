@@ -6,6 +6,8 @@
 - Disclose that the arena's author also writes Manyan, and ask for a third-party reproduction.
 - Generate the PBT, GBT, and MT corpora from a new seed each run, record it, and repeat a campaign with `SEED`.
 - Stop running GBT for tla-rs, which FuzzTLA refuses, so that a full arena run can pass.
+- Time every checker on one runner, taking turns for three rounds, show the range of each number, and mark overlapping ranges as ties.
+- Replace the CPU scaling speedups with wall-clock times at 1, 2, and 4 workers, timed the same way. The arena no longer claims a speedup.
 - Pin FuzzTLA `186af4ee`: Manyan v0.33.1, IronTLA v1.0.11, everystate v0.4.13, tlx `97da948` (after v0.3.3), and tla-rs `ddadc76`. Manyan v0.33.2 and `ttla` v0.16.0 are released but not pinned by FuzzTLA yet.
 
 ## 2026-12-21

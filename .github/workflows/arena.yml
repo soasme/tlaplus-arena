@@ -225,32 +225,62 @@ jobs:
           name: multiworker-${{ matrix.checker }}
           path: results/multiworker/${{ matrix.checker }}.json
 
-  scaling:
-    needs: [plan, fuzztla]
-    if: needs.plan.outputs.parallel != '[]'
-    strategy:
-      fail-fast: false
-      matrix:
-        checker: ${{ fromJSON(needs.plan.outputs.parallel) }}
+  timing:
+    needs: [plan, fuzztla, examples]
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.checkers == '' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
         with:
-          checker: ${{ matrix.checker }}
+          checker: all
       - uses: actions/download-artifact@v4
         with:
           name: fuzztla
       - run: tar --zstd -xf fuzztla.tar.zst
-      - run: make scaling CHECKER=${{ matrix.checker }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: examples-*
+          path: results/examples
+          merge-multiple: true
+      - name: Build every checker
+        env:
+          CHECKERS: ${{ join(fromJSON(needs.plan.outputs.measured), ' ') }}
+        run: for c in $CHECKERS; do make checker CHECKER=$c; done
+      - run: make timing
       - uses: actions/upload-artifact@v4
         with:
-          name: scaling-${{ matrix.checker }}
-          path: results/scaling/${{ matrix.checker }}.json
+          name: timing
+          path: results/timing
+
+  scaling:
+    needs: [plan, fuzztla]
+    if: needs.plan.outputs.parallel != '[]' && inputs.checkers == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          checker: all
+      - uses: actions/download-artifact@v4
+        with:
+          name: fuzztla
+      - run: tar --zstd -xf fuzztla.tar.zst
+      - name: Build every checker, then time them
+        env:
+          CHECKERS: ${{ join(fromJSON(needs.plan.outputs.parallel), ' ') }}
+        run: |
+          for c in $CHECKERS; do make checker CHECKER=$c; done
+          make scaling CHECKERS="$CHECKERS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scaling
+          path: results/scaling
 
   publish:
-    needs: [plan, fuzztla, conformance, gbt, mt, coverage, examples, multiworker, scaling]
+    needs: [plan, fuzztla, conformance, gbt, mt, coverage, examples, multiworker, timing, scaling]
     if: always() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -263,6 +293,9 @@ jobs:
           if git fetch -q --depth 1 origin gh-pages; then
             git archive FETCH_HEAD results | tar -x 2>/dev/null || true
           fi
+          # The timed tracks are one machine's run over one set of checkers: replace them whole.
+          if [ "${{ needs.timing.result }}" = success ]; then rm -rf results/timing; fi
+          if [ "${{ needs.scaling.result }}" = success ]; then rm -rf results/scaling; fi
       - uses: actions/download-artifact@v4
         with:
           pattern: conformance-*
@@ -295,7 +328,12 @@ jobs:
           merge-multiple: true
       - uses: actions/download-artifact@v4
         with:
-          pattern: scaling-*
+          pattern: timing
+          path: results/timing
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scaling
           path: results/scaling
           merge-multiple: true
       - name: Count findings

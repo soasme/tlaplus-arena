@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from arena import timing
 from arena.examples import check, measure, models, parse_metrics
 from arena.registry import Checker
 
@@ -103,3 +104,25 @@ def test_parse_metrics_reads_summary_and_progress_lines():
     assert parse_metrics(progress_only) == (1656455190, 305344222, 22)
 
     assert parse_metrics("  Reachable states: 12\n  Max depth: 4\n") == (None, None, None)
+
+
+def test_timing_takes_turns_and_keeps_every_round(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    monkeypatch.setattr(Checker, "revision", lambda self: "r1")
+    root = examples(tmp_path)
+    log = tmp_path / "log"
+    checkers = []
+    for id in ("a", "b"):
+        (tmp_path / id).mkdir()
+        script = f'echo {id} >> {log}\necho "20 states generated, 12 distinct states found"\n'
+        checkers.append(Checker(id=id, name=id, repo="", language="sh", run=fake(tmp_path / id, script).run))
+    directory = timing.run(
+        "timing", checkers, {"Clock/Clock"}, (1,), root, [], {}, timeout=10, memory_mb=8192, rounds=3, out=tmp_path / "results"
+    )
+    assert log.read_text().split() == ["a", "b", "b", "a", "a", "b"]
+    data = json.loads((directory / "b.json").read_text())
+    assert data["rounds"] == 3 and [(r["round"], r["outcome"]) for r in data["runs"]] == [
+        (0, "agree"),
+        (1, "agree"),
+        (2, "agree"),
+    ]

@@ -1,6 +1,8 @@
 import json
 import re
 
+import pytest
+
 from arena import charts, coverage, report, site
 from arena.outcome import OUTCOMES, VERDICTS
 from arena.registry import load
@@ -114,8 +116,11 @@ def test_performance_counts_only_the_models_every_checker_solves(tmp_path):
         {
             "manyan": {
                 "cpu_seconds": 7.5,
+                "cpu_range": None,
                 "seconds": 7.5,
+                "seconds_range": None,
                 "rss_mb": 100,
+                "rss_range": None,
                 "depth": 4,
                 "generated": 80,
                 "states": 24,
@@ -125,8 +130,11 @@ def test_performance_counts_only_the_models_every_checker_solves(tmp_path):
             },
             "tlc": {
                 "cpu_seconds": 9.0,
+                "cpu_range": None,
                 "seconds": 9.0,
+                "seconds_range": None,
                 "rss_mb": 100,
+                "rss_range": None,
                 "depth": 4,
                 "generated": 80,
                 "states": 24,
@@ -145,8 +153,11 @@ def test_a_checker_that_solves_too_few_is_not_timed(tmp_path):
     shared, perf = report.performance(ex)
     assert shared == 8 and perf["weak"] == {
         "cpu_seconds": None,
+        "cpu_range": None,
         "seconds": None,
+        "seconds_range": None,
         "rss_mb": None,
+        "rss_range": None,
         "depth": None,
         "generated": None,
         "states": None,
@@ -443,26 +454,56 @@ def test_overview_highlights_robustness_and_is_fair_to_tlc(tmp_path, monkeypatch
     assert "3 in this campaign" in home
 
 
-def test_scaling_speeds_up_only_models_that_agree_at_every_worker_count(tmp_path, monkeypatch):
+def test_scaling_shows_the_spread_and_claims_no_speedup(tmp_path, monkeypatch):
     monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
 
-    def run(model, workers, seconds, outcome="agree"):
-        return {"model": model, "workers": workers, "seconds": seconds, "outcome": outcome}
+    def one(model, workers, round, seconds, outcome="agree"):
+        return {"model": model, "workers": workers, "round": round, "seconds": seconds, "outcome": outcome}
 
     data = {
         "machine": "Linux x86_64, 4 CPUs",
-        "date": "2026-12-21",
-        "runs": [run("A", 1, 8), run("A", 2, 4), run("B", 1, 4), run("B", 2, 2), run("C", 1, 90), run("C", 2, 1, "timeout")],
+        "date": "2026-12-23",
+        "rounds": 2,
+        "runs": [
+            one("A", 1, 0, 8),
+            one("A", 1, 1, 10),
+            one("A", 2, 0, 9),
+            one("A", 2, 1, 4),
+            one("C", 1, 0, 90),
+            one("C", 2, 0, 1, "timeout"),
+        ],
     }
-    assert report.scaling(data) == {"models": 2, "total": 3, "seconds": {1: 12, 2: 6}, "speedup": {1: 1, 2: 2}}
+    assert report.scaling(data) == {"models": 1, "total": 2, "seconds": {1: (9, 8, 10), 2: (6.5, 4, 9)}}
     root = results(tmp_path)
     (root / "scaling").mkdir()
     (root / "scaling" / "manyan.json").write_text(json.dumps(data))
     out = tmp_path / "site"
     site.build(root, out, load())
     html = (out / "performance" / "index.html").read_text()
-    assert 'id="scaling">CPU scaling (provisional)' in html
-    assert "2.00×" in html
+    assert "6.5 (tie)" in html and "4.0 to 9.0" in html and "×" not in html
+
+
+def test_timing_rounds_give_medians_spread_and_shared_places(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    root = results(tmp_path)
+    (root / "timing").mkdir()
+    models = [r["model"] for r in json.loads((root / "examples" / "manyan.json").read_text())["runs"] if r["outcome"] == "agree"]
+    for id, each in {"manyan": (1.0, 1.2, 2.0), "tlc": (1.1, 1.3, 1.4), "tlx": (5.0, 5.0, 5.0)}.items():
+        if id == "tlx":
+            (root / "examples" / "tlx.json").write_text((root / "examples" / "manyan.json").read_text())
+        runs = [{**run(m, "agree", s), "round": i} for i, s in enumerate(each) for m in models]
+        data = {"checker": id, "machine": "Linux", "date": "2026-12-23", "rounds": 3, "runs": runs}
+        (root / "timing" / f"{id}.json").write_text(json.dumps(data))
+    shared, perf = report.performance(report.load(root)["timing"])
+    # B/B is a model manyan misses, so no checker is timed on it.
+    assert shared == len(models)
+    assert perf["manyan"]["cpu_seconds"] == pytest.approx(1.2 * shared)
+    assert perf["manyan"]["cpu_range"] == pytest.approx((shared, 2.0 * shared))
+    assert report.ranks(perf, "cpu_range") == {"manyan": "1=", "tlc": "1=", "tlx": "3"}
+    out = tmp_path / "site"
+    site.build(root, out, load())
+    html = (out / "performance" / "index.html").read_text()
+    assert "for 3 rounds" in html and "#1= · " in html
 
 
 def test_left_out_models_are_listed_with_their_reason(tmp_path, monkeypatch):

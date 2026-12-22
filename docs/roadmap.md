@@ -22,7 +22,7 @@ the rankings.
 
 - **Model scalability**: sweep model-size parameters under fixed hardware and
   resource limits to report the largest solvable workload per checker.
-- **CPU scalability**: the worker sweep is provisional on shared runners. Vary
+- **CPU scalability**: the worker sweep on shared runners claims no speedup. Vary
   core counts on dedicated hardware with fixed models and memory budgets to
   measure parallel scaling alongside multi-worker correctness parity.
 - **Memory scalability**: evaluate the largest solvable workloads under distinct

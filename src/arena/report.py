@@ -13,11 +13,37 @@ def load(results: Path) -> dict:
     """Every result file, keyed by track and checker."""
     tracks = {
         track: {p.stem: json.loads(p.read_text()) for p in sorted((results / track).glob("*.json"))}
-        for track in ("conformance", "gbt", "mt", "coverage", "examples", "multiworker", "scaling")
+        for track in ("conformance", "gbt", "mt", "coverage", "examples", "multiworker", "scaling", "timing")
     }
+    tracks["timing"] = timings(tracks["examples"], tracks["timing"])
     findings = results / "findings.json"
     tracks["findings"] = json.loads(findings.read_text()) if findings.exists() else {"fuzztla": "", "findings": []}
     return tracks
+
+
+def timings(ex: dict[str, dict], timed_runs: dict[str, dict]) -> dict[str, dict]:
+    """The real-specs results with the timing track's numbers in place of their single runs.
+
+    A run of the timing track is the median of its rounds, and keeps them. Its
+    outcome is "agree" only when every round agrees. Without a timing track, as
+    in older results, these are the real-specs results.
+    """
+    out = dict(ex)
+    for id, d in timed_runs.items():
+        by_model: dict[str, list[dict]] = {}
+        for r in d["runs"]:
+            by_model.setdefault(r["model"], []).append(r)
+        runs = [
+            {
+                **rounds[0],
+                **{k: median(r[k] for r in rounds) for k in ("seconds", "cpu_seconds", "rss_mb")},
+                "outcome": next((r["outcome"] for r in rounds if r["outcome"] != "agree"), "agree"),
+                "rounds": rounds,
+            }
+            for rounds in by_model.values()
+        ]
+        out[id] = {**ex.get(id, {}), **d, "runs": runs}
+    return out
 
 
 def normalize_outcome(outcome: str, expected: str = "") -> str:
@@ -72,16 +98,23 @@ def coverage(data: dict) -> dict:
     return {"total": len(runs), "counts": counts, "groups": groups(counts), "supported": counts["agree"]}
 
 
+def spread(values: list[float]) -> tuple[float, float, float]:
+    """The median, least, and most of the rounds' values."""
+    return median(values), min(values), max(values)
+
+
 def scaling(data: dict) -> dict:
-    """Speedup per worker count, over the models that reach the recorded result at every worker count."""
-    by_model: dict[str, dict[int, dict]] = {}
+    """Wall-clock time per worker count, over the models that reach the recorded result in every run."""
+    by_model: dict[str, list[dict]] = {}
     for r in data["runs"]:
-        by_model.setdefault(r["model"], {})[r["workers"]] = r
-    counts = sorted({r["workers"] for r in data["runs"]})
-    kept = [runs for runs in by_model.values() if all(runs.get(n, {}).get("outcome") == "agree" for n in counts)]
-    seconds = {n: sum(runs[n]["seconds"] for runs in kept) for n in counts}
-    speedup = {n: seconds[counts[0]] / seconds[n] if seconds[n] else None for n in counts}
-    return {"models": len(kept), "total": len(by_model), "seconds": seconds, "speedup": speedup}
+        by_model.setdefault(r["model"], []).append(r)
+    kept = [runs for runs in by_model.values() if all(r["outcome"] == "agree" for r in runs)]
+    totals: dict[int, dict[int, float]] = {}
+    for runs in kept:
+        for r in runs:
+            rounds = totals.setdefault(r["workers"], {})
+            rounds[r.get("round", 0)] = rounds.get(r.get("round", 0), 0) + r["seconds"]
+    return {"models": len(kept), "total": len(by_model), "seconds": {n: spread(list(v.values())) for n, v in totals.items()}}
 
 
 def multiworker_parity(single: dict | None, multi: dict) -> dict:
@@ -176,6 +209,9 @@ def exposes_metrics(data: dict) -> bool | None:
 
 
 PERF_FIELDS = (
+    "cpu_range",
+    "seconds_range",
+    "rss_range",
     "cpu_seconds",
     "seconds",
     "rss_mb",
@@ -192,8 +228,20 @@ def _present(runs: list[dict], key: str) -> list | None:
     return vals if runs and len(vals) == len(runs) else None
 
 
+def _over_rounds(runs: list[dict], key: str, total) -> tuple[float | None, tuple[float, float] | None]:
+    """`total` of the runs' `key`: the median over rounds, and the least and most of them.
+
+    Results with one run per model have no spread.
+    """
+    if not runs or _present(runs, key) is None:
+        return None, None
+    if not all("rounds" in r for r in runs):
+        return total(r[key] for r in runs), None
+    mid, low, high = spread([total(r[key] for r in one) for one in zip(*(r["rounds"] for r in runs), strict=True)])
+    return mid, (low, high)
+
+
 def _summarize_runs(runs: list[dict], metric_runs: list[dict]) -> dict:
-    cpu = _present(runs, "cpu_seconds")
     gens = _present(metric_runs, "generated")
     dists = _present(metric_runs, "states")
     depths = _present(metric_runs, "depth")
@@ -201,16 +249,41 @@ def _summarize_runs(runs: list[dict], metric_runs: list[dict]) -> dict:
     generated = None if gens is None else sum(gens)
     states = None if dists is None else sum(dists)
     depth = None if depths is None else max(depths)
+    cpu, cpu_range = _over_rounds(runs, "cpu_seconds", sum)
+    seconds, seconds_range = _over_rounds(runs, "seconds", sum)
+    rss, rss_range = _over_rounds(runs, "rss_mb", median)
     return {
-        "cpu_seconds": None if cpu is None else sum(cpu),
-        "seconds": sum(r["seconds"] for r in runs) if runs else None,
-        "rss_mb": median(r["rss_mb"] for r in runs) if runs else None,
+        "cpu_seconds": cpu,
+        "cpu_range": cpu_range,
+        "seconds": seconds,
+        "seconds_range": seconds_range,
+        "rss_mb": rss,
+        "rss_range": rss_range,
         "depth": depth,
         "generated": generated,
         "states": states,
         "generated_per_min": rate_per_min(generated, metric_seconds),
         "distinct_per_min": rate_per_min(states, metric_seconds),
     }
+
+
+def shared(ex: dict[str, dict], *, kind: str = "") -> tuple[dict[str, dict], list[str]]:
+    """Each timed checker's solved runs by model, and the models all of them solve.
+
+    Where some results were timed in rounds, only those count: a single run from
+    another machine does not compare with them.
+    """
+    rounded = {id for id, d in ex.items() if any("rounds" in r for r in d["runs"])}
+    solved = {
+        id: {r["model"]: r for r in d["runs"] if r["outcome"] == "agree"}
+        for id, d in ex.items()
+        if timed(d) and (not rounded or id in rounded)
+    }
+    models = sorted(set.intersection(*map(set, solved.values()))) if solved else []
+    if kind and solved:
+        expected = ex[next(iter(solved))]["expected"]
+        models = [m for m in models if expected.get(m, [""])[0] == kind]
+    return solved, models
 
 
 def performance(ex: dict[str, dict], *, kind: str = "") -> tuple[int, dict[str, dict]]:
@@ -221,17 +294,23 @@ def performance(ex: dict[str, dict], *, kind: str = "") -> tuple[int, dict[str, 
     exhaustive verification and counterexample discovery can be compared separately. Otherwise,
     depth, state counts, and states/min come from the complete-search ("pass") models among them.
     """
-    solved = {id: {r["model"]: r for r in d["runs"] if r["outcome"] == "agree"} for id, d in ex.items() if timed(d)}
-    models = sorted(set.intersection(*map(set, solved.values()))) if solved else []
-    if kind and solved:
-        expected = ex[next(iter(solved))]["expected"]
-        models = [m for m in models if expected.get(m, [""])[0] == kind]
+    solved, models = shared(ex, kind=kind)
     out = {id: {**dict.fromkeys(PERF_FIELDS), "exposes_metrics": exposes_metrics(d)} for id, d in ex.items()}
     for id, by_model in solved.items():
         runs = [by_model[m] for m in models]
         metric_runs = [by_model[m] for m in models if ex[id]["expected"].get(m, [""])[0] == "pass"]
         out[id] = {**_summarize_runs(runs, metric_runs), "exposes_metrics": exposes_metrics(ex[id])}
     return len(models), out
+
+
+def ranks(perf: dict[str, dict], range_key: str) -> dict[str, str]:
+    """Each timed checker's place, best first: one more than the checkers whose whole spread is below its own.
+
+    Checkers whose spreads overlap none of those share a place, shown as "2=".
+    """
+    ranges = {id: p[range_key] for id, p in perf.items() if p.get(range_key)}
+    places = {id: 1 + sum(other[1] < low for other in ranges.values()) for id, (low, _) in ranges.items()}
+    return {id: f"{n}{'=' if list(places.values()).count(n) > 1 else ''}" for id, n in places.items()}
 
 
 def findings(data: dict, labels: tuple[str, ...]) -> dict:
