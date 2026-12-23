@@ -284,10 +284,10 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         "<li><b>Unsupported + failed</b>: compared PBT and GBT modules the checker cannot parse, crashes on, times out "
         "or runs out of memory on, or fails with an unconfirmed error. Other disputes, such as a different kind of "
         "error or state count, do not move the rank.</li>"
-        "<li><b>Agree (PBT)</b>: share of compared FuzzTLA generated modules with the same verdict and distinct-state "
-        "count as TLC (excluding modules where TLC crashed or timed out).</li>"
-        "<li><b>Disputed (PBT)</b>: compared modules with different verdicts or state counts (<code>unr.</code> counts "
-        "disputes no finding or conformance note has settled yet).</li>"
+        "<li><b>Agree (PBT)</b>: share of compared FuzzTLA generated modules with TLC's verdict, kind of violation "
+        "or error, and distinct-state count (excluding modules where TLC crashed or timed out).</li>"
+        "<li><b>Disputed (PBT)</b>: compared modules with a different verdict, kind of violation or error, or state "
+        "count (<code>unr.</code> counts disputes no finding or conformance note has settled yet).</li>"
         "<li><b>Defects / 1k</b>: disputes in this campaign already settled against the checker by a "
         '<a href="{ROOT}findings/index.html">finding</a>, per 1,000 compared modules. A <code>0.00</code> rate does not '
         "mean zero bugs: crashes, unresolved disputes, and findings outside this campaign are reported separately.</li>"
@@ -1005,15 +1005,16 @@ def render_title(title: str) -> str:
 
 
 def sample(c: Checker, s: dict) -> str:
-    def side(name: str, verdict: str, states: int | None) -> str:
-        return f"{e(name)} {e(verdict)}" + (f" ({states:,} states)" if states else "")
+    def side(name: str, verdict: str, status: int | None, states: int | None) -> str:
+        shown = f"{e(name)} {e(verdict)}" + (f", exit {status}" if status is not None else "")
+        return shown + (f" ({states:,} states)" if states else "")
 
     document = f": {e(s['document'])}" if s.get("document") else ""
     settled = f' <span class="muted">— {e(s["judgment"])}{document}</span>' if s["judgment"] else ""
     detail = f": {e(s['detail'])}" if s["detail"] else ""
     return (
-        f"<details><summary><code>{e(s['hash'][:8])}</code>: {side('TLC', s['tlc'], s['tlc_states'])}, "
-        f"{side(c.name, s['got'], s['states'])}{detail}{settled}</summary>"
+        f"<details><summary><code>{e(s['hash'][:8])}</code>: {side('TLC', s['tlc'], s.get('tlc_status'), s['tlc_states'])}, "
+        f"{side(c.name, s['got'], s.get('status'), s['states'])}{detail}{settled}</summary>"
         f"<pre><code>{e(s['module'])}</code></pre></details>"
     )
 

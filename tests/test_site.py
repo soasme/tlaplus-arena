@@ -441,6 +441,7 @@ def test_overview_highlights_robustness_and_is_fair_to_tlc(tmp_path, monkeypatch
     assert "Conformance outcomes per checker (FuzzTLA PBT)" in home
     assert "Conformance failures per checker (FuzzTLA PBT)" in home
     assert "Confirmed defects per 1,000 generated modules" not in home  # omitted when all 0.00
+    assert "kind of violation or error" in home
     assert "39 (3.90%)" in home and "180 (18.00%)" in home and "100 (100 unr.)" in home
     # Rank order: TLC pinned first, then Manyan (0 failures), ttla (39), tla-rs (150), tlx (180)
     tbody = home.split("<tbody>", 1)[1].split("</tbody>", 1)[0]
@@ -522,3 +523,22 @@ def test_left_out_models_are_listed_with_their_reason(tmp_path, monkeypatch):
     for page in ("index.html", "real-specs/index.html"):
         html = (out / page).read_text()
         assert "<code>ewd840/EWD840_json</code>" in html and "3ebc60ced" in html
+
+
+def test_a_sample_shows_both_exit_statuses():
+    shown = site.sample(
+        load()["manyan"],
+        {
+            "hash": "0" * 8,
+            "tlc": "violation",
+            "got": "violation",
+            "tlc_status": 12,
+            "status": 11,
+            "tlc_states": None,
+            "states": None,
+            "detail": "",
+            "judgment": "",
+            "module": "",
+        },
+    )
+    assert "TLC violation, exit 12" in shown and "violation, exit 11" in shown

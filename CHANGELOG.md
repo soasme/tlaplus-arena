@@ -2,6 +2,7 @@
 
 ## 2026-12-23
 
+- Say that PBT agreement covers the kind of violation or error, and record both exit statuses in dispute samples.
 - Label metamorphic testing as a self-consistency check.
 - Rank checkers by missed and false violations on PBT and GBT, then by the share of unsupported and failed modules, and show ties as ties.
 - Rerun TLC and the checker where a PBT module fails in both, to compare the kinds of their violations and errors.

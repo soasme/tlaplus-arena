@@ -98,7 +98,8 @@ def test_summarize_joins_the_copies_of_an_entry(tmp_path):
     assert summary["excluded_verdicts"] == {"crash": {"pass": 1}}
     disputed = summary["samples"]["missed violation"][0]
     assert (disputed["directory"], disputed["judgment"]) == ("03aggregator-fail", "TLC defect")
-    assert summary["samples"]["unsupported"][0]["detail"] == "unknown operator"
+    unsupported = summary["samples"]["unsupported"][0]
+    assert (unsupported["detail"], unsupported["status"]) == ("unknown operator", 150)
 
 
 def test_judgment_follows_the_document_the_triager_names():
