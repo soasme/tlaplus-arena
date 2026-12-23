@@ -197,7 +197,7 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
     head = [
         "Checker",
         "Rank",
-        "Missed + false violations",
+        "Disagrees with TLC: missed / false violation",
         "Unsupported + failed",
         "Agree (PBT)",
         "Disputed (PBT)",
@@ -275,12 +275,11 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         f"<p><b>Disclosure.</b> {e(DISCLOSURE)}</p>"
         "<ul>"
         "<li><b>Rank</b>: by missed and false violations first, then by the share of unsupported and failed modules; "
-        "equal numbers share a place (1=). Not ranked: TLC, the reference of PBT, and a checker without a result on "
-        "every ranked track for the same modules as the others, such as one that exits 1 for every failure, which GBT "
-        "cannot run.</li>"
-        "<li><b>Missed + false violations</b>: PBT and GBT modules where the checker passes against a violation or "
-        "reports one against a pass, less those a judgment settled for the checker. One that no finding has settled "
-        "is a dispute, not yet a proven defect.</li>"
+        f"equal numbers share a place (1=). {unranked_note(checkers, data)}</li>"
+        "<li><b>Disagrees with TLC: missed / false violation</b>: PBT and GBT modules where the checker passes and TLC "
+        "finds a violation, or the checker finds one and TLC passes. GBT also counts a disagreement with the graph's "
+        "known answer. This is provisional evidence, not a settled defect. A finding settles a dispute, and one that "
+        "rules against TLC takes it off the checker's count at the next measurement.</li>"
         "<li><b>Unsupported + failed</b>: compared PBT and GBT modules the checker cannot parse, crashes on, times out "
         "or runs out of memory on, or fails with an unconfirmed error. Other disputes, such as a different kind of "
         "error or state count, do not move the rank.</li>"
@@ -315,6 +314,22 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
             + table(["Checker", "Language", "Repository", "Open findings"], pending, text=3)
         )
     return body
+
+
+def unranked_note(checkers: dict[str, Checker], data: dict) -> str:
+    """Who has no place, and why."""
+    reasons = []
+    for id, r in report.ranking(data).items():
+        if r["place"] is None:
+            c = checkers[id]
+            why = (
+                "it exits 1 for every failure, which GBT cannot run, so it has no GBT result"
+                if c.nonzero
+                else "it lacks a PBT or GBT result on the same modules as the others"
+            )
+            reasons.append(f"{e(c.name)}, because {why}")
+    note = "Not ranked: TLC, because it is the reference of PBT"
+    return "; ".join([note, *sorted(reasons)]) + "."
 
 
 def stamps(data: dict) -> str:
@@ -412,16 +427,74 @@ def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label
             # A result measured before an outcome existed says nothing about it.
             + "".join(number(c["counts"].get(o), "d") for o in OUTCOMES)
         )
-    return charts.figure(
-        label,
-        charts.segmented(
-            [(checkers[id].name, parts(report.conformance(c)["groups"])) for id, c in conf.items()],
-            GROUP_NAMES,
+    return (
+        charts.figure(
             label,
-        ),
-        "Share of compared modules (including the checker's own failures and unsupported inputs); the number is the share that agree.",
-        charts.legend(GROUP_NAMES),
-    ) + table(["Checker", "Seed", "Total", "Excluded", "Compared", *(o.capitalize() for o in OUTCOMES)], rows)
+            charts.segmented(
+                [(checkers[id].name, parts(report.conformance(c)["groups"])) for id, c in conf.items()],
+                GROUP_NAMES,
+                label,
+            ),
+            "Share of compared modules (including the checker's own failures and unsupported inputs); the number is the share that agree.",
+            charts.legend(GROUP_NAMES),
+        )
+        + table(["Checker", "Seed", "Total", "Excluded", "Compared", *(o.capitalize() for o in OUTCOMES)], rows)
+        + kind_section(checkers, conf)
+    )
+
+
+# TLC's exit statuses, which a compatible checker gives for the same events.
+STATUS_NAMES = {
+    10: "assumption violated",
+    11: "deadlock",
+    12: "safety violated",
+    13: "liveness violated",
+    14: "assertion violated",
+    75: "spec evaluation failed",
+    76: "safety evaluation failed",
+    77: "liveness evaluation failed",
+    150: "spec parse error",
+    151: "config parse error",
+    255: "general error",
+}
+TOP_PAIRS = 3
+
+
+def kind_side(verdict: str, status: int | None) -> str:
+    if status is None:
+        return f"{verdict}, status unknown"
+    name = STATUS_NAMES.get(status)
+    return f"{verdict}, exit {status}" + (f" ({name})" if name else "")
+
+
+def kind_section(checkers: dict[str, Checker], conf: dict[str, dict]) -> str:
+    """The most frequent exit status pairs behind each checker's kind differences."""
+    rows = []
+    for id, c in conf.items():
+        # Results measured before the pairs were kept have none.
+        pairs = c.get("kind_pairs", [])
+        total = sum(n for *_, n in pairs)
+        for tlc, tlc_status, got, got_status, n in pairs[:TOP_PAIRS]:
+            rows.append(
+                name_cell(checkers[id])
+                + td(e(kind_side(tlc, tlc_status)), None, "")
+                + td(e(kind_side(got, got_status)), None, "")
+                + td(f"{n:,} of {total:,}", n)
+            )
+    pairs_html = (
+        f"<p>Kind differs, by exit status: each checker's {TOP_PAIRS} most frequent pairs.</p>"
+        + table(["Checker", "TLC", "Checker's result", "Modules"], rows, text=3)
+        if rows
+        else ""
+    )
+    counts = [f"{e(checkers[id].name)} {c['unknown_kinds']:,}" for id, c in conf.items() if c.get("unknown_kinds")]
+    unknown = (
+        f"<p>Modules where a rerun did not give the recorded verdict, so their kinds could not be compared: "
+        f"{', '.join(counts)}.</p>"
+        if counts
+        else ""
+    )
+    return pairs_html + unknown
 
 
 def corpus_badge(conf: dict[str, dict]) -> str:
@@ -445,14 +518,6 @@ def oracle_section(checkers: dict[str, Checker], conf: dict[str, dict], *, id: s
     )
 
 
-def unknown_kinds(checkers: dict[str, Checker], conf: dict[str, dict]) -> str:
-    """The modules whose two kinds could not be compared, which count as agreeing."""
-    counts = [f"{e(checkers[id].name)} {c['unknown_kinds']:,}" for id, c in conf.items() if c.get("unknown_kinds")]
-    return (
-        f" Modules where a rerun did not give the recorded verdict, counted as agreeing: {', '.join(counts)}." if counts else ""
-    )
-
-
 def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
     conf, gbt, mt = data["conformance"], data.get("gbt", {}), data.get("mt", {})
     setup = next(iter(conf.values()), None)
@@ -473,9 +538,7 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
             f"<p>Each campaign has {setup['entries']:,} modules, {seed_text(conf)}, FuzzTLA "
             f"<code>{e(setup['fuzztla'])}</code> and TLC <code>{e(setup['tlc'])}</code>{corpus_badge(conf)}; each check is killed after "
             f"{setup['timeout']} s. Modules where TLC crashes or times out, or that were not checked by both, "
-            "are reported apart as excluded and left out of the agreement share. Where TLC and a checker both find a "
-            "violation or both reject a module, both run again from the command line and their exit statuses are "
-            f"compared.{unknown_kinds(checkers, conf)}</p>"
+            "are reported apart as excluded and left out of the agreement share.</p>"
             + campaign_block(checkers, conf, label="PBT: outcomes per checker")
             + '<h2 id="disputes">How disputes were settled</h2>'
             "<p>FuzzTLA's triager names, for each dispute, the document that explains it:</p><ul>"
@@ -518,15 +581,14 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
         id="mt",
         title="Metamorphic testing (MT), a self-consistency check",
         lead="Checks whether each checker gives the same result for a module and a rewrite of it that TLA⁺ proves equivalent. "
-        "This compares a checker with itself: one that is consistently wrong passes, so MT does not count in the rank.",
+        "This compares a checker with itself: one that is consistently wrong passes, so MT does not count in the rank. "
+        "Only the kind of a violation or rejection is compared with TLC's here.",
     )
     return (
         '<p class="lead">FuzzTLA evaluates every checker with differential property-based testing (PBT), '
-        "graph-based ground-truth testing (GBT), and metamorphic testing (MT), reported separately.</p>"
-        + pbt_html
-        + gbt_html
-        + mt_html
-        + outcome_definitions()
+        "graph-based ground-truth testing (GBT), and metamorphic testing (MT), reported separately. In all three, "
+        "where TLC and a checker both find a violation or both reject a module, both run again from the command line "
+        "and their exit statuses are compared.</p>" + pbt_html + gbt_html + mt_html + outcome_definitions()
     )
 
 

@@ -2,6 +2,8 @@
 
 ## 2026-12-23
 
+- Compare violation and error kinds in GBT and MT as in PBT, and show each checker's most frequent exit status pairs behind `kind differs`.
+- Call the rank column "disagrees with TLC: missed / false violation", take a count off only for a finding against TLC, and say why tla-rs is not ranked.
 - Say that PBT agreement covers the kind of violation or error, and record both exit statuses in dispute samples.
 - Label metamorphic testing as a self-consistency check.
 - Rank checkers by missed and false violations on PBT and GBT, then by the share of unsupported and failed modules, and show ties as ties.

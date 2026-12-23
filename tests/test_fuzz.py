@@ -2,7 +2,16 @@ import sqlite3
 
 import pytest
 
-from arena.fuzz import configure, corpus_id, corpus_profile, judgment, summarize, summarize_oracle, verdict
+from arena.fuzz import (
+    clears,
+    configure,
+    corpus_id,
+    corpus_profile,
+    judgment,
+    summarize,
+    summarize_oracle,
+    verdict,
+)
 
 CONFIG = """\
 [seeds]
@@ -199,3 +208,30 @@ def test_corpus_id_is_order_independent_hash(tmp_path):
     database(p1, [("b", "d", "tlc", "pass", None, None, 1), ("a", "d", "tlc", "pass", None, None, 1)])
     database(p2, [("a", "d", "tlc", "pass", None, None, 1), ("b", "d", "tlc", "pass", None, None, 1)])
     assert len(corpus_id(p1)) == 12 and corpus_id(p1) == corpus_id(p2)
+
+
+def test_only_a_finding_against_tlc_clears_a_violation_dispute():
+    assert clears("missed violation", "TLC defect") and clears("false violation", "TLC defect")
+    assert not clears("missed violation", "documented difference")
+    assert not clears("missed violation", "unresolved")
+    assert not clears("kind differs", "TLC defect")
+
+
+def test_summarize_oracle_finds_a_kind_difference_the_oracle_passes(tmp_path):
+    path = tmp_path / "gbt.sqlite"
+    database(
+        path,
+        [
+            (hash, directory, stage, *record)
+            for hash in ("a", "b")
+            for directory, stage, *record in (
+                ("02tlc-fail", "tlc", "fail", 75, None, None),
+                ("02gen-fail", "generic", "fail", 75, None, None),
+                ("03aggregator-pass", "aggregator", "pass", None, None, None),
+            )
+        ],
+    )
+    summary = summarize_oracle(path, stage="generic", nonzero=False, statuses={"a": (75, 76), "b": (75, 76)})
+    assert summary["counts"]["kind differs"] == 2
+    assert summary["kind_pairs"] == [["error", 75, "error", 76, 2]]
+    assert summary["samples"]["kind differs"][0]["status"] == 76

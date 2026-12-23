@@ -65,14 +65,16 @@ real spec is 12 for a recorded safety failure and 13 for a liveness failure, and
 `features/manifest.toml` records each feature's. A checker with
 `errors = "nonzero"` exits 1 for every failure, so its kinds are not compared.
 
-In PBT, FuzzTLA records that a checker finds a violation, not which, and one
-code for every evaluation error. So wherever TLC and the checker both find a
-violation or both reject a module, the arena runs TLC's command line and the
+FuzzTLA records that a checker finds a violation, not which, and one code for
+every evaluation error. So in PBT, GBT and MT, wherever TLC and the checker both
+find a violation or both reject a module, the arena runs TLC's command line and the
 checker again on the files FuzzTLA writes for it (`src/arena/kinds.py`) and
 compares the exit statuses. A rerun that does not give the campaign's verdict
-leaves the kind unknown: such a module counts as agreeing, and the conformance
-page says how many there are. GBT and MT do not rerun, so there a violation's
-kind is not compared.
+leaves the kind unknown: such a module is judged on the statuses FuzzTLA
+recorded, which mostly agree, and the conformance page says how many there are.
+In GBT and MT, a different kind is `kind differs` even where FuzzTLA's oracle
+passes the module, since the oracle does not judge kinds. The conformance page
+lists each checker's most frequent pairs of exit statuses.
 
 When the checker
 prints TLC's statistics line (`N states generated, M distinct states found`),
@@ -107,14 +109,21 @@ answer:
 
 ## Ranking
 
+No checker is an oracle. The ranking uses disagreement with TLC as provisional
+evidence. A finding settles a dispute, and a settled finding where TLC is wrong
+removes the count from the checker.
+
 The overview ranks checkers on PBT and GBT, pooled, by two numbers:
 
-1. **Missed and false violations**, as a count. A checker that passes a broken
-   spec, or reports a bug that is not there, ranks below one that does not,
-   whatever else they do. These count before anyone has judged them, so a
-   checker's rank does not wait for a finding to be filed. A judgment that
-   settles one for the checker (a TLC defect or a documented difference) takes
-   it out. In PBT the other side is TLC, so until judged, TLC's verdict stands.
+1. **Missed and false violations**, as a count, shown as "disagrees with TLC:
+   missed / false violation". A checker that passes where TLC finds a violation,
+   or finds one where TLC passes, ranks below one that does not, whatever else
+   they do. GBT also counts a disagreement with the graph's known answer. These
+   count before anyone has judged them, so a checker's rank does not wait for a
+   finding to be filed, and none of them is a settled defect. A finding against
+   TLC (the `TLC defect` judgment) takes one out, from the campaign measured
+   after the finding, since the triager judges each campaign as it runs. A
+   documented difference does not.
 2. **The share of compared modules the checker cannot check**: `unsupported`,
    `crash`, `timeout`, `out of memory` and `unconfirmed`, to 0.01%.
 
@@ -155,7 +164,8 @@ separately:
 
 GBT and MT also run TLC on the same modules. A generated graph module can raise
 an evaluation error, such as `Head` of an empty sequence, and most do. The graph
-oracle accepts an error, so those modules test that a checker reports it. TLC
+oracle accepts an error, so those modules test that a checker reports it, and
+the comparison with TLC tests which error. TLC
 exits 75 on most of them, and 255 on some. FuzzTLA records 255 as a crash and
 judges nothing, so the arena compares the checker's result with TLC's there.
 That is why Manyan and everystate both showed 47 GBT "crashes" on 2026-12-21:

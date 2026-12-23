@@ -1,4 +1,4 @@
-"""The exit status each side of a PBT campaign gives where both fail a module.
+"""The exit status each side of a campaign gives where both fail a module.
 
 FuzzTLA records that a checker finds a violation, not which kind, and one code
 for every evaluation error. So TLC's command line and the checker run again, on

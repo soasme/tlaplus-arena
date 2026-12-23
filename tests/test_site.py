@@ -442,6 +442,7 @@ def test_overview_highlights_robustness_and_is_fair_to_tlc(tmp_path, monkeypatch
     assert "Conformance failures per checker (FuzzTLA PBT)" in home
     assert "Confirmed defects per 1,000 generated modules" not in home  # omitted when all 0.00
     assert "kind of violation or error" in home
+    assert "Disagrees with TLC: missed / false violation" in home
     assert "39 (3.90%)" in home and "180 (18.00%)" in home and "100 (100 unr.)" in home
     # Rank order: TLC pinned first, then Manyan (0 failures), ttla (39), tla-rs (150), tlx (180)
     tbody = home.split("<tbody>", 1)[1].split("</tbody>", 1)[0]
@@ -542,3 +543,16 @@ def test_a_sample_shows_both_exit_statuses():
         },
     )
     assert "TLC violation, exit 12" in shown and "violation, exit 11" in shown
+
+
+def test_the_kind_section_names_each_checkers_commonest_exit_status_pairs():
+    pairs = [["error", 255, "error", 75, 9], ["violation", 12, "violation", 11, 1]]
+    shown = site.kind_section(load(), {"tlx": {"kind_pairs": pairs, "unknown_kinds": 2}, "manyan": {}})
+    assert "error, exit 255 (general error)" in shown and "violation, exit 11 (deadlock)" in shown
+    assert "9 of 10" in shown and "tlx 2." in shown
+
+
+def test_the_unranked_note_says_why_tla_rs_has_no_place():
+    c = {"corpus_id": "c", "counts": {"agree": 1}}
+    data = {"conformance": {"tla-rs": c, "manyan": c}, "gbt": {"manyan": c}}
+    assert "tla-rs, because it exits 1 for every failure" in site.unranked_note(load(), data)

@@ -19,6 +19,7 @@ import sqlite3
 import subprocess
 import time
 import tomllib
+from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 
@@ -150,8 +151,16 @@ def judgment(document: str, checker_labels: tuple[str, ...], findings: dict[str,
 
 
 def clears(outcome: str, judgment: str) -> bool:
-    """Whether a judgment settled a missed or false violation for the checker."""
-    return outcome in VIOLATION_DISPUTES and judgment in ("TLC defect", "documented difference")
+    """Whether a finding against TLC takes a missed or false violation off the checker's count."""
+    return outcome in VIOLATION_DISPUTES and judgment == "TLC defect"
+
+
+def kind_pairs(pairs: list[tuple]) -> list[list]:
+    """The kind differences by the two verdicts and exit statuses, most frequent first.
+
+    Each row is TLC's verdict and status, the checker's verdict and status, and the modules.
+    """
+    return [[*pair, n] for pair, n in sorted(Counter(pairs).items(), key=lambda item: (-item[1], str(item[0])))]
 
 
 def summarize(
@@ -166,7 +175,7 @@ def summarize(
     counts, for the entries left out because TLC gave no verdict, what the checker gave.
     `statuses` holds the exit statuses kinds.exit_statuses found for an entry.
     """
-    outcomes, judged, cleared = [], [], 0
+    outcomes, judged, cleared, pairs = [], [], 0, []
     excluded, samples = {"TLC crashed or timed out": 0, "not checked by both": 0}, {}
     excluded_verdicts: dict[str, dict[str, int]] = {}
     for hash, record in stages(database).items():
@@ -183,6 +192,8 @@ def summarize(
         tlc_status, got_status = (statuses or {}).get(hash, (tlc_status, got_status))
         outcome = classify(tlc, got, tlc_states, got_states, nonzero=nonzero, other_status=tlc_status, got_status=got_status)
         outcomes.append(outcome)
+        if outcome == "kind differs":
+            pairs.append((tlc, tlc_status, got, got_status))
         settled = judge(hash) if GROUP_OF[outcome] == "disputed" else ""
         if settled:
             judged.append(settled)
@@ -206,6 +217,7 @@ def summarize(
         "counts": tally(outcomes),
         "judgments": {j: judged.count(j) for j in JUDGMENTS},
         "cleared": cleared,
+        "kind_pairs": kind_pairs(pairs),
         "excluded": excluded,
         "excluded_verdicts": excluded_verdicts,
         "samples": {o: samples[o] for o in OUTCOMES if o in samples},
@@ -218,6 +230,7 @@ def summarize_oracle(
     stage: str,
     nonzero: bool,
     judge: Callable[[str], str] = lambda _: "unresolved",
+    statuses: dict[str, tuple[int, int]] | None = None,
 ) -> dict:
     """Counts per outcome for oracle-backed campaigns (GBT graph oracle and MT metamorphic oracle).
 
@@ -226,7 +239,7 @@ def summarize_oracle(
     names the difference. Where TLC exits 255, FuzzTLA judges nothing, and
     TLC's error is what the checker is compared with.
     """
-    outcomes, judged, cleared = [], [], 0
+    outcomes, judged, cleared, pairs = [], [], 0, []
     excluded, samples = {"TLC crashed or timed out": 0, "not checked": 0, "not judged": 0}, {}
     for hash, record in stages(database).items():
         tlc = record.get("tlc")
@@ -237,8 +250,10 @@ def summarize_oracle(
             excluded["not checked"] += 1
             continue
         got, got_status, got_states, detail, directory = record[stage]
+        tlc_status = tlc[1] if tlc else None
+        tlc_status, got_status = (statuses or {}).get(hash, (tlc_status, got_status))
         differs = (
-            classify(tlc[0], got, tlc[2], got_states, nonzero=nonzero, other_status=tlc[1], got_status=got_status)
+            classify(tlc[0], got, tlc[2], got_states, nonzero=nonzero, other_status=tlc_status, got_status=got_status)
             if tlc
             else "agree"
         )
@@ -249,7 +264,7 @@ def summarize_oracle(
                 excluded["not judged"] += 1
                 continue
             outcome = differs
-        elif record["aggregator"][0] == "pass":
+        elif record["aggregator"][0] == "pass" and differs != "kind differs":
             outcome = "agree"
         elif differs != "agree":
             outcome = differs
@@ -262,6 +277,8 @@ def summarize_oracle(
         else:
             outcome = "error disputed"
         outcomes.append(outcome)
+        if outcome == "kind differs" and tlc:
+            pairs.append((tlc[0], tlc_status, got, got_status))
         settled = judge(hash) if GROUP_OF[outcome] == "disputed" else ""
         if settled:
             judged.append(settled)
@@ -273,7 +290,7 @@ def summarize_oracle(
                     "directory": directory,
                     "tlc": "oracle",
                     "got": got,
-                    "tlc_status": tlc[1] if tlc else None,
+                    "tlc_status": tlc_status,
                     "status": got_status,
                     "tlc_states": None,
                     "states": got_states,
@@ -285,6 +302,7 @@ def summarize_oracle(
         "counts": tally(outcomes),
         "judgments": {j: judged.count(j) for j in JUDGMENTS},
         "cleared": cleared,
+        "kind_pairs": kind_pairs(pairs),
         "excluded": excluded,
         "samples": {o: samples[o] for o in OUTCOMES if o in samples},
     }
@@ -367,23 +385,20 @@ def run(
     issues = triage(corpus)
     findings = {Path(f["path"]).name: f["labels"] for f in all_findings()}
     stage = "tlc" if tlc_only else "generic"
+    # A checker that exits 1 for every failure has no kinds to compare, nor has TLC against itself.
+    statuses, unknown = {}, 0
+    if not (checker.nonzero or tlc_only):
+        table = tomllib.loads((corpora / f"{checker.id}.toml").read_text())["generic"]
+        statuses, unknown = exit_statuses(corpus, stages(database), table, timeout=timeout, cpus=max_cpus)
+
+    def judge(h: str) -> str:
+        return judgment(issues.get(h, "NEW"), checker.findings, findings)
+
     if how == "pbt":
-        # A checker that exits 1 for every failure has no kinds to compare.
-        statuses, unknown = {}, 0
-        if not checker.nonzero:
-            table = tomllib.loads((corpora / f"{checker.id}.toml").read_text())["generic"]
-            statuses, unknown = exit_statuses(corpus, stages(database), table, timeout=timeout, cpus=max_cpus)
-        summary = summarize(
-            database, checker.nonzero, lambda h: judgment(issues.get(h, "NEW"), checker.findings, findings), statuses
-        )
-        summary["unknown_kinds"] = unknown
+        summary = summarize(database, checker.nonzero, judge, statuses)
     else:
-        summary = summarize_oracle(
-            database,
-            stage=stage,
-            nonzero=checker.nonzero,
-            judge=lambda h: judgment(issues.get(h, "NEW"), checker.findings, findings),
-        )
+        summary = summarize_oracle(database, stage=stage, nonzero=checker.nonzero, judge=judge, statuses=statuses)
+    summary["unknown_kinds"] = unknown
     corpus_info = corpus_profile(database, stage=stage)
     for outcome_samples in summary["samples"].values():
         for sample in outcome_samples:
