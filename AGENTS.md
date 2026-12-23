@@ -55,3 +55,4 @@ by the task and do not require repeated confirmation.
 * Pages show the analysis; the design principles behind it, such as no
   oracle and no ratios, belong in `docs/methodology.md` only.
 * Say "every checker", not "every checker, TLC included": TLC is one of them.
+* No checker is an oracle. The ranking uses disagreement with TLC as provisional evidence. A finding settles a dispute, and a settled finding where TLC is wrong removes the count from the checker.
