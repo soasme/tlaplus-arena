@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24
+
+- Count a decline as agreeing where TLC rejects the input, and `unsupported` only where TLC gives a verdict. A checker's parse error where TLC fails to evaluate is now `kind differs`.
+
 ## 2026-12-23
 
 - Count exit 75 and 255 as one kind, an evaluation error, and 150 and 151 as one where both tools report the same constant `FALSE` invariant. List those pairs on the conformance page.

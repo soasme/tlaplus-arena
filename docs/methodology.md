@@ -58,7 +58,7 @@ for a model. A verdict comes from the exit status, as TLC defines it: 0 pass,
 parsed, and any other status an error. A signal is a crash. Two violations, or
 two rejections, agree only when they are of the same kind: the same exit status,
 so an invariant violation (12) is not a liveness violation (13), and a parse
-error (150) is not an evaluation error. Two rules say where different statuses or
+error (150) is not an evaluation error. Three rules say where different statuses or
 a generic one mean something else:
 
 1. **75 and 255 are one kind, an evaluation error.** Both mean that evaluation
@@ -68,10 +68,14 @@ a generic one mean something else:
    invariant that is constantly `FALSE`, which TLC calls a configuration error
    (151). The conformance page lists the status pairs that agree under these
    rules, for information.
-2. **A declined spec is `unsupported`.** WarpSpec exits 1 with `interpreter
+2. **A spec can be declined.** WarpSpec exits 1 with `interpreter
    declined` for a spec it does not check. The arena needs both, on every track:
    exit 1 alone is an error, and WarpSpec also prints the message where it goes
    on to exit 255 with an error.
+3. **Where TLC rejects the input, a checker that declines it agrees.** A
+   decline has no kind to compare. A declined spec is `unsupported` only where
+   TLC gives a verdict, a pass or a violation. A checker that exits with an error
+   where TLC does, a parse error (150) included, is compared by kind as above.
 
 FuzzTLA records exit 255,
 TLC's status for a general error, as a crash; the arena reads the crash report
@@ -97,8 +101,8 @@ the distinct-state count is compared too.
 
 | Outcome | Group | Means |
 |---|---|---|
-| agree | agree | the same verdict; for two passes, the same distinct states |
-| unsupported | unsupported | the checker cannot parse the spec, or declines it |
+| agree | agree | the same verdict; for two passes, the same distinct states; or a decline where TLC rejects |
+| unsupported | unsupported | TLC gives a verdict, and the checker cannot parse the spec or declines it |
 | crash, timeout, out of memory | failed | the checker dies, runs out of time, or holds more memory than a run is allowed |
 | unconfirmed | failed | the checker exits 1 for every failure (`errors = "nonzero"`), where the other side finds a violation |
 | missed violation | disputed | the checker passes where the other side finds a violation |
@@ -241,7 +245,8 @@ Every generated module is accounted for in the conformance tables (`Total`,
 When FuzzTLA's exported
 database includes expression-construct counts, the conformance page also
 reports which TLA⁺ constructs appear in the generated corpus and how many
-modules using each construct each checker marked unsupported. The checker pages
+modules using each construct each checker marked unsupported where TLC gives a
+verdict. The checker pages
 list up to three modules for each kind of disagreement, each with its full text
 and judgment, so that anyone can reproduce and judge it.
 

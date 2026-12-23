@@ -85,15 +85,18 @@ def classify(
 ) -> str:
     """The outcome of a checker that gave `got` where the other side gave `other`.
 
-    The other side is TLC in a campaign, or the result a spec records. A crash,
-    a timeout, running out of memory and an unsupported spec are the checker's own; every other
-    difference is a dispute. Two violations, or two rejections, agree only on the same kind: the
-    verdict's name and, where both exit statuses are known, statuses that one_kind takes as one.
-    A checker that declines a spec (unsupported with status 1) has not checked it. With `nonzero`, the
-    checker's statuses say nothing about the kind, and its violations are errors, so an error
-    against a violation is unconfirmed.
+    The other side is TLC in a campaign, or the result a spec records. Where it rejects the
+    input, a checker that declines it (unsupported with status 1) agrees: a decline has no kind.
+    Otherwise a crash, a timeout, running out of memory and an unsupported spec are the checker's
+    own, and every other difference is a dispute. Two violations, or two rejections, agree only
+    on the same kind: the verdict's name and, where both exit statuses are known, statuses that
+    one_kind takes as one. With `nonzero`, the checker's statuses say nothing about the kind,
+    and its violations are errors, so an error against a violation is unconfirmed.
     """
-    if got in ("crash", "timeout", "out of memory", "unsupported") and (got != other or got_status == 1):
+    if got == "unsupported" and got_status == 1:
+        return "agree" if other in REJECTS else got
+    # Exit 150 or 151 where the other side rejects too is an error with a kind, compared below.
+    if got in ("crash", "timeout", "out of memory") or got == "unsupported" and other not in REJECTS:
         return got
     if other == got or other in REJECTS and got in REJECTS:
         if not nonzero:

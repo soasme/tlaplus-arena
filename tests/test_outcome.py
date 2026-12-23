@@ -31,7 +31,7 @@ def test_verdict_of_status(status, nonzero, verdict):
         ("pass", "pass", (5, None), False, "agree"),
         ("pass", "pass", (5, 6), False, "state count"),
         ("violation", "violation", (5, 6), False, "agree"),
-        ("error", "unsupported", (None, None), False, "unsupported"),
+        ("error", "unsupported", (None, None), False, "kind differs"),
         ("unsupported", "unsupported", (None, None), False, "agree"),
         ("unsupported", "error", (None, None), False, "kind differs"),
         ("unsupported", "error", (None, None), True, "agree"),
@@ -90,4 +90,22 @@ def test_a_declined_spec_is_unsupported_by_its_message_not_its_status():
     declined = "warpspec: interpreter declined: ENABLED outside a state"
     assert verdict_of_status(1, output=declined) == "unsupported"
     assert verdict_of_status(1) == "error"
-    assert classify("unsupported", "unsupported", other_status=150, got_status=1) == "unsupported"
+
+
+@pytest.mark.parametrize(
+    ("tlc", "got", "statuses", "outcome"),
+    [
+        # TLC errors or refuses, and the checker declines.
+        ("error", "unsupported", (75, 1), "agree"),
+        ("unsupported", "unsupported", (150, 1), "agree"),
+        # TLC gives a verdict, and the checker declines.
+        ("pass", "unsupported", (0, 1), "unsupported"),
+        ("violation", "unsupported", (12, 1), "unsupported"),
+        # Both error: the kinds are compared.
+        ("error", "error", (75, 76), "kind differs"),
+        ("error", "error", (75, 255), "agree"),
+        ("error", "unsupported", (75, 150), "kind differs"),
+    ],
+)
+def test_a_decline_agrees_where_tlc_rejects(tlc, got, statuses, outcome):
+    assert classify(tlc, got, other_status=statuses[0], got_status=statuses[1]) == outcome

@@ -244,7 +244,7 @@ def test_an_agreement_on_different_statuses_is_listed_and_a_declined_spec_is_uns
         [
             ("a", "02tlc-fail", "tlc", "fail", 75, None, None),
             ("a", "02gen-fail", "generic", "fail", 75, None, None),
-            ("b", "02tlc-fail", "tlc", "fail", 75, None, None),
+            ("b", "02tlc-pass", "tlc", "pass", None, None, 4),
             ("b", "02gen-crash", "generic", "crashed", None, None, None),
             ("c", "02tlc-fail", "tlc", "fail", 75, None, None),
             ("c", "02gen-crash", "generic", "crashed", None, None, None),
@@ -265,3 +265,29 @@ def test_an_agreement_on_different_statuses_is_listed_and_a_declined_spec_is_uns
         db.execute("CREATE TABLE expr (entryId INTEGER, name TEXT, occurrences INTEGER)")
         db.executemany("INSERT INTO expr VALUES (?, ?, 1)", [(3, "Enabled"), (7, "Choose")])
     assert corpus_profile(path)["unsupported"] == {"Enabled": 1}
+
+
+@pytest.mark.parametrize("summary_of", [summarize, lambda path, **kwargs: summarize_oracle(path, stage="generic", **kwargs)])
+def test_a_declined_numeral_agrees_only_where_tlc_rejects_it(tmp_path, summary_of):
+    path = tmp_path / "corpus.sqlite"
+    message = "warpspec: interpreter declined: the numeral 2147483649, outside TLC's 32-bit integers"
+    database(
+        path,
+        [
+            ("a", "02tlc-fail", "tlc", "fail", 75, None, None),
+            ("a", "02gen-crash", "generic", "crashed", None, None, None),
+            ("a", "03aggregator-fail", "aggregator", "fail", None, None, None),
+            # FuzzTLA records exit 1 on an integer overflow as a failure with code 1.
+            ("b", "02tlc-fail", "tlc", "fail", 75, None, None),
+            ("b", "02gen-fail", "generic", "fail", 1, f"WarpSpec exited with status 1\n{message}", None),
+            ("c", "02tlc-pass", "tlc", "pass", None, None, 4),
+            ("c", "02gen-crash", "generic", "crashed", None, None, None),
+            ("c", "03aggregator-fail", "aggregator", "fail", None, None, None),
+        ],
+    )
+    (tmp_path / "02gen-crash").mkdir()
+    for hash in ("a", "c"):
+        (tmp_path / "02gen-crash" / f"{hash}.stacktrace").write_text(f"WarpSpec exited with status 1\n{message}\n")
+    summary = summary_of(path, nonzero=False)
+    assert (summary["counts"]["agree"], summary["counts"]["unsupported"]) == (2, 1)
+    assert summary["same_pairs"] == [["error", 75, "unsupported", 1, 2]]

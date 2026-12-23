@@ -25,7 +25,7 @@ from pathlib import Path
 
 from .findings import all_findings
 from .kinds import exit_statuses
-from .outcome import GROUP_OF, JUDGMENTS, OUTCOMES, VIOLATION_DISPUTES, classify, tally, verdict_of_status
+from .outcome import GROUP_OF, JUDGMENTS, OUTCOMES, REJECTS, VIOLATION_DISPUTES, classify, tally, verdict_of_status
 from .registry import RESULTS, Checker, ci_run, fuzztla, tlc_revision
 
 SAMPLES = 3
@@ -206,7 +206,7 @@ def summarize(
         outcomes.append(outcome)
         if outcome == "kind differs":
             pairs.append((tlc, tlc_status, got, got_status))
-        elif outcome == "agree" and not nonzero and tlc == got and differing(tlc_status, got_status):
+        elif outcome == "agree" and not nonzero and differing(tlc_status, got_status):
             same_pairs.append((tlc, tlc_status, got, got_status))
         settled = judge(hash) if GROUP_OF[outcome] == "disputed" else ""
         if settled:
@@ -273,7 +273,7 @@ def summarize_oracle(
             else "agree"
         )
         if got in ("unsupported", "crash", "timeout", "out of memory"):
-            outcome = got
+            outcome = differs if tlc else got
         elif "aggregator" not in record:
             if not tlc:
                 excluded["not judged"] += 1
@@ -294,7 +294,7 @@ def summarize_oracle(
         outcomes.append(outcome)
         if outcome == "kind differs" and tlc:
             pairs.append((tlc[0], tlc_status, got, got_status))
-        elif outcome == "agree" and not nonzero and tlc and tlc[0] == got and differing(tlc_status, got_status):
+        elif outcome == "agree" and not nonzero and tlc and differing(tlc_status, got_status):
             same_pairs.append((tlc[0], tlc_status, got, got_status))
         settled = judge(hash) if GROUP_OF[outcome] == "disputed" else ""
         if settled:
@@ -334,8 +334,15 @@ def corpus_id(database: Path) -> str:
 
 
 def corpus_profile(database: Path, *, stage: str = "generic") -> dict:
-    """Corpus construct counts and how many modules using each construct the checker marked unsupported."""
-    unchecked = {hash for hash, record in stages(database).items() if record.get(stage, ("",))[0] == "unsupported"}
+    """Corpus construct counts and how many modules using each construct the checker marked unsupported.
+
+    A module TLC rejects is not one the checker is missing, so it does not count.
+    """
+    unchecked = {
+        hash
+        for hash, record in stages(database).items()
+        if record.get(stage, ("",))[0] == "unsupported" and record.get("tlc", ("",))[0] not in REJECTS
+    }
     with sqlite3.connect(database) as db:
         try:
             constructs = dict(db.execute("SELECT name, COUNT(DISTINCT entryId) FROM expr GROUP BY name ORDER BY 2 DESC, 1"))
