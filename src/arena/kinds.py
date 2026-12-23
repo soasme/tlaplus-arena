@@ -14,7 +14,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from .outcome import REJECTS, verdict_of_status
+from .outcome import REJECTS, same_error, verdict_of_status
 from .registry import fuzztla
 
 FAILURES = ("violation", *REJECTS)
@@ -60,19 +60,20 @@ def tlc_command(directory: Path) -> list[str]:
     return [*java, "-workers", "1", "-deadlock", "-metadir", "states", "-config", "FuzzInput.cfg", "FuzzInput.tla"]
 
 
-def status(command: list[str], cwd: Path, timeout: float) -> int | None:
-    """The exit status, or None at the timeout."""
+def status(command: list[str], cwd: Path, timeout: float) -> tuple[int | None, str]:
+    """The exit status, or None at the timeout, and the output."""
     try:
-        return subprocess.run(command, cwd=cwd, capture_output=True, timeout=timeout).returncode
+        run = subprocess.run(command, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
     except subprocess.TimeoutExpired:
-        return None
+        return None, ""
+    return run.returncode, run.stdout.decode(errors="replace")
 
 
-def rerun(printed: Path, preset: dict, timeout: float) -> tuple[int | None, int | None]:
-    """TLC's and the checker's exit statuses on one printed module."""
+def rerun(printed: Path, preset: dict, timeout: float) -> list[tuple[int | None, str]]:
+    """TLC's and the checker's exit status and output on one printed module."""
     module = without_apalache((printed / "FuzzInput.tla").read_text())
     config = (printed / "run1.cfg").read_text()
-    statuses = []
+    runs = []
     for side in ("tlc", "checker"):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp).resolve()
@@ -80,14 +81,16 @@ def rerun(printed: Path, preset: dict, timeout: float) -> tuple[int | None, int 
             (directory / "FuzzInput.tla").write_text(module)
             (directory / "FuzzInput.cfg").write_text(config + "".join(f"{line}\n" for line in lines))
             run = tlc_command(directory) if side == "tlc" else command(preset, directory)
-            statuses.append(status(run, directory, timeout))
-    return statuses[0], statuses[1]
+            runs.append(status(run, directory, timeout))
+    return runs
 
 
 def exit_statuses(
     corpus: Path, stages: dict[str, dict[str, tuple]], preset: dict, *, timeout: float, cpus: int
-) -> tuple[dict[str, tuple[int, int]], int]:
+) -> tuple[dict[str, tuple[int, int, bool]], int]:
     """TLC's and the checker's exit statuses, by entry hash, and how many could not be had.
+
+    The third value is whether both outputs report one error (outcome.same_error).
 
     A status counts only where the rerun gives the verdict the campaign recorded.
     """
@@ -109,8 +112,10 @@ def exit_statuses(
         with ThreadPoolExecutor(cpus) as pool:
             results = dict(zip(same, pool.map(lambda hash: rerun(out / hash, preset, timeout), same), strict=True))
     found = {
-        hash: (tlc, got)
-        for hash, (tlc, got) in results.items()
-        if tlc is not None and got is not None and {verdict_of_status(tlc), verdict_of_status(got)} == {same[hash][0]}
+        hash: (tlc, got, same_error(tlc_output, output))
+        for hash, ((tlc, tlc_output), (got, output)) in results.items()
+        if tlc is not None
+        and got is not None
+        and {verdict_of_status(tlc), verdict_of_status(got, output=output)} == {same[hash][0]}
     }
     return found, len(same) - len(found)

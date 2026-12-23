@@ -2,6 +2,8 @@
 
 ## 2026-12-23
 
+- Count exit 75 and 255 as one kind, an evaluation error, and 150 and 151 as one where both tools report the same constant `FALSE` invariant. List those pairs on the conformance page.
+- Count a spec WarpSpec declines as unsupported.
 - Say what exit 255 against 75 means beside the exit status pairs, and explain tlx's kind differences in the methodology.
 - Compare violation and error kinds in GBT and MT as in PBT, and show each checker's most frequent exit status pairs behind `kind differs`.
 - Call the rank column "disagrees with TLC: missed / false violation", take a count off only for a finding against TLC, and say why tla-rs is not ranked.

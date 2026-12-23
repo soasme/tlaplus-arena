@@ -231,7 +231,37 @@ def test_summarize_oracle_finds_a_kind_difference_the_oracle_passes(tmp_path):
             )
         ],
     )
-    summary = summarize_oracle(path, stage="generic", nonzero=False, statuses={"a": (75, 76), "b": (75, 76)})
+    summary = summarize_oracle(path, stage="generic", nonzero=False, statuses={"a": (75, 76, False), "b": (75, 76, False)})
     assert summary["counts"]["kind differs"] == 2
     assert summary["kind_pairs"] == [["error", 75, "error", 76, 2]]
     assert summary["samples"]["kind differs"][0]["status"] == 76
+
+
+def test_an_agreement_on_different_statuses_is_listed_and_a_declined_spec_is_unsupported(tmp_path):
+    path = tmp_path / "corpus.sqlite"
+    database(
+        path,
+        [
+            ("a", "02tlc-fail", "tlc", "fail", 75, None, None),
+            ("a", "02gen-fail", "generic", "fail", 75, None, None),
+            ("b", "02tlc-fail", "tlc", "fail", 75, None, None),
+            ("b", "02gen-crash", "generic", "crashed", None, None, None),
+            ("c", "02tlc-fail", "tlc", "fail", 75, None, None),
+            ("c", "02gen-crash", "generic", "crashed", None, None, None),
+            ("d", "02tlc-fail", "tlc", "fail", 75, None, None),
+            ("d", "02gen-crash", "generic", "crashed", None, None, None),
+        ],
+    )
+    (tmp_path / "02gen-crash").mkdir()
+    declined = "interpreter declined: ENABLED outside a state"
+    for hash, status, message in (("b", 1, declined), ("c", 1, "panicked"), ("d", 255, declined)):
+        text = f"WarpSpec exited with status {status}\nwarpspec: {message}\n"
+        (tmp_path / "02gen-crash" / f"{hash}.stacktrace").write_text(text)
+    summary = summarize(path, nonzero=False, statuses={"a": (255, 75, False)})
+    assert (summary["counts"]["agree"], summary["counts"]["unsupported"], summary["counts"]["kind differs"]) == (2, 1, 1)
+    assert summary["same_pairs"] == [["error", 255, "error", 75, 1], ["error", 75, "error", 255, 1]]
+    assert summary["kind_pairs"] == [["error", 75, "error", 1, 1]]
+    with sqlite3.connect(path) as db:
+        db.execute("CREATE TABLE expr (entryId INTEGER, name TEXT, occurrences INTEGER)")
+        db.executemany("INSERT INTO expr VALUES (?, ?, 1)", [(3, "Enabled"), (7, "Choose")])
+    assert corpus_profile(path)["unsupported"] == {"Enabled": 1}

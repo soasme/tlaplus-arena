@@ -195,7 +195,7 @@ def check(
         )
         status, killed, seconds, cpu_seconds, rss_mb, output = measure(command, directory, timeout, memory_mb)
     generated, states, depth = parse_metrics(output)
-    got = killed or verdict_of_status(status or 0, nonzero=checker.nonzero)
+    got = killed or verdict_of_status(status or 0, nonzero=checker.nonzero, output=output)
     outcome = classify(
         model.expected, got, model.states, states, nonzero=checker.nonzero, other_status=model.status, got_status=status
     )

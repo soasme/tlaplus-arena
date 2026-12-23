@@ -58,7 +58,22 @@ for a model. A verdict comes from the exit status, as TLC defines it: 0 pass,
 parsed, and any other status an error. A signal is a crash. Two violations, or
 two rejections, agree only when they are of the same kind: the same exit status,
 so an invariant violation (12) is not a liveness violation (13), and a parse
-error (150) is not an evaluation error (75 or 255). FuzzTLA records exit 255,
+error (150) is not an evaluation error. Two rules say where different statuses or
+a generic one mean something else:
+
+1. **75 and 255 are one kind, an evaluation error.** Both mean that evaluation
+   stopped on an error, and 255 is often the path TLC's Java exceptions take.
+   Counting them apart would penalise a checker for not copying TLC's internals.
+   150 and 151 are one kind only where both tools report the same error: an
+   invariant that is constantly `FALSE`, which TLC calls a configuration error
+   (151). The conformance page lists the status pairs that agree under these
+   rules, for information.
+2. **A declined spec is `unsupported`.** WarpSpec exits 1 with `interpreter
+   declined` for a spec it does not check. The arena needs both, on every track:
+   exit 1 alone is an error, and WarpSpec also prints the message where it goes
+   on to exit 255 with an error.
+
+FuzzTLA records exit 255,
 TLC's status for a general error, as a crash; the arena reads the crash report
 and counts it as an error. A stack overflow stays a crash. The expected status of a
 real spec is 12 for a recorded safety failure and 13 for a liveness failure, and
@@ -83,7 +98,7 @@ the distinct-state count is compared too.
 | Outcome | Group | Means |
 |---|---|---|
 | agree | agree | the same verdict; for two passes, the same distinct states |
-| unsupported | unsupported | the checker cannot parse the spec |
+| unsupported | unsupported | the checker cannot parse the spec, or declines it |
 | crash, timeout, out of memory | failed | the checker dies, runs out of time, or holds more memory than a run is allowed |
 | unconfirmed | failed | the checker exits 1 for every failure (`errors = "nonzero"`), where the other side finds a violation |
 | missed violation | disputed | the checker passes where the other side finds a violation |
@@ -170,12 +185,6 @@ exits 75 on most of them, and 255 on some. FuzzTLA records 255 as a crash and
 judges nothing, so the arena compares the checker's result with TLC's there.
 That is why Manyan and everystate both showed 47 GBT "crashes" on 2026-12-21:
 both exit 255 where TLC does, on the same corpus.
-
-Of tlx's 1,571 PBT `kind differs` on 2026-12-23, 1,007 are TLC's 151, a
-configuration error, against tlx's 150, a spec error. The two published samples
-of this pair have an invariant that is constantly `FALSE`, which both reject. The
-other 564 are two different errors: TLC's 255 against tlx's 75 (413), 75 against
-255 (146), and 5 others.
 
 Each checker gets its own corpus with the same settings, so each sees the same
 stream of modules:

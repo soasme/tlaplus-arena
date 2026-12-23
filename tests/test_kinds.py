@@ -33,4 +33,4 @@ def test_exit_statuses_keep_only_reruns_that_give_the_recorded_verdict(tmp_path,
         "c": {"tlc": record("pass"), "generic": record("pass")},
     }
     preset = {"executable": str(checker), "arguments": ["{module}", "{config}"], "config_lines": ["CHECK_DEADLOCK FALSE"]}
-    assert kinds.exit_statuses(tmp_path, stages, preset, timeout=10, cpus=2) == ({"a": (12, 13)}, 1)
+    assert kinds.exit_statuses(tmp_path, stages, preset, timeout=10, cpus=2) == ({"a": (12, 13, False)}, 1)

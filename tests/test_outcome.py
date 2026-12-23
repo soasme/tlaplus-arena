@@ -1,6 +1,6 @@
 import pytest
 
-from arena.outcome import GROUP_OF, OUTCOMES, classify, tally, verdict_of_status
+from arena.outcome import GROUP_OF, OUTCOMES, classify, same_error, tally, verdict_of_status
 
 
 @pytest.mark.parametrize(
@@ -59,7 +59,7 @@ def test_classify(other, got, states, nonzero, outcome):
         ("violation", (12, 12), False, "agree"),
         ("violation", (13, 12), False, "kind differs"),
         ("violation", (11, None), False, "agree"),
-        ("error", (75, 255), False, "kind differs"),
+        ("error", (75, 76), False, "kind differs"),
         ("error", (75, 1), True, "agree"),
     ],
 )
@@ -71,3 +71,23 @@ def test_classify_compares_the_exit_status(verdict, statuses, nonzero, outcome):
 def test_every_outcome_has_one_group():
     assert set(GROUP_OF) == set(OUTCOMES)
     assert tally(["agree", "agree", "crash"]) == {**dict.fromkeys(OUTCOMES, 0), "agree": 2, "crash": 1}
+
+
+def test_75_and_255_are_one_kind_and_150_and_151_only_for_one_error():
+    def kind(tlc, got, verdict="error", **kwargs):
+        return classify(verdict, verdict, other_status=tlc, got_status=got, **kwargs)
+
+    assert kind(255, 75) == kind(75, 255) == "agree"
+    assert kind(255, 77) == "kind differs"
+    assert kind(151, 150, "unsupported") == "kind differs"
+    assert kind(151, 150, "unsupported", same=True) == "agree"
+    message = "Error: The invariant of Inv is equal to FALSE."
+    assert same_error(message, message)
+    assert not same_error(message, "parse error")
+
+
+def test_a_declined_spec_is_unsupported_by_its_message_not_its_status():
+    declined = "warpspec: interpreter declined: ENABLED outside a state"
+    assert verdict_of_status(1, output=declined) == "unsupported"
+    assert verdict_of_status(1) == "error"
+    assert classify("unsupported", "unsupported", other_status=150, got_status=1) == "unsupported"

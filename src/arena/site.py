@@ -280,7 +280,7 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         "finds a violation, or the checker finds one and TLC passes. GBT also counts a disagreement with the graph's "
         "known answer. This is provisional evidence, not a settled defect. A finding settles a dispute, and one that "
         "rules against TLC takes it off the checker's count at the next measurement.</li>"
-        "<li><b>Unsupported + failed</b>: compared PBT and GBT modules the checker cannot parse, crashes on, times out "
+        "<li><b>Unsupported + failed</b>: compared PBT and GBT modules the checker cannot parse or declines, crashes on, times out "
         "or runs out of memory on, or fails with an unconfirmed error. Other disputes, such as a different kind of "
         "error or state count, do not move the rank.</li>"
         "<li><b>Agree (PBT)</b>: share of compared FuzzTLA generated modules with TLC's verdict, kind of violation "
@@ -350,7 +350,8 @@ def outcome_definitions() -> str:
     return (
         '<h2 id="outcomes">Outcomes</h2><ul>'
         "<li><b>Agree</b>: the same verdict; for two passes, the same number of distinct states.</li>"
-        "<li><b>Unsupported</b>: the checker cannot parse the spec (exit status 150 or 151).</li>"
+        "<li><b>Unsupported</b>: the checker cannot parse the spec (exit status 150 or 151), or says it declines it "
+        "(WarpSpec's exit status 1 with <code>interpreter declined</code>).</li>"
         "<li><b>Crash</b>, <b>timeout</b> and <b>out of memory</b>: the checker died, ran out of time, or held "
         "more memory than each run is allowed.</li>"
         "<li><b>Unconfirmed</b>: a checker that exits 1 for every failure did so where the other side finds a violation.</li>"
@@ -358,7 +359,8 @@ def outcome_definitions() -> str:
         "<li><b>False violation</b>: the checker finds a violation where the other side passes.</li>"
         "<li><b>Error disputed</b>: one side reports an error, such as an evaluation error, and the other does not.</li>"
         "<li><b>Kind differs</b>: both find a violation or both reject the spec, but of different kinds, such as an "
-        "invariant against a liveness property, or a parse error against an evaluation error.</li>"
+        "invariant against a liveness property, or a parse error against an evaluation error. Exit statuses 75 and 255 "
+        "are one kind, an evaluation error.</li>"
         "<li><b>State count</b>: both pass, with different numbers of distinct states.</li></ul>"
         "<p>A dispute does not say which side is wrong; that takes a judgment against TLA⁺'s semantics.</p>"
     )
@@ -467,12 +469,11 @@ def kind_side(verdict: str, status: int | None) -> str:
     return f"{verdict}, exit {status}" + (f" ({name})" if name else "")
 
 
-def kind_section(checkers: dict[str, Checker], conf: dict[str, dict]) -> str:
-    """The most frequent exit status pairs behind each checker's kind differences."""
+def pair_table(checkers: dict[str, Checker], conf: dict[str, dict], key: str, lead: str) -> str:
     rows = []
     for id, c in conf.items():
         # Results measured before the pairs were kept have none.
-        pairs = c.get("kind_pairs", [])
+        pairs = c.get(key, [])
         total = sum(n for *_, n in pairs)
         for tlc, tlc_status, got, got_status, n in pairs[:TOP_PAIRS]:
             rows.append(
@@ -481,13 +482,19 @@ def kind_section(checkers: dict[str, Checker], conf: dict[str, dict]) -> str:
                 + td(e(kind_side(got, got_status)), None, "")
                 + td(f"{n:,} of {total:,}", n)
             )
-    pairs_html = (
-        f"<p>Kind differs, by exit status: each checker's {TOP_PAIRS} most frequent pairs. TLC exits 255, a general "
-        "error, on some evaluation errors, such as <code>Head</code> of an empty sequence, so a checker that exits 75 "
-        "on the same error differs in the code, not in finding one.</p>"
-        + table(["Checker", "TLC", "Checker's result", "Modules"], rows, text=3)
-        if rows
-        else ""
+    return f"<p>{lead}</p>" + table(["Checker", "TLC", "Checker's result", "Modules"], rows, text=3) if rows else ""
+
+
+def kind_section(checkers: dict[str, Checker], conf: dict[str, dict]) -> str:
+    """The most frequent exit status pairs, of kind differences and of agreements on different statuses."""
+    pairs_html = pair_table(
+        checkers, conf, "kind_pairs", f"Kind differs, by exit status: each checker's {TOP_PAIRS} most frequent pairs."
+    ) + pair_table(
+        checkers,
+        conf,
+        "same_pairs",
+        "Counted as agreeing although the exit statuses differ, for information: 75 and 255 are both an evaluation "
+        "error, and 150 and 151 count as one only where both tools report the same constant <code>FALSE</code> invariant.",
     )
     counts = [f"{e(checkers[id].name)} {c['unknown_kinds']:,}" for id, c in conf.items() if c.get("unknown_kinds")]
     unknown = (

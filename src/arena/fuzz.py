@@ -73,6 +73,12 @@ def stages(database: Path) -> dict[str, dict[str, tuple]]:
                     report = path.read_text(errors="replace")
                     detail = detail or "\n".join(report.splitlines()[:5])
             got, status = verdict(v, code, report)
+            # FuzzTLA records WarpSpec's exit 1 as a crash, or as an evaluation error on an integer overflow,
+            # so the status is read from the diagnostics. WarpSpec can also name a decline and exit 255.
+            output = f"{report}\n{detail or ''}"
+            exited = re.search(r"exited with status (\d+)", output)
+            if got == "error" and exited and verdict_of_status(int(exited[1]), output=output) == "unsupported":
+                got, status = "unsupported", 1
             out.setdefault(hash, {})[stage] = (got, status, states, detail, directory)
     return out
 
@@ -155,8 +161,12 @@ def clears(outcome: str, judgment: str) -> bool:
     return outcome in VIOLATION_DISPUTES and judgment == "TLC defect"
 
 
+def differing(status: int | None, other: int | None) -> bool:
+    return status is not None and other is not None and status != other
+
+
 def kind_pairs(pairs: list[tuple]) -> list[list]:
-    """The kind differences by the two verdicts and exit statuses, most frequent first.
+    """Modules by the two verdicts and exit statuses, most frequent first.
 
     Each row is TLC's verdict and status, the checker's verdict and status, and the modules.
     """
@@ -167,7 +177,7 @@ def summarize(
     database: Path,
     nonzero: bool,
     judge: Callable[[str], str] = lambda _: "unresolved",
-    statuses: dict[str, tuple[int, int]] | None = None,
+    statuses: dict[str, tuple[int, int, bool]] | None = None,
 ) -> dict:
     """Counts per outcome and per judgment, entries left out, and samples of each dispute.
 
@@ -175,7 +185,7 @@ def summarize(
     counts, for the entries left out because TLC gave no verdict, what the checker gave.
     `statuses` holds the exit statuses kinds.exit_statuses found for an entry.
     """
-    outcomes, judged, cleared, pairs = [], [], 0, []
+    outcomes, judged, cleared, pairs, same_pairs = [], [], 0, [], []
     excluded, samples = {"TLC crashed or timed out": 0, "not checked by both": 0}, {}
     excluded_verdicts: dict[str, dict[str, int]] = {}
     for hash, record in stages(database).items():
@@ -189,11 +199,15 @@ def summarize(
             gave = excluded_verdicts.setdefault(tlc, {})
             gave[got] = gave.get(got, 0) + 1
             continue
-        tlc_status, got_status = (statuses or {}).get(hash, (tlc_status, got_status))
-        outcome = classify(tlc, got, tlc_states, got_states, nonzero=nonzero, other_status=tlc_status, got_status=got_status)
+        tlc_status, got_status, same = (statuses or {}).get(hash, (tlc_status, got_status, False))
+        outcome = classify(
+            tlc, got, tlc_states, got_states, nonzero=nonzero, other_status=tlc_status, got_status=got_status, same=same
+        )
         outcomes.append(outcome)
         if outcome == "kind differs":
             pairs.append((tlc, tlc_status, got, got_status))
+        elif outcome == "agree" and not nonzero and tlc == got and differing(tlc_status, got_status):
+            same_pairs.append((tlc, tlc_status, got, got_status))
         settled = judge(hash) if GROUP_OF[outcome] == "disputed" else ""
         if settled:
             judged.append(settled)
@@ -218,6 +232,7 @@ def summarize(
         "judgments": {j: judged.count(j) for j in JUDGMENTS},
         "cleared": cleared,
         "kind_pairs": kind_pairs(pairs),
+        "same_pairs": kind_pairs(same_pairs),
         "excluded": excluded,
         "excluded_verdicts": excluded_verdicts,
         "samples": {o: samples[o] for o in OUTCOMES if o in samples},
@@ -230,7 +245,7 @@ def summarize_oracle(
     stage: str,
     nonzero: bool,
     judge: Callable[[str], str] = lambda _: "unresolved",
-    statuses: dict[str, tuple[int, int]] | None = None,
+    statuses: dict[str, tuple[int, int, bool]] | None = None,
 ) -> dict:
     """Counts per outcome for oracle-backed campaigns (GBT graph oracle and MT metamorphic oracle).
 
@@ -239,7 +254,7 @@ def summarize_oracle(
     names the difference. Where TLC exits 255, FuzzTLA judges nothing, and
     TLC's error is what the checker is compared with.
     """
-    outcomes, judged, cleared, pairs = [], [], 0, []
+    outcomes, judged, cleared, pairs, same_pairs = [], [], 0, [], []
     excluded, samples = {"TLC crashed or timed out": 0, "not checked": 0, "not judged": 0}, {}
     for hash, record in stages(database).items():
         tlc = record.get("tlc")
@@ -251,9 +266,9 @@ def summarize_oracle(
             continue
         got, got_status, got_states, detail, directory = record[stage]
         tlc_status = tlc[1] if tlc else None
-        tlc_status, got_status = (statuses or {}).get(hash, (tlc_status, got_status))
+        tlc_status, got_status, same = (statuses or {}).get(hash, (tlc_status, got_status, False))
         differs = (
-            classify(tlc[0], got, tlc[2], got_states, nonzero=nonzero, other_status=tlc_status, got_status=got_status)
+            classify(tlc[0], got, tlc[2], got_states, nonzero=nonzero, other_status=tlc_status, got_status=got_status, same=same)
             if tlc
             else "agree"
         )
@@ -279,6 +294,8 @@ def summarize_oracle(
         outcomes.append(outcome)
         if outcome == "kind differs" and tlc:
             pairs.append((tlc[0], tlc_status, got, got_status))
+        elif outcome == "agree" and not nonzero and tlc and tlc[0] == got and differing(tlc_status, got_status):
+            same_pairs.append((tlc[0], tlc_status, got, got_status))
         settled = judge(hash) if GROUP_OF[outcome] == "disputed" else ""
         if settled:
             judged.append(settled)
@@ -303,6 +320,7 @@ def summarize_oracle(
         "judgments": {j: judged.count(j) for j in JUDGMENTS},
         "cleared": cleared,
         "kind_pairs": kind_pairs(pairs),
+        "same_pairs": kind_pairs(same_pairs),
         "excluded": excluded,
         "samples": {o: samples[o] for o in OUTCOMES if o in samples},
     }
@@ -317,20 +335,24 @@ def corpus_id(database: Path) -> str:
 
 def corpus_profile(database: Path, *, stage: str = "generic") -> dict:
     """Corpus construct counts and how many modules using each construct the checker marked unsupported."""
+    unchecked = {hash for hash, record in stages(database).items() if record.get(stage, ("",))[0] == "unsupported"}
     with sqlite3.connect(database) as db:
         try:
             constructs = dict(db.execute("SELECT name, COUNT(DISTINCT entryId) FROM expr GROUP BY name ORDER BY 2 DESC, 1"))
+            rows = db.execute(
+                "SELECT s.entryId, e.hash FROM stage s JOIN entry e ON e.id = s.entryId WHERE s.stage = ?", (stage,)
+            )
+            ids = [id for id, hash in rows if hash in unchecked]
             unsupported = dict(
                 db.execute(
-                    """
-                    SELECT e.name, COUNT(DISTINCT e.entryId)
-                    FROM expr e
-                    JOIN stage s ON s.entryId = e.entryId
-                    WHERE s.stage = ? AND s.verdict = 'fail' AND s.code = 150
-                    GROUP BY e.name
+                    f"""
+                    SELECT name, COUNT(DISTINCT entryId)
+                    FROM expr
+                    WHERE entryId IN ({", ".join("?" * len(ids))})
+                    GROUP BY name
                     ORDER BY 2 DESC, 1
                     """,
-                    (stage,),
+                    ids,
                 )
             )
         except sqlite3.OperationalError:

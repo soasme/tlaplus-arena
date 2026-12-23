@@ -7,6 +7,8 @@ a finding filed against one side, settles which one is wrong.
 
 from __future__ import annotations
 
+import re
+
 VERDICTS = ("pass", "violation", "unsupported", "error", "crash", "timeout", "out of memory")
 REJECTS = ("unsupported", "error")
 
@@ -30,9 +32,27 @@ JUDGMENTS = ("checker defect", "TLC defect", "documented difference", "unresolve
 # TLC's exit statuses: 10 to 14 a violation, 150 and 151 a spec or config it cannot parse.
 VIOLATION_STATUSES = range(10, 15)
 PARSE_STATUSES = (150, 151)
+# TLC stops an evaluation on an error with 75 or, on its general error path, 255.
+EVALUATION_STATUSES = (75, 255)
+# What TLC says, with 151, of an invariant that is constantly FALSE.
+CONSTANT_FALSE = re.compile(r"The invariant of (\w+) is equal to FALSE")
+# What WarpSpec says, with exit status 1, of a spec it does not check.
+DECLINED = "warpspec: interpreter declined"
 
 
-def verdict_of_status(status: int, *, nonzero: bool = False) -> str:
+def same_error(output: str, other: str) -> bool:
+    """Whether two outputs report an error that one tool may exit 150 for and another 151."""
+    found = [CONSTANT_FALSE.search(text) for text in (output, other)]
+    return None not in found and len({match[1] for match in found if match}) == 1
+
+
+def one_kind(status: int, other: int, *, same: bool = False) -> bool:
+    """Whether two exit statuses name one kind of failure; `same` is what same_error found."""
+    pair = {status, other}
+    return len(pair) == 1 or pair == set(EVALUATION_STATUSES) or same and pair == set(PARSE_STATUSES)
+
+
+def verdict_of_status(status: int, *, nonzero: bool = False, output: str = "") -> str:
     """The verdict of a TLC-compatible exit status.
 
     A negative status, or 129 to 149 as a shell reports one, is a signal.
@@ -41,6 +61,8 @@ def verdict_of_status(status: int, *, nonzero: bool = False) -> str:
         return "pass"
     if status < 0 or 128 < status < 150:
         return "crash"
+    if status == 1 and DECLINED in output:
+        return "unsupported"
     if nonzero:
         return "error"
     if status in VIOLATION_STATUSES:
@@ -59,21 +81,26 @@ def classify(
     nonzero: bool = False,
     other_status: int | None = None,
     got_status: int | None = None,
+    same: bool = False,
 ) -> str:
     """The outcome of a checker that gave `got` where the other side gave `other`.
 
     The other side is TLC in a campaign, or the result a spec records. A crash,
     a timeout, running out of memory and an unsupported spec are the checker's own; every other
     difference is a dispute. Two violations, or two rejections, agree only on the same kind: the
-    verdict's name and, where both exit statuses are known, the status. With `nonzero`, the
+    verdict's name and, where both exit statuses are known, statuses that one_kind takes as one.
+    A checker that declines a spec (unsupported with status 1) has not checked it. With `nonzero`, the
     checker's statuses say nothing about the kind, and its violations are errors, so an error
     against a violation is unconfirmed.
     """
-    if got in ("crash", "timeout", "out of memory", "unsupported") and got != other:
+    if got in ("crash", "timeout", "out of memory", "unsupported") and (got != other or got_status == 1):
         return got
     if other == got or other in REJECTS and got in REJECTS:
-        if not nonzero and (other != got or None not in (other_status, got_status) and other_status != got_status):
-            return "kind differs"
+        if not nonzero:
+            if other != got or (
+                other_status is not None and got_status is not None and not one_kind(other_status, got_status, same=same)
+            ):
+                return "kind differs"
         if got == "pass" and None not in (other_states, got_states) and other_states != got_states:
             return "state count"
         return "agree"
