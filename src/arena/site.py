@@ -482,7 +482,9 @@ def kind_section(checkers: dict[str, Checker], conf: dict[str, dict]) -> str:
                 + td(f"{n:,} of {total:,}", n)
             )
     pairs_html = (
-        f"<p>Kind differs, by exit status: each checker's {TOP_PAIRS} most frequent pairs.</p>"
+        f"<p>Kind differs, by exit status: each checker's {TOP_PAIRS} most frequent pairs. TLC exits 255, a general "
+        "error, on some evaluation errors, such as <code>Head</code> of an empty sequence, so a checker that exits 75 "
+        "on the same error differs in the code, not in finding one.</p>"
         + table(["Checker", "TLC", "Checker's result", "Modules"], rows, text=3)
         if rows
         else ""

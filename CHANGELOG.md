@@ -2,6 +2,7 @@
 
 ## 2026-12-23
 
+- Say what exit 255 against 75 means beside the exit status pairs, and explain tlx's kind differences in the methodology.
 - Compare violation and error kinds in GBT and MT as in PBT, and show each checker's most frequent exit status pairs behind `kind differs`.
 - Call the rank column "disagrees with TLC: missed / false violation", take a count off only for a finding against TLC, and say why tla-rs is not ranked.
 - Say that PBT agreement covers the kind of violation or error, and record both exit statuses in dispute samples.

@@ -171,6 +171,12 @@ judges nothing, so the arena compares the checker's result with TLC's there.
 That is why Manyan and everystate both showed 47 GBT "crashes" on 2026-12-21:
 both exit 255 where TLC does, on the same corpus.
 
+Of tlx's 1,571 PBT `kind differs` on 2026-12-23, 1,007 are TLC's 151, a
+configuration error, against tlx's 150, a spec error. The two published samples
+of this pair have an invariant that is constantly `FALSE`, which both reject. The
+other 564 are two different errors: TLC's 255 against tlx's 75 (413), 75 against
+255 (146), and 5 others.
+
 Each checker gets its own corpus with the same settings, so each sees the same
 stream of modules:
 
