@@ -37,10 +37,11 @@ by the task and do not require repeated confirmation.
   `results/`, and do not publish a local run.
 * The arena is about other people's checkers, and the numbers must be
   fair to each of them. Every checker runs with the same settings, against the
-  same inputs. No checker is an oracle: a disagreement counts
-  against one only once a finding settles it. A change to how an outcome is
-  classified, or how a metric is computed, changes `docs/methodology.md` in the
-  same commit.
+  same inputs. No checker is an oracle. The ranking uses disagreement with TLC
+  as provisional evidence. A finding settles a dispute, and a settled finding
+  where TLC is wrong removes the count from the checker. A change to how an
+  outcome is classified, or how a metric is computed, changes
+  `docs/methodology.md` in the same commit.
 * Outcomes are defined once, in `outcome.py`, and both correctness tracks
   use them. A new track maps its verdicts to them; it does not add its own.
 * Conformance agreement shares, `per_1k` rates, and segmented bars use
@@ -55,4 +56,3 @@ by the task and do not require repeated confirmation.
 * Pages show the analysis; the design principles behind it, such as no
   oracle and no ratios, belong in `docs/methodology.md` only.
 * Say "every checker", not "every checker, TLC included": TLC is one of them.
-* No checker is an oracle. The ranking uses disagreement with TLC as provisional evidence. A finding settles a dispute, and a settled finding where TLC is wrong removes the count from the checker.
