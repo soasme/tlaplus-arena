@@ -95,8 +95,7 @@ def classify(
     """
     if got == "unsupported" and got_status == 1:
         return "agree" if other in REJECTS else got
-    # Exit 150 or 151 where the other side rejects too is an error with a kind, compared below.
-    if got in ("crash", "timeout", "out of memory") or got == "unsupported" and other not in REJECTS:
+    if got in ("crash", "timeout", "out of memory", "unsupported") and got != other:
         return got
     if other == got or other in REJECTS and got in REJECTS:
         if not nonzero:

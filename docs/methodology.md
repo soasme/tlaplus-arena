@@ -74,8 +74,9 @@ a generic one mean something else:
    on to exit 255 with an error.
 3. **Where TLC rejects the input, a checker that declines it agrees.** A
    decline has no kind to compare. A declined spec is `unsupported` only where
-   TLC gives a verdict, a pass or a violation. A checker that exits with an error
-   where TLC does, a parse error (150) included, is compared by kind as above.
+   TLC gives a verdict, a pass or a violation. A parse error is not a decline: a
+   checker that cannot parse input TLC parses lacks the syntax, and that is
+   `unsupported` whatever TLC then does with the input.
 
 FuzzTLA records exit 255,
 TLC's status for a general error, as a crash; the arena reads the crash report
@@ -102,7 +103,7 @@ the distinct-state count is compared too.
 | Outcome | Group | Means |
 |---|---|---|
 | agree | agree | the same verdict; for two passes, the same distinct states; or a decline where TLC rejects |
-| unsupported | unsupported | TLC gives a verdict, and the checker cannot parse the spec or declines it |
+| unsupported | unsupported | the checker cannot parse a spec TLC parses, or declines one TLC gives a verdict on |
 | crash, timeout, out of memory | failed | the checker dies, runs out of time, or holds more memory than a run is allowed |
 | unconfirmed | failed | the checker exits 1 for every failure (`errors = "nonzero"`), where the other side finds a violation |
 | missed violation | disputed | the checker passes where the other side finds a violation |
@@ -245,8 +246,7 @@ Every generated module is accounted for in the conformance tables (`Total`,
 When FuzzTLA's exported
 database includes expression-construct counts, the conformance page also
 reports which TLA⁺ constructs appear in the generated corpus and how many
-modules using each construct each checker marked unsupported where TLC gives a
-verdict. The checker pages
+modules using each construct each checker marked unsupported. The checker pages
 list up to three modules for each kind of disagreement, each with its full text
 and judgment, so that anyone can reproduce and judge it.
 

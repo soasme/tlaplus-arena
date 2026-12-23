@@ -280,7 +280,7 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         "finds a violation, or the checker finds one and TLC passes. GBT also counts a disagreement with the graph's "
         "known answer. This is provisional evidence, not a settled defect. A finding settles a dispute, and one that "
         "rules against TLC takes it off the checker's count at the next measurement.</li>"
-        "<li><b>Unsupported + failed</b>: compared PBT and GBT modules the checker cannot parse or declines where TLC gives a verdict, crashes on, times out "
+        "<li><b>Unsupported + failed</b>: compared PBT and GBT modules the checker cannot parse or declines, crashes on, times out "
         "or runs out of memory on, or fails with an unconfirmed error. Other disputes, such as a different kind of "
         "error or state count, do not move the rank.</li>"
         "<li><b>Agree (PBT)</b>: share of compared FuzzTLA generated modules with TLC's verdict, kind of violation "
@@ -351,7 +351,7 @@ def outcome_definitions() -> str:
         '<h2 id="outcomes">Outcomes</h2><ul>'
         "<li><b>Agree</b>: the same verdict; for two passes, the same number of distinct states. A checker that declines input TLC "
         "rejects, with an error or a refusal, agrees.</li>"
-        "<li><b>Unsupported</b>: TLC gives a verdict, and the checker cannot parse the spec (exit status 150 or 151), or says it declines it "
+        "<li><b>Unsupported</b>: the checker cannot parse a spec TLC parses (exit status 150 or 151), or declines one TLC gives a verdict on "
         "(WarpSpec's exit status 1 with <code>interpreter declined</code>).</li>"
         "<li><b>Crash</b>, <b>timeout</b> and <b>out of memory</b>: the checker died, ran out of time, or held "
         "more memory than each run is allowed.</li>"

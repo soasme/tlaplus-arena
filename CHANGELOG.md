@@ -2,7 +2,7 @@
 
 ## 2026-12-24
 
-- Count a decline as agreeing where TLC rejects the input, and `unsupported` only where TLC gives a verdict. A checker's parse error where TLC fails to evaluate is now `kind differs`.
+- Count a decline as agreeing where TLC rejects the input. A parse error on input TLC parses stays `unsupported`.
 
 ## 2026-12-23
 

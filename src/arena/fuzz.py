@@ -25,7 +25,7 @@ from pathlib import Path
 
 from .findings import all_findings
 from .kinds import exit_statuses
-from .outcome import GROUP_OF, JUDGMENTS, OUTCOMES, REJECTS, VIOLATION_DISPUTES, classify, tally, verdict_of_status
+from .outcome import GROUP_OF, JUDGMENTS, OUTCOMES, VIOLATION_DISPUTES, classify, tally, verdict_of_status
 from .registry import RESULTS, Checker, ci_run, fuzztla, tlc_revision
 
 SAMPLES = 3
@@ -273,7 +273,7 @@ def summarize_oracle(
             else "agree"
         )
         if got in ("unsupported", "crash", "timeout", "out of memory"):
-            outcome = differs if tlc else got
+            outcome = "agree" if tlc and differs == "agree" else got
         elif "aggregator" not in record:
             if not tlc:
                 excluded["not judged"] += 1
@@ -334,15 +334,14 @@ def corpus_id(database: Path) -> str:
 
 
 def corpus_profile(database: Path, *, stage: str = "generic") -> dict:
-    """Corpus construct counts and how many modules using each construct the checker marked unsupported.
-
-    A module TLC rejects is not one the checker is missing, so it does not count.
-    """
-    unchecked = {
-        hash
-        for hash, record in stages(database).items()
-        if record.get(stage, ("",))[0] == "unsupported" and record.get("tlc", ("",))[0] not in REJECTS
-    }
+    """Corpus construct counts and how many modules using each construct the checker marked unsupported."""
+    unchecked = set()
+    for hash, record in stages(database).items():
+        got, status = record.get(stage, ("", None))[:2]
+        tlc = record.get("tlc", ("",))[0]
+        # As classify counts it: a module TLC rejects too may be one the checker agrees on.
+        if got == "unsupported" and classify(tlc, got, got_status=status) == "unsupported":
+            unchecked.add(hash)
     with sqlite3.connect(database) as db:
         try:
             constructs = dict(db.execute("SELECT name, COUNT(DISTINCT entryId) FROM expr GROUP BY name ORDER BY 2 DESC, 1"))

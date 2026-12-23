@@ -31,7 +31,7 @@ def test_verdict_of_status(status, nonzero, verdict):
         ("pass", "pass", (5, None), False, "agree"),
         ("pass", "pass", (5, 6), False, "state count"),
         ("violation", "violation", (5, 6), False, "agree"),
-        ("error", "unsupported", (None, None), False, "kind differs"),
+        ("error", "unsupported", (None, None), False, "unsupported"),
         ("unsupported", "unsupported", (None, None), False, "agree"),
         ("unsupported", "error", (None, None), False, "kind differs"),
         ("unsupported", "error", (None, None), True, "agree"),
@@ -104,7 +104,10 @@ def test_a_declined_spec_is_unsupported_by_its_message_not_its_status():
         # Both error: the kinds are compared.
         ("error", "error", (75, 76), "kind differs"),
         ("error", "error", (75, 255), "agree"),
-        ("error", "unsupported", (75, 150), "kind differs"),
+        # The checker cannot parse input TLC parsed, whatever TLC then did.
+        ("pass", "unsupported", (0, 150), "unsupported"),
+        ("violation", "unsupported", (12, 150), "unsupported"),
+        ("error", "unsupported", (75, 150), "unsupported"),
     ],
 )
 def test_a_decline_agrees_where_tlc_rejects(tlc, got, statuses, outcome):
