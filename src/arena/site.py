@@ -272,6 +272,15 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
     )
     body = (
         f'<p class="lead">{e(theme.TAGLINE)}</p>'
+        '<p class="muted"><a href="#how-scoring-works">How scoring works</a></p>'
+        + table(head, rows)
+        + tlc_note
+        + skipped_note(data)
+        + f'<p class="muted">{stamps(data)} Rows are in rank order, unranked checkers last; click a column to sort by it.'
+        ' See <a href="{ROOT}conformance/index.html">Conformance</a> '
+        'for outcome breakdowns and <a href="{ROOT}methodology/index.html">Methodology</a> for how each track is measured.</p>'
+        + charts_html
+        + '<h2 id="how-scoring-works">How scoring works</h2>'
         f"<p><b>Disclosure.</b> {e(DISCLOSURE)}</p>"
         "<ul>"
         "<li><b>Rank</b>: by missed and false violations first, then by the share of unsupported and failed modules; "
@@ -299,13 +308,6 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         "checker's place and the range over the timing rounds; checkers whose ranges overlap share a place (2=). "
         "Fast time on Examples "
         "does not imply robustness on random inputs.</li></ul>"
-        + table(head, rows)
-        + tlc_note
-        + skipped_note(data)
-        + f'<p class="muted">{stamps(data)} Rows are in rank order, unranked checkers last; click a column to sort by it.'
-        ' See <a href="{ROOT}conformance/index.html">Conformance</a> '
-        'for outcome breakdowns and <a href="{ROOT}methodology/index.html">Methodology</a> for how each track is measured.</p>'
-        + charts_html
     )
     if pending:
         body += (
@@ -1108,7 +1110,7 @@ def checker_page(c: Checker, data: dict) -> str:
     out = [f'<p class="lead"><a href="{e(c.repo)}">{e(c.repo.removeprefix("https://"))}</a>, in {e(c.language)}.</p>']
     conf, ex = data["conformance"].get(c.id), data["examples"].get(c.id)
     if c.id == "manyan":
-        out.append(f"<p><b>Disclosure.</b> {e(DISCLOSURE)}</p>")
+        out.append('<p class="muted"><a href="#disclosure">Disclosure</a></p>')
     tlc = report.tlc_conformance(data["conformance"])
     if c.id == "tlc" and tlc:
         out.append(
@@ -1165,6 +1167,8 @@ def checker_page(c: Checker, data: dict) -> str:
         found = by_state(report.findings(data["findings"], c.findings)["list"])
         panels = {state: findings_table(fs) if fs else "" for state, fs in found.items()}
         out.append('<h2 id="findings">Findings</h2>' + tab_panels("findings", panels, {k: len(v) for k, v in found.items()}))
+    if c.id == "manyan":
+        out.append(f'<p id="disclosure"><b>Disclosure.</b> {e(DISCLOSURE)}</p>')
     return "".join(out)
 
 
