@@ -338,7 +338,7 @@ def stamps(data: dict) -> str:
     dates = sorted(
         {
             d["date"]
-            for track in ("conformance", "gbt", "mt", "coverage", "examples", "multiworker", "scaling", "timing")
+            for track in ("conformance", "gbt", "mt", "coverage", "examples", "multiworker", "repeatability", "scaling", "timing")
             for d in data.get(track, {}).values()
         }
     )
@@ -778,9 +778,61 @@ def real_specs_page(checkers: dict[str, Checker], data: dict) -> str:
         + table(["Checker", "Models", *(o.capitalize() for o in OUTCOMES)], rows)
         + skipped_note(data)
         + mw_html
+        + repeatability_section(checkers, data["repeatability"])
         + '<h2 id="models">Every model</h2>'
         + examples_matrix(checkers, data, cell)
         + outcome_definitions()
+    )
+
+
+def results_cell(results: list[list]) -> str:
+    """Each result of a model's runs and how many runs gave it."""
+    lines = []
+    for got, status, states, count in results:
+        kind = f"{got} (exit {status})" if got in ("violation", "error") else got
+        lines.append(e(kind if states is None else f"{kind}, {states} states") + f" ×{count}")
+    return f"<td>{'<br>'.join(lines)}</td>"
+
+
+def repeatability_section(checkers: dict[str, Checker], rep: dict[str, dict]) -> str:
+    if not rep:
+        return ""
+    first = next(iter(rep.values()))
+    workers = first["workers"]
+    rows, differed, skipped = [], [], []
+    for id, d in rep.items():
+        s = report.repeatability(d)
+        cells = [
+            td(f"{100 * same / n:.2f}% <small>{same}/{n}</small>", same / n) if n else td("—", "")
+            for same, n in s["shares"].values()
+        ]
+        rows.append(
+            name_cell(checkers[id])
+            + td(f"{len(d['models']) - len(s['skipped'])}/{d['total']}", len(d["models"]) - len(s["skipped"]))
+            + "".join(cells)
+            + td(len(s["differed"]), len(s["differed"]))
+        )
+        for m in s["differed"]:
+            differed.append(
+                name_cell(checkers[id])
+                + f"<td>{e(m['model'])}</td>"
+                + "".join(results_cell(m["runs"].get(str(n), [])) for n in workers)
+            )
+        skipped += [f"<li>{e(checkers[id].name)}: {e(model)}, {e(why)}</li>" for model, why in s["skipped"]]
+    heads = [f"{n} worker{'s' if n > 1 else ''}" for n in workers]
+    return (
+        '<h2 id="repeatability">Repeatability</h2>'
+        f"<p>Each model runs {first['repeats']} times at each worker count, because a search with several workers can "
+        "go wrong in one run and not in the next. A share is the runs that give the verdict and, for a pass, the "
+        "distinct states that the checker usually gives with one worker. It says nothing about whether that result "
+        "is right, and a share of 100% does not show that no run can differ. A hosted runner has four CPUs.</p>"
+        + table(["Checker", "Models", *heads, "Models that differed"], rows)
+        + (
+            "<h3>Every model that differed</h3>" + table(["Checker", "Model", *heads], differed, text=2 + len(workers))
+            if differed
+            else "<p>No model differed.</p>"
+        )
+        + (f"<details><summary>{len(skipped)} not repeated</summary><ul>{''.join(skipped)}</ul></details>" if skipped else "")
     )
 
 

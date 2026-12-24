@@ -14,8 +14,9 @@ The arena's author, Ju Lin ([soasme](https://github.com/soasme)), also writes [M
 ## Evaluation Tracks
 
 - **Conformance**: Automated testing via [FuzzTLA](https://github.com/tlaplus/model-checker-hardening) across three separately reported techniques: differential property-based testing (PBT), graph-based ground-truth testing (GBT), and metamorphic testing (MT), a self-consistency check. No checker is treated as an oracle; disagreements remain disputes until settled against TLA⁺ semantics by a FuzzTLA finding. Missed violations, false violations, unsupported inputs, crashes, and timeouts are accounted for in the compared denominator, while modules where TLC could not run are reported apart as excluded; each campaign records a content-addressed `corpus_id` and per-construct coverage profile.
-- **Coverage**: Language-fragment support measured by 44 targeted feature tests in [`features/`](features/manifest.toml) (language constructs, standard and community modules, temporal properties and fairness, and configuration directives), reported alongside practical specification completion rates and conformance unsupported shares.
+- **Coverage**: Language-fragment support measured by 46 targeted feature tests in [`features/`](features/manifest.toml) (language constructs, standard and community modules, temporal properties and fairness, and configuration directives), reported alongside practical specification completion rates and conformance unsupported shares.
 - **Real Specifications**: Exhaustive-search models from [tlaplus/Examples](https://github.com/tlaplus/Examples), compared against recorded manifests for verdict and distinct-state agreement. Checkers with multi-worker support are also checked at 4 workers for parity against single-worker runs.
+- **Repeatability**: every real-spec model, and the specs of tlaplus/tlaplus#1569, 20 times each at 1, 4, and 8 workers: the share of runs that give the usual 1-worker verdict and distinct states.
 - **Performance**: CPU time, wall-clock time, median peak resident memory, search depth, states generated, distinct states, and exploration throughput (`generated/min`, `distinct/min`), computed over the shared subset of models solved by every timed checker. One job on one runner times every checker in turn for three rounds; the site shows the range and marks ties. Exhaustive verification and counterexample discovery are reported separately.
 - **Findings**: Confirmed defects filed in FuzzTLA's `findings/` catalog, tracked by open and closed status per checker.
 
@@ -45,6 +46,7 @@ make examples CHECKER=manyan MAX_RUNTIME=00:00:05
 make multiworker CHECKER=manyan WORKERS=4 MAX_RUNTIME=00:00:05
 make timing                                    # Time the checkers results/examples lets it
 make scaling CHECKERS="manyan tlc"             # Fixed models at 1, 2, 4 workers
+make repeatability CHECKER=manyan              # Every model 20 times at 1, 4, 8 workers (hours)
 make findings                                  # Aggregate FuzzTLA findings
 make site                                      # Build static site into .obj/site
 make check                                     # Run pytest, ruff, and pyright

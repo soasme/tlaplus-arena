@@ -352,3 +352,22 @@ module = "ModJsonArray.tla"
 config = "ModJsonArray.cfg"
 expected = "pass"
 states = 2
+
+# tlaplus/tlaplus#1569: with several workers, a CONSTRAINT on TLCGet("level") can cut off states
+# that are within the limit. The repeatability track repeats these two.
+[depth]
+category = "Configuration options"
+name = "CONSTRAINT on TLCGet level, violation"
+module = "Depth.tla"
+config = "Depth.cfg"
+expected = "violation"
+status = 12
+
+# TLC's test-model/examples/detector_chan96, unchanged (tlaplus/tlaplus cc8aa015, MIT).
+[environment_controller]
+category = "Configuration options"
+name = "CONSTRAINT on TLCGet level, failure detector"
+module = "EnvironmentController.tla"
+config = "EnvironmentController.cfg"
+expected = "pass"
+states = 1042

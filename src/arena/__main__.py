@@ -7,7 +7,7 @@ import os
 import secrets
 from pathlib import Path
 
-from . import coverage, examples, findings, fuzz, site, timing
+from . import coverage, examples, findings, fuzz, repeat, site, timing
 from .registry import RESULTS, load
 
 
@@ -36,16 +36,25 @@ def main() -> None:
     p.add_argument("--only", default="", help="models whose path contains this")
     p.add_argument("--out", type=Path, default=None, help="output JSON path (default: results/examples/<checker>.json)")
 
-    timed = argparse.ArgumentParser(add_help=False)
-    timed.add_argument("--examples", type=Path, required=True, help="a tlaplus/Examples checkout")
-    timed.add_argument("--tool", action="append", default=[], help="NAME=PATH, for {NAME} in checkers.toml's commands")
-    timed.add_argument("--library", type=Path, action="append", default=[], help="modules to stage beside each spec")
-    timed.add_argument("--timeout", type=float, default=300, help="seconds per check")
-    timed.add_argument("--memory", type=float, default=8192, help="MB of resident memory per check (Linux only)")
+    suite = argparse.ArgumentParser(add_help=False)
+    suite.add_argument("--examples", type=Path, required=True, help="a tlaplus/Examples checkout")
+    suite.add_argument("--tool", action="append", default=[], help="NAME=PATH, for {NAME} in checkers.toml's commands")
+    suite.add_argument("--library", type=Path, action="append", default=[], help="modules to stage beside each spec")
+    suite.add_argument("--timeout", type=float, default=300, help="seconds per check")
+    suite.add_argument("--memory", type=float, default=8192, help="MB of resident memory per check (Linux only)")
+    timed = argparse.ArgumentParser(add_help=False, parents=[suite])
     timed.add_argument("--rounds", type=int, default=timing.ROUNDS, help="times each check runs")
     commands.add_parser("timing", parents=[timed], help="time the checkers that results/examples lets us time, taking turns")
     p = commands.add_parser("scaling", parents=[timed], help="time fixed models at 1, 2, and 4 workers, taking turns")
     p.add_argument("checker", nargs="+")
+
+    p = commands.add_parser("repeatability", parents=[suite], help="repeat every model at 1, 4, and 8 workers")
+    p.add_argument("checker")
+    p.add_argument("--runs", type=int, default=repeat.RUNS, help="times each model runs at each worker count")
+    p.add_argument("--shard", type=int, default=0, help="which shard of the models to run, from 0")
+    p.add_argument("--shards", type=int, default=1)
+    p.add_argument("--budget", type=float, default=5 * 3600, help="seconds after which no run starts")
+    p.add_argument("--max-runtime", default="00:01:00", help="largest runtime Examples records, hh:mm:ss")
 
     p = commands.add_parser("coverage", help="run targeted TLA+ feature coverage tests with CHECKER")
     p.add_argument("checker")
@@ -109,6 +118,23 @@ def main() -> None:
                 timeout=args.timeout,
                 memory_mb=args.memory,
                 rounds=args.rounds,
+            )
+        )
+    elif args.command == "repeatability":
+        tools = {name: str(Path(path).resolve()) for name, path in (tool.split("=", 1) for tool in args.tool)}
+        print(
+            repeat.run(
+                checkers[args.checker],
+                args.examples.resolve(),
+                [library.resolve() for library in args.library],
+                tools,
+                runs=args.runs,
+                shard=args.shard,
+                shards=args.shards,
+                budget=args.budget,
+                timeout=args.timeout,
+                memory_mb=args.memory,
+                max_runtime=args.max_runtime,
             )
         )
     elif args.command == "coverage":

@@ -306,6 +306,38 @@ the same suite with 4 workers (`make multiworker`), and the real-specs page
 checks verdict and distinct-state parity against its single-worker run to catch
 concurrency defects.
 
+## Repeatability
+
+A search with several workers can lose states, or a violation, in one run and
+not in the next, so a single run can hide the bug. The repeatability track runs
+every model of the real-specs track, and the two specs of
+[tlaplus/tlaplus#1569](https://github.com/tlaplus/tlaplus/issues/1569), 20 times
+each with 1, 4 and 8 workers (`make repeatability`), for every checker whose
+command supports workers, with the same rules for each.
+
+A run gives a verdict with its exit status (75 and 255 as one) and, for a pass,
+the distinct states where the checker prints them. A search that stops at a
+violation or an error has seen as many states as its schedule let it, so their
+number is not compared. A checker's usual 1-worker result of a model is the
+reference. The page shows, per worker count, the share of runs that give it, and
+lists every model where any run did not, with 1 worker too. It is not compared
+with another checker's result, so a checker that is wrong in every run has a
+full share.
+
+A model is not repeated where the first 1-worker run times out or runs out of
+memory. The runs are split into ten shards per checker, and a shard starts no
+run after five hours; the page counts the models a checker was repeated on.
+
+Two specs come from #1569. Both bound the search with a `CONSTRAINT` on
+`TLCGet("level")`, the length of the path by which a state was first reached,
+which can depend on the order of the search. TLC's maintainer answers there that
+a constraint on it may miss violations with several workers, so read a
+difference on these two with that in mind. They are feature tests too.
+
+The share is measured on a hosted runner with four CPUs, so 8 workers are more
+threads than CPUs. It says nothing about another machine or more workers, and 20
+runs can miss a result that comes up rarely.
+
 ## Performance
 
 No number is a ratio to another checker.
@@ -376,6 +408,7 @@ make conformance CHECKER=manyan ENTRIES=1000   # FuzzTLA campaign, with a new se
 make examples CHECKER=manyan                   # tlaplus/Examples
 make timing                                    # time the checkers results/examples lets it
 make scaling CHECKERS="manyan tlc"             # fixed models at 1, 2, 4 workers
+make repeatability CHECKER=manyan              # every model 20 times at 1, 4, 8 workers: hours
 make findings                                  # FuzzTLA's findings
 make site                                      # the site, into .obj/site
 ```
