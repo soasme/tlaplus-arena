@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+- Pin FuzzTLA 6197d213, which moves Manyan to v0.35.0. It is measured from the next full run.
 - Count a decline as agreeing where TLC rejects the input. A parse error on input TLC parses stays `unsupported`.
 
 ## 2026-12-23
