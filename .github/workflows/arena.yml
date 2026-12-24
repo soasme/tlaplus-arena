@@ -288,8 +288,8 @@ jobs:
 
   # Hours of runs, so in shards, and never more than six jobs at once.
   repeatability:
-    needs: [plan, fuzztla]
-    if: needs.plan.outputs.repeated != '[]'
+    needs: [plan, fuzztla, scaling]
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.repeated != '[]' }}
     strategy:
       fail-fast: false
       max-parallel: 6
