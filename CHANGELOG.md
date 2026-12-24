@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25
+
+- Pin FuzzTLA `b7b4710c`: new tla-rs, everystate, tlx, ttla, WarpSpec and IronTLA (v1.1.1) revisions. tla-rs now exits with TLC's statuses, so its error kinds are compared, GBT runs it and it is ranked.
+
 ## 2026-12-24
 
 - Pin FuzzTLA 6197d213, which moves Manyan to v0.35.0. It is measured from the next full run.

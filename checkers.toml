@@ -63,7 +63,6 @@ language = "Rust"
 build = "tla-rs-build"
 preset = "generic/tla-rs.toml"
 run = ["{exe}", "--config", "{config}", "{module}"]
-errors = "nonzero"
 findings = ["tla-rs"]
 
 [warpspec]
