@@ -27,7 +27,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: arena
+  group: measure-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -89,6 +89,7 @@ jobs:
     if: needs.plan.outputs.fuzzed != '[]'
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         checker: ${{ fromJSON(needs.plan.outputs.fuzzed) }}
     runs-on: ubuntu-latest
@@ -113,6 +114,7 @@ jobs:
     if: needs.plan.outputs.graphed != '[]'
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         checker: ${{ fromJSON(needs.plan.outputs.graphed) }}
     runs-on: ubuntu-latest
@@ -136,6 +138,7 @@ jobs:
     needs: [plan, fuzztla]
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         checker: ${{ fromJSON(needs.plan.outputs.measured) }}
     runs-on: ubuntu-latest
@@ -155,33 +158,11 @@ jobs:
           name: mt-${{ matrix.checker }}
           path: results/mt/${{ matrix.checker }}.json
 
-  coverage:
-    needs: [plan, fuzztla]
-    strategy:
-      fail-fast: false
-      matrix:
-        checker: ${{ fromJSON(needs.plan.outputs.measured) }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/setup
-        with:
-          checker: ${{ matrix.checker }}
-      - uses: actions/download-artifact@v4
-        with:
-          name: fuzztla
-      - run: tar --zstd -xf fuzztla.tar.zst
-      - run: make coverage CHECKER=${{ matrix.checker }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: coverage-${{ matrix.checker }}
-          path: results/coverage/${{ matrix.checker }}.json
-
   examples:
     needs: [plan, fuzztla]
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         checker: ${{ fromJSON(needs.plan.outputs.measured) }}
     runs-on: ubuntu-latest
@@ -201,152 +182,3 @@ jobs:
           name: examples-${{ matrix.checker }}
           path: results/examples/${{ matrix.checker }}.json
 
-  multiworker:
-    needs: [plan, fuzztla]
-    if: needs.plan.outputs.parallel != '[]'
-    strategy:
-      fail-fast: false
-      matrix:
-        checker: ${{ fromJSON(needs.plan.outputs.parallel) }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 300
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/setup
-        with:
-          checker: ${{ matrix.checker }}
-      - uses: actions/download-artifact@v4
-        with:
-          name: fuzztla
-      - run: tar --zstd -xf fuzztla.tar.zst
-      - run: make multiworker CHECKER=${{ matrix.checker }} WORKERS=4
-      - uses: actions/upload-artifact@v4
-        with:
-          name: multiworker-${{ matrix.checker }}
-          path: results/multiworker/${{ matrix.checker }}.json
-
-  timing:
-    needs: [plan, fuzztla, examples]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.checkers == '' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/setup
-        with:
-          checker: all
-      - uses: actions/download-artifact@v4
-        with:
-          name: fuzztla
-      - run: tar --zstd -xf fuzztla.tar.zst
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: examples-*
-          path: results/examples
-          merge-multiple: true
-      - name: Build every checker
-        env:
-          CHECKERS: ${{ join(fromJSON(needs.plan.outputs.measured), ' ') }}
-        run: for c in $CHECKERS; do make checker CHECKER=$c; done
-      - run: make timing
-      - uses: actions/upload-artifact@v4
-        with:
-          name: timing
-          path: results/timing
-
-  scaling:
-    needs: [plan, fuzztla]
-    if: needs.plan.outputs.parallel != '[]' && inputs.checkers == ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/setup
-        with:
-          checker: all
-      - uses: actions/download-artifact@v4
-        with:
-          name: fuzztla
-      - run: tar --zstd -xf fuzztla.tar.zst
-      - name: Build every checker, then time them
-        env:
-          CHECKERS: ${{ join(fromJSON(needs.plan.outputs.parallel), ' ') }}
-        run: |
-          for c in $CHECKERS; do make checker CHECKER=$c; done
-          make scaling CHECKERS="$CHECKERS"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: scaling
-          path: results/scaling
-
-  publish:
-    needs: [plan, fuzztla, conformance, gbt, mt, coverage, examples, multiworker, timing, scaling]
-    if: always() && !cancelled()
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-      # Start from the results last published, then lay this run's over them.
-      - name: Fetch published results
-        run: |
-          if git fetch -q --depth 1 origin gh-pages; then
-            git archive FETCH_HEAD results | tar -x 2>/dev/null || true
-          fi
-          # The timed tracks are one machine's run over one set of checkers: replace them whole.
-          if [ "${{ needs.timing.result }}" = success ]; then rm -rf results/timing; fi
-          if [ "${{ needs.scaling.result }}" = success ]; then rm -rf results/scaling; fi
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: conformance-*
-          path: results/conformance
-          merge-multiple: true
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: gbt-*
-          path: results/gbt
-          merge-multiple: true
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: mt-*
-          path: results/mt
-          merge-multiple: true
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: coverage-*
-          path: results/coverage
-          merge-multiple: true
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: examples-*
-          path: results/examples
-          merge-multiple: true
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: multiworker-*
-          path: results/multiworker
-          merge-multiple: true
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: timing
-          path: results/timing
-          merge-multiple: true
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: scaling
-          path: results/scaling
-          merge-multiple: true
-      - name: Count findings
-        if: github.event_name != 'push'
-        run: make findings
-      - run: make site
-      - name: Push to gh-pages
-        working-directory: .obj/site
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git init -q -b gh-pages
-          git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -qm "Arena at $GITHUB_SHA (${{ github.event_name }})"
-          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" gh-pages
