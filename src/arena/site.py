@@ -801,7 +801,7 @@ def repeatability_section(checkers: dict[str, Checker], rep: dict[str, dict]) ->
     workers = first["workers"]
     rows, differed, skipped = [], [], []
     for id, d in rep.items():
-        s = report.repeatability(d)
+        s = report.repeatability(d, nonzero=checkers[id].nonzero)
         cells = [
             td(f"{100 * same / n:.2f}% <small>{same}/{n}</small>", same / n) if n else td("—", "")
             for same, n in s["shares"].values()

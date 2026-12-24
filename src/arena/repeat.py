@@ -15,7 +15,6 @@ from collections import Counter
 from pathlib import Path
 
 from . import coverage, examples
-from .outcome import EVALUATION_STATUSES
 from .registry import RESULTS, Checker, ci_run
 
 WORKERS = (1, 4, 8)
@@ -36,13 +35,12 @@ def models(examples_dir: Path, max_runtime: str) -> list[tuple[examples.Model, P
 
 
 def result(run: examples.Run) -> tuple[str, int | None, int | None]:
-    """What two runs of one model should share: the verdict, its exit status, and for a pass the distinct states.
+    """A run's verdict, exit status and, for a pass, distinct states.
 
     A search that stops at a violation or an error has seen as many states as its
-    schedule let it, so their number is not compared.
+    schedule let it, so their number is not kept.
     """
-    status = EVALUATION_STATUSES[0] if run.status in EVALUATION_STATUSES else run.status
-    return run.got, status, run.states if run.got == "pass" else None
+    return run.got, run.status, run.states if run.got == "pass" else None
 
 
 def run(

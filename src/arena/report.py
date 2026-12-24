@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 from statistics import median
 
-from .outcome import GROUP_OF, GROUPS, OUTCOMES, VIOLATION_DISPUTES, tally
+from .outcome import GROUP_OF, GROUPS, OUTCOMES, VIOLATION_DISPUTES, classify, tally
 
 
 def load(results: Path) -> dict:
@@ -204,10 +204,10 @@ def multiworker_parity(single: dict | None, multi: dict) -> dict:
     }
 
 
-def repeatability(data: dict) -> dict:
-    """The share of runs, per worker count, that give a model's usual 1-worker result.
+def repeatability(data: dict, *, nonzero: bool = False) -> dict:
+    """The share of runs, per worker count, that agree with a model's usual 1-worker result.
 
-    A model the checker could not finish with one worker, or that no run reached, is
+    Two results agree as outcome.classify says they do. A model the checker could not finish with one worker, or that no run reached, is
     listed apart. `differed` holds every model where any run gave another result.
     """
     shares = {n: [0, 0] for n in data["workers"]}
@@ -216,12 +216,15 @@ def repeatability(data: dict) -> dict:
         if m["skipped"]:
             skipped.append((m["model"], m["skipped"]))
             continue
-        usual = max(m["runs"]["1"], key=lambda r: r[-1])[:-1]
+        verdict, status, states = max(m["runs"]["1"], key=lambda r: r[-1])[:-1]
+        differs = False
         for n, results in m["runs"].items():
-            for *got, count in results:
-                shares[int(n)][0] += count if got == usual else 0
+            for got, got_status, got_states, count in results:
+                outcome = classify(verdict, got, states, got_states, nonzero=nonzero, other_status=status, got_status=got_status)
+                shares[int(n)][0] += count if outcome == "agree" else 0
                 shares[int(n)][1] += count
-        if any(got != usual for results in m["runs"].values() for *got, _ in results):
+                differs = differs or outcome != "agree"
+        if differs:
             differed.append(m)
     return {"shares": shares, "differed": differed, "skipped": skipped}
 

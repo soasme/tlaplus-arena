@@ -7,10 +7,9 @@ def one(got, status, states):
     return Run("m", status, 0, 0, 0, states, "agree", "", got=got)
 
 
-def test_a_result_is_the_verdict_its_status_and_the_states_of_a_pass():
+def test_a_result_is_the_verdict_its_status_and_only_a_passs_states():
     assert repeat.result(one("pass", 0, 12)) == ("pass", 0, 12)
     assert repeat.result(one("violation", 12, 9)) == ("violation", 12, None)
-    assert repeat.result(one("error", 255, 3)) == repeat.result(one("error", 75, 4))
 
 
 def test_shares_compare_every_run_with_the_usual_one_worker_result():
@@ -23,11 +22,12 @@ def test_shares_compare_every_run_with_the_usual_one_worker_result():
                 "skipped": "",
                 "runs": {"1": [["pass", 0, 7, 3]], "4": [["pass", 0, 6, 1], ["pass", 0, 7, 2]]},
             },
+            {"model": "error", "skipped": "", "runs": {"1": [["error", 75, None, 3]], "4": [["error", 255, None, 3]]}},
             {"model": "slow", "skipped": "timeout with 1 worker", "runs": {"1": [["timeout", None, None, 1]]}},
         ],
     }
     s = report.repeatability(data)
-    assert s["shares"] == {1: [6, 6], 4: [5, 6]}
+    assert s["shares"] == {1: [9, 9], 4: [8, 9]}
     assert [m["model"] for m in s["differed"]] == ["lost"]
     assert s["skipped"] == [("slow", "timeout with 1 worker")]
 
