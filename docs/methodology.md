@@ -49,6 +49,13 @@ against TLA⁺'s semantics and FuzzTLA files a
 [finding](../findings/index.html) against that checker. A finding against TLC
 counts against TLC.
 
+## TLC's seeds
+
+Every run of TLC, in every track, gets `-fp 0 -seed 0`: the fingerprint
+polynomial and the seed of the operators that draw random values. TLC otherwise
+picks both itself, and a result can then differ between two runs of the same
+input.
+
 ## Outcomes
 
 Both correctness tracks compare two results: TLC's and the checker's in a
@@ -195,8 +202,7 @@ Each checker gets its own corpus with the same settings, so each sees the same
 stream of modules:
 
 - one seed for the whole run, a new one each run, so that the generated corpus
-  cannot be tuned to; TLC's `-fp` and `-seed` derive from it. A run of only
-  some checkers reuses the published seed;
+  cannot be tuned to. A run of only some checkers reuses the published seed;
 - no mutation feedback (`feedback_ratio = 0`): what is generated does not depend
   on the verdicts;
 - no known-defect quarantine: every checker is judged on every module, even the

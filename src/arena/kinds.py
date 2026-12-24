@@ -57,7 +57,21 @@ def tlc_command(directory: Path) -> list[str]:
     jars = ":".join(str(target / jar) for jar in ("tla2tools.jar", "gson.jar", "mailapi.jar"))
     # One short run per JVM: skip the optimising compiler and the parallel collector.
     java = ["java", "-XX:TieredStopAtLevel=1", "-XX:+UseSerialGC", "-cp", jars, "tlc2.TLC"]
-    return [*java, "-workers", "1", "-deadlock", "-metadir", "states", "-config", "FuzzInput.cfg", "FuzzInput.tla"]
+    return [
+        *java,
+        "-fp",
+        "0",
+        "-seed",
+        "0",
+        "-workers",
+        "1",
+        "-deadlock",
+        "-metadir",
+        "states",
+        "-config",
+        "FuzzInput.cfg",
+        "FuzzInput.tla",
+    ]
 
 
 def status(command: list[str], cwd: Path, timeout: float) -> tuple[int | None, str]:

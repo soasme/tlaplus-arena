@@ -2,6 +2,7 @@
 
 ## 2026-12-25
 
+- Run TLC with `-fp 0 -seed 0` in every track, so that two runs of one input use the same fingerprint polynomial and random seed.
 - Pin FuzzTLA `b7b4710c`: new tla-rs, everystate, tlx, ttla, WarpSpec and IronTLA (v1.1.1) revisions. tla-rs now exits with TLC's statuses, so its error kinds are compared, GBT runs it and it is ranked.
 
 ## 2026-12-24
