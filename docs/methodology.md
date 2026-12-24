@@ -313,7 +313,8 @@ not in the next, so a single run can hide the bug. The repeatability track runs
 every model of the real-specs track, and the two specs of
 [tlaplus/tlaplus#1569](https://github.com/tlaplus/tlaplus/issues/1569), 20 times
 each with 1, 4 and 8 workers (`make repeatability`), for every checker whose
-command supports workers, with the same rules for each.
+command supports workers, with the same rules for each. `ttla` is left out
+until a question about its license is settled.
 
 A run gives a verdict with its exit status (75 and 255 as one) and, for a pass,
 the distinct states where the checker prints them. A search that stops at a
