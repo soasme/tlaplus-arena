@@ -12,6 +12,11 @@ MAILAPI_URL = https://repo1.maven.org/maven2/com/sun/mail/mailapi/1.6.8/mailapi-
 MAILAPI_SHA256 = 7e48062979926440efc304514035bff83199d9fbb34470fbc6355f0827755914
 COMMUNITY_REV = 202611060952
 COMMUNITY_SHA256 = a3b27c40f1fb5085f30c6ead37e918457f8cfc62c1e50a1dc668ef592ad2b5fb
+# SOURCE=release takes CHECKER from a tlaplus-mc-standalone release (Linux x86-64) instead of
+# building FuzzTLA's pin. TLC always comes from FuzzTLA.
+SOURCE ?= fuzztla
+STANDALONE_RELEASE = 20261224
+STANDALONE_SHA256 = cef9a7217274bc4669d2e1c7faeb7625332994d182caa2f17dfe0cc0bee28880
 
 OBJ := .obj
 FUZZTLA ?= $(OBJ)/model-checker-hardening
@@ -66,9 +71,13 @@ $(FUZZTLA):
 # The jars and modules the Examples commands use; CI fetches them once, with FuzzTLA.
 libraries: $(MAILAPI) $(COMMUNITY)
 
-# CHECKER built at FuzzTLA's pin.
+# CHECKER built at FuzzTLA's pin, or downloaded at the release's.
 checker: fuzztla
+ifeq ($(SOURCE),release)
+	$(if $(filter-out package,$(BUILD)),$(ARENA) release $(CHECKER) --release $(STANDALONE_RELEASE) --sha256 $(STANDALONE_SHA256))
+else
 	$(if $(filter-out package,$(BUILD)),$(MAKE) -C $(FUZZTLA) $(BUILD))
+endif
 
 conformance: checker
 	$(ARENA) conformance $(CHECKER) --how $(HOW) $(CAMPAIGN)

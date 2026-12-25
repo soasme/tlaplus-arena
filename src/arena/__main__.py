@@ -7,8 +7,8 @@ import os
 import secrets
 from pathlib import Path
 
-from . import coverage, examples, findings, fuzz, site, timing
-from .registry import RESULTS, load
+from . import coverage, examples, findings, fuzz, release, site, timing
+from .registry import RESULTS, fuzztla, load
 
 
 def main() -> None:
@@ -53,6 +53,11 @@ def main() -> None:
     p.add_argument("--library", type=Path, action="append", default=[], help="modules to stage beside each spec")
     p.add_argument("--timeout", type=float, default=60, help="seconds per check")
     p.add_argument("--memory", type=float, default=4096, help="MB of resident memory per check (Linux only)")
+
+    p = commands.add_parser("release", help="download CHECKER from a tlaplus-mc-standalone release")
+    p.add_argument("checker")
+    p.add_argument("--release", required=True, help="the release's name, such as 20261224")
+    p.add_argument("--sha256", required=True, help="the SHA-256 of the release's SHA256SUMS")
 
     commands.add_parser("findings", help="count FuzzTLA's findings per checker")
 
@@ -122,6 +127,9 @@ def main() -> None:
                 memory_mb=args.memory,
             )
         )
+    elif args.command == "release":
+        staged = fuzztla() / "target" / "checkers"
+        print(release.stage(args.checker, args.release, args.sha256, staged))
     elif args.command == "findings":
         print(findings.run())
     else:
