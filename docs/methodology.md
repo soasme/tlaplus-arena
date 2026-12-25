@@ -40,6 +40,11 @@ checker to a new revision, move its pin in FuzzTLA, then move FuzzTLA's pin
 here. Both tracks run the same TLC: FuzzTLA's. tlaplus/Examples, its TLAPS
 modules, and the CommunityModules release are pinned in the `Makefile`.
 
+## Checkers
+
+The arena measures the checkers of `checkers.toml` that have a command line.
+tiger-tla is not run: its license excludes the tools that maintain this arena.
+
 ## No oracle
 
 No checker is an oracle. Where two results differ,
@@ -402,7 +407,7 @@ roadmap plans dedicated hardware and larger models.
 ## Running it yourself
 
 You need JDK 25, Maven, Python with [uv](https://docs.astral.sh/uv/), and the
-toolchain of the checker (cargo, a C compiler, Zig, or LLVM/lld).
+toolchain of the checker (cargo, a C compiler, or LLVM/lld).
 
 ```sh
 make conformance CHECKER=manyan ENTRIES=1000   # FuzzTLA campaign, with a new seed
