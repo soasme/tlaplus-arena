@@ -73,6 +73,7 @@ build = "warpspec-build"
 preset = "generic/warpspec.toml"
 run = ["{exe}", "check", "--cpu", "--threads", "{workers}", "{module}", "{config}"]
 findings = ["warpspec"]
+unstable = "https://github.com/soasme/tlaplus-arena/issues/21"
 
 [irontla]
 name = "IronTLA"

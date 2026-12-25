@@ -15,6 +15,10 @@ from . import charts, examples, report, theme
 from .outcome import GROUPS, JUDGMENTS, OUTCOMES, VERDICTS
 from .registry import ROOT, Checker, ci_run
 
+SEEDS_NOTE = (
+    "<p>From the run of 2026-12-28, seeds are fixed "
+    '(<a href="https://github.com/soasme/tlaplus-arena/pull/15">#15</a>); earlier weeks are not directly comparable.</p>'
+)
 FINDINGS_URL = "https://github.com/tlaplus/model-checker-hardening/blob/main/"
 GROUP_NAMES = {
     "g-agree": "agree",
@@ -58,8 +62,15 @@ def table(head: list[str], rows: list[str], *, text: int = 1) -> str:
     return f'<div class="table-wrap"><table><thead><tr>{ths}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
+def unstable_note(c: Checker) -> str:
+    """The marker beside a checker whose results vary between runs, or nothing."""
+    if not c.unstable:
+        return ""
+    return f' <span class="muted">(<a href="{e(c.unstable)}">unstable, see #{e(c.unstable.rsplit("/", 1)[1])}</a>)</span>'
+
+
 def name_cell(c: Checker) -> str:
-    return f'<td><a href="{{ROOT}}checkers/{c.id}/index.html">{e(c.name)}</a></td>'
+    return f'<td><a href="{{ROOT}}checkers/{c.id}/index.html">{e(c.name)}</a>{unstable_note(c)}</td>'
 
 
 def model_name(path: str) -> str:
@@ -273,6 +284,7 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
     body = (
         f'<p class="lead">{e(theme.TAGLINE)}</p>'
         '<p class="muted"><a href="#how-scoring-works">How scoring works</a></p>'
+        + SEEDS_NOTE
         + table(head, rows)
         + tlc_note
         + skipped_note(data)
@@ -1107,7 +1119,9 @@ def run_details(r: dict) -> str:
 
 
 def checker_page(c: Checker, data: dict) -> str:
-    out = [f'<p class="lead"><a href="{e(c.repo)}">{e(c.repo.removeprefix("https://"))}</a>, in {e(c.language)}.</p>']
+    out = [
+        f'<p class="lead"><a href="{e(c.repo)}">{e(c.repo.removeprefix("https://"))}</a>, in {e(c.language)}.{unstable_note(c)}</p>'
+    ]
     conf, ex = data["conformance"].get(c.id), data["examples"].get(c.id)
     if c.id == "manyan":
         out.append('<p class="muted"><a href="#disclosure">Disclosure</a></p>')

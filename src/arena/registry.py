@@ -42,6 +42,8 @@ class Checker:
     run: tuple[str, ...] = ()
     errors: str = "exact"
     findings: tuple[str, ...] = field(default_factory=tuple)
+    # The open issue saying its results vary between runs of the same inputs.
+    unstable: str = ""
 
     @property
     def nonzero(self) -> bool:
