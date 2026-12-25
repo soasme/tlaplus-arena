@@ -30,6 +30,8 @@ concurrency:
   group: arena
   cancel-in-progress: false
 
+# The account's runners are shared with other repositories, so a run holds at most
+# six: each matrix job waits for the one before it and runs six checkers at a time.
 jobs:
   plan:
     if: github.event_name != 'push'
@@ -89,6 +91,7 @@ jobs:
     if: needs.plan.outputs.fuzzed != '[]'
     strategy:
       fail-fast: false
+      max-parallel: 6
       matrix:
         checker: ${{ fromJSON(needs.plan.outputs.fuzzed) }}
     runs-on: ubuntu-latest
@@ -109,10 +112,11 @@ jobs:
           path: results/conformance/${{ matrix.checker }}.json
 
   gbt:
-    needs: [plan, fuzztla]
-    if: needs.plan.outputs.graphed != '[]'
+    needs: [plan, fuzztla, conformance]
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.graphed != '[]' }}
     strategy:
       fail-fast: false
+      max-parallel: 6
       matrix:
         checker: ${{ fromJSON(needs.plan.outputs.graphed) }}
     runs-on: ubuntu-latest
@@ -133,9 +137,11 @@ jobs:
           path: results/gbt/${{ matrix.checker }}.json
 
   mt:
-    needs: [plan, fuzztla]
+    needs: [plan, fuzztla, gbt]
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' }}
     strategy:
       fail-fast: false
+      max-parallel: 6
       matrix:
         checker: ${{ fromJSON(needs.plan.outputs.measured) }}
     runs-on: ubuntu-latest
@@ -156,9 +162,11 @@ jobs:
           path: results/mt/${{ matrix.checker }}.json
 
   coverage:
-    needs: [plan, fuzztla]
+    needs: [plan, fuzztla, mt]
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' }}
     strategy:
       fail-fast: false
+      max-parallel: 6
       matrix:
         checker: ${{ fromJSON(needs.plan.outputs.measured) }}
     runs-on: ubuntu-latest
@@ -179,9 +187,11 @@ jobs:
           path: results/coverage/${{ matrix.checker }}.json
 
   examples:
-    needs: [plan, fuzztla]
+    needs: [plan, fuzztla, coverage]
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' }}
     strategy:
       fail-fast: false
+      max-parallel: 6
       matrix:
         checker: ${{ fromJSON(needs.plan.outputs.measured) }}
     runs-on: ubuntu-latest
@@ -202,10 +212,11 @@ jobs:
           path: results/examples/${{ matrix.checker }}.json
 
   multiworker:
-    needs: [plan, fuzztla]
-    if: needs.plan.outputs.parallel != '[]'
+    needs: [plan, fuzztla, examples]
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' }}
     strategy:
       fail-fast: false
+      max-parallel: 6
       matrix:
         checker: ${{ fromJSON(needs.plan.outputs.parallel) }}
     runs-on: ubuntu-latest
@@ -226,7 +237,7 @@ jobs:
           path: results/multiworker/${{ matrix.checker }}.json
 
   timing:
-    needs: [plan, fuzztla, examples]
+    needs: [plan, fuzztla, examples, multiworker]
     if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.checkers == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
@@ -255,8 +266,8 @@ jobs:
           path: results/timing
 
   scaling:
-    needs: [plan, fuzztla]
-    if: needs.plan.outputs.parallel != '[]' && inputs.checkers == ''
+    needs: [plan, fuzztla, timing]
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' && inputs.checkers == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -336,6 +347,16 @@ jobs:
           pattern: scaling
           path: results/scaling
           merge-multiple: true
+      # The published results outlive a checker that is no longer listed.
+      - name: Drop results of unlisted checkers
+        run: |
+          python3 - <<'EOF'
+          import pathlib, shutil, tomllib
+          listed = tomllib.load(open("checkers.toml", "rb"))
+          for p in pathlib.Path("results").glob("*/*"):
+              if p.stem not in listed:
+                  shutil.rmtree(p) if p.is_dir() else p.unlink()
+          EOF
       - name: Count findings
         if: github.event_name != 'push'
         run: make findings

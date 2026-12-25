@@ -63,7 +63,6 @@ language = "Rust"
 build = "tla-rs-build"
 preset = "generic/tla-rs.toml"
 run = ["{exe}", "--config", "{config}", "{module}"]
-errors = "nonzero"
 findings = ["tla-rs"]
 
 [warpspec]
@@ -74,15 +73,6 @@ build = "warpspec-build"
 preset = "generic/warpspec.toml"
 run = ["{exe}", "check", "--cpu", "--threads", "{workers}", "{module}", "{config}"]
 findings = ["warpspec"]
-
-[ttla]
-name = "ttla"
-repo = "https://github.com/voiys/tiger-tla"
-language = "Zig"
-build = "ttla-build"
-preset = "generic/ttla.toml"
-run = ["{exe}", "-workers", "{workers}", "-config", "{config}", "{module}"]
-findings = ["ttla"]
 
 [irontla]
 name = "IronTLA"
