@@ -2,6 +2,7 @@
 
 ## 2026-12-25
 
+- Pin FuzzTLA `4436dee2` (tlaplus/fuzztla#723, not merged yet), for Manyan v0.36.0 and IronTLA v1.3.1.
 - Run the arena's jobs one matrix after another, six at a time, so that a run holds at most six runners.
 - Drop tiger-tla (`ttla`) from every track and page: its license excludes the tools that maintain this arena.
 - Pin FuzzTLA `b7b4710c`: new tla-rs, everystate, tlx, WarpSpec and IronTLA (v1.1.1) revisions. tla-rs now exits with TLC's statuses, so its error kinds are compared, GBT runs it and it is ranked.
