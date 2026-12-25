@@ -32,7 +32,7 @@ Detailed metric definitions, outcome classifications, and procedures for joining
 
 - JDK 25 and Maven (to build FuzzTLA and run TLC)
 - [uv](https://docs.astral.sh/uv/) (Python 3.12+)
-- The build toolchain required by the target checker (C compiler, Cargo, Zig, or LLVM/`lld`)
+- The build toolchain required by the target checker (C compiler, Cargo, or LLVM/`lld`)
 
 ### Commands
 

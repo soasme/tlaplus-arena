@@ -12,10 +12,6 @@ runs:
         distribution: temurin
         java-version: "25"
     - uses: astral-sh/setup-uv@v6
-    - if: inputs.checker == 'ttla' || inputs.checker == 'all'
-      uses: mlugg/setup-zig@v2 # for ttla
-      with:
-        version: 0.17.1
     - if: inputs.checker == 'irontla' || inputs.checker == 'all'
       shell: bash
       run: sudo apt-get update && sudo apt-get install -y llvm lld # for irontla

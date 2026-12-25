@@ -11,7 +11,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from .registry import RESULTS, fuzztla
+from .registry import RESULTS, fuzztla, load
 
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
@@ -40,13 +40,14 @@ def run() -> Path:
     commit = subprocess.run(
         ["git", "-C", str(root), "rev-parse", "--short=12", "HEAD"], text=True, stdout=subprocess.PIPE, check=True
     ).stdout.strip()
+    listed = {label for checker in load().values() for label in checker.findings}
     path = RESULTS / "findings.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(
             {
                 "fuzztla": commit,
-                "findings": all_findings(),
+                "findings": [f for f in all_findings() if listed & set(f["labels"])],
             },
             indent=1,
         )
