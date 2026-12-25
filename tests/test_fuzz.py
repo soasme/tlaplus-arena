@@ -44,7 +44,7 @@ def test_configure_sets_each_key_in_its_table(tmp_path):
     path.write_text(CONFIG)
     configure(path, entries=500, seed=262, timeout=60, cpus=2)
     text = path.read_text()
-    assert "generator = 262\ntlc_fp = 0\ntlc_seed = 262" in text
+    assert "generator = 262\ntlc_fp = 0\ntlc_seed = 0" in text
     assert "max_entries = 500" in text and 'checkers = ["tlc", "generic"]' in text
     assert "known_defects = []" in text and "enabled = true\nfeedback_ratio = 0.0" in text
     assert "[workflow.parser]\ntimeout_sec = 30" in text  # untouched

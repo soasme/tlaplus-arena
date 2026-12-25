@@ -109,8 +109,8 @@ def configure(config: Path, *, entries: int, seed: int, timeout: int, cpus: int,
     text = config.read_text()
     settings: list[tuple[str, str, object]] = [
         ("seeds", "generator", seed),
-        ("seeds", "tlc_fp", seed % 131),
-        ("seeds", "tlc_seed", seed),
+        ("seeds", "tlc_fp", 0),
+        ("seeds", "tlc_seed", 0),
         ("workflow", "max_entries", entries),
         ("workflow", "checkers", checkers),
         ("workflow.inputs", "known_defects", "[]"),
