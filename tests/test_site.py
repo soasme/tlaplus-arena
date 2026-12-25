@@ -418,7 +418,7 @@ def test_overview_highlights_robustness_and_is_fair_to_tlc(tmp_path, monkeypatch
     zero_judgments = {"checker defect": 0, "TLC defect": 0, "documented difference": 0, "unresolved": 0}
     specs = {
         "manyan": ({**dict.fromkeys(OUTCOMES, 0), "agree": 1000}, zero_judgments),
-        "ttla": (
+        "everystate": (
             {**dict.fromkeys(OUTCOMES, 0), "agree": 960, "crash": 39, "error disputed": 1},
             {**zero_judgments, "unresolved": 1},
         ),
@@ -445,11 +445,11 @@ def test_overview_highlights_robustness_and_is_fair_to_tlc(tmp_path, monkeypatch
     assert "kind of violation or error" in home
     assert "Disagrees with TLC: missed / false violation" in home
     assert "39 (3.90%)" in home and "180 (18.00%)" in home and "100 (100 unr.)" in home
-    # Rank order: TLC pinned first, then Manyan (0 failures), ttla (39), tla-rs (150), tlx (180)
+    # Rank order: TLC pinned first, then Manyan (0 failures), everystate (39), tla-rs (150), tlx (180)
     tbody = home.split("<tbody>", 1)[1].split("</tbody>", 1)[0]
     row_names = re.findall(r'checkers/([^/]+)/index\.html">([^<]+)</a>', tbody)
     ids = [cid for cid, _ in row_names]
-    assert ids[:5] == ["tlc", "manyan", "ttla", "tla-rs", "tlx"]
+    assert ids[:5] == ["tlc", "manyan", "everystate", "tla-rs", "tlx"]
     # TLC row shows footnoted baseline cells (100.0%*, 0*, 0*, 0*) and 0.00 defects, with footnote noting excluded TLC runs.
     tlc_row = re.search(r"<tr><td><a href=\"checkers/tlc/index\.html\">TLC</a></td>.*?</tr>", tbody)
     assert tlc_row is not None
