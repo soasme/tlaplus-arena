@@ -43,7 +43,6 @@ jobs:
       measured: ${{ steps.plan.outputs.measured }}
       fuzzed: ${{ steps.plan.outputs.fuzzed }}
       parallel: ${{ steps.plan.outputs.parallel }}
-      repeated: ${{ steps.plan.outputs.repeated }}
       graphed: ${{ steps.plan.outputs.graphed }}
       seed: ${{ steps.plan.outputs.seed }}
     steps:
@@ -68,10 +67,7 @@ jobs:
           print("measured=" + json.dumps(measured))
           print("fuzzed=" + json.dumps([id for id in measured if "preset" in checkers[id]]))
           print("graphed=" + json.dumps([id for id in measured if checkers[id].get("errors") != "nonzero"]))
-          parallel = [id for id in measured if any("{workers}" in a for a in checkers[id]["run"])]
-          print("parallel=" + json.dumps(parallel))
-          # ttla stays out of the repeatability track until its license is settled.
-          print("repeated=" + json.dumps([id for id in parallel if id != "ttla"]))
+          print("parallel=" + json.dumps([id for id in measured if any("{workers}" in a for a in checkers[id]["run"])]))
           EOF
 
   # FuzzTLA built once, and the libraries fetched once: every job below gets
@@ -300,12 +296,12 @@ jobs:
   # Hours of runs, so in shards, and never more than six jobs at once.
   repeatability:
     needs: [plan, fuzztla, scaling]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.repeated != '[]' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' }}
     strategy:
       fail-fast: false
       max-parallel: 6
       matrix:
-        checker: ${{ fromJSON(needs.plan.outputs.repeated) }}
+        checker: ${{ fromJSON(needs.plan.outputs.parallel) }}
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     runs-on: ubuntu-latest
     timeout-minutes: 350
