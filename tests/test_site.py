@@ -559,3 +559,9 @@ def test_the_unranked_note_says_why_a_checker_that_exits_1_has_no_place():
     c = {"corpus_id": "c", "counts": {"agree": 1}}
     data = {"conformance": {"tla-rs": c, "manyan": c}, "gbt": {"manyan": c}}
     assert "tla-rs, because it exits 1 for every failure" in site.unranked_note(checkers, data)
+
+
+def test_an_unstable_checker_is_marked_beside_its_name():
+    checkers = load()
+    assert "unstable, see #21" in site.name_cell(checkers["warpspec"])
+    assert "unstable" not in site.name_cell(checkers["manyan"])

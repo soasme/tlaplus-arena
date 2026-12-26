@@ -3,6 +3,7 @@
 ## 2026-12-25
 
 - Add a repeatability track: every real-spec model, and the two specs of tlaplus/tlaplus#1569 (also feature tests), 20 times at 1, 4 and 8 workers, with the share of runs that give the usual 1-worker result.
+- Say on the overview that TLC's seeds are fixed from the run of 2026-12-28, and mark WarpSpec's results as unstable (#21).
 - Run TLC with `-fp 0 -seed 0` in every track, so that two runs of one input use the same fingerprint polynomial and random seed.
 - Run the arena's jobs one matrix after another, six at a time, so that a run holds at most six runners.
 - Drop tiger-tla (`ttla`) from every track and page: its license excludes the tools that maintain this arena.
