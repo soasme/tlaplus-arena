@@ -60,6 +60,7 @@ $(FUZZTLA):
 	@test -n "$(FUZZTLA_URL)" && test -n "$(FUZZTLA_REV)"
 	rm -rf $@.tmp && mkdir -p $(dir $@)
 	git clone -q "$(FUZZTLA_URL)" $@.tmp
+	git -C $@.tmp fetch -q origin "$(FUZZTLA_REV)"  # a pull request's commit is not in the clone
 	git -C $@.tmp checkout -q --detach "$(FUZZTLA_REV)"
 	mv $@.tmp $@
 
