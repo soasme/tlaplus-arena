@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manyan — TLA⁺ Arena</title>
+<meta name="description" content="Manyan in the TLA⁺ Arena.">
+<link rel="canonical" href="https://tlaplus-arena.julin.ai/checkers/manyan/">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TLA⁺ Arena">
+<meta property="og:title" content="Manyan — TLA⁺ Arena">
+<meta property="og:description" content="Manyan in the TLA⁺ Arena.">
+<meta property="og:url" content="https://tlaplus-arena.julin.ai/checkers/manyan/">
+<script>(function(){try{var t=localStorage.getItem("docs-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu">&#9776;</button>
+      <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+  <path d="M3 20h18" stroke="currentColor" stroke-width="2"/>
+  <path d="M6 20v-7M12 20V5M18 20v-10" stroke="var(--accent)" stroke-width="3"/>
+</svg><span>TLA⁺ Arena</span></a>
+      <nav class="top-nav" aria-label="Primary navigation"><a href="../../index.html">Overview</a><a href="../../conformance/index.html">Conformance</a><a href="../../coverage/index.html">Coverage</a><a href="../../real-specs/index.html">Real specs</a><a href="../../performance/index.html">Performance</a><a href="../../findings/index.html">Findings</a><a href="../../methodology/index.html">Methodology</a><a href="../../roadmap/index.html">Roadmap</a></nav>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">&#9790;</button>
+      <a class="icon-btn" href="https://github.com/soasme/tlaplus-arena" title="GitHub" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+</svg></a>
+    </div>
+  </div>
+</header>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Pages"><div class="nav-group"><div class="nav-group-title">Overview</div><ul class="nav-list"><li><a href="../../index.html">Overview</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">Tracks</div><ul class="nav-list"><li><a href="../../conformance/index.html">Conformance</a></li><li><a href="../../coverage/index.html">Coverage</a></li><li><a href="../../real-specs/index.html">Real specs</a></li><li><a href="../../performance/index.html">Performance</a></li><li><a href="../../findings/index.html">Findings</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">Checkers</div><ul class="nav-list"><li><a href="../../checkers/tlc/index.html">TLC</a></li><li><a href="../../checkers/apalache/index.html">Apalache</a></li><li><a href="../../checkers/manyan/index.html" class="active">Manyan</a></li><li><a href="../../checkers/everystate/index.html">everystate</a></li><li><a href="../../checkers/tlx/index.html">tlx</a></li><li><a href="../../checkers/tla-rs/index.html">tla-rs</a></li><li><a href="../../checkers/warpspec/index.html">WarpSpec</a></li><li><a href="../../checkers/ttla/index.html">ttla</a></li><li><a href="../../checkers/irontla/index.html">IronTLA</a></li><li><a href="../../checkers/bboxy450-tlc/index.html">bboxy450-tlc</a></li><li><a href="../../checkers/tla-ts/index.html">tla-ts</a></li><li><a href="../../checkers/tlc-rs/index.html">tlc-rs</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">About</div><ul class="nav-list"><li><a href="../../methodology/index.html">Methodology</a></li><li><a href="../../roadmap/index.html">Roadmap</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">Sources</div><ul class="nav-list"><li><a href="https://tlaplus.github.io/fuzztla/">FuzzTLA &nearr;</a></li><li><a href="https://github.com/tlaplus/Examples">TLA⁺ Examples &nearr;</a></li></ul></div></nav>
+  <main class="content-col">
+    <article class="content-inner">
+      <div class="breadcrumbs">Checkers</div>
+      <h1>Manyan</h1>
+      <p class="lead"><a href="https://github.com/soasme/manyan">github.com/soasme/manyan</a>, in C.</p><p class="muted"><a href="#disclosure">Disclosure</a></p><h2 id="conformance">Conformance</h2><p>Revision <code>17e8147b3e05</code>, 9,997 compared modules (0 excluded of 9,997 generated) with TLC on 2026-12-23 (<a href="https://github.com/soasme/tlaplus-arena/actions/runs/51418100286">CI run</a>): 100.0% agree. Of the disputes, 0 were settled against Manyan, 0 against TLC, 0 as documented differences, and 1 are unresolved.</p><div class="legend"><span><i class="g-agree"></i>agree</span><span><i class="g-unsupported"></i>unsupported</span><span><i class="g-failed"></i>crash, timeout, out of memory or unconfirmed</span><span><i class="g-disputed"></i>disputed</span></div><svg viewBox="0 0 640 36" width="100%" role="img" aria-label="Outcomes" preserveAspectRatio="xMinYMin meet"><text class="t-label" x="0" y="14.0" dominant-baseline="middle">Manyan</text><rect class="g-agree mark" x="112.0" y="8" width="462.0" height="12" rx="3" tabindex="0" data-tip="Manyan: agree 9,996 of 9,997 (100.0%)"/><rect class="g-disputed mark" x="576.0" y="8" width="1.0" height="12" rx="3" tabindex="0" data-tip="Manyan: disputed 1 of 9,997 (0.0%)"/><text class="t-value" x="640" y="14" text-anchor="end" dominant-baseline="middle">100.0%</text></svg><div class="table-wrap"><table><thead><tr><th data-sort="0">Outcome</th><th class="num" data-sort="1">Modules</th></tr></thead><tbody><tr><td class="">agree</td><td class="num" data-v="9996">9996</td></tr><tr><td class="">error disputed</td><td class="num" data-v="1">1</td></tr></tbody></table></div><h3>Error disputed</h3><details><summary><code>04b62a83</code>: TLC error, exit 255, Manyan violation: TLC error code 1000 mapped to exit status 255
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 27 and seed 51199942694 with 1 worker on 1 cores with 494MB heap and 64MB offheap memory [pid: 167361] (Linux 7.0.0-1024-azure amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/runner/work/tlaplus-arena/tlaplus-arena/.obj/corpora/manyan/.work/tlc-tmp/run-13145795416095085901/worker-10052901117123402713/fuzztla-tlc-13165537393203778283/FuzzInput.tla
+Parsing file /home/runner/work/tlaplus-arena/tlaplus-arena/.obj/corpora/manyan/.work/tlc-tmp/run-13145795416095085901/worker-10052901117123402713/tlc-15353180219914252112/Integers.tla (jar:file:/home/runner/work/tlaplus-arena/tlaplus-arena/.obj/corpora/manyan/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla) <span class="muted">— unresolved</span></summary><pre><code>------------------------------- MODULE FuzzInput -------------------------------
+
+EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+
+VARIABLE
+  (*
+    @type: Seq(Set(MODEL));
+  *)
+  var0
+
+VARIABLE
+  (*
+    @type: Int;
+  *)
+  step
+
+(*
+  @type: ((({ field0: Set(MODEL), field1: Bool } -&gt; Bool)) =&gt; Bool);
+*)
+Op2(parameter1) == FALSE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Init ==
+  var0
+      = (label3 ::
+        (Head((Head(&lt;&lt;&lt;&lt;&lt;&lt;{&quot;value1_OF_MODEL&quot;}&gt;&gt;&gt;&gt;, &lt;&lt;&lt;&lt;{&quot;value2_OF_MODEL&quot;}&gt;&gt;&gt;&gt;&gt;&gt;)))))
+    /\ step = 0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Next ==
+  ((step &lt; 5
+        /\ var0&#x27;
+          = (IF (CASE &lt;&lt;FALSE&gt;&gt;[1] &lt;=&gt; FALSE -&gt; 1) &lt; 1
+          THEN [ terminalArg4 \in { TRUE, FALSE } |-&gt; var0 ]
+          ELSE [
+            terminalArg5 \in { TRUE, FALSE } |-&gt;
+              &lt;&lt;{&quot;value1_OF_MODEL&quot;}, {&quot;value2_OF_MODEL&quot;}&gt;&gt;
+          ])[
+            FALSE
+          ]
+        /\ step&#x27; = step + 1))
+    \/ UNCHANGED (&lt;&lt;var0, step&gt;&gt;)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Inv == Head(&lt;&lt;TRUE, FALSE&gt;&gt;)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Fairness == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Spec == Init /\ []([Next]_(&lt;&lt;var0, step&gt;&gt;)) /\ Fairness
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Prop == label6 :: ([](ENABLED ((CASE step &lt; 1 -&gt; &lt;&lt;FALSE&gt;&gt;)[1])))
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Liveness == Fairness =&gt; Prop
+
+================================================================================
+</code></pre></details><h2 id="real-specs">Real specs</h2><p>156 of 157 tlaplus/Examples models reach the recorded result. On the 155 models every timed checker solves, 211.1 s of CPU time in all, and a median of 31 MB of peak memory.</p><svg viewBox="0 0 640 36" width="100%" role="img" aria-label="Outcomes" preserveAspectRatio="xMinYMin meet"><text class="t-label" x="0" y="14.0" dominant-baseline="middle">Manyan</text><rect class="g-agree mark" x="112.0" y="8" width="459.0" height="12" rx="3" tabindex="0" data-tip="Manyan: agree 156 of 157 (99.4%)"/><rect class="g-disputed mark" x="573.0" y="8" width="1.0" height="12" rx="3" tabindex="0" data-tip="Manyan: disputed 1 of 157 (0.6%)"/><text class="t-value" x="640" y="14" text-anchor="end" dominant-baseline="middle">99.4%</text></svg><p>Each model where it does not, with the end of its output, from 2026-12-23 (<a href="https://github.com/soasme/tlaplus-arena/actions/runs/51418100286">CI run</a>).</p><details id="run-CheckpointCoordination/MCCheckpointCoordinationFailure"><summary><code>CheckpointCoordination/MCCheckpointCoordinationFailure</code>: error disputed, exit status 75, 61 states, 0.0 s</summary><p><a href="https://github.com/tlaplus/Examples/tree/master/specifications/CheckpointCoordination">CheckpointCoordination/<wbr>MCCheckpointCoordinationFailure</a></p><pre><code>manyan version 0.33.1
+Finished computing initial states: 1 distinct state generated.
+Error: TLC threw an unexpected exception.
+This was probably caused by an error in the spec or model.
+See the User Output or TLC Console for clues to what happened.
+The exception was a java.lang.StackOverflowError
+java.lang.StackOverflowError
+
+440 states generated, 61 distinct states found, 44 states left on queue.
+The depth of the complete state graph search is 4.</code></pre></details><h2 id="findings">Findings</h2><div class="tabs"><div role="tablist"><button type="button" role="tab" id="findings-open-tab" aria-controls="findings-open" aria-selected="true">Open <span class="muted">0</span></button><button type="button" role="tab" id="findings-closed-tab" aria-controls="findings-closed" aria-selected="false" tabindex="-1">Closed <span class="muted">44</span></button></div><div role="tabpanel" id="findings-open" aria-labelledby="findings-open-tab"><p class="muted">None.</p></div><div role="tabpanel" id="findings-closed" aria-labelledby="findings-closed-tab" hidden><div class="table-wrap"><table><thead><tr><th data-sort="0">Finding</th><th data-sort="1">Title</th></tr></thead><tbody><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-001.md"><code>manyan-001</code></a></td><td class="wrap">Manyan rejects a Boolean literal or <code>STRING</code> as an action subscript</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-002.md"><code>manyan-002</code></a></td><td class="wrap">Manyan requires a label in a later bound&#x27;s set to take an earlier bound variable</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-003.md"><code>manyan-003</code></a></td><td class="wrap">Manyan reports a tautology for a property that TLC checks</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-004.md"><code>manyan-004</code></a></td><td class="wrap">Manyan applies an EXCEPT outside the domain when its result is applied at once</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-005.md"><code>manyan-005</code></a></td><td class="wrap">Manyan exits 255 for a domain error in the next-state relation where TLC exits 75</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-006.md"><code>manyan-006</code></a></td><td class="wrap">Manyan aborts in a set union with a function it has not yet built</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-007.md"><code>manyan-007</code></a></td><td class="wrap">Manyan reads a freed string table when it interns an operator synonym</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-008.md"><code>manyan-008</code></a></td><td class="wrap">Manyan evaluates a product of a variable under <code>&lt;&gt;</code> as a constant</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-009.md"><code>manyan-009</code></a></td><td class="wrap">Manyan rejects <code>[]WF_v(A)</code> as a temporal formula of the wrong form</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-010.md"><code>manyan-010</code></a></td><td class="wrap">Manyan cannot handle a <code>LET</code> whose body is temporal under a temporal operator</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-011.md"><code>manyan-011</code></a></td><td class="wrap">Manyan loses the next state when an operator argument is applied to a primed expression</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-012.md"><code>manyan-012</code></a></td><td class="wrap">Manyan omits an evaluation error in a selected tuple element of a constant definition</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-013.md"><code>manyan-013</code></a></td><td class="wrap">Formatting a function-domain error takes Manyan exponential time and memory in the nesting of failing lazy functions</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-014.md"><code>manyan-014</code></a></td><td class="wrap">Manyan&#x27;s tableau for nested <code>~&gt;</code> grows exponentially where TLC&#x27;s stays small</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-015.md"><code>manyan-015</code></a></td><td class="wrap">Manyan gives an application the level of an operator argument that the operator ignores</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-016.md"><code>manyan-016</code></a></td><td class="wrap">Manyan reports an evaluation error of the property instead of an invariant violation</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-017.md"><code>manyan-017</code></a></td><td class="wrap">Manyan evaluates the consequent of <code>[]P ~&gt; Q</code> and <code>[]P =&gt; Q</code> when <code>[]P</code> never holds</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-018.md"><code>manyan-018</code></a></td><td class="wrap">Manyan drops the prime of a selection whose element is a function of a variable</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-019.md"><code>manyan-019</code></a></td><td class="wrap">Manyan exits 255 for a standard-module error in a function value of the next state where TLC exits 75</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-020.md"><code>manyan-020</code></a></td><td class="wrap">Manyan cannot evaluate a function set with an empty range over an infinite domain</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-021.md"><code>manyan-021</code></a></td><td class="wrap">Manyan evaluates the subscript of <code>[A]_v</code> under <code>&lt;&gt;[]</code> when <code>A</code> holds</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-022.md"><code>manyan-022</code></a></td><td class="wrap">Manyan evaluates the domain of an applied <code>LET</code> function definition eagerly, where TLC keeps its function constructors lazy</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-023.md"><code>manyan-023</code></a></td><td class="wrap">Manyan skips a later disjunct of a guard in <code>Next</code> when a following guard is false, where TLC evaluates every disjunct</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-024.md"><code>manyan-024</code></a></td><td class="wrap">Manyan crashes on a product with an applied function constructor of a variable</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-025.md"><code>manyan-025</code></a></td><td class="wrap">Manyan rejects a labelled constant <code>FALSE</code> property part that TLC checks</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-026.md"><code>manyan-026</code></a></td><td class="wrap">Manyan reads the body of a primed function constructor in the current state under <code>ENABLED</code></td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-027.md"><code>manyan-027</code></a></td><td class="wrap">Manyan skips the later bounds of a quantifier or set map when an earlier bound is empty</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-028.md"><code>manyan-028</code></a></td><td class="wrap">Manyan checks <code>[][]P</code> only after the search, so an evaluation error in a later state hides its violation</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-029.md"><code>manyan-029</code></a></td><td class="wrap">Manyan builds <code>SUBSET S</code> in an action&#x27;s <code>\E</code> bound as a whole set and refuses more than 24 elements, where TLC enumerates it lazily</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-030.md"><code>manyan-030</code></a></td><td class="wrap">Manyan evaluates a temporal property in later states after an initial state has violated it</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-031.md"><code>manyan-031</code></a></td><td class="wrap">Manyan exits 255 on a state value <code>[D -&gt; {v}]</code> over an infinite domain where TLC exits 75</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-032.md"><code>manyan-032</code></a></td><td class="wrap">Manyan crashes with a segmentation fault on an evaluation error in a property subformula it evaluates without a state</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-033.md"><code>manyan-033</code></a></td><td class="wrap">Manyan cannot apply a function to <code>Nat</code> or <code>Int</code> as its argument, which TLC evaluates</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-034.md"><code>manyan-034</code></a></td><td class="wrap">Manyan crashes with a segmentation fault on an evaluation error in an <code>\E</code> bound of <code>Next</code> that it evaluates without a state</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-035.md"><code>manyan-035</code></a></td><td class="wrap">Manyan crashes with a segmentation fault when an action conjunct fails after an <code>\A</code> over a large set</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-036.md"><code>manyan-036</code></a></td><td class="wrap">Manyan exhausts memory on a strong-fairness subscript that applies an instantiated recursive function twice</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-037.md"><code>manyan-037</code></a></td><td class="wrap">Manyan exits 75 or 255 where TLC exits the other after an error in <code>Next</code> with a fairness condition as the property</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-038.md"><code>manyan-038</code></a></td><td class="wrap">Manyan reports a violated property where TLC rejects a conjunct that an operator defines as a constant <code>FALSE</code></td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-039.md"><code>manyan-039</code></a></td><td class="wrap">Manyan passes an invariant whose evaluation fails in TLC when the result of a recursive operator is applied at once</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-040.md"><code>manyan-040</code></a></td><td class="wrap">Manyan exits 255 where TLC exits 75 for a standard-module error in a function-valued argument of a chained application</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-041.md"><code>manyan-041</code></a></td><td class="wrap">Manyan exits 75 instead of 255 for a standard-module error in <code>Next</code> after a successor of the same state when a liveness property is checked</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-042.md"><code>manyan-042</code></a></td><td class="wrap">Manyan does not report that an action leaves a part of a fairness condition&#x27;s subscript unassigned</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-043.md"><code>manyan-043</code></a></td><td class="wrap">Manyan cannot filter a function set with an empty range over an infinite domain</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/manyan/manyan-044.md"><code>manyan-044</code></a></td><td class="wrap">Manyan evaluates <code>Q</code> of <code>(\E q \in {} : P) ~&gt; Q</code>, which TLC never evaluates</td></tr></tbody></table></div></div></div><p id="disclosure"><b>Disclosure.</b> The arena&#x27;s author, Ju Lin (soasme), also writes Manyan, one of the checkers measured here. Nobody else has reproduced Manyan&#x27;s numbers yet, and a third-party reproduction is wanted.</p>
+      <footer class="provenance">Built on 2026-12-26 from <a href="https://github.com/soasme/tlaplus-arena/commit/67ff34acf048c00cdc1f9d55441c32dc7791d841"><code>67ff34a</code></a> by <a href="https://github.com/soasme/tlaplus-arena/actions/runs/51941329828">workflow run 51941329828</a>. <a href="https://github.com/soasme/tlaplus-arena/tree/gh-pages/results">Raw results</a>.</footer>
+    </article>
+  </main>
+</div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

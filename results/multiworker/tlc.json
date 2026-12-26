@@ -1,0 +1,2528 @@
+{
+ "checker": "tlc",
+ "revision": "7c00e6c",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-23",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/51418100286",
+ "workers": 4,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "max_runtime": "00:01:00",
+ "expected": {
+  "Bakery-Boulangerie/MCBakery": [
+   "pass",
+   655200
+  ],
+  "Bakery-Boulangerie/MCBoulanger": [
+   "pass",
+   null
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC": [
+   "pass",
+   0
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC": [
+   "pass",
+   0
+  ],
+  "Chameneos/Chameneos": [
+   "pass",
+   34534
+  ],
+  "CheckpointCoordination/MCCheckpointCoordination": [
+   "pass",
+   null
+  ],
+  "CheckpointCoordination/MCCheckpointCoordinationFailure": [
+   "violation",
+   null
+  ],
+  "CigaretteSmokers/CigaretteSmokers": [
+   "pass",
+   6
+  ],
+  "CoffeeCan/CoffeeCan1000Beans": [
+   "pass",
+   501500
+  ],
+  "CoffeeCan/CoffeeCan100Beans": [
+   "pass",
+   5150
+  ],
+  "DieHard/DieHard": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHarder": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHardest": [
+   "violation",
+   null
+  ],
+  "DiningPhilosophers/DiningPhilosophers": [
+   "pass",
+   58
+  ],
+  "DiningPhilosophers/DiningPhilosophersPCal": [
+   "pass",
+   67
+  ],
+  "DiningPhilosophers/DiningPhilosophers_anim": [
+   "pass",
+   58
+  ],
+  "Disruptor/MCDisruptor_MPMC": [
+   "pass",
+   112929
+  ],
+  "Disruptor/MCDisruptor_MPMC_liveliness": [
+   "pass",
+   14365
+  ],
+  "Disruptor/MCDisruptor_SPMC": [
+   "pass",
+   8496
+  ],
+  "FiniteMonotonic/MCDistributedReplicatedLog": [
+   "violation",
+   null
+  ],
+  "FlashProtocol/MCFlashWithMutex": [
+   "pass",
+   2024
+  ],
+  "FlashProtocol/MCFlashWithMutexLive": [
+   "pass",
+   8096
+  ],
+  "GameOfLife/GameOfLife": [
+   "pass",
+   65536
+  ],
+  "GermanProtocol/MCGermanCMPWithMutex": [
+   "pass",
+   1107
+  ],
+  "GermanProtocol/MCGermanControl": [
+   "pass",
+   735
+  ],
+  "GermanProtocol/MCGermanData": [
+   "pass",
+   852
+  ],
+  "Huang/Huang": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVSSafetySmall": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVsnap": [
+   "pass",
+   null
+  ],
+  "LearnProofs/MCFindHighest": [
+   "pass",
+   742
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringMedium": [
+   "pass",
+   null
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringSmall": [
+   "pass",
+   8554
+  ],
+  "LoopInvariance/MCBinarySearch": [
+   "pass",
+   27953
+  ],
+  "LoopInvariance/MCQuicksort": [
+   "pass",
+   4548
+  ],
+  "Majority/MCMajority": [
+   "pass",
+   2733
+  ],
+  "MisraReachability/MCParReach": [
+   "pass",
+   393
+  ],
+  "MisraReachability/MCReachabilityTestAllGraphs": [
+   "pass",
+   0
+  ],
+  "MisraReachability/MCReachabilityTestRandomGraphs": [
+   "pass",
+   0
+  ],
+  "MissionariesAndCannibals/MissionariesAndCannibals": [
+   "violation",
+   null
+  ],
+  "Moving_Cat_Puzzle/CatEvenBoxes": [
+   "pass",
+   48
+  ],
+  "Moving_Cat_Puzzle/CatOddBoxes": [
+   "pass",
+   30
+  ],
+  "MultiCarElevator/ElevatorLivenessMedium": [
+   "pass",
+   4122
+  ],
+  "MultiCarElevator/ElevatorSafetySmall": [
+   "pass",
+   4122
+  ],
+  "MultiPaxos-SMR/MultiPaxos_MC_small": [
+   "pass",
+   343796
+  ],
+  "N-Queens/Queens.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "N-Queens/QueensPluscal.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "NanoBlockchain/MCNanoMedium": [
+   "pass",
+   530587
+  ],
+  "NanoBlockchain/MCNanoSmall": [
+   "pass",
+   3003
+  ],
+  "Paxos/MCConsensus": [
+   "pass",
+   4
+  ],
+  "Paxos/MCPaxos": [
+   "pass",
+   25
+  ],
+  "Paxos/MCVoting": [
+   "pass",
+   77
+  ],
+  "PaxosHowToWinATuringAward/MCConsensus": [
+   "pass",
+   4
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosSmall": [
+   "pass",
+   null
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosTiny": [
+   "pass",
+   3921
+  ],
+  "PaxosHowToWinATuringAward/MCVoting": [
+   "pass",
+   6752
+  ],
+  "Prisoners/Prisoners": [
+   "pass",
+   214
+  ],
+  "Prisoners_Single_Switch/Prisoner": [
+   "pass",
+   16
+  ],
+  "Prisoners_Single_Switch/PrisonerLightUnknown": [
+   "pass",
+   62
+  ],
+  "Prisoners_Single_Switch/PrisonerSolo": [
+   "pass",
+   2
+  ],
+  "Prisoners_Single_Switch/PrisonerSoloLightUnknown": [
+   "pass",
+   4
+  ],
+  "ReadersWriters/MC": [
+   "pass",
+   21527
+  ],
+  "SDP_Verification/SDP_Attack_New_Solution_Spec/MC": [
+   "pass",
+   2881
+  ],
+  "SDP_Verification/SDP_Attack_Spec/MC": [
+   "violation",
+   null
+  ],
+  "SimplifiedFastPaxos/FastPaxos": [
+   "pass",
+   25617
+  ],
+  "SimplifiedFastPaxos/Paxos": [
+   "pass",
+   1207
+  ],
+  "SingleLaneBridge/MC": [
+   "pass",
+   3605
+  ],
+  "SlidingPuzzles/SlidingPuzzles": [
+   "violation",
+   null
+  ],
+  "SlidingPuzzles/SlidingPuzzles_anim": [
+   "violation",
+   null
+  ],
+  "SlushProtocol/SlushMedium": [
+   "pass",
+   null
+  ],
+  "SlushProtocol/SlushSmall": [
+   "pass",
+   274678
+  ],
+  "SpanningTree/SpanTree": [
+   "pass",
+   1236
+  ],
+  "SpanningTree/SpanTreeRandom": [
+   "pass",
+   null
+  ],
+  "SpanningTree/SpanTreeTest4Nodes": [
+   "pass",
+   3984
+  ],
+  "SpecificationRefinement/abstract": [
+   "pass",
+   4
+  ],
+  "SpecificationRefinement/bad": [
+   "violation",
+   null
+  ],
+  "SpecificationRefinement/good": [
+   "pass",
+   9
+  ],
+  "SpecifyingSystems/AdvancedExamples/MCInnerSequential": [
+   "pass",
+   3528
+  ],
+  "SpecifyingSystems/AsynchronousInterface/AsynchInterface": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/Channel": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/PrintValues": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/CachingMemory/MCInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/CachingMemory/MCWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/FIFO/MCInnerFIFO": [
+   "pass",
+   3864
+  ],
+  "SpecifyingSystems/HourClock/HourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/HourClock/HourClock2": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/LiveHourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/MCLiveInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/Liveness/MCLiveWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/RealTime/MCRealTimeHourClock": [
+   "violation",
+   null
+  ],
+  "SpecifyingSystems/SimpleMath/SimpleMath": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/TLC/ABCorrectness": [
+   "pass",
+   20
+  ],
+  "SpecifyingSystems/TLC/MCAlternatingBit": [
+   "pass",
+   240
+  ],
+  "StaleViewShrink/StaleShrink": [
+   "pass",
+   16848
+  ],
+  "StaleViewShrink/StaleShrinkV6Wait2x": [
+   "pass",
+   43348
+  ],
+  "StaleViewShrink/StaleShrinkV3Cascade": [
+   "violation",
+   null
+  ],
+  "StaleViewShrink/StaleShrinkV6TooShort": [
+   "violation",
+   null
+  ],
+  "Stones/Stones": [
+   "pass",
+   0
+  ],
+  "TLC/TestGraphs": [
+   "pass",
+   2590
+  ],
+  "TeachingConcurrency/Simple": [
+   "pass",
+   723
+  ],
+  "TeachingConcurrency/SimpleRegular": [
+   "pass",
+   277726
+  ],
+  "TransitiveClosure/TransitiveClosure": [
+   "pass",
+   0
+  ],
+  "TwoPhase/MCTwoPhase": [
+   "pass",
+   4
+  ],
+  "YoYo/MCYoYoNoPruning": [
+   "pass",
+   60
+  ],
+  "YoYo/MCYoYoPruning": [
+   "pass",
+   102
+  ],
+  "YoYo/YoYoAllGraphs": [
+   "pass",
+   26731
+  ],
+  "acp/ACP_NB_TLC": [
+   "pass",
+   4284
+  ],
+  "acp/ACP_NB_WRONG_TLC": [
+   "violation",
+   null
+  ],
+  "acp/ACP_SB_TLC": [
+   "pass",
+   54944
+  ],
+  "allocator/AllocatorImplementation": [
+   "pass",
+   17701
+  ],
+  "allocator/AllocatorRefinement": [
+   "pass",
+   1690
+  ],
+  "allocator/SchedulingAllocator": [
+   "pass",
+   1690
+  ],
+  "allocator/SimpleAllocator": [
+   "pass",
+   400
+  ],
+  "barriers/Barrier": [
+   "pass",
+   64
+  ],
+  "barriers/Barriers": [
+   "pass",
+   29279
+  ],
+  "bcastByz/bcastByz": [
+   "pass",
+   14424
+  ],
+  "bcastByz/bcastByzNoBcast": [
+   "pass",
+   45
+  ],
+  "braf/BufferedRandomAccessFile": [
+   "pass",
+   3316
+  ],
+  "btree/MCbtree": [
+   "pass",
+   374727
+  ],
+  "btree/kvstore": [
+   "pass",
+   2641
+  ],
+  "byihive/VoucherCancel": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherIssue": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherLifeCycle": [
+   "pass",
+   64
+  ],
+  "byihive/VoucherRedeem": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherTransfer": [
+   "pass",
+   4197
+  ],
+  "byzpaxos/Consensus": [
+   "pass",
+   4
+  ],
+  "byzpaxos/VoteProof": [
+   "pass",
+   6962
+  ],
+  "cf1s-folklore/cf1s_folklore": [
+   "pass",
+   null
+  ],
+  "chang_roberts/MCChangRoberts": [
+   "pass",
+   137
+  ],
+  "dag-consensus/BlockDagTest": [
+   "pass",
+   null
+  ],
+  "dag-consensus/TLCSailfish1": [
+   "pass",
+   109604
+  ],
+  "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC": [
+   "pass",
+   null
+  ],
+  "echo/MCEcho": [
+   "pass",
+   75
+  ],
+  "ewd426/TokenRing": [
+   "pass",
+   46656
+  ],
+  "ewd687a/MCEWD687a": [
+   "pass",
+   null
+  ],
+  "ewd840/EWD840": [
+   "pass",
+   302
+  ],
+  "ewd840/SyncTerminationDetection": [
+   "pass",
+   129
+  ],
+  "ewd998/AsyncTerminationDetection": [
+   "pass",
+   4097
+  ],
+  "ewd998/EWD998ChanID": [
+   "pass",
+   14
+  ],
+  "ewd998/EWD998PCal": [
+   "pass",
+   321370
+  ],
+  "glowingRaccoon/clean": [
+   "pass",
+   63
+  ],
+  "glowingRaccoon/product": [
+   "pass",
+   305
+  ],
+  "glowingRaccoon/stages": [
+   "pass",
+   83
+  ],
+  "lamport_mutex/MCLamportMutex": [
+   "pass",
+   724274
+  ],
+  "locks_auxiliary_vars/Lock": [
+   "pass",
+   12
+  ],
+  "locks_auxiliary_vars/LockHS": [
+   "pass",
+   28
+  ],
+  "locks_auxiliary_vars/Peterson": [
+   "pass",
+   42
+  ],
+  "nbacc_ray97/nbacc_ray97": [
+   "pass",
+   3016
+  ],
+  "nbacg_guer01/nbacg_guer01": [
+   "pass",
+   24922
+  ],
+  "spanning/MC_spanning": [
+   "violation",
+   null
+  ],
+  "sums_even/MC_sums_even": [
+   "pass",
+   0
+  ],
+  "tcp/MCtcp": [
+   "pass",
+   1182
+  ],
+  "tower_of_hanoi/Hanoi.toolbox/Model_1/MC": [
+   "violation",
+   null
+  ],
+  "tower_of_hanoi/Hanoi_anim": [
+   "violation",
+   null
+  ],
+  "transaction_commit/2PCwithBTM": [
+   "pass",
+   1245
+  ],
+  "transaction_commit/PaxosCommit": [
+   "pass",
+   1321761
+  ],
+  "transaction_commit/TCommit": [
+   "pass",
+   34
+  ],
+  "transaction_commit/TwoPhase": [
+   "pass",
+   288
+  ]
+ },
+ "runs": [
+  {
+   "model": "Bakery-Boulangerie/MCBakery",
+   "status": 0,
+   "seconds": 10.069,
+   "cpu_seconds": 22.006,
+   "rss_mb": 1506.3,
+   "states": 655200,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3403584,
+   "depth": 1
+  },
+  {
+   "model": "Bakery-Boulangerie/MCBoulanger",
+   "status": 0,
+   "seconds": 116.17,
+   "cpu_seconds": 438.128,
+   "rss_mb": 1959.2,
+   "states": 7866982,
+   "outcome": "agree",
+   "output": "",
+   "generated": 63482135,
+   "depth": 84
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC",
+   "status": 0,
+   "seconds": 0.637,
+   "cpu_seconds": 1.568,
+   "rss_mb": 113.3,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC",
+   "status": 0,
+   "seconds": 1.324,
+   "cpu_seconds": 3.357,
+   "rss_mb": 286.0,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0
+  },
+  {
+   "model": "Chameneos/Chameneos",
+   "status": 0,
+   "seconds": 1.963,
+   "cpu_seconds": 6.562,
+   "rss_mb": 275.4,
+   "states": 34534,
+   "outcome": "agree",
+   "output": "",
+   "generated": 104697,
+   "depth": 13
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordination",
+   "status": 0,
+   "seconds": 111.544,
+   "cpu_seconds": 429.184,
+   "rss_mb": 2371.0,
+   "states": 901692,
+   "outcome": "agree",
+   "output": "",
+   "generated": 23112567,
+   "depth": 29
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordinationFailure",
+   "status": 12,
+   "seconds": 12.632,
+   "cpu_seconds": 48.261,
+   "rss_mb": 1523.0,
+   "states": 117437,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1800946,
+   "depth": 13
+  },
+  {
+   "model": "CigaretteSmokers/CigaretteSmokers",
+   "status": 0,
+   "seconds": 0.637,
+   "cpu_seconds": 1.612,
+   "rss_mb": 115.1,
+   "states": 6,
+   "outcome": "agree",
+   "output": "",
+   "generated": 15,
+   "depth": 2
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan1000Beans",
+   "status": 0,
+   "seconds": 23.807,
+   "cpu_seconds": 73.321,
+   "rss_mb": 2010.2,
+   "states": 501500,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2000002,
+   "depth": 1
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan100Beans",
+   "status": 0,
+   "seconds": 1.606,
+   "cpu_seconds": 5.202,
+   "rss_mb": 216.9,
+   "states": 5150,
+   "outcome": "agree",
+   "output": "",
+   "generated": 20002,
+   "depth": 1
+  },
+  {
+   "model": "DieHard/DieHard",
+   "status": 12,
+   "seconds": 0.655,
+   "cpu_seconds": 1.662,
+   "rss_mb": 117.6,
+   "states": 16,
+   "outcome": "agree",
+   "output": "",
+   "generated": 84,
+   "depth": 9
+  },
+  {
+   "model": "DieHard/MCDieHarder",
+   "status": 12,
+   "seconds": 0.694,
+   "cpu_seconds": 1.747,
+   "rss_mb": 120.4,
+   "states": 16,
+   "outcome": "agree",
+   "output": "",
+   "generated": 82,
+   "depth": 9
+  },
+  {
+   "model": "DieHard/MCDieHardest",
+   "status": 10,
+   "seconds": 0.714,
+   "cpu_seconds": 1.846,
+   "rss_mb": 121.2,
+   "states": null,
+   "outcome": "kind differs",
+   "output": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)\nRunning breadth-first search Model-Checking with fp 111 and seed 4791408966266628391 with 4 workers on 4 cores with 3552MB heap and 64MB offheap memory [pid: 2982] (Linux 7.0.0-1024-azure amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tmpbfg44uta/spec/MCDieHardest.tla\nParsing file /tmp/tmpbfg44uta/spec/DieHardest.tla\nParsing file /tmp/tlc-15404839191070487126/_TLCTrace.tla (jar:file:/home/runner/work/tlaplus-arena/tlaplus-arena/.obj/model-checker-hardening/target/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)\nParsing file /tmp/tlc-15404839191070487126/Naturals.tla (jar:file:/home/runner/work/tlaplus-arena/tlaplus-arena/.obj/model-checker-hardening/target/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)\nParsing file /tmp/tmpbfg44uta/spec/Functions.tla\nParsing file /tmp/tmpbfg44uta/spec/FiniteSetsExt.tla\nParsing file /tmp/tlc-15404839191070487126/TLC.tla (jar:file:/home/runner/work/tlaplus-arena/tlaplus-arena/.obj/model-checker-hardening/target/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tlc-15404839191070487126/Integers.tla (jar:file:/home/runner/work/tlaplus-arena/tlaplus-arena/.obj/model-checker-hardening/target/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)\nParsing file /tmp/tmpbfg44uta/spec/Folds.tla\nParsing file /tmp/tlc-15404839191070487126/FiniteSets.tla (jar:file:/home/runner/work/tlaplus-arena/tlaplus-arena/.obj/model-checker-hardening/target/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)\nParsing file /tmp/tmpbfg44uta/spec/DieHarder.tla\nParsing file /tmp/tlc-15404839191070487126/Sequences.tla (jar:file:/home/runner/work/tlaplus-arena/tlaplus-arena/.obj/model-checker-hardening/target/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-15404839191070487126/TLCExt.tla (jar:file:/home/runner/work/tlaplus-arena/tlaplus-arena/.obj/model-checker-hardening/target/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module DieHarder\nSemantic processing of module DieHardest\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module MCDieHardest\nLinting of module Folds\nLinting of module Functions\nLinting of module FiniteSetsExt\nLinting of module DieHarder\nLinting of module DieHardest\nLinting of module TLCExt\nLinting of module _TLCTrace\nLinting of module MCDieHardest\nStarting... (2026-12-23 21:54:12)\nError: Assumption line 59, col 8 to line 60, col 37 of module DieHardest is false.\nFinished in 00s at (2026-12-23 21:54:13)",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers",
+   "status": 0,
+   "seconds": 0.802,
+   "cpu_seconds": 2.248,
+   "rss_mb": 155.3,
+   "states": 58,
+   "outcome": "agree",
+   "output": "",
+   "generated": 174,
+   "depth": 6
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophersPCal",
+   "status": 0,
+   "seconds": 0.864,
+   "cpu_seconds": 2.357,
+   "rss_mb": 159.4,
+   "states": 67,
+   "outcome": "agree",
+   "output": "",
+   "generated": 336,
+   "depth": 29
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers_anim",
+   "status": 0,
+   "seconds": 0.86,
+   "cpu_seconds": 2.405,
+   "rss_mb": 152.8,
+   "states": 58,
+   "outcome": "agree",
+   "output": "",
+   "generated": 174,
+   "depth": 6
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC",
+   "status": 0,
+   "seconds": 3.02,
+   "cpu_seconds": 10.605,
+   "rss_mb": 1144.2,
+   "states": 112929,
+   "outcome": "agree",
+   "output": "",
+   "generated": 422781,
+   "depth": 81
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC_liveliness",
+   "status": 0,
+   "seconds": 2.891,
+   "cpu_seconds": 9.921,
+   "rss_mb": 1099.1,
+   "states": 14365,
+   "outcome": "agree",
+   "output": "",
+   "generated": 44581,
+   "depth": 61
+  },
+  {
+   "model": "Disruptor/MCDisruptor_SPMC",
+   "status": 0,
+   "seconds": 2.11,
+   "cpu_seconds": 7.07,
+   "rss_mb": 383.4,
+   "states": 8496,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28049,
+   "depth": 82
+  },
+  {
+   "model": "FiniteMonotonic/MCDistributedReplicatedLog",
+   "status": 13,
+   "seconds": 0.974,
+   "cpu_seconds": 2.917,
+   "rss_mb": 166.7,
+   "states": 37,
+   "outcome": "agree",
+   "output": "",
+   "generated": 271,
+   "depth": 4
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutex",
+   "status": 0,
+   "seconds": 1.2,
+   "cpu_seconds": 3.95,
+   "rss_mb": 216.7,
+   "states": 2024,
+   "outcome": "agree",
+   "output": "",
+   "generated": 7552,
+   "depth": 21
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutexLive",
+   "status": 0,
+   "seconds": 8.516,
+   "cpu_seconds": 30.062,
+   "rss_mb": 1455.1,
+   "states": 8096,
+   "outcome": "agree",
+   "output": "",
+   "generated": 30196,
+   "depth": 21
+  },
+  {
+   "model": "GameOfLife/GameOfLife",
+   "status": 0,
+   "seconds": 7.238,
+   "cpu_seconds": 27.047,
+   "rss_mb": 1424.7,
+   "states": 65536,
+   "outcome": "agree",
+   "output": "",
+   "generated": 131072,
+   "depth": 1
+  },
+  {
+   "model": "GermanProtocol/MCGermanCMPWithMutex",
+   "status": 0,
+   "seconds": 0.855,
+   "cpu_seconds": 2.411,
+   "rss_mb": 159.5,
+   "states": 1107,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3281,
+   "depth": 19
+  },
+  {
+   "model": "GermanProtocol/MCGermanControl",
+   "status": 0,
+   "seconds": 0.856,
+   "cpu_seconds": 2.426,
+   "rss_mb": 163.7,
+   "states": 735,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1946,
+   "depth": 19
+  },
+  {
+   "model": "GermanProtocol/MCGermanData",
+   "status": 0,
+   "seconds": 0.98,
+   "cpu_seconds": 2.851,
+   "rss_mb": 173.8,
+   "states": 852,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2493,
+   "depth": 19
+  },
+  {
+   "model": "Huang/Huang",
+   "status": 0,
+   "seconds": 26.102,
+   "cpu_seconds": 99.598,
+   "rss_mb": 1503.6,
+   "states": 81256,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1165101,
+   "depth": 21
+  },
+  {
+   "model": "KeyValueStore/MCKVSSafetySmall",
+   "status": 0,
+   "seconds": 74.469,
+   "cpu_seconds": 282.657,
+   "rss_mb": 1945.7,
+   "states": 3409605,
+   "outcome": "agree",
+   "output": "",
+   "generated": 56349379,
+   "depth": 23
+  },
+  {
+   "model": "KeyValueStore/MCKVsnap",
+   "status": 0,
+   "seconds": 8.263,
+   "cpu_seconds": 28.751,
+   "rss_mb": 1451.1,
+   "states": 32293,
+   "outcome": "agree",
+   "output": "",
+   "generated": 63082,
+   "depth": 13
+  },
+  {
+   "model": "LearnProofs/MCFindHighest",
+   "status": 0,
+   "seconds": 0.912,
+   "cpu_seconds": 2.496,
+   "rss_mb": 171.8,
+   "states": 742,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1523,
+   "depth": 5
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringMedium",
+   "status": 0,
+   "seconds": 112.761,
+   "cpu_seconds": 423.268,
+   "rss_mb": 2304.5,
+   "states": 1007232,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1017073,
+   "depth": 131
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringSmall",
+   "status": 0,
+   "seconds": 1.264,
+   "cpu_seconds": 3.913,
+   "rss_mb": 252.8,
+   "states": 8554,
+   "outcome": "agree",
+   "output": "",
+   "generated": 8681,
+   "depth": 95
+  },
+  {
+   "model": "LoopInvariance/MCBinarySearch",
+   "status": 0,
+   "seconds": 3.904,
+   "cpu_seconds": 10.746,
+   "rss_mb": 641.1,
+   "states": 27953,
+   "outcome": "agree",
+   "output": "",
+   "generated": 34383,
+   "depth": 6
+  },
+  {
+   "model": "LoopInvariance/MCQuicksort",
+   "status": 0,
+   "seconds": 5.663,
+   "cpu_seconds": 20.843,
+   "rss_mb": 1438.2,
+   "states": 4548,
+   "outcome": "agree",
+   "output": "",
+   "generated": 11223,
+   "depth": 9
+  },
+  {
+   "model": "Majority/MCMajority",
+   "status": 0,
+   "seconds": 0.951,
+   "cpu_seconds": 2.719,
+   "rss_mb": 173.1,
+   "states": 2733,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3459,
+   "depth": 6
+  },
+  {
+   "model": "MisraReachability/MCParReach",
+   "status": 0,
+   "seconds": 9.293,
+   "cpu_seconds": 26.764,
+   "rss_mb": 1510.2,
+   "states": 393,
+   "outcome": "agree",
+   "output": "",
+   "generated": 747,
+   "depth": 18
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestAllGraphs",
+   "status": 0,
+   "seconds": 4.155,
+   "cpu_seconds": 6.926,
+   "rss_mb": 1120.0,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestRandomGraphs",
+   "status": 0,
+   "seconds": 1.954,
+   "cpu_seconds": 4.189,
+   "rss_mb": 379.0,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0
+  },
+  {
+   "model": "MissionariesAndCannibals/MissionariesAndCannibals",
+   "status": 12,
+   "seconds": 0.747,
+   "cpu_seconds": 2.015,
+   "rss_mb": 125.0,
+   "states": 61,
+   "outcome": "agree",
+   "output": "",
+   "generated": 261,
+   "depth": 12
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatEvenBoxes",
+   "status": 0,
+   "seconds": 0.664,
+   "cpu_seconds": 1.681,
+   "rss_mb": 117.4,
+   "states": 48,
+   "outcome": "agree",
+   "output": "",
+   "generated": 128,
+   "depth": 1
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatOddBoxes",
+   "status": 0,
+   "seconds": 0.655,
+   "cpu_seconds": 1.64,
+   "rss_mb": 116.5,
+   "states": 30,
+   "outcome": "agree",
+   "output": "",
+   "generated": 78,
+   "depth": 1
+  },
+  {
+   "model": "MultiCarElevator/ElevatorLivenessMedium",
+   "status": 0,
+   "seconds": 13.368,
+   "cpu_seconds": 43.418,
+   "rss_mb": 1489.6,
+   "states": 4122,
+   "outcome": "agree",
+   "output": "",
+   "generated": 14296,
+   "depth": 36
+  },
+  {
+   "model": "MultiCarElevator/ElevatorSafetySmall",
+   "status": 0,
+   "seconds": 1.573,
+   "cpu_seconds": 5.156,
+   "rss_mb": 181.4,
+   "states": 4122,
+   "outcome": "agree",
+   "output": "",
+   "generated": 14296,
+   "depth": 36
+  },
+  {
+   "model": "MultiPaxos-SMR/MultiPaxos_MC_small",
+   "status": 0,
+   "seconds": 12.719,
+   "cpu_seconds": 47.862,
+   "rss_mb": 1531.2,
+   "states": 343796,
+   "outcome": "agree",
+   "output": "",
+   "generated": 736012,
+   "depth": 28
+  },
+  {
+   "model": "N-Queens/Queens.toolbox/FourQueens/MC",
+   "status": 12,
+   "seconds": 0.767,
+   "cpu_seconds": 2.003,
+   "rss_mb": 126.0,
+   "states": 81,
+   "outcome": "agree",
+   "output": "",
+   "generated": 140,
+   "depth": 7
+  },
+  {
+   "model": "N-Queens/QueensPluscal.toolbox/FourQueens/MC",
+   "status": 12,
+   "seconds": 0.789,
+   "cpu_seconds": 2.147,
+   "rss_mb": 132.9,
+   "states": 69,
+   "outcome": "agree",
+   "output": "",
+   "generated": 116,
+   "depth": 6
+  },
+  {
+   "model": "NanoBlockchain/MCNanoMedium",
+   "status": 0,
+   "seconds": 11.614,
+   "cpu_seconds": 42.069,
+   "rss_mb": 1521.1,
+   "states": 530587,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1120079,
+   "depth": 11
+  },
+  {
+   "model": "NanoBlockchain/MCNanoSmall",
+   "status": 0,
+   "seconds": 1.149,
+   "cpu_seconds": 3.561,
+   "rss_mb": 191.7,
+   "states": 3003,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6083,
+   "depth": 7
+  },
+  {
+   "model": "Paxos/MCConsensus",
+   "status": 0,
+   "seconds": 0.815,
+   "cpu_seconds": 2.274,
+   "rss_mb": 168.9,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 7,
+   "depth": 1
+  },
+  {
+   "model": "Paxos/MCPaxos",
+   "status": 0,
+   "seconds": 0.984,
+   "cpu_seconds": 2.999,
+   "rss_mb": 187.8,
+   "states": 25,
+   "outcome": "agree",
+   "output": "",
+   "generated": 82,
+   "depth": 9
+  },
+  {
+   "model": "Paxos/MCVoting",
+   "status": 0,
+   "seconds": 1.018,
+   "cpu_seconds": 2.953,
+   "rss_mb": 160.2,
+   "states": 77,
+   "outcome": "agree",
+   "output": "",
+   "generated": 451,
+   "depth": 11
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCConsensus",
+   "status": 0,
+   "seconds": 0.794,
+   "cpu_seconds": 2.187,
+   "rss_mb": 160.1,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 4,
+   "depth": 2
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosSmall",
+   "status": 0,
+   "seconds": 65.195,
+   "cpu_seconds": 251.66,
+   "rss_mb": 1656.9,
+   "states": 185369,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1361380,
+   "depth": 25
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosTiny",
+   "status": 0,
+   "seconds": 2.467,
+   "cpu_seconds": 8.536,
+   "rss_mb": 630.9,
+   "states": 3921,
+   "outcome": "agree",
+   "output": "",
+   "generated": 23563,
+   "depth": 17
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCVoting",
+   "status": 0,
+   "seconds": 3.076,
+   "cpu_seconds": 10.86,
+   "rss_mb": 1139.8,
+   "states": 6752,
+   "outcome": "agree",
+   "output": "",
+   "generated": 41017,
+   "depth": 16
+  },
+  {
+   "model": "Prisoners/Prisoners",
+   "status": 0,
+   "seconds": 0.785,
+   "cpu_seconds": 2.214,
+   "rss_mb": 129.3,
+   "states": 214,
+   "outcome": "agree",
+   "output": "",
+   "generated": 860,
+   "depth": 14
+  },
+  {
+   "model": "Prisoners_Single_Switch/Prisoner",
+   "status": 0,
+   "seconds": 0.679,
+   "cpu_seconds": 1.749,
+   "rss_mb": 120.5,
+   "states": 16,
+   "outcome": "agree",
+   "output": "",
+   "generated": 49,
+   "depth": 5
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerLightUnknown",
+   "status": 0,
+   "seconds": 0.672,
+   "cpu_seconds": 1.811,
+   "rss_mb": 121.5,
+   "states": 62,
+   "outcome": "agree",
+   "output": "",
+   "generated": 188,
+   "depth": 10
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSolo",
+   "status": 0,
+   "seconds": 0.629,
+   "cpu_seconds": 1.606,
+   "rss_mb": 120.0,
+   "states": 2,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3,
+   "depth": 2
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSoloLightUnknown",
+   "status": 0,
+   "seconds": 0.651,
+   "cpu_seconds": 1.668,
+   "rss_mb": 119.8,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6,
+   "depth": 2
+  },
+  {
+   "model": "ReadersWriters/MC",
+   "status": 0,
+   "seconds": 2.878,
+   "cpu_seconds": 9.195,
+   "rss_mb": 647.9,
+   "states": 21527,
+   "outcome": "agree",
+   "output": "",
+   "generated": 59674,
+   "depth": 13
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_New_Solution_Spec/MC",
+   "status": 0,
+   "seconds": 2.781,
+   "cpu_seconds": 9.925,
+   "rss_mb": 398.3,
+   "states": 2881,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6826,
+   "depth": 21
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_Spec/MC",
+   "status": 12,
+   "seconds": 1.383,
+   "cpu_seconds": 4.403,
+   "rss_mb": 210.5,
+   "states": 571,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1174,
+   "depth": 11
+  },
+  {
+   "model": "SimplifiedFastPaxos/FastPaxos",
+   "status": 0,
+   "seconds": 18.463,
+   "cpu_seconds": 71.122,
+   "rss_mb": 1431.7,
+   "states": 25617,
+   "outcome": "agree",
+   "output": "",
+   "generated": 320053,
+   "depth": 22
+  },
+  {
+   "model": "SimplifiedFastPaxos/Paxos",
+   "status": 0,
+   "seconds": 2.013,
+   "cpu_seconds": 6.737,
+   "rss_mb": 377.1,
+   "states": 1207,
+   "outcome": "agree",
+   "output": "",
+   "generated": 13290,
+   "depth": 22
+  },
+  {
+   "model": "SingleLaneBridge/MC",
+   "status": 0,
+   "seconds": 4.256,
+   "cpu_seconds": 15.495,
+   "rss_mb": 1138.3,
+   "states": 3605,
+   "outcome": "agree",
+   "output": "",
+   "generated": 20181,
+   "depth": 29
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles",
+   "status": 12,
+   "seconds": 2.389,
+   "cpu_seconds": 6.798,
+   "rss_mb": 414.7,
+   "states": 24175,
+   "outcome": "agree",
+   "output": "",
+   "generated": 82106,
+   "depth": 119
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles_anim",
+   "status": 12,
+   "seconds": 3.19,
+   "cpu_seconds": 10.481,
+   "rss_mb": 658.7,
+   "states": 24195,
+   "outcome": "agree",
+   "output": "",
+   "generated": 82198,
+   "depth": 120
+  },
+  {
+   "model": "SlushProtocol/SlushMedium",
+   "status": 0,
+   "seconds": 110.429,
+   "cpu_seconds": 407.096,
+   "rss_mb": 2035.4,
+   "states": 9886336,
+   "outcome": "agree",
+   "output": "",
+   "generated": 65138523,
+   "depth": 90
+  },
+  {
+   "model": "SlushProtocol/SlushSmall",
+   "status": 0,
+   "seconds": 5.986,
+   "cpu_seconds": 20.311,
+   "rss_mb": 1261.4,
+   "states": 274678,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1621541,
+   "depth": 43
+  },
+  {
+   "model": "SpanningTree/SpanTree",
+   "status": 0,
+   "seconds": 1.464,
+   "cpu_seconds": 4.768,
+   "rss_mb": 222.4,
+   "states": 1236,
+   "outcome": "agree",
+   "output": "",
+   "generated": 10278,
+   "depth": 5
+  },
+  {
+   "model": "SpanningTree/SpanTreeRandom",
+   "status": 0,
+   "seconds": 2.604,
+   "cpu_seconds": 9.039,
+   "rss_mb": 633.4,
+   "states": 7791,
+   "outcome": "agree",
+   "output": "",
+   "generated": 87233,
+   "depth": 7
+  },
+  {
+   "model": "SpanningTree/SpanTreeTest4Nodes",
+   "status": 0,
+   "seconds": 1.566,
+   "cpu_seconds": 5.073,
+   "rss_mb": 264.0,
+   "states": 3984,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21784,
+   "depth": 4
+  },
+  {
+   "model": "SpecificationRefinement/abstract",
+   "status": 0,
+   "seconds": 0.618,
+   "cpu_seconds": 1.561,
+   "rss_mb": 116.8,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5,
+   "depth": 3
+  },
+  {
+   "model": "SpecificationRefinement/bad",
+   "status": 13,
+   "seconds": 0.671,
+   "cpu_seconds": 1.656,
+   "rss_mb": 120.5,
+   "states": 13,
+   "outcome": "agree",
+   "output": "",
+   "generated": 15,
+   "depth": 5
+  },
+  {
+   "model": "SpecificationRefinement/good",
+   "status": 0,
+   "seconds": 0.655,
+   "cpu_seconds": 1.656,
+   "rss_mb": 119.3,
+   "states": 9,
+   "outcome": "agree",
+   "output": "",
+   "generated": 9,
+   "depth": 5
+  },
+  {
+   "model": "SpecifyingSystems/AdvancedExamples/MCInnerSequential",
+   "status": 0,
+   "seconds": 2.351,
+   "cpu_seconds": 8.165,
+   "rss_mb": 278.5,
+   "states": 3528,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24368,
+   "depth": 9
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/AsynchInterface",
+   "status": 0,
+   "seconds": 0.635,
+   "cpu_seconds": 1.563,
+   "rss_mb": 116.2,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 30,
+   "depth": 2
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/Channel",
+   "status": 0,
+   "seconds": 0.65,
+   "cpu_seconds": 1.582,
+   "rss_mb": 116.1,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 30,
+   "depth": 2
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/PrintValues",
+   "status": 0,
+   "seconds": 0.635,
+   "cpu_seconds": 1.56,
+   "rss_mb": 114.0,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCInternalMemory",
+   "status": 0,
+   "seconds": 0.923,
+   "cpu_seconds": 2.564,
+   "rss_mb": 162.2,
+   "states": 4408,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21400,
+   "depth": 10
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCWriteThroughCache",
+   "status": 0,
+   "seconds": 1.36,
+   "cpu_seconds": 4.396,
+   "rss_mb": 244.8,
+   "states": 5196,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28170,
+   "depth": 18
+  },
+  {
+   "model": "SpecifyingSystems/FIFO/MCInnerFIFO",
+   "status": 0,
+   "seconds": 0.816,
+   "cpu_seconds": 2.243,
+   "rss_mb": 157.3,
+   "states": 3864,
+   "outcome": "agree",
+   "output": "",
+   "generated": 9660,
+   "depth": 11
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock",
+   "status": 0,
+   "seconds": 0.651,
+   "cpu_seconds": 1.558,
+   "rss_mb": 112.4,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": 1
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock2",
+   "status": 0,
+   "seconds": 0.634,
+   "cpu_seconds": 1.565,
+   "rss_mb": 112.9,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": 1
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/LiveHourClock",
+   "status": 0,
+   "seconds": 0.653,
+   "cpu_seconds": 1.608,
+   "rss_mb": 116.1,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": 1
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveInternalMemory",
+   "status": 0,
+   "seconds": 2.1,
+   "cpu_seconds": 7.167,
+   "rss_mb": 274.9,
+   "states": 4408,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21400,
+   "depth": 10
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveWriteThroughCache",
+   "status": 0,
+   "seconds": 2.42,
+   "cpu_seconds": 8.187,
+   "rss_mb": 391.7,
+   "states": 5196,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28170,
+   "depth": 18
+  },
+  {
+   "model": "SpecifyingSystems/RealTime/MCRealTimeHourClock",
+   "status": 13,
+   "seconds": 0.746,
+   "cpu_seconds": 1.953,
+   "rss_mb": 123.3,
+   "states": 216,
+   "outcome": "agree",
+   "output": "",
+   "generated": 696,
+   "depth": 2
+  },
+  {
+   "model": "SpecifyingSystems/SimpleMath/SimpleMath",
+   "status": 0,
+   "seconds": 0.625,
+   "cpu_seconds": 1.565,
+   "rss_mb": 113.4,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0
+  },
+  {
+   "model": "SpecifyingSystems/TLC/ABCorrectness",
+   "status": 0,
+   "seconds": 0.64,
+   "cpu_seconds": 1.589,
+   "rss_mb": 115.1,
+   "states": 20,
+   "outcome": "agree",
+   "output": "",
+   "generated": 36,
+   "depth": 3
+  },
+  {
+   "model": "SpecifyingSystems/TLC/MCAlternatingBit",
+   "status": 0,
+   "seconds": 1.035,
+   "cpu_seconds": 3.126,
+   "rss_mb": 165.4,
+   "states": 240,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1392,
+   "depth": 10
+  },
+  {
+   "model": "StaleViewShrink/StaleShrink",
+   "status": 0,
+   "seconds": 1.474,
+   "cpu_seconds": 4.681,
+   "rss_mb": 228.3,
+   "states": 16848,
+   "outcome": "agree",
+   "output": "",
+   "generated": 48663,
+   "depth": 52
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6Wait2x",
+   "status": 0,
+   "seconds": 2.205,
+   "cpu_seconds": 7.635,
+   "rss_mb": 309.3,
+   "states": 43348,
+   "outcome": "agree",
+   "output": "",
+   "generated": 111445,
+   "depth": 65
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV3Cascade",
+   "status": 12,
+   "seconds": 1.84,
+   "cpu_seconds": 6.18,
+   "rss_mb": 285.7,
+   "states": 29923,
+   "outcome": "agree",
+   "output": "",
+   "generated": 64666,
+   "depth": 17
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6TooShort",
+   "status": 12,
+   "seconds": 0.915,
+   "cpu_seconds": 2.58,
+   "rss_mb": 173.5,
+   "states": 1838,
+   "outcome": "agree",
+   "output": "",
+   "generated": 4835,
+   "depth": 10
+  },
+  {
+   "model": "Stones/Stones",
+   "status": 0,
+   "seconds": 0.862,
+   "cpu_seconds": 2.262,
+   "rss_mb": 161.4,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0
+  },
+  {
+   "model": "TLC/TestGraphs",
+   "status": 0,
+   "seconds": 2.862,
+   "cpu_seconds": 10.386,
+   "rss_mb": 308.5,
+   "states": 2590,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2790,
+   "depth": 51
+  },
+  {
+   "model": "TeachingConcurrency/Simple",
+   "status": 0,
+   "seconds": 0.834,
+   "cpu_seconds": 2.245,
+   "rss_mb": 133.5,
+   "states": 723,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1842,
+   "depth": 11
+  },
+  {
+   "model": "TeachingConcurrency/SimpleRegular",
+   "status": 0,
+   "seconds": 3.853,
+   "cpu_seconds": 12.986,
+   "rss_mb": 1212.8,
+   "states": 277726,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1454776,
+   "depth": 25
+  },
+  {
+   "model": "TransitiveClosure/TransitiveClosure",
+   "status": 0,
+   "seconds": 1.459,
+   "cpu_seconds": 3.948,
+   "rss_mb": 254.8,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0
+  },
+  {
+   "model": "TwoPhase/MCTwoPhase",
+   "status": 0,
+   "seconds": 0.664,
+   "cpu_seconds": 1.674,
+   "rss_mb": 115.3,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5,
+   "depth": 4
+  },
+  {
+   "model": "YoYo/MCYoYoNoPruning",
+   "status": 0,
+   "seconds": 0.993,
+   "cpu_seconds": 2.872,
+   "rss_mb": 173.7,
+   "states": 60,
+   "outcome": "agree",
+   "output": "",
+   "generated": 110,
+   "depth": 19
+  },
+  {
+   "model": "YoYo/MCYoYoPruning",
+   "status": 0,
+   "seconds": 1.062,
+   "cpu_seconds": 3.223,
+   "rss_mb": 156.1,
+   "states": 102,
+   "outcome": "agree",
+   "output": "",
+   "generated": 157,
+   "depth": 31
+  },
+  {
+   "model": "YoYo/YoYoAllGraphs",
+   "status": 0,
+   "seconds": 6.037,
+   "cpu_seconds": 21.593,
+   "rss_mb": 1245.3,
+   "states": 26731,
+   "outcome": "agree",
+   "output": "",
+   "generated": 48535,
+   "depth": 39
+  },
+  {
+   "model": "acp/ACP_NB_TLC",
+   "status": 0,
+   "seconds": 1.925,
+   "cpu_seconds": 6.536,
+   "rss_mb": 334.8,
+   "states": 4284,
+   "outcome": "agree",
+   "output": "",
+   "generated": 23988,
+   "depth": 19
+  },
+  {
+   "model": "acp/ACP_NB_WRONG_TLC",
+   "status": 12,
+   "seconds": 1.376,
+   "cpu_seconds": 4.325,
+   "rss_mb": 188.9,
+   "states": 12737,
+   "outcome": "agree",
+   "output": "",
+   "generated": 64957,
+   "depth": 14
+  },
+  {
+   "model": "acp/ACP_SB_TLC",
+   "status": 0,
+   "seconds": 1.565,
+   "cpu_seconds": 4.927,
+   "rss_mb": 269.3,
+   "states": 54944,
+   "outcome": "agree",
+   "output": "",
+   "generated": 218352,
+   "depth": 21
+  },
+  {
+   "model": "allocator/AllocatorImplementation",
+   "status": 0,
+   "seconds": 7.024,
+   "cpu_seconds": 24.35,
+   "rss_mb": 1442.6,
+   "states": 17701,
+   "outcome": "agree",
+   "output": "",
+   "generated": 64414,
+   "depth": 16
+  },
+  {
+   "model": "allocator/AllocatorRefinement",
+   "status": 0,
+   "seconds": 2.216,
+   "cpu_seconds": 7.615,
+   "rss_mb": 276.1,
+   "states": 1690,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5854,
+   "depth": 7
+  },
+  {
+   "model": "allocator/SchedulingAllocator",
+   "status": 0,
+   "seconds": 3.431,
+   "cpu_seconds": 12.448,
+   "rss_mb": 641.9,
+   "states": 1690,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5854,
+   "depth": 7
+  },
+  {
+   "model": "allocator/SimpleAllocator",
+   "status": 0,
+   "seconds": 1.616,
+   "cpu_seconds": 5.311,
+   "rss_mb": 347.1,
+   "states": 400,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1633,
+   "depth": 6
+  },
+  {
+   "model": "barriers/Barrier",
+   "status": 0,
+   "seconds": 0.667,
+   "cpu_seconds": 1.671,
+   "rss_mb": 116.2,
+   "states": 64,
+   "outcome": "agree",
+   "output": "",
+   "generated": 194,
+   "depth": 7
+  },
+  {
+   "model": "barriers/Barriers",
+   "status": 0,
+   "seconds": 3.814,
+   "cpu_seconds": 13.644,
+   "rss_mb": 1206.2,
+   "states": 29279,
+   "outcome": "agree",
+   "output": "",
+   "generated": 104515,
+   "depth": 93
+  },
+  {
+   "model": "bcastByz/bcastByz",
+   "status": 0,
+   "seconds": 11.29,
+   "cpu_seconds": 36.52,
+   "rss_mb": 1437.1,
+   "states": 14424,
+   "outcome": "agree",
+   "output": "",
+   "generated": 227344,
+   "depth": 7
+  },
+  {
+   "model": "bcastByz/bcastByzNoBcast",
+   "status": 0,
+   "seconds": 1.16,
+   "cpu_seconds": 3.717,
+   "rss_mb": 186.7,
+   "states": 45,
+   "outcome": "agree",
+   "output": "",
+   "generated": 90,
+   "depth": 1
+  },
+  {
+   "model": "braf/BufferedRandomAccessFile",
+   "status": 0,
+   "seconds": 28.487,
+   "cpu_seconds": 109.577,
+   "rss_mb": 1430.5,
+   "states": 3316,
+   "outcome": "agree",
+   "output": "",
+   "generated": 128581,
+   "depth": 11
+  },
+  {
+   "model": "btree/MCbtree",
+   "status": 0,
+   "seconds": 16.342,
+   "cpu_seconds": 60.816,
+   "rss_mb": 1555.0,
+   "states": 374727,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2820091,
+   "depth": 38
+  },
+  {
+   "model": "btree/kvstore",
+   "status": 0,
+   "seconds": 0.944,
+   "cpu_seconds": 2.797,
+   "rss_mb": 166.6,
+   "states": 2641,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28585,
+   "depth": 9
+  },
+  {
+   "model": "byihive/VoucherCancel",
+   "status": 0,
+   "seconds": 1.206,
+   "cpu_seconds": 3.749,
+   "rss_mb": 241.3,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": 11
+  },
+  {
+   "model": "byihive/VoucherIssue",
+   "status": 0,
+   "seconds": 1.427,
+   "cpu_seconds": 4.602,
+   "rss_mb": 254.1,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": 11
+  },
+  {
+   "model": "byihive/VoucherLifeCycle",
+   "status": 0,
+   "seconds": 0.66,
+   "cpu_seconds": 1.644,
+   "rss_mb": 115.6,
+   "states": 64,
+   "outcome": "agree",
+   "output": "",
+   "generated": 193,
+   "depth": 7
+  },
+  {
+   "model": "byihive/VoucherRedeem",
+   "status": 0,
+   "seconds": 1.213,
+   "cpu_seconds": 3.743,
+   "rss_mb": 240.0,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": 11
+  },
+  {
+   "model": "byihive/VoucherTransfer",
+   "status": 0,
+   "seconds": 1.217,
+   "cpu_seconds": 3.805,
+   "rss_mb": 241.1,
+   "states": 4197,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": 11
+  },
+  {
+   "model": "byzpaxos/Consensus",
+   "status": 0,
+   "seconds": 0.848,
+   "cpu_seconds": 2.335,
+   "rss_mb": 153.6,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 4,
+   "depth": 2
+  },
+  {
+   "model": "byzpaxos/VoteProof",
+   "status": 0,
+   "seconds": 3.029,
+   "cpu_seconds": 10.639,
+   "rss_mb": 1187.2,
+   "states": 6962,
+   "outcome": "agree",
+   "output": "",
+   "generated": 27727,
+   "depth": 15
+  },
+  {
+   "model": "cf1s-folklore/cf1s_folklore",
+   "status": 0,
+   "seconds": 114.954,
+   "cpu_seconds": 442.109,
+   "rss_mb": 2055.2,
+   "states": 2057174,
+   "outcome": "agree",
+   "output": "",
+   "generated": 22438432,
+   "depth": 25
+  },
+  {
+   "model": "chang_roberts/MCChangRoberts",
+   "status": 0,
+   "seconds": 0.768,
+   "cpu_seconds": 2.07,
+   "rss_mb": 130.1,
+   "states": 137,
+   "outcome": "agree",
+   "output": "",
+   "generated": 227,
+   "depth": 10
+  },
+  {
+   "model": "dag-consensus/BlockDagTest",
+   "status": 0,
+   "seconds": 0.67,
+   "cpu_seconds": 1.704,
+   "rss_mb": 118.3,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0
+  },
+  {
+   "model": "dag-consensus/TLCSailfish1",
+   "status": 0,
+   "seconds": 24.228,
+   "cpu_seconds": 93.445,
+   "rss_mb": 1617.7,
+   "states": 109604,
+   "outcome": "agree",
+   "output": "",
+   "generated": 314144,
+   "depth": 16
+  },
+  {
+   "model": "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC",
+   "status": 0,
+   "seconds": 13.368,
+   "cpu_seconds": 47.816,
+   "rss_mb": 1492.6,
+   "states": 90882,
+   "outcome": "agree",
+   "output": "",
+   "generated": 282810,
+   "depth": 54
+  },
+  {
+   "model": "echo/MCEcho",
+   "status": 0,
+   "seconds": 0.884,
+   "cpu_seconds": 2.431,
+   "rss_mb": 157.0,
+   "states": 75,
+   "outcome": "agree",
+   "output": "",
+   "generated": 116,
+   "depth": 16
+  },
+  {
+   "model": "ewd426/TokenRing",
+   "status": 0,
+   "seconds": 2.513,
+   "cpu_seconds": 7.945,
+   "rss_mb": 424.7,
+   "states": 46656,
+   "outcome": "agree",
+   "output": "",
+   "generated": 248832,
+   "depth": 1
+  },
+  {
+   "model": "ewd687a/MCEWD687a",
+   "status": 0,
+   "seconds": 5.591,
+   "cpu_seconds": 19.501,
+   "rss_mb": 1215.2,
+   "states": 18028,
+   "outcome": "agree",
+   "output": "",
+   "generated": 137161,
+   "depth": 27
+  },
+  {
+   "model": "ewd840/EWD840",
+   "status": 0,
+   "seconds": 1.006,
+   "cpu_seconds": 2.913,
+   "rss_mb": 176.3,
+   "states": 302,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2001,
+   "depth": 9
+  },
+  {
+   "model": "ewd840/SyncTerminationDetection",
+   "status": 0,
+   "seconds": 0.8,
+   "cpu_seconds": 2.164,
+   "rss_mb": 130.2,
+   "states": 129,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3722,
+   "depth": 1
+  },
+  {
+   "model": "ewd998/AsyncTerminationDetection",
+   "status": 0,
+   "seconds": 1.28,
+   "cpu_seconds": 4.05,
+   "rss_mb": 193.7,
+   "states": 4097,
+   "outcome": "agree",
+   "output": "",
+   "generated": 53271,
+   "depth": 14
+  },
+  {
+   "model": "ewd998/EWD998ChanID",
+   "status": 0,
+   "seconds": 1.275,
+   "cpu_seconds": 3.953,
+   "rss_mb": 180.1,
+   "states": 14,
+   "outcome": "agree",
+   "output": "",
+   "generated": 15,
+   "depth": 14
+  },
+  {
+   "model": "ewd998/EWD998PCal",
+   "status": 0,
+   "seconds": 22.814,
+   "cpu_seconds": 87.194,
+   "rss_mb": 1764.3,
+   "states": 321370,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2808396,
+   "depth": 47
+  },
+  {
+   "model": "glowingRaccoon/clean",
+   "status": 0,
+   "seconds": 0.671,
+   "cpu_seconds": 1.673,
+   "rss_mb": 115.4,
+   "states": 63,
+   "outcome": "agree",
+   "output": "",
+   "generated": 99,
+   "depth": 11
+  },
+  {
+   "model": "glowingRaccoon/product",
+   "status": 0,
+   "seconds": 0.966,
+   "cpu_seconds": 2.787,
+   "rss_mb": 165.3,
+   "states": 305,
+   "outcome": "agree",
+   "output": "",
+   "generated": 376,
+   "depth": 23
+  },
+  {
+   "model": "glowingRaccoon/stages",
+   "status": 0,
+   "seconds": 0.714,
+   "cpu_seconds": 1.852,
+   "rss_mb": 122.3,
+   "states": 83,
+   "outcome": "agree",
+   "output": "",
+   "generated": 93,
+   "depth": 23
+  },
+  {
+   "model": "lamport_mutex/MCLamportMutex",
+   "status": 0,
+   "seconds": 9.772,
+   "cpu_seconds": 35.71,
+   "rss_mb": 1545.4,
+   "states": 724274,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2729079,
+   "depth": 61
+  },
+  {
+   "model": "locks_auxiliary_vars/Lock",
+   "status": 0,
+   "seconds": 0.706,
+   "cpu_seconds": 1.763,
+   "rss_mb": 119.9,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21,
+   "depth": 5
+  },
+  {
+   "model": "locks_auxiliary_vars/LockHS",
+   "status": 0,
+   "seconds": 0.907,
+   "cpu_seconds": 2.563,
+   "rss_mb": 156.6,
+   "states": 28,
+   "outcome": "agree",
+   "output": "",
+   "generated": 41,
+   "depth": 10
+  },
+  {
+   "model": "locks_auxiliary_vars/Peterson",
+   "status": 0,
+   "seconds": 0.76,
+   "cpu_seconds": 2.026,
+   "rss_mb": 130.9,
+   "states": 42,
+   "outcome": "agree",
+   "output": "",
+   "generated": 77,
+   "depth": 11
+  },
+  {
+   "model": "nbacc_ray97/nbacc_ray97",
+   "status": 0,
+   "seconds": 1.123,
+   "cpu_seconds": 3.412,
+   "rss_mb": 179.8,
+   "states": 3016,
+   "outcome": "agree",
+   "output": "",
+   "generated": 49592,
+   "depth": 7
+  },
+  {
+   "model": "nbacg_guer01/nbacg_guer01",
+   "status": 0,
+   "seconds": 3.526,
+   "cpu_seconds": 12.502,
+   "rss_mb": 877.3,
+   "states": 24922,
+   "outcome": "agree",
+   "output": "",
+   "generated": 159538,
+   "depth": 16
+  },
+  {
+   "model": "spanning/MC_spanning",
+   "status": 12,
+   "seconds": 0.681,
+   "cpu_seconds": 1.71,
+   "rss_mb": 118.3,
+   "states": 7,
+   "outcome": "agree",
+   "output": "",
+   "generated": 25,
+   "depth": 4
+  },
+  {
+   "model": "sums_even/MC_sums_even",
+   "status": 0,
+   "seconds": 0.913,
+   "cpu_seconds": 2.125,
+   "rss_mb": 255.9,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0
+  },
+  {
+   "model": "tcp/MCtcp",
+   "status": 0,
+   "seconds": 1.687,
+   "cpu_seconds": 5.572,
+   "rss_mb": 260.7,
+   "states": 1182,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6322,
+   "depth": 14
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi.toolbox/Model_1/MC",
+   "status": 12,
+   "seconds": 0.818,
+   "cpu_seconds": 2.286,
+   "rss_mb": 162.9,
+   "states": 243,
+   "outcome": "agree",
+   "output": "",
+   "generated": 907,
+   "depth": 37
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi_anim",
+   "status": 12,
+   "seconds": 0.97,
+   "cpu_seconds": 2.796,
+   "rss_mb": 172.6,
+   "states": 27,
+   "outcome": "agree",
+   "output": "",
+   "generated": 115,
+   "depth": 10
+  },
+  {
+   "model": "transaction_commit/2PCwithBTM",
+   "status": 0,
+   "seconds": 0.845,
+   "cpu_seconds": 2.306,
+   "rss_mb": 161.8,
+   "states": 1245,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5841,
+   "depth": 15
+  },
+  {
+   "model": "transaction_commit/PaxosCommit",
+   "status": 0,
+   "seconds": 57.357,
+   "cpu_seconds": 220.427,
+   "rss_mb": 1741.9,
+   "states": 1321761,
+   "outcome": "agree",
+   "output": "",
+   "generated": 16959159,
+   "depth": 28
+  },
+  {
+   "model": "transaction_commit/TCommit",
+   "status": 0,
+   "seconds": 0.65,
+   "cpu_seconds": 1.65,
+   "rss_mb": 114.2,
+   "states": 34,
+   "outcome": "agree",
+   "output": "",
+   "generated": 94,
+   "depth": 7
+  },
+  {
+   "model": "transaction_commit/TwoPhase",
+   "status": 0,
+   "seconds": 0.709,
+   "cpu_seconds": 1.87,
+   "rss_mb": 121.2,
+   "states": 288,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1146,
+   "depth": 11
+  }
+ ]
+}

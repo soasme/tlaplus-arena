@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>everystate — TLA⁺ Arena</title>
+<meta name="description" content="everystate in the TLA⁺ Arena.">
+<link rel="canonical" href="https://tlaplus-arena.julin.ai/checkers/everystate/">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TLA⁺ Arena">
+<meta property="og:title" content="everystate — TLA⁺ Arena">
+<meta property="og:description" content="everystate in the TLA⁺ Arena.">
+<meta property="og:url" content="https://tlaplus-arena.julin.ai/checkers/everystate/">
+<script>(function(){try{var t=localStorage.getItem("docs-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu">&#9776;</button>
+      <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+  <path d="M3 20h18" stroke="currentColor" stroke-width="2"/>
+  <path d="M6 20v-7M12 20V5M18 20v-10" stroke="var(--accent)" stroke-width="3"/>
+</svg><span>TLA⁺ Arena</span></a>
+      <nav class="top-nav" aria-label="Primary navigation"><a href="../../index.html">Overview</a><a href="../../conformance/index.html">Conformance</a><a href="../../coverage/index.html">Coverage</a><a href="../../real-specs/index.html">Real specs</a><a href="../../performance/index.html">Performance</a><a href="../../findings/index.html">Findings</a><a href="../../methodology/index.html">Methodology</a><a href="../../roadmap/index.html">Roadmap</a></nav>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">&#9790;</button>
+      <a class="icon-btn" href="https://github.com/soasme/tlaplus-arena" title="GitHub" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+</svg></a>
+    </div>
+  </div>
+</header>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Pages"><div class="nav-group"><div class="nav-group-title">Overview</div><ul class="nav-list"><li><a href="../../index.html">Overview</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">Tracks</div><ul class="nav-list"><li><a href="../../conformance/index.html">Conformance</a></li><li><a href="../../coverage/index.html">Coverage</a></li><li><a href="../../real-specs/index.html">Real specs</a></li><li><a href="../../performance/index.html">Performance</a></li><li><a href="../../findings/index.html">Findings</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">Checkers</div><ul class="nav-list"><li><a href="../../checkers/tlc/index.html">TLC</a></li><li><a href="../../checkers/apalache/index.html">Apalache</a></li><li><a href="../../checkers/manyan/index.html">Manyan</a></li><li><a href="../../checkers/everystate/index.html" class="active">everystate</a></li><li><a href="../../checkers/tlx/index.html">tlx</a></li><li><a href="../../checkers/tla-rs/index.html">tla-rs</a></li><li><a href="../../checkers/warpspec/index.html">WarpSpec</a></li><li><a href="../../checkers/ttla/index.html">ttla</a></li><li><a href="../../checkers/irontla/index.html">IronTLA</a></li><li><a href="../../checkers/bboxy450-tlc/index.html">bboxy450-tlc</a></li><li><a href="../../checkers/tla-ts/index.html">tla-ts</a></li><li><a href="../../checkers/tlc-rs/index.html">tlc-rs</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">About</div><ul class="nav-list"><li><a href="../../methodology/index.html">Methodology</a></li><li><a href="../../roadmap/index.html">Roadmap</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">Sources</div><ul class="nav-list"><li><a href="https://tlaplus.github.io/fuzztla/">FuzzTLA &nearr;</a></li><li><a href="https://github.com/tlaplus/Examples">TLA⁺ Examples &nearr;</a></li></ul></div></nav>
+  <main class="content-col">
+    <article class="content-inner">
+      <div class="breadcrumbs">Checkers</div>
+      <h1>everystate</h1>
+      <p class="lead"><a href="https://github.com/mattzcarey/everystate">github.com/mattzcarey/everystate</a>, in Rust.</p><h2 id="conformance">Conformance</h2><p>Revision <code>dd2f6fb87f67</code>, 9,997 compared modules (0 excluded of 9,997 generated) with TLC on 2026-12-23 (<a href="https://github.com/soasme/tlaplus-arena/actions/runs/51418100286">CI run</a>): 98.9% agree. Of the disputes, 0 were settled against everystate, 0 against TLC, 0 as documented differences, and 111 are unresolved.</p><div class="legend"><span><i class="g-agree"></i>agree</span><span><i class="g-unsupported"></i>unsupported</span><span><i class="g-failed"></i>crash, timeout, out of memory or unconfirmed</span><span><i class="g-disputed"></i>disputed</span></div><svg viewBox="0 0 640 36" width="100%" role="img" aria-label="Outcomes" preserveAspectRatio="xMinYMin meet"><text class="t-label" x="0" y="14.0" dominant-baseline="middle">everystate</text><rect class="g-agree mark" x="112.0" y="8" width="456.8" height="12" rx="3" tabindex="0" data-tip="everystate: agree 9,885 of 9,997 (98.9%)"/><rect class="g-unsupported mark" x="570.8" y="8" width="1.0" height="12" rx="3" tabindex="0" data-tip="everystate: unsupported 1 of 9,997 (0.0%)"/><rect class="g-disputed mark" x="570.8" y="8" width="3.2" height="12" rx="3" tabindex="0" data-tip="everystate: disputed 111 of 9,997 (1.1%)"/><text class="t-value" x="640" y="14" text-anchor="end" dominant-baseline="middle">98.9%</text></svg><div class="table-wrap"><table><thead><tr><th data-sort="0">Outcome</th><th class="num" data-sort="1">Modules</th></tr></thead><tbody><tr><td class="">agree</td><td class="num" data-v="9885">9885</td></tr><tr><td class="">unsupported</td><td class="num" data-v="1">1</td></tr><tr><td class="">error disputed</td><td class="num" data-v="99">99</td></tr><tr><td class="">kind differs</td><td class="num" data-v="12">12</td></tr></tbody></table></div><h3>Unsupported</h3><details><summary><code>4d1e24f3</code>: TLC error, exit 75 (1 states), everystate unsupported, exit 150: The spec is trivially false because FALSE is false.</summary><pre><code>------------------------------- MODULE FuzzInput -------------------------------
+
+EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+
+VARIABLE
+  (*
+    @type: Set(Str);
+  *)
+  var0
+
+VARIABLE
+  (*
+    @type: Int;
+  *)
+  step
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Act71 ==
+  var0&#x27;
+    \in (LET (*
+      @type: ((Set({ field30: Seq(Int) })) =&gt; Int);
+    *)
+    LocalOp73(parameter72) ==
+      Cardinality((UNION (UNION {[
+        arg74 \in
+          {(label75 ::
+            (CHOOSE bound76 \in CHOOSE bound77 \in (Head((Head(&lt;&lt;
+              &lt;&lt;
+                &lt;&lt;
+                  &quot;value1_OF_MODEL&quot;, {&quot;1&quot;}, {{&quot;value1_OF_MODEL&quot;}}, [field32 |-&gt;
+                      1,
+                    field33 |-&gt; &quot;value1_OF_MODEL&quot;,
+                    field34 |-&gt; &quot;value1_OF_MODEL&quot;], TRUE
+                &gt;&gt;
+              &gt;&gt;, &lt;&lt;
+                &lt;&lt;
+                  &quot;value2_OF_MODEL&quot;, {&quot;2&quot;}, {{&quot;value2_OF_MODEL&quot;}}, [field32 |-&gt;
+                      2,
+                    field33 |-&gt; &quot;value2_OF_MODEL&quot;,
+                    field34 |-&gt; &quot;value2_OF_MODEL&quot;], FALSE
+                &gt;&gt;
+              &gt;&gt;, &lt;&lt;
+                &lt;&lt;
+                  &quot;value3_OF_MODEL&quot;, {&quot;3&quot;}, {{&quot;value3_OF_MODEL&quot;}}, [field32 |-&gt;
+                      3,
+                    field33 |-&gt; &quot;value3_OF_MODEL&quot;,
+                    field34 |-&gt; &quot;value3_OF_MODEL&quot;], TRUE
+                &gt;&gt;
+              &gt;&gt;
+            &gt;&gt;))))[
+              3
+            ]:
+              CASE (CHOOSE bound78 \in { (IF { &quot;default_OF_MODEL&quot;,
+                    (CHOOSE bound79 \in { &quot;model80_OF_MODEL&quot;,
+                      (CASE \A q81 \in {&lt;&lt;
+                          [
+                            [
+                              terminalArg82 \in {TRUE} |-&gt;
+                                [ terminalArg83 \in {&quot;1&quot;} |-&gt; &quot;&quot; ]
+                            ] EXCEPT
+                              ![FALSE] = [ terminalArg84 \in {&quot;1&quot;} |-&gt; &quot;&quot; ]
+                          ]
+                        &gt;&gt;}:
+                          (\E q85 \in {[
+                              indexedArg86 \in
+                                {&lt;&lt;[field42 |-&gt; TRUE, field43 |-&gt; TRUE]&gt;&gt;} |-&gt;
+                                [
+                                  indexedArg87 \in {&quot;value1_OF_MODEL&quot;} |-&gt;
+                                    [field44 |-&gt; &quot;1&quot;]
+                                ]
+                            ]}:
+                              CHOOSE bound88 \in {TRUE}: bound88)
+                            /\ (label89(q81, bound77) :: (var0 \subseteq {&quot;1&quot;}))
+                            /\ {1} \subseteq {1}
+                            /\ [
+                              terminalArg90 \in
+                                {[field45 |-&gt; &quot;1&quot;,
+                                  field46 |-&gt; &quot;1&quot;,
+                                  field47 |-&gt; &lt;&lt;&lt;&lt;1&gt;&gt;&gt;&gt;]} |-&gt;
+                                FALSE
+                            ][
+                              [field45 |-&gt; &quot;&quot;,
+                                field46 |-&gt; &quot;&quot;,
+                                field47 |-&gt; &lt;&lt;&lt;&lt;1&gt;&gt;&gt;&gt;]
+                            ]
+                              \in (CHOOSE bound91 \in {{TRUE}}: FALSE)
+                          -&gt; [
+                            (Head(&lt;&lt;
+                              &lt;&lt;
+                                [field48 |-&gt;
+                                    [
+                                      indexedArg92 \in {TRUE} |-&gt;
+                                        &quot;value1_OF_MODEL&quot;
+                                    ]]
+                              &gt;&gt;, {[
+                                indexedArg93 \in {1} |-&gt;
+                                  &quot;value1_OF_MODEL&quot;
+                              ]}
+                            &gt;&gt;[
+                              1
+                            ])) EXCEPT
+                              ![&quot;field48&quot;] =
+                                [
+                                  [
+                                    terminalArg94 \in
+                                      {[
+                                        indexedArg95 \in
+                                          {[ indexedArg96 \in {TRUE} |-&gt; TRUE ]} |-&gt;
+                                          &lt;&lt;&lt;&lt;1&gt;&gt;&gt;&gt;
+                                      ]} |-&gt;
+                                      [
+                                        terminalArg97 \in {TRUE} |-&gt;
+                                          &quot;default_OF_MODEL&quot;
+                                      ]
+                                  ][
+                                    [
+                                      terminalArg98 \in
+                                        {[ indexedArg99 \in {TRUE} |-&gt; TRUE ]} |-&gt;
+                                        &lt;&lt;&lt;&lt;1&gt;&gt;&gt;&gt;
+                                    ]
+                                  ] EXCEPT
+                                    ![1 &gt; 1] = CASE FALSE -&gt; &quot;default_OF_MODEL&quot;
+                                ]
+                          ][
+                            &quot;field48&quot;
+                          ]
+                        [] ENABLED (ENABLED ((CASE FALSE -&gt; [field49 |-&gt; FALSE]
+                          [] OTHER -&gt; [field49 |-&gt; FALSE])[
+                          &quot;field49&quot;
+                        ]))
+                          -&gt; [
+                            (Append([
+                              terminalArg100 \in {TRUE} |-&gt;
+                                &lt;&lt;
+                                  [
+                                    indexedArg101 \in {TRUE} |-&gt;
+                                      &quot;value1_OF_MODEL&quot;
+                                  ]
+                                &gt;&gt;
+                            ][
+                              FALSE
+                            ], [
+                              [
+                                terminalArg102 \in {TRUE} |-&gt;
+                                  &quot;default_OF_MODEL&quot;
+                              ] EXCEPT
+                                ![FALSE] = &quot;default_OF_MODEL&quot;
+                            ])) EXCEPT
+                              ![CHOOSE bound103 \in {1}: 1 \in {1}] =
+                                [
+                                  arg104 \in {FALSE} |-&gt;
+                                    &lt;&lt;1, &quot;default_OF_MODEL&quot;&gt;&gt;[2]
+                                ]
+                          ][
+                            (CHOOSE bound105 \in [
+                              [ terminalArg106 \in {{[field50 |-&gt; 1]}} |-&gt; {1} ]
+                                EXCEPT
+                                ![{[field50 |-&gt; 1]}] = {1}
+                            ][
+                              (UNION {{[field50 |-&gt; 1]}})
+                            ]:
+                              bound105 \notin {1})
+                          ]
+                        [] ([field51 |-&gt; &lt;&lt;[ indexedArg107 \in {&quot;1&quot;} |-&gt; 1 ]&gt;&gt;,
+                          field52 |-&gt; &lt;&lt;1&gt;&gt;,
+                          field53 |-&gt; 1,
+                          field54 |-&gt; 1][
+                          &quot;field53&quot;
+                        ]
+                          &lt; 1 ^ 1
+                          &lt;=&gt; [field55 |-&gt; FALSE][&quot;field55&quot;])
+                          &lt;=&gt; (label108(bound77) ::
+                            (IF FALSE
+                            THEN &quot;default_OF_MODEL&quot;
+                            ELSE &quot;default_OF_MODEL&quot;))
+                            /= (IF FALSE
+                            THEN &quot;default_OF_MODEL&quot;
+                            ELSE &quot;default_OF_MODEL&quot;)
+                          -&gt; [
+                            terminalArg109 \in {TRUE} |-&gt;
+                              &quot;default_OF_MODEL&quot;
+                          ])[
+                        FALSE
+                      ] }:
+                      FALSE),
+                    &quot;default_OF_MODEL&quot;,
+                    &quot;default_OF_MODEL&quot;,
+                    &quot;default_OF_MODEL&quot;,
+                    &quot;default_OF_MODEL&quot; }
+                    \subseteq bound77
+                  THEN [
+                    terminalArg110 \in
+                      { [field41 |-&gt; 1], [field41 |-&gt; 2], [field41 |-&gt; 3] } |-&gt;
+                      [field35 |-&gt; { {&quot;1&quot;}, {&quot;2&quot;}, {&quot;3&quot;} },
+                        field36 |-&gt; var0,
+                        field37 |-&gt; FALSE,
+                        field38 |-&gt; FALSE,
+                        field39 |-&gt; &quot;&quot;,
+                        field40 |-&gt; FALSE]
+                  ]
+                  ELSE [
+                    terminalArg111 \in
+                      { [field41 |-&gt; 1], [field41 |-&gt; 2], [field41 |-&gt; 3] } |-&gt;
+                      [field35 |-&gt; { {&quot;1&quot;}, {&quot;2&quot;}, {&quot;3&quot;} },
+                        field36 |-&gt; { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; },
+                        field37 |-&gt; FALSE,
+                        field38 |-&gt; FALSE,
+                        field39 |-&gt; &quot;&quot;,
+                        field40 |-&gt; FALSE]
+                  ])[
+                    [field41 |-&gt; 1]
+                  ],
+                  [field35 |-&gt; { {&quot;1&quot;}, {&quot;2&quot;}, {&quot;3&quot;} },
+                    field36 |-&gt; var0,
+                    field37 |-&gt; FALSE,
+                    field38 |-&gt; FALSE,
+                    field39 |-&gt; &quot;&quot;,
+                    field40 |-&gt; FALSE],
+                  [field35 |-&gt; { {&quot;1&quot;}, {&quot;2&quot;}, {&quot;3&quot;} },
+                    field36 |-&gt; { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; },
+                    field37 |-&gt; FALSE,
+                    field38 |-&gt; FALSE,
+                    field39 |-&gt; &quot;&quot;,
+                    field40 |-&gt; FALSE],
+                  [field35 |-&gt; { {&quot;1&quot;}, {&quot;2&quot;}, {&quot;3&quot;} },
+                    field36 |-&gt; var0,
+                    field37 |-&gt; FALSE,
+                    field38 |-&gt; FALSE,
+                    field39 |-&gt; &quot;&quot;,
+                    field40 |-&gt; FALSE],
+                  [field35 |-&gt; { {&quot;1&quot;}, {&quot;2&quot;}, {&quot;3&quot;} },
+                    field36 |-&gt; { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; },
+                    field37 |-&gt; FALSE,
+                    field38 |-&gt; FALSE,
+                    field39 |-&gt; &quot;&quot;,
+                    field40 |-&gt; FALSE] }
+                  \ { [field35 |-&gt; {{&quot;1&quot;}},
+                      field36 |-&gt; {&quot;1&quot;},
+                      field37 |-&gt; TRUE,
+                      field38 |-&gt; TRUE,
+                      field39 |-&gt; &quot;1&quot;,
+                      field40 |-&gt; TRUE],
+                    [field35 |-&gt; {{&quot;2&quot;}},
+                      field36 |-&gt; {&quot;2&quot;},
+                      field37 |-&gt; FALSE,
+                      field38 |-&gt; FALSE,
+                      field39 |-&gt; &quot;2&quot;,
+                      field40 |-&gt; FALSE],
+                    [field35 |-&gt; {{&quot;3&quot;}},
+                      field36 |-&gt; {&quot;3&quot;},
+                      field37 |-&gt; TRUE,
+                      field38 |-&gt; TRUE,
+                      field39 |-&gt; &quot;3&quot;,
+                      field40 |-&gt; TRUE] }:
+                  FALSE)
+                  = [field35 |-&gt; { {&quot;1&quot;}, {&quot;2&quot;}, {&quot;3&quot;} },
+                    field36 |-&gt; var0,
+                    field37 |-&gt; FALSE,
+                    field38 |-&gt; FALSE,
+                    field39 |-&gt; &quot;&quot;,
+                    field40 |-&gt; FALSE]
+                  -&gt; FALSE:
+              FALSE))}
+            \intersect { &quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot; } |-&gt;
+          [field31 |-&gt;
+              &lt;&lt;
+                FALSE, &quot;&quot;, { {1}, {2}, {3} }, &lt;&lt;
+                  &lt;&lt;&quot;1&quot;, TRUE&gt;&gt;, &lt;&lt;&quot;2&quot;, FALSE&gt;&gt;, &lt;&lt;&quot;3&quot;, TRUE&gt;&gt;
+                &gt;&gt;
+              &gt;&gt;]
+      ][
+        &quot;default_OF_MODEL&quot;
+      ][
+        &quot;field31&quot;
+      ][
+        3
+      ]})))
+    IN
+    { {&quot;1&quot;}, {&quot;2&quot;}, {&quot;3&quot;} })
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Init ==
+  var0
+      = DOMAIN (LET (*
+        @type: ((Seq((Set(Str) -&gt; Set(Int))), (Int -&gt; Set(Str)), (Str -&gt; Seq(Set(MODEL))), { field56: Int, field57: Str, field58: Seq(Bool), field59: Bool, field60: &lt;&lt;Str, (Str -&gt; Bool), Set(Str)&gt;&gt;, field61: { field62: MODEL, field63: Set(Str) }, field64: (Seq(Str) -&gt; (MODEL -&gt; MODEL)) }) =&gt; (Str -&gt; Int));
+      *)
+      LocalOp116(parameter112, parameter113, parameter114, parameter115) ==
+        IF (IF TRUE
+        THEN (CHOOSE bound117 \in { (Head(((LET (*
+            @type: (() =&gt; Seq((MODEL -&gt; (Seq(&lt;&lt;&lt;&lt;Bool, MODEL, Str, Int&gt;&gt;&gt;&gt;) -&gt; &lt;&lt;Int, &lt;&lt;Str&gt;&gt;, Bool, Seq(Bool), (Str -&gt; Bool), Str, MODEL, &lt;&lt;{ field65: Bool }&gt;&gt;&gt;&gt;))));
+          *)
+          LocalOp118 ==
+            CASE Head((IF LET (*
+                @type: ((MODEL) =&gt; Bool);
+              *)
+              LocalOp120(parameter119) == parameter115[&quot;field59&quot;]
+              IN
+              LET (*
+                @type: ((Str, Seq(MODEL)) =&gt; MODEL);
+              *)
+              LocalOp123(parameter121, parameter122) ==
+                CHOOSE bound124 \in Head((Head((IF TRUE
+                THEN &lt;&lt;
+                  parameter121, (LET (*
+                    @type: (({ field68: &lt;&lt;Int&gt;&gt;, field69: Bool, field70: ({ field71: Int, field72: Str } -&gt; MODEL) }) =&gt; Str);
+                  *)
+                  LocalOp126(parameter125) ==
+                    CHOOSE bound127 \in {parameter121}:
+                      IF label128(bound127) ::
+                        ((label129 ::
+                          [field74 |-&gt; 1,
+                            field75 |-&gt; [field73 |-&gt; parameter121],
+                            field76 |-&gt;
+                              [
+                                terminalArg130 \in
+                                  { [ indexedArg131 \in {TRUE} |-&gt; TRUE ],
+                                    [ indexedArg132 \in {FALSE} |-&gt; FALSE ] } |-&gt;
+                                  FALSE
+                              ]][
+                            &quot;field74&quot;
+                          ])
+                          &gt;= 1)
+                      THEN FALSE
+                      ELSE FALSE
+                  IN
+                  &lt;&lt;&lt;&lt;&lt;&lt;{&quot;value1_OF_MODEL&quot;}&gt;&gt;&gt;&gt;, &lt;&lt;&lt;&lt;{&quot;value2_OF_MODEL&quot;}&gt;&gt;&gt;&gt;&gt;&gt;)[
+                    1
+                  ], &lt;&lt;
+                    [field66 |-&gt; TRUE, field67 |-&gt; 1], [field66 |-&gt; FALSE,
+                      field67 |-&gt; 2], [field66 |-&gt; TRUE, field67 |-&gt; 3]
+                  &gt;&gt;, &lt;&lt;&lt;&lt;TRUE, FALSE&gt;&gt;&gt;&gt;
+                &gt;&gt;[
+                  2
+                ]
+                ELSE &lt;&lt;&lt;&lt;{&quot;value1_OF_MODEL&quot;}&gt;&gt;, &lt;&lt;{&quot;value2_OF_MODEL&quot;}&gt;&gt;&gt;&gt;)))):
+                  FALSE
+              IN
+              FALSE
+              THEN &lt;&lt;{1}, {2}, {3}&gt;&gt;
+              ELSE &lt;&lt;{1}, {2}, {3}&gt;&gt;))
+                = { 1, 2, 3 }
+                -&gt; &lt;&lt;
+                  [
+                    indexedArg133 \in {&quot;value1_OF_MODEL&quot;} |-&gt;
+                      [
+                        indexedArg134 \in
+                          {&lt;&lt;&lt;&lt;&lt;&lt;TRUE, &quot;value1_OF_MODEL&quot;, &quot;1&quot;, 1&gt;&gt;&gt;&gt;&gt;&gt;} |-&gt;
+                          &lt;&lt;
+                            1, &lt;&lt;&quot;1&quot;&gt;&gt;, TRUE, &lt;&lt;TRUE&gt;&gt;, [
+                              indexedArg135 \in {&quot;1&quot;} |-&gt;
+                                TRUE
+                            ], &quot;1&quot;, &quot;value1_OF_MODEL&quot;, &lt;&lt;[field65 |-&gt; TRUE]&gt;&gt;
+                          &gt;&gt;
+                      ]
+                  ], [
+                    indexedArg136 \in {&quot;value2_OF_MODEL&quot;} |-&gt;
+                      [
+                        indexedArg137 \in
+                          {&lt;&lt;&lt;&lt;&lt;&lt;FALSE, &quot;value2_OF_MODEL&quot;, &quot;2&quot;, 2&gt;&gt;&gt;&gt;&gt;&gt;} |-&gt;
+                          &lt;&lt;
+                            2, &lt;&lt;&quot;2&quot;&gt;&gt;, FALSE, &lt;&lt;FALSE&gt;&gt;, [
+                              indexedArg138 \in {&quot;2&quot;} |-&gt;
+                                FALSE
+                            ], &quot;2&quot;, &quot;value2_OF_MODEL&quot;, &lt;&lt;[field65 |-&gt; FALSE]&gt;&gt;
+                          &gt;&gt;
+                      ]
+                  ], [
+                    indexedArg139 \in {&quot;value3_OF_MODEL&quot;} |-&gt;
+                      [
+                        indexedArg140 \in
+                          {&lt;&lt;&lt;&lt;&lt;&lt;TRUE, &quot;value3_OF_MODEL&quot;, &quot;3&quot;, 3&gt;&gt;&gt;&gt;&gt;&gt;} |-&gt;
+                          &lt;&lt;
+                            3, &lt;&lt;&quot;3&quot;&gt;&gt;, TRUE, &lt;&lt;TRUE&gt;&gt;, [
+                              indexedArg141 \in {&quot;3&quot;} |-&gt;
+                                TRUE
+                            ], &quot;3&quot;, &quot;value3_OF_MODEL&quot;, &lt;&lt;[field65 |-&gt; TRUE]&gt;&gt;
+                          &gt;&gt;
+                      ]
+                  ]
+                &gt;&gt;
+          IN
+          Append(&lt;&lt;
+            [
+              indexedArg142 \in {&quot;value1_OF_MODEL&quot;} |-&gt;
+                [
+                  indexedArg143 \in
+                    {&lt;&lt;&lt;&lt;&lt;&lt;TRUE, &quot;value1_OF_MODEL&quot;, &quot;1&quot;, 1&gt;&gt;&gt;&gt;&gt;&gt;} |-&gt;
+                    &lt;&lt;
+                      1, &lt;&lt;&quot;1&quot;&gt;&gt;, TRUE, &lt;&lt;TRUE&gt;&gt;, [
+                        indexedArg144 \in {&quot;1&quot;} |-&gt;
+                          TRUE
+                      ], &quot;1&quot;, &quot;value1_OF_MODEL&quot;, &lt;&lt;[field65 |-&gt; TRUE]&gt;&gt;
+                    &gt;&gt;
+                ]
+            ], [
+              indexedArg145 \in {&quot;value2_OF_MODEL&quot;} |-&gt;
+                [
+                  indexedArg146 \in
+                    {&lt;&lt;&lt;&lt;&lt;&lt;FALSE, &quot;value2_OF_MODEL&quot;, &quot;2&quot;, 2&gt;&gt;&gt;&gt;&gt;&gt;} |-&gt;
+                    &lt;&lt;
+                      2, &lt;&lt;&quot;2&quot;&gt;&gt;, FALSE, &lt;&lt;FALSE&gt;&gt;, [
+                        indexedArg147 \in {&quot;2&quot;} |-&gt;
+                          FALSE
+                      ], &quot;2&quot;, &quot;value2_OF_MODEL&quot;, &lt;&lt;[field65 |-&gt; FALSE]&gt;&gt;
+                    &gt;&gt;
+                ]
+            ], [
+              indexedArg148 \in {&quot;value3_OF_MODEL&quot;} |-&gt;
+                [
+                  indexedArg149 \in
+                    {&lt;&lt;&lt;&lt;&lt;&lt;TRUE, &quot;value3_OF_MODEL&quot;, &quot;3&quot;, 3&gt;&gt;&gt;&gt;&gt;&gt;} |-&gt;
+                    &lt;&lt;
+                      3, &lt;&lt;&quot;3&quot;&gt;&gt;, TRUE, &lt;&lt;TRUE&gt;&gt;, [
+                        indexedArg150 \in {&quot;3&quot;} |-&gt;
+                          TRUE
+                      ], &quot;3&quot;, &quot;value3_OF_MODEL&quot;, &lt;&lt;[field65 |-&gt; TRUE]&gt;&gt;
+                    &gt;&gt;
+                ]
+            ]
+          &gt;&gt;, [
+            terminalArg151 \in { &quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot; } |-&gt;
+              [
+                terminalArg152 \in
+                  { &lt;&lt;&lt;&lt;&lt;&lt;TRUE, &quot;value1_OF_MODEL&quot;, &quot;1&quot;, 1&gt;&gt;&gt;&gt;&gt;&gt;,
+                    &lt;&lt;&lt;&lt;&lt;&lt;FALSE, &quot;value2_OF_MODEL&quot;, &quot;2&quot;, 2&gt;&gt;&gt;&gt;&gt;&gt;,
+                    &lt;&lt;&lt;&lt;&lt;&lt;TRUE, &quot;value3_OF_MODEL&quot;, &quot;3&quot;, 3&gt;&gt;&gt;&gt;&gt;&gt; } |-&gt;
+                  &lt;&lt;
+                    1, &lt;&lt;&quot;&quot;&gt;&gt;, FALSE, &lt;&lt;TRUE, FALSE&gt;&gt;, [
+                      terminalArg153 \in { &quot;1&quot;, &quot;2&quot; } |-&gt;
+                        FALSE
+                    ], &quot;&quot;, &quot;default_OF_MODEL&quot;, &lt;&lt;[field65 |-&gt; FALSE]&gt;&gt;
+                  &gt;&gt;
+              ]
+          ])))))[
+            &quot;default_OF_MODEL&quot;
+          ],
+          [
+            terminalArg154 \in
+              { &lt;&lt;&lt;&lt;&lt;&lt;TRUE, &quot;value1_OF_MODEL&quot;, &quot;1&quot;, 1&gt;&gt;&gt;&gt;&gt;&gt;,
+                &lt;&lt;&lt;&lt;&lt;&lt;FALSE, &quot;value2_OF_MODEL&quot;, &quot;2&quot;, 2&gt;&gt;&gt;&gt;&gt;&gt;,
+                &lt;&lt;&lt;&lt;&lt;&lt;TRUE, &quot;value3_OF_MODEL&quot;, &quot;3&quot;, 3&gt;&gt;&gt;&gt;&gt;&gt; } |-&gt;
+              &lt;&lt;
+                1, &lt;&lt;&quot;&quot;&gt;&gt;, FALSE, &lt;&lt;TRUE, FALSE&gt;&gt;, [
+                  terminalArg155 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt;
+                    FALSE
+                ], &quot;&quot;, &quot;default_OF_MODEL&quot;, &lt;&lt;[field65 |-&gt; FALSE]&gt;&gt;
+              &gt;&gt;
+          ],
+          [
+            terminalArg156 \in
+              { &lt;&lt;&lt;&lt;&lt;&lt;TRUE, &quot;value1_OF_MODEL&quot;, &quot;1&quot;, 1&gt;&gt;&gt;&gt;&gt;&gt;,
+                &lt;&lt;&lt;&lt;&lt;&lt;FALSE, &quot;value2_OF_MODEL&quot;, &quot;2&quot;, 2&gt;&gt;&gt;&gt;&gt;&gt;,
+                &lt;&lt;&lt;&lt;&lt;&lt;TRUE, &quot;value3_OF_MODEL&quot;, &quot;3&quot;, 3&gt;&gt;&gt;&gt;&gt;&gt; } |-&gt;
+              &lt;&lt;
+                1, &lt;&lt;&quot;&quot;&gt;&gt;, FALSE, &lt;&lt;TRUE, FALSE&gt;&gt;, [
+                  terminalArg157 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt;
+                    FALSE
+                ], &quot;&quot;, &quot;default_OF_MODEL&quot;, &lt;&lt;[field65 |-&gt; FALSE]&gt;&gt;
+              &gt;&gt;
+          ],
+          [
+            terminalArg158 \in
+              { &lt;&lt;&lt;&lt;&lt;&lt;TRUE, &quot;value1_OF_MODEL&quot;, &quot;1&quot;, 1&gt;&gt;&gt;&gt;&gt;&gt;,
+                &lt;&lt;&lt;&lt;&lt;&lt;FALSE, &quot;value2_OF_MODEL&quot;, &quot;2&quot;, 2&gt;&gt;&gt;&gt;&gt;&gt;,
+                &lt;&lt;&lt;&lt;&lt;&lt;TRUE, &quot;value3_OF_MODEL&quot;, &quot;3&quot;, 3&gt;&gt;&gt;&gt;&gt;&gt; } |-&gt;
+              &lt;&lt;
+                1, &lt;&lt;&quot;&quot;&gt;&gt;, FALSE, &lt;&lt;TRUE, FALSE&gt;&gt;, [
+                  terminalArg159 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt;
+                    FALSE
+                ], &quot;&quot;, &quot;default_OF_MODEL&quot;, &lt;&lt;[field65 |-&gt; FALSE]&gt;&gt;
+              &gt;&gt;
+          ],
+          [
+            terminalArg160 \in
+              { &lt;&lt;&lt;&lt;&lt;&lt;TRUE, &quot;value1_OF_MODEL&quot;, &quot;1&quot;, 1&gt;&gt;&gt;&gt;&gt;&gt;,
+                &lt;&lt;&lt;&lt;&lt;&lt;FALSE, &quot;value2_OF_MODEL&quot;, &quot;2&quot;, 2&gt;&gt;&gt;&gt;&gt;&gt;,
+                &lt;&lt;&lt;&lt;&lt;&lt;TRUE, &quot;value3_OF_MODEL&quot;, &quot;3&quot;, 3&gt;&gt;&gt;&gt;&gt;&gt; } |-&gt;
+              &lt;&lt;
+                1, &lt;&lt;&quot;&quot;&gt;&gt;, FALSE, &lt;&lt;TRUE, FALSE&gt;&gt;, [
+                  terminalArg161 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt;
+                    FALSE
+                ], &quot;&quot;, &quot;default_OF_MODEL&quot;, &lt;&lt;[field65 |-&gt; FALSE]&gt;&gt;
+              &gt;&gt;
+          ] }:
+          FALSE)[
+          &lt;&lt;
+            &lt;&lt;&lt;&lt;TRUE, &quot;value1_OF_MODEL&quot;, &quot;1&quot;, 1&gt;&gt;&gt;&gt;, &lt;&lt;
+              &lt;&lt;FALSE, &quot;value2_OF_MODEL&quot;, &quot;2&quot;, 2&gt;&gt;
+            &gt;&gt;, &lt;&lt;&lt;&lt;TRUE, &quot;value3_OF_MODEL&quot;, &quot;3&quot;, 3&gt;&gt;&gt;&gt;
+          &gt;&gt;
+        ]
+        ELSE &lt;&lt;
+          1, &lt;&lt;&quot;&quot;&gt;&gt;, FALSE, &lt;&lt;TRUE, FALSE&gt;&gt;, [
+            terminalArg162 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt;
+              FALSE
+          ], &quot;&quot;, &quot;default_OF_MODEL&quot;, &lt;&lt;[field65 |-&gt; FALSE]&gt;&gt;
+        &gt;&gt;)[
+          3
+        ]
+        THEN [ terminalArg163 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt; 1 ]
+        ELSE [ terminalArg164 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt; 1 ]
+      IN
+      [ terminalArg165 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt; 1 ])
+    /\ step = 0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Next ==
+  ((step &lt; 5
+        /\ var0&#x27;
+          \in (CHOOSE bound166 \in SUBSET {[field77 |-&gt; label167 :: var0][
+            &quot;field77&quot;
+          ]}:
+            IsFiniteSet(&lt;&lt;{ &quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot; }&gt;&gt;[1]))
+        /\ step&#x27; = step + 1)
+      \/ (step &lt; 5
+        /\ (IF Head([
+          (LET (*
+            @type: ((Set(Set(&lt;&lt;Str&gt;&gt;)), &lt;&lt;Set(Int), Bool, MODEL&gt;&gt;) =&gt; (Int -&gt; { field79: Int, field80: Seq(Bool), field81: MODEL, field82: (&lt;&lt;Bool&gt;&gt; -&gt; { field78: Int }) }));
+          *)
+          LocalOp170(parameter168, parameter169) ==
+            [
+              terminalArg171 \in { 1, 2, 3 } |-&gt;
+                [field79 |-&gt; 1,
+                  field80 |-&gt; &lt;&lt;TRUE, FALSE&gt;&gt;,
+                  field81 |-&gt; &quot;default_OF_MODEL&quot;,
+                  field82 |-&gt;
+                    [
+                      terminalArg172 \in { &lt;&lt;TRUE&gt;&gt;, &lt;&lt;FALSE&gt;&gt; } |-&gt;
+                        [field78 |-&gt; 1]
+                    ]]
+            ]
+          IN
+          [
+            [
+              terminalArg289 \in { 1, 2, 3 } |-&gt;
+                [field79 |-&gt; 1,
+                  field80 |-&gt; &lt;&lt;TRUE, FALSE&gt;&gt;,
+                  field81 |-&gt; &quot;default_OF_MODEL&quot;,
+                  field82 |-&gt;
+                    [
+                      terminalArg290 \in { &lt;&lt;TRUE&gt;&gt;, &lt;&lt;FALSE&gt;&gt; } |-&gt;
+                        [field78 |-&gt; 1]
+                    ]]
+            ] EXCEPT
+              ![[field83 |-&gt;
+                  &lt;&lt;
+                    [ indexedArg173 \in {&quot;1&quot;} |-&gt; 1 ], [
+                      indexedArg174 \in {&quot;2&quot;} |-&gt;
+                        2
+                    ], [ indexedArg175 \in {&quot;3&quot;} |-&gt; 3 ]
+                  &gt;&gt;][
+                &quot;field83&quot;
+              ][
+                1
+              ][
+                (CASE TRUE
+                    -&gt; (CASE (CASE CHOOSE bound176 \in {}:
+                          { [
+                              terminalArg177 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt;
+                                [
+                                  terminalArg178 \in
+                                    { [ indexedArg179 \in {&quot;1&quot;} |-&gt; &quot;1&quot; ],
+                                      [ indexedArg180 \in {&quot;2&quot;} |-&gt; &quot;2&quot; ],
+                                      [ indexedArg181 \in {&quot;3&quot;} |-&gt; &quot;3&quot; ] } |-&gt;
+                                    [ terminalArg182 \in {&quot;1&quot;} |-&gt; &quot;&quot; ]
+                                ]
+                            ][
+                              &quot;&quot;
+                            ],
+                            [
+                              terminalArg183 \in
+                                { [ indexedArg184 \in {&quot;1&quot;} |-&gt; &quot;1&quot; ],
+                                  [ indexedArg185 \in {&quot;2&quot;} |-&gt; &quot;2&quot; ],
+                                  [ indexedArg186 \in {&quot;3&quot;} |-&gt; &quot;3&quot; ] } |-&gt;
+                                [ terminalArg187 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt; &quot;&quot; ]
+                            ],
+                            (CHOOSE bound188 \in { &lt;&lt;
+                                (CASE ENABLED bound176
+                                    -&gt; IF CHOOSE bound189 \in { (IF LET (*
+                                        @type: ((Int, { field88: (Str -&gt; Int), field89: Set({ field90: MODEL }) }) =&gt; (((Int -&gt; Int) -&gt; { field91: Str }) -&gt; Seq(Str)));
+                                      *)
+                                      LocalOp192(parameter190, parameter191) ==
+                                        IF &lt;&lt;TRUE&gt;&gt;[1]
+                                        THEN IF FALSE
+                                        THEN [
+                                          terminalArg193 \in
+                                            {[
+                                              indexedArg194 \in
+                                                {[ indexedArg195 \in {1} |-&gt; 1 ]} |-&gt;
+                                                [field91 |-&gt; &quot;1&quot;]
+                                            ]} |-&gt;
+                                            &lt;&lt;&quot;1&quot;&gt;&gt;
+                                        ]
+                                        ELSE [
+                                          terminalArg196 \in
+                                            {[
+                                              indexedArg197 \in
+                                                {[ indexedArg198 \in {1} |-&gt; 1 ]} |-&gt;
+                                                [field91 |-&gt; &quot;1&quot;]
+                                            ]} |-&gt;
+                                            &lt;&lt;&quot;1&quot;&gt;&gt;
+                                        ]
+                                        ELSE [
+                                          terminalArg199 \in
+                                            {[
+                                              indexedArg200 \in
+                                                {[ indexedArg201 \in {1} |-&gt; 1 ]} |-&gt;
+                                                [field91 |-&gt; &quot;1&quot;]
+                                            ]} |-&gt;
+                                            &lt;&lt;&quot;1&quot;&gt;&gt;
+                                        ]
+                                      IN
+                                      LET (*
+                                        @type: (() =&gt; { field92: Str });
+                                      *)
+                                      LocalOp202 ==
+                                        [
+                                          &lt;&lt;
+                                            [field92 |-&gt; &quot;&quot;], [
+                                              terminalArg203 \in {{TRUE}} |-&gt;
+                                                {TRUE}
+                                            ], &lt;&lt;1&gt;&gt;
+                                          &gt;&gt;[
+                                            1
+                                          ] EXCEPT
+                                            ![&quot;field92&quot;] =
+                                              CASE bound176 -&gt; &quot;&quot; [] OTHER -&gt; &quot;&quot;
+                                        ]
+                                      IN
+                                      &lt;&lt;&quot;&quot;, FALSE&gt;&gt;[2]
+                                      THEN [field95 |-&gt; [field93 |-&gt; &lt;&lt;FALSE&gt;&gt;],
+                                        field96 |-&gt;
+                                          label204(bound176) ::
+                                            [field87 |-&gt;
+                                                [
+                                                  terminalArg205 \in
+                                                    {&quot;value1_OF_MODEL&quot;} |-&gt;
+                                                    bound176
+                                                ]],
+                                        field94 |-&gt;
+                                          [field98 |-&gt;
+                                              &lt;&lt;&lt;&lt;1&gt;&gt;, &lt;&lt;bound176, FALSE&gt;&gt;&gt;&gt;,
+                                            field99 |-&gt; bound176,
+                                            field100 |-&gt; [field97 |-&gt; &lt;&lt;&quot;1&quot;&gt;&gt;]][
+                                            &quot;field98&quot;
+                                          ]][
+                                        &quot;field96&quot;
+                                      ]
+                                      ELSE [field87 |-&gt;
+                                          [
+                                            &lt;&lt;
+                                              [
+                                                terminalArg206 \in
+                                                  {&quot;value1_OF_MODEL&quot;} |-&gt;
+                                                  FALSE
+                                              ]
+                                            &gt;&gt;[
+                                              1
+                                            ] EXCEPT
+                                              ![&quot;default_OF_MODEL&quot;] = 1 &lt; 1
+                                          ]])[
+                                        &quot;field87&quot;
+                                      ][
+                                        (CHOOSE bound207 \in LET (*
+                                          @type: ((MODEL) =&gt; Set(MODEL));
+                                        *)
+                                        LocalOp209(parameter208) ==
+                                          {[field104 |-&gt;
+                                              [
+                                                terminalArg210 \in {1} |-&gt;
+                                                  [field101 |-&gt; 1]
+                                              ],
+                                            field105 |-&gt;
+                                              &lt;&lt;
+                                                [ terminalArg211 \in {1} |-&gt; 1 ],
+                                                [field102 |-&gt; bound176,
+                                                  field103 |-&gt; 1]
+                                              &gt;&gt;,
+                                            field106 |-&gt;
+                                              [field79 |-&gt; 1,
+                                                field80 |-&gt; &lt;&lt;TRUE&gt;&gt;,
+                                                field81 |-&gt; parameter208,
+                                                field82 |-&gt;
+                                                  [
+                                                    terminalArg212 \in
+                                                      {&lt;&lt;TRUE&gt;&gt;} |-&gt;
+                                                      [field78 |-&gt; 1]
+                                                  ]]][
+                                            &quot;field106&quot;
+                                          ][
+                                            &quot;field81&quot;
+                                          ]}
+                                        IN
+                                        LET (*
+                                          @type: ((Seq(Str), Str, Set(Set(Seq(MODEL))), (((Set(Int) -&gt; &lt;&lt;MODEL, Int&gt;&gt;), Int, (Str -&gt; { field107: MODEL })) =&gt; Str), Int) =&gt; Set(MODEL));
+                                        *)
+                                        LocalOp218(parameter213, parameter214, parameter215,
+                                        parameter216(_, _, _), parameter217) ==
+                                          CHOOSE bound219 \in {(IF FALSE
+                                          THEN {&quot;value1_OF_MODEL&quot;}
+                                          ELSE {&quot;value1_OF_MODEL&quot;})}:
+                                            {parameter217} \subseteq {1}
+                                        IN
+                                        {
+                                          (Head((&lt;&lt;&quot;value1_OF_MODEL&quot;&gt;&gt;
+                                            \o &lt;&lt;&quot;value1_OF_MODEL&quot;&gt;&gt;))):
+                                            mapped220 \in
+                                              [
+                                                terminalArg222 \in {TRUE} |-&gt;
+                                                  [
+                                                    terminalArg223 \in {1} |-&gt;
+                                                      {1}
+                                                  ]
+                                              ][
+                                                bound176
+                                              ][
+                                                (CASE FALSE -&gt; 1
+                                                  [] bound176 -&gt; 1
+                                                  [] FALSE -&gt; 1
+                                                  [] bound176 -&gt; 1
+                                                  [] FALSE -&gt; 1
+                                                  [] bound176 -&gt; 1
+                                                  [] OTHER -&gt; 1)
+                                              ],
+                                            mapped221 \in
+                                              [
+                                                terminalArg224 \in
+                                                  {&lt;&lt;
+                                                    [field114 |-&gt; &lt;&lt;1&gt;&gt;], &lt;&lt;
+                                                      &quot;1&quot;
+                                                    &gt;&gt;, [
+                                                      indexedArg225 \in
+                                                        {&lt;&lt;
+                                                          TRUE, &quot;value1_OF_MODEL&quot;
+                                                        &gt;&gt;} |-&gt;
+                                                        TRUE
+                                                    ]
+                                                  &gt;&gt;} |-&gt;
+                                                  [
+                                                    terminalArg226 \in
+                                                      {[
+                                                        indexedArg227 \in
+                                                          {&lt;&lt;
+                                                            {1}, TRUE, &lt;&lt;
+                                                              TRUE, TRUE
+                                                            &gt;&gt;, &lt;&lt;
+                                                              1, &quot;value1_OF_MODEL&quot;
+                                                            &gt;&gt;, TRUE, {TRUE}, 1,
+                                                            &quot;1&quot;
+                                                          &gt;&gt;} |-&gt;
+                                                          TRUE
+                                                      ]} |-&gt;
+                                                      {[field108 |-&gt; TRUE,
+                                                        field109 |-&gt; 1,
+                                                        field110 |-&gt;
+                                                          &lt;&lt;{TRUE}, 1&gt;&gt;,
+                                                        field111 |-&gt;
+                                                          [
+                                                            indexedArg228 \in
+                                                              {[field112 |-&gt;
+                                                                  TRUE,
+                                                                field113 |-&gt;
+                                                                  &quot;value1_OF_MODEL&quot;]} |-&gt;
+                                                              &quot;1&quot;
+                                                          ]]}
+                                                  ]
+                                              ][
+                                                &lt;&lt;
+                                                  [field114 |-&gt; &lt;&lt;1&gt;&gt;], &lt;&lt;&quot;1&quot;&gt;&gt;,
+                                                  [
+                                                    terminalArg229 \in
+                                                      {&lt;&lt;
+                                                        TRUE, &quot;value1_OF_MODEL&quot;
+                                                      &gt;&gt;} |-&gt;
+                                                      FALSE
+                                                  ]
+                                                &gt;&gt;
+                                              ][
+                                                [
+                                                  terminalArg230 \in {TRUE} |-&gt;
+                                                    [
+                                                      terminalArg231 \in
+                                                        {&lt;&lt;
+                                                          {1}, TRUE, &lt;&lt;
+                                                            TRUE, TRUE
+                                                          &gt;&gt;, &lt;&lt;
+                                                            1, &quot;value1_OF_MODEL&quot;
+                                                          &gt;&gt;, TRUE, {TRUE}, 1, &quot;1&quot;
+                                                        &gt;&gt;} |-&gt;
+                                                        bound176
+                                                    ]
+                                                ][
+                                                  FALSE
+                                                ]
+                                              ]
+                                        }:
+                                          Head(&lt;&lt;&gt;&gt;))
+                                      ],
+                                      ({&lt;&lt;1&gt;&gt;[
+                                          ((label232(bound176) :: 1)
+                                            \div Cardinality({[field121 |-&gt;
+                                                {&lt;&lt;1, &quot;value1_OF_MODEL&quot;&gt;&gt;},
+                                              field122 |-&gt; &lt;&lt;&quot;value1_OF_MODEL&quot;&gt;&gt;]}))
+                                        ]}
+                                        \X ({[
+                                          [field116 |-&gt; bound176,
+                                            field117 |-&gt; FALSE,
+                                            field118 |-&gt; 1,
+                                            field119 |-&gt; &lt;&lt;1&gt;&gt;,
+                                            field115 |-&gt; 1] EXCEPT
+                                            ![&quot;field115&quot;] = 1 % 1
+                                        ]}
+                                          \union (LET (*
+                                            @type: (() =&gt; Str);
+                                          *)
+                                          LocalOp233 == label234 :: &quot;&quot;
+                                          IN
+                                          LET (*
+                                            @type: (() =&gt; { field123: Set({ field115: Int, field116: Bool, field117: Bool, field118: Int, field119: Seq(Int) }) });
+                                          *)
+                                          LocalOp235 ==
+                                            [field123 |-&gt;
+                                                {[field115 |-&gt; 1,
+                                                  field116 |-&gt; TRUE,
+                                                  field117 |-&gt; TRUE,
+                                                  field118 |-&gt; 1,
+                                                  field119 |-&gt; &lt;&lt;1&gt;&gt;]}]
+                                          IN
+                                          [field123 |-&gt;
+                                              {[field115 |-&gt; 1,
+                                                field116 |-&gt; TRUE,
+                                                field117 |-&gt; TRUE,
+                                                field118 |-&gt; 1,
+                                                field119 |-&gt; &lt;&lt;1&gt;&gt;]}])[
+                                            &quot;field123&quot;
+                                          ])
+                                        \X {&quot;1&quot;}
+                                        \X {[field120 |-&gt; &quot;1&quot;]}
+                                        \subseteq {&lt;&lt;
+                                          1, [field115 |-&gt; 1,
+                                            field116 |-&gt; TRUE,
+                                            field117 |-&gt; TRUE,
+                                            field118 |-&gt; 1,
+                                            field119 |-&gt; &lt;&lt;1&gt;&gt;], &quot;1&quot;, [field120 |-&gt;
+                                              &quot;1&quot;]
+                                        &gt;&gt;}) }:
+                                      bound189
+                                    THEN [
+                                      terminalArg236 \in
+                                        { [
+                                            indexedArg237 \in
+                                              {[field84 |-&gt; &quot;1&quot;,
+                                                field85 |-&gt; &lt;&lt;&quot;1&quot;&gt;&gt;]} |-&gt;
+                                              &lt;&lt;TRUE&gt;&gt;
+                                          ],
+                                          [
+                                            indexedArg238 \in
+                                              {[field84 |-&gt; &quot;2&quot;,
+                                                field85 |-&gt; &lt;&lt;&quot;2&quot;&gt;&gt;]} |-&gt;
+                                              &lt;&lt;FALSE&gt;&gt;
+                                          ] } |-&gt;
+                                        [
+                                          terminalArg239 \in
+                                            {[ indexedArg240 \in {&quot;1&quot;} |-&gt; &quot;1&quot; ]} |-&gt;
+                                            [ terminalArg241 \in {&quot;1&quot;} |-&gt; &quot;&quot; ]
+                                        ]
+                                    ]
+                                    ELSE [
+                                      terminalArg242 \in
+                                        { [
+                                            indexedArg243 \in
+                                              {[field84 |-&gt; &quot;1&quot;,
+                                                field85 |-&gt; &lt;&lt;&quot;1&quot;&gt;&gt;]} |-&gt;
+                                              &lt;&lt;TRUE&gt;&gt;
+                                          ],
+                                          [
+                                            indexedArg244 \in
+                                              {[field84 |-&gt; &quot;2&quot;,
+                                                field85 |-&gt; &lt;&lt;&quot;2&quot;&gt;&gt;]} |-&gt;
+                                              &lt;&lt;FALSE&gt;&gt;
+                                          ] } |-&gt;
+                                        [
+                                          terminalArg245 \in
+                                            {[ indexedArg246 \in {&quot;1&quot;} |-&gt; &quot;1&quot; ]} |-&gt;
+                                            [ terminalArg247 \in {&quot;1&quot;} |-&gt; &quot;&quot; ]
+                                        ]
+                                    ]), &lt;&lt;&quot;&quot;, 1&gt;&gt;, &lt;&lt;TRUE, FALSE&gt;&gt;, [field86 |-&gt;
+                                    &lt;&lt;&quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot;&gt;&gt;], FALSE
+                              &gt;&gt;[
+                                1
+                              ][
+                                [
+                                  terminalArg248 \in
+                                    { [field84 |-&gt; &quot;1&quot;, field85 |-&gt; &lt;&lt;&quot;1&quot;&gt;&gt;],
+                                      [field84 |-&gt; &quot;2&quot;, field85 |-&gt; &lt;&lt;&quot;2&quot;&gt;&gt;] } |-&gt;
+                                    &lt;&lt;TRUE&gt;&gt;
+                                ]
+                              ],
+                              [
+                                terminalArg249 \in
+                                  { [ indexedArg250 \in {&quot;1&quot;} |-&gt; &quot;1&quot; ],
+                                    [ indexedArg251 \in {&quot;2&quot;} |-&gt; &quot;2&quot; ] } |-&gt;
+                                  [ terminalArg252 \in {&quot;1&quot;} |-&gt; &quot;&quot; ]
+                              ],
+                              [
+                                terminalArg253 \in
+                                  { [ indexedArg254 \in {&quot;1&quot;} |-&gt; &quot;1&quot; ],
+                                    [ indexedArg255 \in {&quot;2&quot;} |-&gt; &quot;2&quot; ] } |-&gt;
+                                  [ terminalArg256 \in {&quot;1&quot;} |-&gt; &quot;&quot; ]
+                              ],
+                              [
+                                terminalArg257 \in
+                                  { [ indexedArg258 \in {&quot;1&quot;} |-&gt; &quot;1&quot; ],
+                                    [ indexedArg259 \in {&quot;2&quot;} |-&gt; &quot;2&quot; ] } |-&gt;
+                                  [ terminalArg260 \in {&quot;1&quot;} |-&gt; &quot;&quot; ]
+                              ],
+                              [
+                                terminalArg261 \in
+                                  { [ indexedArg262 \in {&quot;1&quot;} |-&gt; &quot;1&quot; ],
+                                    [ indexedArg263 \in {&quot;2&quot;} |-&gt; &quot;2&quot; ] } |-&gt;
+                                  [ terminalArg264 \in {&quot;1&quot;} |-&gt; &quot;&quot; ]
+                              ],
+                              [
+                                terminalArg265 \in
+                                  { [ indexedArg266 \in {&quot;1&quot;} |-&gt; &quot;1&quot; ],
+                                    [ indexedArg267 \in {&quot;2&quot;} |-&gt; &quot;2&quot; ] } |-&gt;
+                                  [ terminalArg268 \in {&quot;1&quot;} |-&gt; &quot;&quot; ]
+                              ] }:
+                              bound176),
+                            [
+                              terminalArg269 \in
+                                { [ indexedArg270 \in {&quot;1&quot;} |-&gt; &quot;1&quot; ],
+                                  [ indexedArg271 \in {&quot;2&quot;} |-&gt; &quot;2&quot; ],
+                                  [ indexedArg272 \in {&quot;3&quot;} |-&gt; &quot;3&quot; ] } |-&gt;
+                                [ terminalArg273 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt; &quot;&quot; ]
+                            ],
+                            [
+                              terminalArg274 \in
+                                { [ indexedArg275 \in {&quot;1&quot;} |-&gt; &quot;1&quot; ],
+                                  [ indexedArg276 \in {&quot;2&quot;} |-&gt; &quot;2&quot; ],
+                                  [ indexedArg277 \in {&quot;3&quot;} |-&gt; &quot;3&quot; ] } |-&gt;
+                                [ terminalArg278 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt; &quot;&quot; ]
+                            ] }
+                            = { [
+                                indexedArg279 \in
+                                  {[ indexedArg280 \in {&quot;1&quot;} |-&gt; &quot;1&quot; ]} |-&gt;
+                                  [ indexedArg281 \in {&quot;1&quot;} |-&gt; &quot;1&quot; ]
+                              ],
+                              [
+                                indexedArg282 \in
+                                  {[ indexedArg283 \in {&quot;2&quot;} |-&gt; &quot;2&quot; ]} |-&gt;
+                                  [ indexedArg284 \in {&quot;2&quot;} |-&gt; &quot;2&quot; ]
+                              ],
+                              [
+                                indexedArg285 \in
+                                  {[ indexedArg286 \in {&quot;3&quot;} |-&gt; &quot;3&quot; ]} |-&gt;
+                                  [ indexedArg287 \in {&quot;3&quot;} |-&gt; &quot;3&quot; ]
+                              ] }
+                          -&gt; 1)
+                        % 1
+                        &gt;= 1
+                        -&gt; &lt;&lt;&quot;1&quot;, &quot;2&quot;, &quot;3&quot;&gt;&gt;)[
+                      1
+                    ])
+              ]] =
+                [field79 |-&gt; 1,
+                  field80 |-&gt; &lt;&lt;TRUE, FALSE&gt;&gt;,
+                  field81 |-&gt; &quot;default_OF_MODEL&quot;,
+                  field82 |-&gt;
+                    [
+                      terminalArg288 \in { &lt;&lt;TRUE&gt;&gt;, &lt;&lt;FALSE&gt;&gt; } |-&gt;
+                        [field78 |-&gt; 1]
+                    ]]
+          ])[
+            1
+          ][
+            &quot;field80&quot;
+          ] EXCEPT
+            ![1] = FALSE
+        ])
+        THEN var0&#x27; = { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; }
+        ELSE var0&#x27; = { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; })
+        /\ step&#x27; = step + 1))
+    \/ UNCHANGED (&lt;&lt;var0, step&gt;&gt;)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Inv ==
+  CASE ~((label1 ::
+      (LET (*
+        @type: (() =&gt; { field0: Int });
+      *)
+      LocalOp2 ==
+        LET (*
+          @type: (((MODEL -&gt; Seq(Int)), MODEL) =&gt; { field0: Int });
+        *)
+        LocalOp5(parameter3, parameter4) ==
+          CHOOSE bound6 \in label7 ::
+            (CASE \E q8 \in UNION ((CASE \A q9 \in LET (*
+                  @type: (() =&gt; Set((({ field1: Bool } -&gt; Set(Str)) -&gt; { field2: (MODEL -&gt; Int) })));
+                *)
+                LocalOp10 ==
+                  {(IF (IF step
+                    &gt; (Tail((IF [ terminalArg11 \in { TRUE, FALSE } |-&gt; FALSE ][
+                      FALSE
+                    ]
+                    THEN CASE FALSE
+                        -&gt; &lt;&lt;
+                          [field5 |-&gt; &lt;&lt;1&gt;&gt;], [field5 |-&gt; &lt;&lt;2&gt;&gt;], [field5 |-&gt;
+                              &lt;&lt;3&gt;&gt;]
+                        &gt;&gt;
+                      [] FALSE
+                        -&gt; &lt;&lt;
+                          [field5 |-&gt; &lt;&lt;1&gt;&gt;], [field5 |-&gt; &lt;&lt;2&gt;&gt;], [field5 |-&gt;
+                              &lt;&lt;3&gt;&gt;]
+                        &gt;&gt;
+                    ELSE [field6 |-&gt; &lt;&lt;&quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot;&gt;&gt;,
+                      field7 |-&gt; FALSE,
+                      field8 |-&gt;
+                        &lt;&lt;
+                          [field5 |-&gt; &lt;&lt;1&gt;&gt;], [field5 |-&gt; &lt;&lt;2&gt;&gt;], [field5 |-&gt;
+                              &lt;&lt;3&gt;&gt;]
+                        &gt;&gt;,
+                      field9 |-&gt; &lt;&lt;[ terminalArg12 \in { 1, 2, 3 } |-&gt; &quot;&quot; ]&gt;&gt;][
+                      &quot;field8&quot;
+                    ])[
+                      (step + (IF FALSE THEN step ELSE 1))
+                    ][
+                      &quot;field5&quot;
+                    ]))[
+                      (CASE \E q13 \in {Int}: FALSE
+                          -&gt; &lt;&lt;
+                            step, ((LET (*
+                              @type: ((Int, MODEL) =&gt; { field10: { field11: Set(Int), field12: Int, field13: Bool, field14: Seq(Bool), field15: Bool, field16: Int }, field17: Set((Bool -&gt; MODEL)), field18: (&lt;&lt;Str, Str, Bool&gt;&gt; -&gt; Str) });
+                            *)
+                            LocalOp16(parameter14, parameter15) ==
+                              [field10 |-&gt;
+                                  [field11 |-&gt; { 1, 2, 3 },
+                                    field12 |-&gt; 1,
+                                    field13 |-&gt; FALSE,
+                                    field14 |-&gt; &lt;&lt;TRUE, FALSE&gt;&gt;,
+                                    field15 |-&gt; FALSE,
+                                    field16 |-&gt; parameter14],
+                                field17 |-&gt;
+                                  { [
+                                      indexedArg17 \in {TRUE} |-&gt;
+                                        &quot;value1_OF_MODEL&quot;
+                                    ],
+                                    [
+                                      indexedArg18 \in {FALSE} |-&gt;
+                                        &quot;value2_OF_MODEL&quot;
+                                    ] },
+                                field18 |-&gt;
+                                  [
+                                    terminalArg19 \in
+                                      { &lt;&lt;&quot;1&quot;, &quot;1&quot;, TRUE&gt;&gt;,
+                                        &lt;&lt;&quot;2&quot;, &quot;2&quot;, FALSE&gt;&gt;,
+                                        &lt;&lt;&quot;3&quot;, &quot;3&quot;, TRUE&gt;&gt; } |-&gt;
+                                      &quot;&quot;
+                                  ]]
+                            IN
+                            Head((LET (*
+                              @type: (() =&gt; Seq(&lt;&lt;MODEL&gt;&gt;));
+                            *)
+                            LocalOp20 ==
+                              &lt;&lt;&lt;&lt;&quot;value1_OF_MODEL&quot;&gt;&gt;, &lt;&lt;&quot;value2_OF_MODEL&quot;&gt;&gt;&gt;&gt;
+                            IN
+                            &lt;&lt;&lt;&lt;&quot;value1_OF_MODEL&quot;&gt;&gt;, &lt;&lt;&quot;value2_OF_MODEL&quot;&gt;&gt;&gt;&gt;)))),
+                            &lt;&lt;
+                              (LET (*
+                                @type: (() =&gt; { field19: Int });
+                              *)
+                              LocalOp21 == [field19 |-&gt; step]
+                              IN
+                              LET (*
+                                @type: (((MODEL -&gt; (Str -&gt; Str))) =&gt; MODEL);
+                              *)
+                              LocalOp23(parameter22) == parameter4
+                              IN
+                              LET (*
+                                @type: ((Str) =&gt; Str);
+                              *)
+                              LocalOp25(parameter24) == parameter24
+                              IN
+                              LET (*
+                                @type: ((Bool, ((MODEL, Seq(Int)) =&gt; Seq(Seq(Str))), (((Set(Int) -&gt; Str)) =&gt; Bool), MODEL) =&gt; MODEL);
+                              *)
+                              LocalOp30(parameter26, parameter27(_, _), parameter28(_),
+                              parameter29) ==
+                                parameter4
+                              IN
+                              parameter4), &lt;&lt;&lt;&lt;TRUE&gt;&gt;, &lt;&lt;FALSE&gt;&gt;&gt;&gt;[1]
+                            &gt;&gt;
+                          &gt;&gt;[
+                            1
+                          ]
+                        [] OTHER -&gt; 0)
+                    ]
+                    &lt;=&gt; step
+                      &gt;= (label31 ::
+                        &lt;&lt;
+                          [ indexedArg32 \in {&lt;&lt;TRUE&gt;&gt;} |-&gt; 1 ], [
+                            indexedArg33 \in {&lt;&lt;FALSE&gt;&gt;} |-&gt;
+                              2
+                          ], [ indexedArg34 \in {&lt;&lt;TRUE&gt;&gt;} |-&gt; 3 ]
+                        &gt;&gt;[
+                          step
+                        ][
+                          (Append([
+                            (LET (*
+                              @type: ((Seq((Seq(Int) -&gt; Seq(Bool))), MODEL) =&gt; Seq(Bool));
+                            *)
+                            LocalOp37(parameter35, parameter36) ==
+                              Append(&lt;&lt;TRUE, FALSE&gt;&gt;, FALSE)
+                            IN
+                            Head(&lt;&lt;&lt;&lt;TRUE&gt;&gt;, &lt;&lt;FALSE&gt;&gt;&gt;&gt;)) EXCEPT
+                              ![step] =
+                                \E q38 \in { &lt;&lt;
+                                    [field20 |-&gt; &lt;&lt;FALSE&gt;&gt;,
+                                      field21 |-&gt; [field22 |-&gt; FALSE],
+                                      field23 |-&gt;
+                                        &lt;&lt;&quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot;&gt;&gt;,
+                                      field24 |-&gt; step,
+                                      field25 |-&gt; &lt;&lt;&quot;1&quot;, &quot;2&quot;, &quot;3&quot;&gt;&gt;,
+                                      field26 |-&gt; [field27 |-&gt; 1],
+                                      field28 |-&gt; FALSE,
+                                      field29 |-&gt; &lt;&lt;1, 2, 3&gt;&gt;]
+                                  &gt;&gt;,
+                                  &lt;&lt;
+                                    [field20 |-&gt; &lt;&lt;FALSE&gt;&gt;,
+                                      field21 |-&gt; [field22 |-&gt; FALSE],
+                                      field23 |-&gt;
+                                        &lt;&lt;&quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot;&gt;&gt;,
+                                      field24 |-&gt; step,
+                                      field25 |-&gt; &lt;&lt;&quot;1&quot;, &quot;2&quot;, &quot;3&quot;&gt;&gt;,
+                                      field26 |-&gt; [field27 |-&gt; 1],
+                                      field28 |-&gt; FALSE,
+                                      field29 |-&gt; &lt;&lt;1, 2, 3&gt;&gt;]
+                                  &gt;&gt;,
+                                  &lt;&lt;
+                                    [field20 |-&gt; &lt;&lt;FALSE&gt;&gt;,
+                                      field21 |-&gt; [field22 |-&gt; FALSE],
+                                      field23 |-&gt;
+                                        &lt;&lt;&quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot;&gt;&gt;,
+                                      field24 |-&gt; step,
+                                      field25 |-&gt; &lt;&lt;&quot;1&quot;, &quot;2&quot;, &quot;3&quot;&gt;&gt;,
+                                      field26 |-&gt; [field27 |-&gt; 1],
+                                      field28 |-&gt; FALSE,
+                                      field29 |-&gt; &lt;&lt;1, 2, 3&gt;&gt;]
+                                  &gt;&gt;,
+                                  &lt;&lt;
+                                    [field20 |-&gt; &lt;&lt;FALSE&gt;&gt;,
+                                      field21 |-&gt; [field22 |-&gt; FALSE],
+                                      field23 |-&gt;
+                                        &lt;&lt;&quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot;&gt;&gt;,
+                                      field24 |-&gt; step,
+                                      field25 |-&gt; &lt;&lt;&quot;1&quot;, &quot;2&quot;, &quot;3&quot;&gt;&gt;,
+                                      field26 |-&gt; [field27 |-&gt; 1],
+                                      field28 |-&gt; FALSE,
+                                      field29 |-&gt; &lt;&lt;1, 2, 3&gt;&gt;]
+                                  &gt;&gt;,
+                                  &lt;&lt;
+                                    [field20 |-&gt; &lt;&lt;FALSE&gt;&gt;,
+                                      field21 |-&gt; [field22 |-&gt; FALSE],
+                                      field23 |-&gt;
+                                        &lt;&lt;&quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot;&gt;&gt;,
+                                      field24 |-&gt; step,
+                                      field25 |-&gt; &lt;&lt;&quot;1&quot;, &quot;2&quot;, &quot;3&quot;&gt;&gt;,
+                                      field26 |-&gt; [field27 |-&gt; 1],
+                                      field28 |-&gt; FALSE,
+                                      field29 |-&gt; &lt;&lt;1, 2, 3&gt;&gt;]
+                                  &gt;&gt; }:
+                                  CASE FALSE -&gt; FALSE [] FALSE -&gt; FALSE
+                          ], (label39 ::
+                            [
+                              terminalArg40 \in
+                                { {&quot;value1_OF_MODEL&quot;}, {&quot;value2_OF_MODEL&quot;} } |-&gt;
+                                FALSE
+                            ])[
+                            { &quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot; }
+                          ]))
+                        ])
+                  THEN [
+                    terminalArg41 \in { &quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot; } |-&gt;
+                      step
+                  ]
+                  ELSE [
+                    terminalArg42 \in { &quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot; } |-&gt;
+                      1
+                  ])[
+                    &quot;default_OF_MODEL&quot;
+                  ]
+                    &gt; step
+                  THEN [field3 |-&gt;
+                      [
+                        terminalArg43 \in
+                          { [ indexedArg44 \in {[field1 |-&gt; TRUE]} |-&gt; {&quot;1&quot;} ],
+                            [ indexedArg45 \in {[field1 |-&gt; FALSE]} |-&gt; {&quot;2&quot;} ],
+                            [ indexedArg46 \in {[field1 |-&gt; TRUE]} |-&gt; {&quot;3&quot;} ] } |-&gt;
+                          [field2 |-&gt;
+                              [
+                                terminalArg47 \in
+                                  { &quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot; } |-&gt;
+                                  1
+                              ]]
+                      ],
+                    field4 |-&gt; { TRUE, FALSE }]
+                  ELSE [field3 |-&gt;
+                      [
+                        terminalArg48 \in
+                          { [ indexedArg49 \in {[field1 |-&gt; TRUE]} |-&gt; {&quot;1&quot;} ],
+                            [ indexedArg50 \in {[field1 |-&gt; FALSE]} |-&gt; {&quot;2&quot;} ],
+                            [ indexedArg51 \in {[field1 |-&gt; TRUE]} |-&gt; {&quot;3&quot;} ] } |-&gt;
+                          [field2 |-&gt;
+                              [
+                                terminalArg52 \in
+                                  { &quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot; } |-&gt;
+                                  step
+                              ]]
+                      ],
+                    field4 |-&gt; { TRUE, FALSE }])[
+                    &quot;field3&quot;
+                  ]}
+                    \intersect { [
+                        indexedArg53 \in
+                          {[ indexedArg54 \in {[field1 |-&gt; TRUE]} |-&gt; {&quot;1&quot;} ]} |-&gt;
+                          [field2 |-&gt;
+                              [ indexedArg55 \in {&quot;value1_OF_MODEL&quot;} |-&gt; 1 ]]
+                      ],
+                      [
+                        indexedArg56 \in
+                          {[ indexedArg57 \in {[field1 |-&gt; FALSE]} |-&gt; {&quot;2&quot;} ]} |-&gt;
+                          [field2 |-&gt;
+                              [ indexedArg58 \in {&quot;value2_OF_MODEL&quot;} |-&gt; 2 ]]
+                      ],
+                      [
+                        indexedArg59 \in
+                          {[ indexedArg60 \in {[field1 |-&gt; TRUE]} |-&gt; {&quot;3&quot;} ]} |-&gt;
+                          [field2 |-&gt;
+                              [ indexedArg61 \in {&quot;value3_OF_MODEL&quot;} |-&gt; 3 ]]
+                      ] }
+                IN
+                { [
+                    indexedArg62 \in
+                      {[ indexedArg63 \in {[field1 |-&gt; TRUE]} |-&gt; {&quot;1&quot;} ]} |-&gt;
+                      [field2 |-&gt; [ indexedArg64 \in {&quot;value1_OF_MODEL&quot;} |-&gt; 1 ]]
+                  ],
+                  [
+                    indexedArg65 \in
+                      {[ indexedArg66 \in {[field1 |-&gt; FALSE]} |-&gt; {&quot;2&quot;} ]} |-&gt;
+                      [field2 |-&gt; [ indexedArg67 \in {&quot;value2_OF_MODEL&quot;} |-&gt; 2 ]]
+                  ],
+                  [
+                    indexedArg68 \in
+                      {[ indexedArg69 \in {[field1 |-&gt; TRUE]} |-&gt; {&quot;3&quot;} ]} |-&gt;
+                      [field2 |-&gt; [ indexedArg70 \in {&quot;value3_OF_MODEL&quot;} |-&gt; 3 ]]
+                  ] }:
+                  FALSE
+                  -&gt; { {&quot;1&quot;}, {&quot;2&quot;}, {&quot;3&quot;} })
+                \union { {&quot;1&quot;}, {&quot;2&quot;}, {&quot;3&quot;} }):
+                FALSE
+                -&gt; { [field0 |-&gt; 1], [field0 |-&gt; 2], [field0 |-&gt; 3] }):
+            FALSE
+        IN
+        [field0 |-&gt; 1]
+      IN
+      [field0 |-&gt; step]))[
+      &quot;field0&quot;
+    ]
+      \div 1
+      &lt;= step)
+      -&gt; FALSE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Fairness == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Spec == Init /\ []([Next]_(&lt;&lt;var0, step&gt;&gt;)) /\ Fairness
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Prop ==
+  label291 ::
+    (LET (*
+      @type: (() =&gt; Bool);
+    *)
+    LocalOp292 ==
+      [
+        arg293 \in
+          (CHOOSE bound294 \in CASE \A q295 \in var0:
+              step
+                % [ terminalArg296 \in { TRUE, FALSE } |-&gt; step ][
+                  ((LET (*
+                    @type: ((Str) =&gt; Int);
+                  *)
+                  LocalOp298(parameter297) ==
+                    (step * step)
+                      * (LET (*
+                        @type: (() =&gt; Str);
+                      *)
+                      LocalOp299 ==
+                        label300 ::
+                          (LET (*
+                            @type: ((MODEL, { field124: MODEL }) =&gt; Str);
+                          *)
+                          LocalOp303(parameter301, parameter302) == parameter297
+                          IN
+                          LET (*
+                            @type: (() =&gt; Str);
+                          *)
+                          LocalOp304 ==
+                            IF step
+                              - Cardinality((DOMAIN ([
+                                [
+                                  terminalArg364 \in
+                                    { &quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot; } |-&gt;
+                                    [
+                                      terminalArg365 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt;
+                                        &lt;&lt;
+                                          [
+                                            indexedArg366 \in {&lt;&lt;TRUE&gt;&gt;} |-&gt;
+                                              [field125 |-&gt;
+                                                  &lt;&lt;{&quot;value1_OF_MODEL&quot;}&gt;&gt;,
+                                                field126 |-&gt;
+                                                  [
+                                                    indexedArg367 \in {TRUE} |-&gt;
+                                                      {&quot;1&quot;}
+                                                  ]]
+                                          ], [
+                                            indexedArg368 \in {&lt;&lt;FALSE&gt;&gt;} |-&gt;
+                                              [field125 |-&gt;
+                                                  &lt;&lt;{&quot;value2_OF_MODEL&quot;}&gt;&gt;,
+                                                field126 |-&gt;
+                                                  [
+                                                    indexedArg369 \in {FALSE} |-&gt;
+                                                      {&quot;2&quot;}
+                                                  ]]
+                                          ], [
+                                            indexedArg370 \in {&lt;&lt;TRUE&gt;&gt;} |-&gt;
+                                              [field125 |-&gt;
+                                                  &lt;&lt;{&quot;value3_OF_MODEL&quot;}&gt;&gt;,
+                                                field126 |-&gt;
+                                                  [
+                                                    indexedArg371 \in {TRUE} |-&gt;
+                                                      {&quot;3&quot;}
+                                                  ]]
+                                          ]
+                                        &gt;&gt;
+                                    ]
+                                ] EXCEPT
+                                  ![CASE TRUE
+                                      -&gt; IF IsFiniteSet((CHOOSE bound305 \in DOMAIN ([
+                                        [
+                                          terminalArg312 \in
+                                            { {&quot;value1_OF_MODEL&quot;},
+                                              {&quot;value2_OF_MODEL&quot;} } |-&gt;
+                                            &lt;&lt;
+                                              &lt;&lt;
+                                                [
+                                                  indexedArg313 \in {&quot;1&quot;} |-&gt;
+                                                    1
+                                                ], [
+                                                  indexedArg314 \in {&quot;2&quot;} |-&gt;
+                                                    2
+                                                ], [
+                                                  indexedArg315 \in {&quot;3&quot;} |-&gt;
+                                                    3
+                                                ]
+                                              &gt;&gt;, FALSE, [
+                                                terminalArg316 \in { 1, 2, 3 } |-&gt;
+                                                  1
+                                              ], [
+                                                terminalArg317 \in
+                                                  { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt;
+                                                  &quot;default_OF_MODEL&quot;
+                                              ], [field127 |-&gt;
+                                                  [field128 |-&gt; step],
+                                                field129 |-&gt; FALSE], [
+                                                terminalArg318 \in
+                                                  { &lt;&lt;TRUE, &quot;1&quot;, TRUE&gt;&gt;,
+                                                    &lt;&lt;FALSE, &quot;2&quot;, FALSE&gt;&gt;,
+                                                    &lt;&lt;TRUE, &quot;3&quot;, TRUE&gt;&gt; } |-&gt;
+                                                  { TRUE, FALSE }
+                                              ]
+                                            &gt;&gt;
+                                        ] EXCEPT
+                                          ![{ &quot;value1_OF_MODEL&quot;,
+                                            &quot;value2_OF_MODEL&quot; }] =
+                                            &lt;&lt;
+                                              &lt;&lt;
+                                                [
+                                                  indexedArg306 \in {&quot;1&quot;} |-&gt;
+                                                    1
+                                                ], [
+                                                  indexedArg307 \in {&quot;2&quot;} |-&gt;
+                                                    2
+                                                ], [
+                                                  indexedArg308 \in {&quot;3&quot;} |-&gt;
+                                                    3
+                                                ]
+                                              &gt;&gt;, FALSE, [
+                                                terminalArg309 \in { 1, 2, 3 } |-&gt;
+                                                  1
+                                              ], [
+                                                terminalArg310 \in
+                                                  { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt;
+                                                  &quot;default_OF_MODEL&quot;
+                                              ], [field127 |-&gt;
+                                                  [field128 |-&gt; step],
+                                                field129 |-&gt; FALSE], [
+                                                terminalArg311 \in
+                                                  { &lt;&lt;TRUE, &quot;1&quot;, TRUE&gt;&gt;,
+                                                    &lt;&lt;FALSE, &quot;2&quot;, FALSE&gt;&gt;,
+                                                    &lt;&lt;TRUE, &quot;3&quot;, TRUE&gt;&gt; } |-&gt;
+                                                  { TRUE, FALSE }
+                                              ]
+                                            &gt;&gt;
+                                      ]):
+                                        (label319(bound305) :: 1) &gt;= step % 1))
+                                      THEN (Head((CASE FALSE
+                                          -&gt; &lt;&lt;
+                                            &lt;&lt;
+                                              &lt;&lt;
+                                                &quot;value1_OF_MODEL&quot;, [field130 |-&gt;
+                                                    1,
+                                                  field131 |-&gt;
+                                                    [
+                                                      indexedArg320 \in {1} |-&gt;
+                                                        1
+                                                    ]], &quot;value1_OF_MODEL&quot;, &quot;1&quot;
+                                              &gt;&gt;
+                                            &gt;&gt;, &lt;&lt;
+                                              &lt;&lt;
+                                                &quot;value2_OF_MODEL&quot;, [field130 |-&gt;
+                                                    2,
+                                                  field131 |-&gt;
+                                                    [
+                                                      indexedArg321 \in {2} |-&gt;
+                                                        2
+                                                    ]], &quot;value2_OF_MODEL&quot;, &quot;2&quot;
+                                              &gt;&gt;
+                                            &gt;&gt;, &lt;&lt;
+                                              &lt;&lt;
+                                                &quot;value3_OF_MODEL&quot;, [field130 |-&gt;
+                                                    3,
+                                                  field131 |-&gt;
+                                                    [
+                                                      indexedArg322 \in {3} |-&gt;
+                                                        3
+                                                    ]], &quot;value3_OF_MODEL&quot;, &quot;3&quot;
+                                              &gt;&gt;
+                                            &gt;&gt;
+                                          &gt;&gt;
+                                        [] OTHER
+                                          -&gt; &lt;&lt;
+                                            &lt;&lt;
+                                              &lt;&lt;
+                                                &quot;value1_OF_MODEL&quot;, [field130 |-&gt;
+                                                    1,
+                                                  field131 |-&gt;
+                                                    [
+                                                      indexedArg323 \in {1} |-&gt;
+                                                        1
+                                                    ]], &quot;value1_OF_MODEL&quot;, &quot;1&quot;
+                                              &gt;&gt;
+                                            &gt;&gt;, &lt;&lt;
+                                              &lt;&lt;
+                                                &quot;value2_OF_MODEL&quot;, [field130 |-&gt;
+                                                    2,
+                                                  field131 |-&gt;
+                                                    [
+                                                      indexedArg324 \in {2} |-&gt;
+                                                        2
+                                                    ]], &quot;value2_OF_MODEL&quot;, &quot;2&quot;
+                                              &gt;&gt;
+                                            &gt;&gt;, &lt;&lt;
+                                              &lt;&lt;
+                                                &quot;value3_OF_MODEL&quot;, [field130 |-&gt;
+                                                    3,
+                                                  field131 |-&gt;
+                                                    [
+                                                      indexedArg325 \in {3} |-&gt;
+                                                        3
+                                                    ]], &quot;value3_OF_MODEL&quot;, &quot;3&quot;
+                                              &gt;&gt;
+                                            &gt;&gt;
+                                          &gt;&gt;)))[
+                                        step
+                                      ][
+                                        1
+                                      ]
+                                      ELSE CHOOSE bound326 \in DOMAIN ((IF FALSE
+                                      THEN &lt;&lt;
+                                        [
+                                          indexedArg327 \in {&quot;value1_OF_MODEL&quot;} |-&gt;
+                                            [
+                                              indexedArg328 \in
+                                                {{&lt;&lt;
+                                                  &quot;1&quot;, TRUE, &quot;value1_OF_MODEL&quot;, 1,
+                                                  1, 1
+                                                &gt;&gt;}} |-&gt;
+                                                [field132 |-&gt;
+                                                    {&quot;value1_OF_MODEL&quot;},
+                                                  field133 |-&gt;
+                                                    &lt;&lt;&quot;value1_OF_MODEL&quot;, 1&gt;&gt;,
+                                                  field134 |-&gt; TRUE]
+                                            ]
+                                        ], [
+                                          indexedArg329 \in {&quot;value2_OF_MODEL&quot;} |-&gt;
+                                            [
+                                              indexedArg330 \in
+                                                {{&lt;&lt;
+                                                  &quot;2&quot;, FALSE, &quot;value2_OF_MODEL&quot;,
+                                                  2, 2, 2
+                                                &gt;&gt;}} |-&gt;
+                                                [field132 |-&gt;
+                                                    {&quot;value2_OF_MODEL&quot;},
+                                                  field133 |-&gt;
+                                                    &lt;&lt;&quot;value2_OF_MODEL&quot;, 2&gt;&gt;,
+                                                  field134 |-&gt; FALSE]
+                                            ]
+                                        ], [
+                                          indexedArg331 \in {&quot;value3_OF_MODEL&quot;} |-&gt;
+                                            [
+                                              indexedArg332 \in
+                                                {{&lt;&lt;
+                                                  &quot;3&quot;, TRUE, &quot;value3_OF_MODEL&quot;, 3,
+                                                  3, 3
+                                                &gt;&gt;}} |-&gt;
+                                                [field132 |-&gt;
+                                                    {&quot;value3_OF_MODEL&quot;},
+                                                  field133 |-&gt;
+                                                    &lt;&lt;&quot;value3_OF_MODEL&quot;, 3&gt;&gt;,
+                                                  field134 |-&gt; TRUE]
+                                            ]
+                                        ]
+                                      &gt;&gt;
+                                      ELSE &lt;&lt;
+                                        [
+                                          indexedArg333 \in {&quot;value1_OF_MODEL&quot;} |-&gt;
+                                            [
+                                              indexedArg334 \in
+                                                {{&lt;&lt;
+                                                  &quot;1&quot;, TRUE, &quot;value1_OF_MODEL&quot;, 1,
+                                                  1, 1
+                                                &gt;&gt;}} |-&gt;
+                                                [field132 |-&gt;
+                                                    {&quot;value1_OF_MODEL&quot;},
+                                                  field133 |-&gt;
+                                                    &lt;&lt;&quot;value1_OF_MODEL&quot;, 1&gt;&gt;,
+                                                  field134 |-&gt; TRUE]
+                                            ]
+                                        ], [
+                                          indexedArg335 \in {&quot;value2_OF_MODEL&quot;} |-&gt;
+                                            [
+                                              indexedArg336 \in
+                                                {{&lt;&lt;
+                                                  &quot;2&quot;, FALSE, &quot;value2_OF_MODEL&quot;,
+                                                  2, 2, 2
+                                                &gt;&gt;}} |-&gt;
+                                                [field132 |-&gt;
+                                                    {&quot;value2_OF_MODEL&quot;},
+                                                  field133 |-&gt;
+                                                    &lt;&lt;&quot;value2_OF_MODEL&quot;, 2&gt;&gt;,
+                                                  field134 |-&gt; FALSE]
+                                            ]
+                                        ], [
+                                          indexedArg337 \in {&quot;value3_OF_MODEL&quot;} |-&gt;
+                                            [
+                                              indexedArg338 \in
+                                                {{&lt;&lt;
+                                                  &quot;3&quot;, TRUE, &quot;value3_OF_MODEL&quot;, 3,
+                                                  3, 3
+                                                &gt;&gt;}} |-&gt;
+                                                [field132 |-&gt;
+                                                    {&quot;value3_OF_MODEL&quot;},
+                                                  field133 |-&gt;
+                                                    &lt;&lt;&quot;value3_OF_MODEL&quot;, 3&gt;&gt;,
+                                                  field134 |-&gt; TRUE]
+                                            ]
+                                        ]
+                                      &gt;&gt;)[
+                                        step
+                                      ]):
+                                        Head((CASE TRUE
+                                            -&gt; [
+                                              &lt;&lt;TRUE, FALSE&gt;&gt; EXCEPT
+                                                ![step] = FALSE
+                                            ]
+                                          [] 1 &gt;= step
+                                            -&gt; CASE FALSE -&gt; &lt;&lt;TRUE, FALSE&gt;&gt;
+                                              [] FALSE -&gt; &lt;&lt;TRUE, FALSE&gt;&gt;
+                                              [] FALSE -&gt; &lt;&lt;TRUE, FALSE&gt;&gt;))
+                                    [] Head(&lt;&lt;1, 2, 3&gt;&gt;)
+                                      &gt; -((CHOOSE bound339 \in Head(&lt;&lt;
+                                        {1}, {2}, {3}
+                                      &gt;&gt;):
+                                        { 1, 2, 3 } \subseteq { 1, 2, 3 })
+                                        \div (IF FALSE \/ FALSE
+                                        THEN label340 :: 1
+                                        ELSE step + 1))
+                                      -&gt; (label341 ::
+                                        (IF (CHOOSE bound342 \in { TRUE, FALSE }:
+                                          FALSE)
+                                          &lt;=&gt; (CHOOSE bound343 \in { TRUE, FALSE
+                                          }:
+                                            bound343)
+                                        THEN [
+                                          [
+                                            [
+                                              [
+                                                [
+                                                  arg348 \in
+                                                    { &quot;value1_OF_MODEL&quot;,
+                                                      &quot;value2_OF_MODEL&quot; } |-&gt;
+                                                    &quot;default_OF_MODEL&quot;
+                                                ] EXCEPT
+                                                  ![Head(&lt;&lt;
+                                                    &quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot;
+                                                  &gt;&gt;)] =
+                                                    &quot;model344_OF_MODEL&quot;
+                                              ] EXCEPT
+                                                ![label345 :: &quot;default_OF_MODEL&quot;] =
+                                                  [
+                                                    terminalArg346 \in
+                                                      { [field135 |-&gt; 1],
+                                                        [field135 |-&gt; 2],
+                                                        [field135 |-&gt; 3] } |-&gt;
+                                                      &quot;default_OF_MODEL&quot;
+                                                  ][
+                                                    [field135 |-&gt; step]
+                                                  ]
+                                            ] EXCEPT
+                                              ![CHOOSE bound347 \in { &quot;value1_OF_MODEL&quot;,
+                                                &quot;value2_OF_MODEL&quot; }:
+                                                FALSE] =
+                                                &lt;&lt;&quot;default_OF_MODEL&quot;&gt;&gt;[1]
+                                          ] EXCEPT
+                                            ![IF FALSE
+                                            THEN &quot;default_OF_MODEL&quot;
+                                            ELSE &quot;default_OF_MODEL&quot;] =
+                                              [field124 |-&gt; &quot;default_OF_MODEL&quot;][
+                                                &quot;field124&quot;
+                                              ]
+                                        ]
+                                        ELSE label349 ::
+                                          (CASE FALSE
+                                              -&gt; [
+                                                terminalArg350 \in
+                                                  { &quot;value1_OF_MODEL&quot;,
+                                                    &quot;value2_OF_MODEL&quot; } |-&gt;
+                                                  &quot;default_OF_MODEL&quot;
+                                              ]
+                                            [] FALSE
+                                              -&gt; [
+                                                terminalArg351 \in
+                                                  { &quot;value1_OF_MODEL&quot;,
+                                                    &quot;value2_OF_MODEL&quot; } |-&gt;
+                                                  &quot;default_OF_MODEL&quot;
+                                              ]
+                                            [] FALSE
+                                              -&gt; [
+                                                terminalArg352 \in
+                                                  { &quot;value1_OF_MODEL&quot;,
+                                                    &quot;value2_OF_MODEL&quot; } |-&gt;
+                                                  &quot;default_OF_MODEL&quot;
+                                              ]
+                                            [] OTHER
+                                              -&gt; [
+                                                terminalArg353 \in
+                                                  { &quot;value1_OF_MODEL&quot;,
+                                                    &quot;value2_OF_MODEL&quot; } |-&gt;
+                                                  &quot;default_OF_MODEL&quot;
+                                              ])))[
+                                        (IF step &gt; (label354 :: step)
+                                        THEN LET (*
+                                          @type: ((Seq(Seq(&lt;&lt;MODEL, MODEL, Bool&gt;&gt;))) =&gt; MODEL);
+                                        *)
+                                        LocalOp356(parameter355) ==
+                                          &quot;default_OF_MODEL&quot;
+                                        IN
+                                        &quot;default_OF_MODEL&quot;
+                                        ELSE &quot;default_OF_MODEL&quot;)
+                                      ]] =
+                                    [
+                                      terminalArg357 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt;
+                                        &lt;&lt;
+                                          [
+                                            indexedArg358 \in {&lt;&lt;TRUE&gt;&gt;} |-&gt;
+                                              [field125 |-&gt;
+                                                  &lt;&lt;{&quot;value1_OF_MODEL&quot;}&gt;&gt;,
+                                                field126 |-&gt;
+                                                  [
+                                                    indexedArg359 \in {TRUE} |-&gt;
+                                                      {&quot;1&quot;}
+                                                  ]]
+                                          ], [
+                                            indexedArg360 \in {&lt;&lt;FALSE&gt;&gt;} |-&gt;
+                                              [field125 |-&gt;
+                                                  &lt;&lt;{&quot;value2_OF_MODEL&quot;}&gt;&gt;,
+                                                field126 |-&gt;
+                                                  [
+                                                    indexedArg361 \in {FALSE} |-&gt;
+                                                      {&quot;2&quot;}
+                                                  ]]
+                                          ], [
+                                            indexedArg362 \in {&lt;&lt;TRUE&gt;&gt;} |-&gt;
+                                              [field125 |-&gt;
+                                                  &lt;&lt;{&quot;value3_OF_MODEL&quot;}&gt;&gt;,
+                                                field126 |-&gt;
+                                                  [
+                                                    indexedArg363 \in {TRUE} |-&gt;
+                                                      {&quot;3&quot;}
+                                                  ]]
+                                          ]
+                                        &gt;&gt;
+                                    ]
+                              ][
+                                &quot;default_OF_MODEL&quot;
+                              ][
+                                &quot;&quot;
+                              ][
+                                1
+                              ])))
+                              &lt; step
+                            THEN parameter297
+                            ELSE q295
+                          IN
+                          &quot;&quot;)
+                      IN
+                      1)
+                  IN
+                  IsFiniteSet({ &quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot; })))
+                ]
+                = step
+              -&gt; { &lt;&lt;{1}&gt;&gt;, &lt;&lt;{2}&gt;&gt;, &lt;&lt;{3}&gt;&gt; }:
+            FALSE)[
+            1
+          ] |-&gt;
+          FALSE
+      ][
+        step
+      ]
+    IN
+    FALSE)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Liveness == Fairness =&gt; Prop
+
+================================================================================
+</code></pre></details><h3>Error disputed</h3><details><summary><code>0416e115</code>: TLC error, exit 255, everystate violation: TLC error code 1000 mapped to exit status 255
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 27 and seed 51199942694 with 1 worker on 1 cores with 494MB heap and 64MB offheap memory [pid: 105939] (Linux 7.0.0-1024-azure amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/runner/work/tlaplus-arena/tlaplus-arena/.obj/corpora/everystate/.work/tlc-tmp/run-12049432078180772451/worker-8787929781221032788/fuzztla-tlc-11976165429089890757/FuzzInput.tla
+Parsing file /home/runner/work/tlaplus-arena/tlaplus-arena/.obj/corpora/everystate/.work/tlc-tmp/run-12049432078180772451/worker-8787929781221032788/tlc-8523040983755857514/Integers.tla (jar:file:/home/runner/work/tlaplus-arena/tlaplus-arena/.obj/corpora/everystate/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla) <span class="muted">— unresolved</span></summary><pre><code>------------------------------- MODULE FuzzInput -------------------------------
+
+EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+
+VARIABLE
+  (*
+    @type: Bool;
+  *)
+  var0
+
+VARIABLE
+  (*
+    @type: Bool;
+  *)
+  var1
+
+VARIABLE
+  (*
+    @type: &lt;&lt;Str&gt;&gt;;
+  *)
+  var2
+
+VARIABLE
+  (*
+    @type: Int;
+  *)
+  step
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Init ==
+  var0
+      = ((label4 ::
+          (SubSeq((CASE IF label5 :: FALSE
+            THEN FALSE
+            ELSE ((LET (*
+              @type: (() =&gt; (Str -&gt; &lt;&lt;Str&gt;&gt;));
+            *)
+            LocalOp6 ==
+              (Tail([
+                arg7 \in { { TRUE, FALSE }, { TRUE, FALSE }, { TRUE, FALSE } } |-&gt;
+                  &lt;&lt;
+                    [ indexedArg8 \in {&quot;1&quot;} |-&gt; &lt;&lt;&quot;1&quot;&gt;&gt; ], [
+                      indexedArg9 \in {&quot;2&quot;} |-&gt;
+                        &lt;&lt;&quot;2&quot;&gt;&gt;
+                    ], [ indexedArg10 \in {&quot;3&quot;} |-&gt; &lt;&lt;&quot;3&quot;&gt;&gt; ]
+                  &gt;&gt;
+              ][
+                { TRUE, FALSE }
+              ]))[
+                1
+              ]
+            IN
+            Head(&lt;&lt;{&lt;&lt;{TRUE}&gt;&gt;}, {&lt;&lt;{FALSE}&gt;&gt;}&gt;&gt;))
+              \union { &lt;&lt;{TRUE}&gt;&gt;, &lt;&lt;{FALSE}&gt;&gt; })
+              \ { &lt;&lt;{TRUE}&gt;&gt;, &lt;&lt;{FALSE}&gt;&gt; }
+              \notin { {&lt;&lt;{TRUE}&gt;&gt;}, {&lt;&lt;{FALSE}&gt;&gt;} }
+              -&gt; &lt;&lt;&lt;&lt;&lt;&lt;TRUE&gt;&gt;&gt;&gt;, &lt;&lt;&lt;&lt;FALSE&gt;&gt;&gt;&gt;&gt;&gt;), 1, 1))[
+            1
+          ][
+            1
+          ])
+          = &lt;&lt;FALSE&gt;&gt;)
+    /\ var1 = FALSE
+    /\ var2 = &lt;&lt;&quot;&quot;&gt;&gt;
+    /\ step = 0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Next ==
+  ((step &lt; 5
+        /\ var0&#x27;
+          = (\E q11 \in {(SubSeq([
+            (LET (*
+              @type: ((Str) =&gt; Seq(Seq(&lt;&lt;&lt;&lt;MODEL&gt;&gt;&gt;&gt;)));
+            *)
+            LocalOp13(parameter12) ==
+              &lt;&lt;
+                (LET (*@type: (() =&gt; Int); *) LocalOp14 == 16 IN
+                LET (*
+                  @type: ((Int, Bool, Bool) =&gt; Seq(&lt;&lt;&lt;&lt;MODEL&gt;&gt;&gt;&gt;));
+                *)
+                LocalOp18(parameter15, parameter16, parameter17) ==
+                  CASE [field3 |-&gt; &quot;default_OF_MODEL&quot;,
+                      field4 |-&gt; parameter16,
+                      field5 |-&gt;
+                        [
+                          terminalArg19 \in
+                            { &quot;value1_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot; } |-&gt;
+                            parameter12
+                        ],
+                      field6 |-&gt; parameter17,
+                      field7 |-&gt;
+                        [field0 |-&gt; { 1, 2, 3 },
+                          field1 |-&gt; [field2 |-&gt; &quot;default_OF_MODEL&quot;]]][
+                      &quot;field6&quot;
+                    ]
+                      -&gt; [
+                        &lt;&lt;
+                          ((CASE FALSE \/ var0
+                              -&gt; [
+                                (Append((label20 ::
+                                  [
+                                    (label21 ::
+                                      [field8 |-&gt;
+                                          (Head((&lt;&lt;
+                                            (Head((Append((Append(&lt;&lt;
+                                              &lt;&lt;
+                                                [field9 |-&gt;
+                                                    [
+                                                      indexedArg22 \in {1} |-&gt;
+                                                        &lt;&lt;
+                                                          &lt;&lt;
+                                                            &lt;&lt;
+                                                              &quot;value1_OF_MODEL&quot;
+                                                            &gt;&gt;
+                                                          &gt;&gt;
+                                                        &gt;&gt;
+                                                    ]]
+                                              &gt;&gt;, &lt;&lt;
+                                                [field9 |-&gt;
+                                                    [
+                                                      indexedArg23 \in {2} |-&gt;
+                                                        &lt;&lt;
+                                                          &lt;&lt;
+                                                            &lt;&lt;
+                                                              &quot;value2_OF_MODEL&quot;
+                                                            &gt;&gt;
+                                                          &gt;&gt;
+                                                        &gt;&gt;
+                                                    ]]
+                                              &gt;&gt;, &lt;&lt;
+                                                [field9 |-&gt;
+                                                    [
+                                                      indexedArg24 \in {3} |-&gt;
+                                                        &lt;&lt;
+                                                          &lt;&lt;
+                                                            &lt;&lt;
+                                                              &quot;value3_OF_MODEL&quot;
+                                                            &gt;&gt;
+                                                          &gt;&gt;
+                                                        &gt;&gt;
+                                                    ]]
+                                              &gt;&gt;
+                                            &gt;&gt;, &lt;&lt;
+                                              [field9 |-&gt;
+                                                  [
+                                                    indexedArg25 \in {1} |-&gt;
+                                                      &lt;&lt;
+                                                        &lt;&lt;
+                                                          &lt;&lt;&quot;value1_OF_MODEL&quot;&gt;&gt;
+                                                        &gt;&gt;
+                                                      &gt;&gt;
+                                                  ]], [field9 |-&gt;
+                                                  [
+                                                    indexedArg26 \in {2} |-&gt;
+                                                      &lt;&lt;
+                                                        &lt;&lt;
+                                                          &lt;&lt;&quot;value2_OF_MODEL&quot;&gt;&gt;
+                                                        &gt;&gt;
+                                                      &gt;&gt;
+                                                  ]], [field9 |-&gt;
+                                                  [
+                                                    indexedArg27 \in {3} |-&gt;
+                                                      &lt;&lt;
+                                                        &lt;&lt;
+                                                          &lt;&lt;&quot;value3_OF_MODEL&quot;&gt;&gt;
+                                                        &gt;&gt;
+                                                      &gt;&gt;
+                                                  ]]
+                                            &gt;&gt;)), &lt;&lt;&gt;&gt;))))[
+                                              (label28 :: parameter15)
+                                            ]
+                                          &gt;&gt;
+                                            \o [
+                                              [
+                                                terminalArg29 \in
+                                                  { TRUE, FALSE } |-&gt;
+                                                  &lt;&lt;
+                                                    [field9 |-&gt;
+                                                        [
+                                                          indexedArg30 \in {1} |-&gt;
+                                                            &lt;&lt;
+                                                              &lt;&lt;
+                                                                &lt;&lt;
+                                                                  &quot;value1_OF_MODEL&quot;
+                                                                &gt;&gt;
+                                                              &gt;&gt;
+                                                            &gt;&gt;
+                                                        ]], [field9 |-&gt;
+                                                        [
+                                                          indexedArg31 \in {2} |-&gt;
+                                                            &lt;&lt;
+                                                              &lt;&lt;
+                                                                &lt;&lt;
+                                                                  &quot;value2_OF_MODEL&quot;
+                                                                &gt;&gt;
+                                                              &gt;&gt;
+                                                            &gt;&gt;
+                                                        ]], [field9 |-&gt;
+                                                        [
+                                                          indexedArg32 \in {3} |-&gt;
+                                                            &lt;&lt;
+                                                              &lt;&lt;
+                                                                &lt;&lt;
+                                                                  &quot;value3_OF_MODEL&quot;
+                                                                &gt;&gt;
+                                                              &gt;&gt;
+                                                            &gt;&gt;
+                                                        ]]
+                                                  &gt;&gt;
+                                              ][
+                                                var1
+                                              ] EXCEPT
+                                                ![parameter15] =
+                                                  [field9 |-&gt;
+                                                      [
+                                                        terminalArg33 \in
+                                                          { 1, 2, 3 } |-&gt;
+                                                          &lt;&lt;
+                                                            &lt;&lt;
+                                                              &lt;&lt;
+                                                                &quot;value1_OF_MODEL&quot;
+                                                              &gt;&gt;
+                                                            &gt;&gt;, &lt;&lt;
+                                                              &lt;&lt;
+                                                                &quot;value2_OF_MODEL&quot;
+                                                              &gt;&gt;
+                                                            &gt;&gt;
+                                                          &gt;&gt;
+                                                      ]]
+                                            ])))[
+                                            &quot;field9&quot;
+                                          ][
+                                            1
+                                          ]]) EXCEPT
+                                      ![&quot;field8&quot;] =
+                                        &lt;&lt;
+                                          &lt;&lt;&lt;&lt;&quot;value1_OF_MODEL&quot;&gt;&gt;&gt;&gt;, &lt;&lt;
+                                            &lt;&lt;&quot;value2_OF_MODEL&quot;&gt;&gt;
+                                          &gt;&gt;
+                                        &gt;&gt;
+                                  ])[
+                                  &quot;field8&quot;
+                                ], &lt;&lt;&lt;&lt;&quot;default_OF_MODEL&quot;&gt;&gt;&gt;&gt;)) EXCEPT
+                                  ![parameter15] = &lt;&lt;&lt;&lt;&quot;default_OF_MODEL&quot;&gt;&gt;&gt;&gt;
+                              ])
+                            \o &lt;&lt;
+                              &lt;&lt;&lt;&lt;&quot;value1_OF_MODEL&quot;&gt;&gt;&gt;&gt;, &lt;&lt;
+                                &lt;&lt;&quot;value2_OF_MODEL&quot;&gt;&gt;
+                              &gt;&gt;
+                            &gt;&gt;), [ terminalArg34 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt; 1 ]
+                        &gt;&gt; EXCEPT
+                          ![2] =
+                            [
+                              terminalArg35 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt;
+                                parameter15
+                            ]
+                      ][
+                        1
+                      ]
+                        \o &lt;&lt;
+                          &lt;&lt;&lt;&lt;&quot;value1_OF_MODEL&quot;&gt;&gt;&gt;&gt;, &lt;&lt;&lt;&lt;&quot;value2_OF_MODEL&quot;&gt;&gt;&gt;&gt;
+                        &gt;&gt;
+                IN
+                &lt;&lt;&lt;&lt;&lt;&lt;&quot;value1_OF_MODEL&quot;&gt;&gt;&gt;&gt;, &lt;&lt;&lt;&lt;&quot;value2_OF_MODEL&quot;&gt;&gt;&gt;&gt;&gt;&gt;), &lt;&lt;
+                  &lt;&lt;&lt;&lt;&quot;value1_OF_MODEL&quot;&gt;&gt;&gt;&gt;, &lt;&lt;&lt;&lt;&quot;value2_OF_MODEL&quot;&gt;&gt;&gt;&gt;
+                &gt;&gt;
+              &gt;&gt;
+            IN
+            &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&quot;value1_OF_MODEL&quot;&gt;&gt;&gt;&gt;&gt;&gt;, &lt;&lt;&lt;&lt;&lt;&lt;&quot;value2_OF_MODEL&quot;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;)[
+              1
+            ] EXCEPT
+              ![1] = &lt;&lt;&lt;&lt;&quot;default_OF_MODEL&quot;&gt;&gt;&gt;&gt;
+          ], 1, 1))}:
+            var1)
+        /\ UNCHANGED (&lt;&lt;var1, var2&gt;&gt;)
+        /\ step&#x27; = step + 1))
+    \/ UNCHANGED (&lt;&lt;var0, var1, var2, step&gt;&gt;)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Inv == label3 :: var0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Fairness == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Spec == Init /\ []([Next]_(&lt;&lt;var0, var1, var2, step&gt;&gt;)) /\ Fairness
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Prop ==
+  ~(&lt;&gt;(&lt;&gt;([field10 |-&gt;
+      \A q36 \in { (LET (*
+          @type: (((((MODEL -&gt; Set(Int)), MODEL) =&gt; Seq(Seq(Int))), &lt;&lt;Set(MODEL), &lt;&lt;MODEL, MODEL, Str, Set(Bool)&gt;&gt;, Seq(Str)&gt;&gt;, Int) =&gt; (Str -&gt; MODEL));
+        *)
+        LocalOp40(parameter37(_, _), parameter38, parameter39) ==
+          Head(((LET (*
+            @type: ((MODEL) =&gt; MODEL);
+          *)
+          LocalOp42(parameter41) ==
+            CHOOSE bound43 \in (CHOOSE bound44 \in { &lt;&lt;
+                {&quot;value1_OF_MODEL&quot;}, &lt;&lt;
+                  &quot;value1_OF_MODEL&quot;, &quot;value1_OF_MODEL&quot;, &quot;1&quot;, {TRUE}
+                &gt;&gt;, &lt;&lt;&quot;1&quot;&gt;&gt;
+              &gt;&gt;,
+              &lt;&lt;
+                {&quot;value2_OF_MODEL&quot;}, &lt;&lt;
+                  &quot;value2_OF_MODEL&quot;, &quot;value2_OF_MODEL&quot;, &quot;2&quot;, {FALSE}
+                &gt;&gt;, &lt;&lt;&quot;2&quot;&gt;&gt;
+              &gt;&gt;,
+              &lt;&lt;
+                {&quot;value3_OF_MODEL&quot;}, &lt;&lt;
+                  &quot;value3_OF_MODEL&quot;, &quot;value3_OF_MODEL&quot;, &quot;3&quot;, {TRUE}
+                &gt;&gt;, &lt;&lt;&quot;3&quot;&gt;&gt;
+              &gt;&gt; }
+              \intersect {&lt;&lt;
+                [
+                  [
+                    terminalArg45 \in
+                      { &lt;&lt;[field11 |-&gt; TRUE]&gt;&gt;, &lt;&lt;[field11 |-&gt; FALSE]&gt;&gt; } |-&gt;
+                      parameter38
+                  ][
+                    &lt;&lt;[field11 |-&gt; TRUE], [field11 |-&gt; FALSE]&gt;&gt;
+                  ] EXCEPT
+                    ![3] = &lt;&lt;&quot;1&quot;, &quot;2&quot;, &quot;3&quot;&gt;&gt;
+                ][
+                  1
+                ], &lt;&lt;parameter41, &quot;default_OF_MODEL&quot;, &quot;&quot;, { TRUE, FALSE }&gt;&gt;, &lt;&lt;
+                  &quot;1&quot;, &quot;2&quot;, &quot;3&quot;
+                &gt;&gt;
+              &gt;&gt;}:
+              FALSE)[
+              1
+            ]:
+              var0
+          IN
+          Append(&lt;&lt;
+            [ indexedArg46 \in {&quot;1&quot;} |-&gt; &quot;value1_OF_MODEL&quot; ], [
+              indexedArg47 \in {&quot;2&quot;} |-&gt;
+                &quot;value2_OF_MODEL&quot;
+            ], [ indexedArg48 \in {&quot;3&quot;} |-&gt; &quot;value3_OF_MODEL&quot; ]
+          &gt;&gt;, [ terminalArg49 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt; &quot;default_OF_MODEL&quot; ]))))
+        IN
+        [ terminalArg50 \in { &quot;1&quot;, &quot;2&quot;, &quot;3&quot; } |-&gt; &quot;default_OF_MODEL&quot; ])[
+          &quot;&quot;
+        ],
+        &quot;default_OF_MODEL&quot; }:
+        var1][
+    &quot;field10&quot;
+  ]
+    ~&gt; FALSE)))
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Liveness == Fairness =&gt; Prop
+
+================================================================================
+</code></pre></details><details><summary><code>04b62a83</code>: TLC error, exit 255, everystate violation: TLC error code 1000 mapped to exit status 255
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 27 and seed 51199942694 with 1 worker on 1 cores with 494MB heap and 64MB offheap memory [pid: 176083] (Linux 7.0.0-1024-azure amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/runner/work/tlaplus-arena/tlaplus-arena/.obj/corpora/everystate/.work/tlc-tmp/run-12049432078180772451/worker-12307686476838100411/fuzztla-tlc-7237104197064562969/FuzzInput.tla
+Parsing file /home/runner/work/tlaplus-arena/tlaplus-arena/.obj/corpora/everystate/.work/tlc-tmp/run-12049432078180772451/worker-12307686476838100411/tlc-15275869839944655141/Integers.tla (jar:file:/home/runner/work/tlaplus-arena/tlaplus-arena/.obj/corpora/everystate/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla) <span class="muted">— unresolved</span></summary><pre><code>------------------------------- MODULE FuzzInput -------------------------------
+
+EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+
+VARIABLE
+  (*
+    @type: Seq(Set(MODEL));
+  *)
+  var0
+
+VARIABLE
+  (*
+    @type: Int;
+  *)
+  step
+
+(*
+  @type: ((({ field0: Set(MODEL), field1: Bool } -&gt; Bool)) =&gt; Bool);
+*)
+Op2(parameter1) == FALSE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Init ==
+  var0
+      = (label3 ::
+        (Head((Head(&lt;&lt;&lt;&lt;&lt;&lt;{&quot;value1_OF_MODEL&quot;}&gt;&gt;&gt;&gt;, &lt;&lt;&lt;&lt;{&quot;value2_OF_MODEL&quot;}&gt;&gt;&gt;&gt;&gt;&gt;)))))
+    /\ step = 0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Next ==
+  ((step &lt; 5
+        /\ var0&#x27;
+          = (IF (CASE &lt;&lt;FALSE&gt;&gt;[1] &lt;=&gt; FALSE -&gt; 1) &lt; 1
+          THEN [ terminalArg4 \in { TRUE, FALSE } |-&gt; var0 ]
+          ELSE [
+            terminalArg5 \in { TRUE, FALSE } |-&gt;
+              &lt;&lt;{&quot;value1_OF_MODEL&quot;}, {&quot;value2_OF_MODEL&quot;}&gt;&gt;
+          ])[
+            FALSE
+          ]
+        /\ step&#x27; = step + 1))
+    \/ UNCHANGED (&lt;&lt;var0, step&gt;&gt;)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Inv == Head(&lt;&lt;TRUE, FALSE&gt;&gt;)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Fairness == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Spec == Init /\ []([Next]_(&lt;&lt;var0, step&gt;&gt;)) /\ Fairness
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Prop == label6 :: ([](ENABLED ((CASE step &lt; 1 -&gt; &lt;&lt;FALSE&gt;&gt;)[1])))
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Liveness == Fairness =&gt; Prop
+
+================================================================================
+</code></pre></details><details><summary><code>05f6f54d</code>: TLC error, exit 255, everystate violation: TLC error code 1000 mapped to exit status 255
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 27 and seed 51199942694 with 1 worker on 1 cores with 494MB heap and 64MB offheap memory [pid: 108816] (Linux 7.0.0-1024-azure amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/runner/work/tlaplus-arena/tlaplus-arena/.obj/corpora/everystate/.work/tlc-tmp/run-12049432078180772451/worker-16985580877068741654/fuzztla-tlc-6821084405983982043/FuzzInput.tla
+Parsing file /home/runner/work/tlaplus-arena/tlaplus-arena/.obj/corpora/everystate/.work/tlc-tmp/run-12049432078180772451/worker-16985580877068741654/tlc-4819338550844695094/Integers.tla (jar:file:/home/runner/work/tlaplus-arena/tlaplus-arena/.obj/corpora/everystate/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla) <span class="muted">— unresolved</span></summary><pre><code>------------------------------- MODULE FuzzInput -------------------------------
+
+EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+
+VARIABLE
+  (*
+    @type: Bool;
+  *)
+  var0
+
+VARIABLE
+  (*
+    @type: Int;
+  *)
+  step
+
+(*
+  @type: (((&lt;&lt;Set(Str), Str, MODEL, Bool&gt;&gt; -&gt; Bool)) =&gt; Bool);
+*)
+Op2(parameter1) == FALSE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Init ==
+  var0
+      = ([
+        terminalArg3 \in { &lt;&lt;TRUE&gt;&gt;, &lt;&lt;FALSE&gt;&gt; } |-&gt;
+          &lt;&lt;&lt;&lt;&quot;default_OF_MODEL&quot;, &quot;&quot;&gt;&gt;&gt;&gt;
+      ]
+        /= [
+          terminalArg4 \in { &lt;&lt;TRUE&gt;&gt;, &lt;&lt;FALSE&gt;&gt; } |-&gt;
+            &lt;&lt;&lt;&lt;&quot;default_OF_MODEL&quot;, &quot;&quot;&gt;&gt;&gt;&gt;
+        ])
+    /\ step = 0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Next ==
+  ((\E actionParam5 \in { (label6 ::
+          (label7 ::
+            (IF \E q8 \in { {[ indexedArg9 \in {1} |-&gt; {TRUE} ]},
+              {[ indexedArg10 \in {2} |-&gt; {FALSE} ]},
+              {[ indexedArg11 \in {3} |-&gt; {TRUE} ]} }:
+              var0
+            THEN &quot;&quot;
+            ELSE IF var0 THEN &quot;&quot; ELSE &quot;&quot;))),
+        &quot;&quot;,
+        &quot;&quot;,
+        &quot;&quot; }:
+        step &lt; 5 /\ var0&#x27; = FALSE /\ step&#x27; = step + 1))
+    \/ UNCHANGED (&lt;&lt;var0, step&gt;&gt;)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Inv == var0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Fairness == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Spec == Init /\ []([Next]_(&lt;&lt;var0, step&gt;&gt;)) /\ Fairness
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Prop ==
+  &lt;&gt;(&lt;&gt;((CASE FALSE
+      -&gt; CASE var0
+          -&gt; CHOOSE bound12 \in DOMAIN ([
+            terminalArg13 \in
+              { &lt;&lt;{&quot;1&quot;}, &quot;1&quot;, &quot;value1_OF_MODEL&quot;, TRUE&gt;&gt;,
+                &lt;&lt;{&quot;2&quot;}, &quot;2&quot;, &quot;value2_OF_MODEL&quot;, FALSE&gt;&gt;,
+                &lt;&lt;{&quot;3&quot;}, &quot;3&quot;, &quot;value3_OF_MODEL&quot;, TRUE&gt;&gt; } |-&gt;
+              FALSE
+          ]):
+            var0)[
+    4
+  ]))
+    ~&gt; FALSE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Liveness == Fairness =&gt; Prop
+
+================================================================================
+</code></pre></details><h3>Kind differs</h3><details><summary><code>06a5a2fd</code>: TLC violation, exit 13 (6 states), everystate violation, exit 12 <span class="muted">— unresolved</span></summary><pre><code>------------------------------- MODULE FuzzInput -------------------------------
+
+EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+
+VARIABLE
+  (*
+    @type: Bool;
+  *)
+  var0
+
+VARIABLE
+  (*
+    @type: Int;
+  *)
+  step
+
+(*
+  @type: ((Bool) =&gt; Bool);
+*)
+Act2(actionArg1) == var0&#x27; = FALSE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Init == var0 = (1 &lt;= 1) /\ step = 0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Next ==
+  ((step &lt; 5 /\ var0&#x27; = Head(&lt;&lt;TRUE, FALSE&gt;&gt;) /\ step&#x27; = step + 1))
+    \/ UNCHANGED (&lt;&lt;var0, step&gt;&gt;)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Inv == var0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Fairness == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Spec == Init /\ []([Next]_(&lt;&lt;var0, step&gt;&gt;)) /\ Fairness
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Prop ==
+  (\E q3 \in { [ indexedArg4 \in {TRUE} |-&gt; TRUE ],
+    [ indexedArg5 \in {FALSE} |-&gt; FALSE ] }:
+    var0)
+    ~&gt; FALSE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Liveness == Fairness =&gt; Prop
+
+================================================================================
+</code></pre></details><details><summary><code>16a9d259</code>: TLC violation, exit 12 (3 states), everystate violation, exit 13 <span class="muted">— unresolved</span></summary><pre><code>------------------------------- MODULE FuzzInput -------------------------------
+
+EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+
+VARIABLE
+  (*
+    @type: Bool;
+  *)
+  var0
+
+VARIABLE
+  (*
+    @type: Int;
+  *)
+  step
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Act1 == var0&#x27; = FALSE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Init == var0 \in { TRUE, FALSE } /\ step = 0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Next == ((step &lt; 5 /\ Act1 /\ step&#x27; = step + 1)) \/ UNCHANGED (&lt;&lt;var0, step&gt;&gt;)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Inv == { TRUE, FALSE } \subseteq { TRUE, FALSE }
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Fairness == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Spec == Init /\ []([Next]_(&lt;&lt;var0, step&gt;&gt;)) /\ Fairness
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Prop == []([]FALSE)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Liveness == Fairness =&gt; Prop
+
+================================================================================
+</code></pre></details><details><summary><code>34021261</code>: TLC violation, exit 13 (6 states), everystate violation, exit 12 <span class="muted">— unresolved</span></summary><pre><code>------------------------------- MODULE FuzzInput -------------------------------
+
+EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+
+VARIABLE
+  (*
+    @type: Str;
+  *)
+  var0
+
+VARIABLE
+  (*
+    @type: Int;
+  *)
+  step
+
+(*
+  @type: (({ field0: Set((Bool -&gt; MODEL)), field1: Bool }) =&gt; Bool);
+*)
+Op2(parameter1) == FALSE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Init == var0 = Head([field4 |-&gt; &lt;&lt;&lt;&lt;&quot;1&quot;, &quot;2&quot;, &quot;3&quot;&gt;&gt;&gt;&gt;][&quot;field4&quot;][1]) /\ step = 0
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Next ==
+  ((\E actionParam3 \in { (IF FALSE
+        THEN [
+          terminalArg4 \in
+            { [field5 |-&gt; 1,
+                field6 |-&gt; [field7 |-&gt; 1],
+                field8 |-&gt; &quot;value1_OF_MODEL&quot;],
+              [field5 |-&gt; 2,
+                field6 |-&gt; [field7 |-&gt; 2],
+                field8 |-&gt; &quot;value2_OF_MODEL&quot;],
+              [field5 |-&gt; 3,
+                field6 |-&gt; [field7 |-&gt; 3],
+                field8 |-&gt; &quot;value3_OF_MODEL&quot;] } |-&gt;
+            { &lt;&lt;&quot;1&quot;&gt;&gt;, &lt;&lt;&quot;2&quot;&gt;&gt;, &lt;&lt;&quot;3&quot;&gt;&gt; }
+        ]
+        ELSE [
+          terminalArg5 \in
+            { [field5 |-&gt; 1,
+                field6 |-&gt; [field7 |-&gt; 1],
+                field8 |-&gt; &quot;value1_OF_MODEL&quot;],
+              [field5 |-&gt; 2,
+                field6 |-&gt; [field7 |-&gt; 2],
+                field8 |-&gt; &quot;value2_OF_MODEL&quot;],
+              [field5 |-&gt; 3,
+                field6 |-&gt; [field7 |-&gt; 3],
+                field8 |-&gt; &quot;value3_OF_MODEL&quot;] } |-&gt;
+            { &lt;&lt;&quot;1&quot;&gt;&gt;, &lt;&lt;&quot;2&quot;&gt;&gt;, &lt;&lt;&quot;3&quot;&gt;&gt; }
+        ]),
+        [
+          terminalArg6 \in
+            { [field5 |-&gt; 1,
+                field6 |-&gt; [field7 |-&gt; 1],
+                field8 |-&gt; &quot;value1_OF_MODEL&quot;],
+              [field5 |-&gt; 2,
+                field6 |-&gt; [field7 |-&gt; 2],
+                field8 |-&gt; &quot;value2_OF_MODEL&quot;],
+              [field5 |-&gt; 3,
+                field6 |-&gt; [field7 |-&gt; 3],
+                field8 |-&gt; &quot;value3_OF_MODEL&quot;] } |-&gt;
+            { &lt;&lt;&quot;1&quot;&gt;&gt;, &lt;&lt;&quot;2&quot;&gt;&gt;, &lt;&lt;&quot;3&quot;&gt;&gt; }
+        ],
+        [
+          terminalArg7 \in
+            { [field5 |-&gt; 1,
+                field6 |-&gt; [field7 |-&gt; 1],
+                field8 |-&gt; &quot;value1_OF_MODEL&quot;],
+              [field5 |-&gt; 2,
+                field6 |-&gt; [field7 |-&gt; 2],
+                field8 |-&gt; &quot;value2_OF_MODEL&quot;],
+              [field5 |-&gt; 3,
+                field6 |-&gt; [field7 |-&gt; 3],
+                field8 |-&gt; &quot;value3_OF_MODEL&quot;] } |-&gt;
+            { &lt;&lt;&quot;1&quot;&gt;&gt;, &lt;&lt;&quot;2&quot;&gt;&gt;, &lt;&lt;&quot;3&quot;&gt;&gt; }
+        ],
+        [
+          terminalArg8 \in
+            { [field5 |-&gt; 1,
+                field6 |-&gt; [field7 |-&gt; 1],
+                field8 |-&gt; &quot;value1_OF_MODEL&quot;],
+              [field5 |-&gt; 2,
+                field6 |-&gt; [field7 |-&gt; 2],
+                field8 |-&gt; &quot;value2_OF_MODEL&quot;],
+              [field5 |-&gt; 3,
+                field6 |-&gt; [field7 |-&gt; 3],
+                field8 |-&gt; &quot;value3_OF_MODEL&quot;] } |-&gt;
+            { &lt;&lt;&quot;1&quot;&gt;&gt;, &lt;&lt;&quot;2&quot;&gt;&gt;, &lt;&lt;&quot;3&quot;&gt;&gt; }
+        ],
+        [
+          terminalArg9 \in
+            { [field5 |-&gt; 1,
+                field6 |-&gt; [field7 |-&gt; 1],
+                field8 |-&gt; &quot;value1_OF_MODEL&quot;],
+              [field5 |-&gt; 2,
+                field6 |-&gt; [field7 |-&gt; 2],
+                field8 |-&gt; &quot;value2_OF_MODEL&quot;],
+              [field5 |-&gt; 3,
+                field6 |-&gt; [field7 |-&gt; 3],
+                field8 |-&gt; &quot;value3_OF_MODEL&quot;] } |-&gt;
+            { &lt;&lt;&quot;1&quot;&gt;&gt;, &lt;&lt;&quot;2&quot;&gt;&gt;, &lt;&lt;&quot;3&quot;&gt;&gt; }
+        ],
+        [
+          terminalArg10 \in
+            { [field5 |-&gt; 1,
+                field6 |-&gt; [field7 |-&gt; 1],
+                field8 |-&gt; &quot;value1_OF_MODEL&quot;],
+              [field5 |-&gt; 2,
+                field6 |-&gt; [field7 |-&gt; 2],
+                field8 |-&gt; &quot;value2_OF_MODEL&quot;],
+              [field5 |-&gt; 3,
+                field6 |-&gt; [field7 |-&gt; 3],
+                field8 |-&gt; &quot;value3_OF_MODEL&quot;] } |-&gt;
+            { &lt;&lt;&quot;1&quot;&gt;&gt;, &lt;&lt;&quot;2&quot;&gt;&gt;, &lt;&lt;&quot;3&quot;&gt;&gt; }
+        ] }:
+        step &lt; 5 /\ var0&#x27; = &quot;&quot; /\ step&#x27; = step + 1))
+    \/ UNCHANGED (&lt;&lt;var0, step&gt;&gt;)
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Inv ==
+  (Head(&lt;&lt;
+    [field3 |-&gt; &lt;&lt;&lt;&lt;[field2 |-&gt; TRUE]&gt;&gt;&gt;&gt;], [field3 |-&gt;
+        &lt;&lt;&lt;&lt;[field2 |-&gt; FALSE]&gt;&gt;&gt;&gt;]
+  &gt;&gt;))[
+    &quot;field3&quot;
+  ]
+    /= &lt;&lt;&lt;&lt;[field2 |-&gt; TRUE]&gt;&gt;, &lt;&lt;[field2 |-&gt; FALSE]&gt;&gt;&gt;&gt;
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Fairness == TRUE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Spec == Init /\ []([Next]_(&lt;&lt;var0, step&gt;&gt;)) /\ Fairness
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Prop == step \in { step, step, 1 } ~&gt; FALSE
+
+(*
+  @type: (() =&gt; Bool);
+*)
+Liveness == Fairness =&gt; Prop
+
+================================================================================
+</code></pre></details><h2 id="real-specs">Real specs</h2><p>157 of 157 tlaplus/Examples models reach the recorded result. On the 155 models every timed checker solves, 405.8 s of CPU time in all, and a median of 31 MB of peak memory.</p><svg viewBox="0 0 640 36" width="100%" role="img" aria-label="Outcomes" preserveAspectRatio="xMinYMin meet"><text class="t-label" x="0" y="14.0" dominant-baseline="middle">everystate</text><rect class="g-agree mark" x="112.0" y="8" width="462.0" height="12" rx="3" tabindex="0" data-tip="everystate: agree 157 of 157 (100.0%)"/><text class="t-value" x="640" y="14" text-anchor="end" dominant-baseline="middle">100.0%</text></svg><h2 id="findings">Findings</h2><div class="tabs"><div role="tablist"><button type="button" role="tab" id="findings-open-tab" aria-controls="findings-open" aria-selected="true">Open <span class="muted">4</span></button><button type="button" role="tab" id="findings-closed-tab" aria-controls="findings-closed" aria-selected="false" tabindex="-1">Closed <span class="muted">15</span></button></div><div role="tabpanel" id="findings-open" aria-labelledby="findings-open-tab"><div class="table-wrap"><table><thead><tr><th data-sort="0">Finding</th><th data-sort="1">Title</th></tr></thead><tbody><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-012.md"><code>everystate-012</code></a></td><td class="wrap">everystate gives an application the level of an operator argument that the operator ignores</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-017.md"><code>everystate-017</code></a></td><td class="wrap">everystate evaluates an <code>ASSUME</code> that is not constant-level instead of rejecting it</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-018.md"><code>everystate-018</code></a></td><td class="wrap">everystate does not evaluate the value of a variant that a function constructor reads through a parameter</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-019.md"><code>everystate-019</code></a></td><td class="wrap">everystate evaluates <code>Q</code> of <code>(\E q \in {} : P) ~&gt; Q</code>, which TLC never evaluates</td></tr></tbody></table></div></div><div role="tabpanel" id="findings-closed" aria-labelledby="findings-closed-tab" hidden><div class="table-wrap"><table><thead><tr><th data-sort="0">Finding</th><th data-sort="1">Title</th></tr></thead><tbody><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-001.md"><code>everystate-001</code></a></td><td class="wrap">everystate cannot evaluate <code>UNCHANGED</code> of an expression that contains a <code>LET</code></td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-002.md"><code>everystate-002</code></a></td><td class="wrap">everystate evaluates the consequent of <code>[]P ~&gt; Q</code> when <code>[]P</code> never holds</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-003.md"><code>everystate-003</code></a></td><td class="wrap">everystate evaluates <code>A</code> of <code>&lt;&lt;A&gt;&gt;_v</code> on steps that leave <code>v</code> unchanged</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-004.md"><code>everystate-004</code></a></td><td class="wrap">everystate exits 255 on evaluation errors for which TLC exits 75</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-005.md"><code>everystate-005</code></a></td><td class="wrap">everystate evaluates a temporal property only after the search, so an error in it exits 255 or yields to an invariant violation</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-006.md"><code>everystate-006</code></a></td><td class="wrap">everystate gives two different sets of integers the same state fingerprint and drops one of the states</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-007.md"><code>everystate-007</code></a></td><td class="wrap">everystate evaluates the body of a function constructor where TLC defers it, and defers it where TLC evaluates it</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-008.md"><code>everystate-008</code></a></td><td class="wrap">everystate simplifies <code>&lt;&gt;FALSE</code> in a temporal property, so a violation exits 12 instead of 13 and an error in <code>&lt;&gt;[]FALSE ~&gt; Q</code> goes unreported</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-009.md"><code>everystate-009</code></a></td><td class="wrap">everystate builds <code>UNION</code> of a set that holds <code>Int</code> or <code>Nat</code> where TLC defers it, and defers it where TLC builds it</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-010.md"><code>everystate-010</code></a></td><td class="wrap">everystate checks a labelled <code>[]P</code> property as an invariant, where TLC checks it as a temporal property</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-011.md"><code>everystate-011</code></a></td><td class="wrap">everystate folds an <code>IF</code> in a temporal property without evaluating its condition</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-013.md"><code>everystate-013</code></a></td><td class="wrap">everystate rejects a labelled constant <code>FALSE</code> property part that TLC checks</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-014.md"><code>everystate-014</code></a></td><td class="wrap">everystate cannot apply a function to <code>SUBSET Int</code> as its argument, which TLC evaluates</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-015.md"><code>everystate-015</code></a></td><td class="wrap">everystate checks a property that folds to <code>FALSE</code> only after the search</td></tr><tr><td><a href="https://github.com/tlaplus/fuzztla/blob/main/findings/everystate/everystate-016.md"><code>everystate-016</code></a></td><td class="wrap">everystate gives a verdict without reporting an evaluation error in a fairness condition</td></tr></tbody></table></div></div></div>
+      <footer class="provenance">Built on 2026-12-26 from <a href="https://github.com/soasme/tlaplus-arena/commit/67ff34acf048c00cdc1f9d55441c32dc7791d841"><code>67ff34a</code></a> by <a href="https://github.com/soasme/tlaplus-arena/actions/runs/51941329828">workflow run 51941329828</a>. <a href="https://github.com/soasme/tlaplus-arena/tree/gh-pages/results">Raw results</a>.</footer>
+    </article>
+  </main>
+</div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

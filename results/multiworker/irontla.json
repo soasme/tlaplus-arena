@@ -1,0 +1,2528 @@
+{
+ "checker": "irontla",
+ "revision": "7895464e6f9d",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-23",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/51418100286",
+ "workers": 4,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "max_runtime": "00:01:00",
+ "expected": {
+  "Bakery-Boulangerie/MCBakery": [
+   "pass",
+   655200
+  ],
+  "Bakery-Boulangerie/MCBoulanger": [
+   "pass",
+   null
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC": [
+   "pass",
+   0
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC": [
+   "pass",
+   0
+  ],
+  "Chameneos/Chameneos": [
+   "pass",
+   34534
+  ],
+  "CheckpointCoordination/MCCheckpointCoordination": [
+   "pass",
+   null
+  ],
+  "CheckpointCoordination/MCCheckpointCoordinationFailure": [
+   "violation",
+   null
+  ],
+  "CigaretteSmokers/CigaretteSmokers": [
+   "pass",
+   6
+  ],
+  "CoffeeCan/CoffeeCan1000Beans": [
+   "pass",
+   501500
+  ],
+  "CoffeeCan/CoffeeCan100Beans": [
+   "pass",
+   5150
+  ],
+  "DieHard/DieHard": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHarder": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHardest": [
+   "violation",
+   null
+  ],
+  "DiningPhilosophers/DiningPhilosophers": [
+   "pass",
+   58
+  ],
+  "DiningPhilosophers/DiningPhilosophersPCal": [
+   "pass",
+   67
+  ],
+  "DiningPhilosophers/DiningPhilosophers_anim": [
+   "pass",
+   58
+  ],
+  "Disruptor/MCDisruptor_MPMC": [
+   "pass",
+   112929
+  ],
+  "Disruptor/MCDisruptor_MPMC_liveliness": [
+   "pass",
+   14365
+  ],
+  "Disruptor/MCDisruptor_SPMC": [
+   "pass",
+   8496
+  ],
+  "FiniteMonotonic/MCDistributedReplicatedLog": [
+   "violation",
+   null
+  ],
+  "FlashProtocol/MCFlashWithMutex": [
+   "pass",
+   2024
+  ],
+  "FlashProtocol/MCFlashWithMutexLive": [
+   "pass",
+   8096
+  ],
+  "GameOfLife/GameOfLife": [
+   "pass",
+   65536
+  ],
+  "GermanProtocol/MCGermanCMPWithMutex": [
+   "pass",
+   1107
+  ],
+  "GermanProtocol/MCGermanControl": [
+   "pass",
+   735
+  ],
+  "GermanProtocol/MCGermanData": [
+   "pass",
+   852
+  ],
+  "Huang/Huang": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVSSafetySmall": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVsnap": [
+   "pass",
+   null
+  ],
+  "LearnProofs/MCFindHighest": [
+   "pass",
+   742
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringMedium": [
+   "pass",
+   null
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringSmall": [
+   "pass",
+   8554
+  ],
+  "LoopInvariance/MCBinarySearch": [
+   "pass",
+   27953
+  ],
+  "LoopInvariance/MCQuicksort": [
+   "pass",
+   4548
+  ],
+  "Majority/MCMajority": [
+   "pass",
+   2733
+  ],
+  "MisraReachability/MCParReach": [
+   "pass",
+   393
+  ],
+  "MisraReachability/MCReachabilityTestAllGraphs": [
+   "pass",
+   0
+  ],
+  "MisraReachability/MCReachabilityTestRandomGraphs": [
+   "pass",
+   0
+  ],
+  "MissionariesAndCannibals/MissionariesAndCannibals": [
+   "violation",
+   null
+  ],
+  "Moving_Cat_Puzzle/CatEvenBoxes": [
+   "pass",
+   48
+  ],
+  "Moving_Cat_Puzzle/CatOddBoxes": [
+   "pass",
+   30
+  ],
+  "MultiCarElevator/ElevatorLivenessMedium": [
+   "pass",
+   4122
+  ],
+  "MultiCarElevator/ElevatorSafetySmall": [
+   "pass",
+   4122
+  ],
+  "MultiPaxos-SMR/MultiPaxos_MC_small": [
+   "pass",
+   343796
+  ],
+  "N-Queens/Queens.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "N-Queens/QueensPluscal.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "NanoBlockchain/MCNanoMedium": [
+   "pass",
+   530587
+  ],
+  "NanoBlockchain/MCNanoSmall": [
+   "pass",
+   3003
+  ],
+  "Paxos/MCConsensus": [
+   "pass",
+   4
+  ],
+  "Paxos/MCPaxos": [
+   "pass",
+   25
+  ],
+  "Paxos/MCVoting": [
+   "pass",
+   77
+  ],
+  "PaxosHowToWinATuringAward/MCConsensus": [
+   "pass",
+   4
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosSmall": [
+   "pass",
+   null
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosTiny": [
+   "pass",
+   3921
+  ],
+  "PaxosHowToWinATuringAward/MCVoting": [
+   "pass",
+   6752
+  ],
+  "Prisoners/Prisoners": [
+   "pass",
+   214
+  ],
+  "Prisoners_Single_Switch/Prisoner": [
+   "pass",
+   16
+  ],
+  "Prisoners_Single_Switch/PrisonerLightUnknown": [
+   "pass",
+   62
+  ],
+  "Prisoners_Single_Switch/PrisonerSolo": [
+   "pass",
+   2
+  ],
+  "Prisoners_Single_Switch/PrisonerSoloLightUnknown": [
+   "pass",
+   4
+  ],
+  "ReadersWriters/MC": [
+   "pass",
+   21527
+  ],
+  "SDP_Verification/SDP_Attack_New_Solution_Spec/MC": [
+   "pass",
+   2881
+  ],
+  "SDP_Verification/SDP_Attack_Spec/MC": [
+   "violation",
+   null
+  ],
+  "SimplifiedFastPaxos/FastPaxos": [
+   "pass",
+   25617
+  ],
+  "SimplifiedFastPaxos/Paxos": [
+   "pass",
+   1207
+  ],
+  "SingleLaneBridge/MC": [
+   "pass",
+   3605
+  ],
+  "SlidingPuzzles/SlidingPuzzles": [
+   "violation",
+   null
+  ],
+  "SlidingPuzzles/SlidingPuzzles_anim": [
+   "violation",
+   null
+  ],
+  "SlushProtocol/SlushMedium": [
+   "pass",
+   null
+  ],
+  "SlushProtocol/SlushSmall": [
+   "pass",
+   274678
+  ],
+  "SpanningTree/SpanTree": [
+   "pass",
+   1236
+  ],
+  "SpanningTree/SpanTreeRandom": [
+   "pass",
+   null
+  ],
+  "SpanningTree/SpanTreeTest4Nodes": [
+   "pass",
+   3984
+  ],
+  "SpecificationRefinement/abstract": [
+   "pass",
+   4
+  ],
+  "SpecificationRefinement/bad": [
+   "violation",
+   null
+  ],
+  "SpecificationRefinement/good": [
+   "pass",
+   9
+  ],
+  "SpecifyingSystems/AdvancedExamples/MCInnerSequential": [
+   "pass",
+   3528
+  ],
+  "SpecifyingSystems/AsynchronousInterface/AsynchInterface": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/Channel": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/PrintValues": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/CachingMemory/MCInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/CachingMemory/MCWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/FIFO/MCInnerFIFO": [
+   "pass",
+   3864
+  ],
+  "SpecifyingSystems/HourClock/HourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/HourClock/HourClock2": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/LiveHourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/MCLiveInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/Liveness/MCLiveWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/RealTime/MCRealTimeHourClock": [
+   "violation",
+   null
+  ],
+  "SpecifyingSystems/SimpleMath/SimpleMath": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/TLC/ABCorrectness": [
+   "pass",
+   20
+  ],
+  "SpecifyingSystems/TLC/MCAlternatingBit": [
+   "pass",
+   240
+  ],
+  "StaleViewShrink/StaleShrink": [
+   "pass",
+   16848
+  ],
+  "StaleViewShrink/StaleShrinkV6Wait2x": [
+   "pass",
+   43348
+  ],
+  "StaleViewShrink/StaleShrinkV3Cascade": [
+   "violation",
+   null
+  ],
+  "StaleViewShrink/StaleShrinkV6TooShort": [
+   "violation",
+   null
+  ],
+  "Stones/Stones": [
+   "pass",
+   0
+  ],
+  "TLC/TestGraphs": [
+   "pass",
+   2590
+  ],
+  "TeachingConcurrency/Simple": [
+   "pass",
+   723
+  ],
+  "TeachingConcurrency/SimpleRegular": [
+   "pass",
+   277726
+  ],
+  "TransitiveClosure/TransitiveClosure": [
+   "pass",
+   0
+  ],
+  "TwoPhase/MCTwoPhase": [
+   "pass",
+   4
+  ],
+  "YoYo/MCYoYoNoPruning": [
+   "pass",
+   60
+  ],
+  "YoYo/MCYoYoPruning": [
+   "pass",
+   102
+  ],
+  "YoYo/YoYoAllGraphs": [
+   "pass",
+   26731
+  ],
+  "acp/ACP_NB_TLC": [
+   "pass",
+   4284
+  ],
+  "acp/ACP_NB_WRONG_TLC": [
+   "violation",
+   null
+  ],
+  "acp/ACP_SB_TLC": [
+   "pass",
+   54944
+  ],
+  "allocator/AllocatorImplementation": [
+   "pass",
+   17701
+  ],
+  "allocator/AllocatorRefinement": [
+   "pass",
+   1690
+  ],
+  "allocator/SchedulingAllocator": [
+   "pass",
+   1690
+  ],
+  "allocator/SimpleAllocator": [
+   "pass",
+   400
+  ],
+  "barriers/Barrier": [
+   "pass",
+   64
+  ],
+  "barriers/Barriers": [
+   "pass",
+   29279
+  ],
+  "bcastByz/bcastByz": [
+   "pass",
+   14424
+  ],
+  "bcastByz/bcastByzNoBcast": [
+   "pass",
+   45
+  ],
+  "braf/BufferedRandomAccessFile": [
+   "pass",
+   3316
+  ],
+  "btree/MCbtree": [
+   "pass",
+   374727
+  ],
+  "btree/kvstore": [
+   "pass",
+   2641
+  ],
+  "byihive/VoucherCancel": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherIssue": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherLifeCycle": [
+   "pass",
+   64
+  ],
+  "byihive/VoucherRedeem": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherTransfer": [
+   "pass",
+   4197
+  ],
+  "byzpaxos/Consensus": [
+   "pass",
+   4
+  ],
+  "byzpaxos/VoteProof": [
+   "pass",
+   6962
+  ],
+  "cf1s-folklore/cf1s_folklore": [
+   "pass",
+   null
+  ],
+  "chang_roberts/MCChangRoberts": [
+   "pass",
+   137
+  ],
+  "dag-consensus/BlockDagTest": [
+   "pass",
+   null
+  ],
+  "dag-consensus/TLCSailfish1": [
+   "pass",
+   109604
+  ],
+  "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC": [
+   "pass",
+   null
+  ],
+  "echo/MCEcho": [
+   "pass",
+   75
+  ],
+  "ewd426/TokenRing": [
+   "pass",
+   46656
+  ],
+  "ewd687a/MCEWD687a": [
+   "pass",
+   null
+  ],
+  "ewd840/EWD840": [
+   "pass",
+   302
+  ],
+  "ewd840/SyncTerminationDetection": [
+   "pass",
+   129
+  ],
+  "ewd998/AsyncTerminationDetection": [
+   "pass",
+   4097
+  ],
+  "ewd998/EWD998ChanID": [
+   "pass",
+   14
+  ],
+  "ewd998/EWD998PCal": [
+   "pass",
+   321370
+  ],
+  "glowingRaccoon/clean": [
+   "pass",
+   63
+  ],
+  "glowingRaccoon/product": [
+   "pass",
+   305
+  ],
+  "glowingRaccoon/stages": [
+   "pass",
+   83
+  ],
+  "lamport_mutex/MCLamportMutex": [
+   "pass",
+   724274
+  ],
+  "locks_auxiliary_vars/Lock": [
+   "pass",
+   12
+  ],
+  "locks_auxiliary_vars/LockHS": [
+   "pass",
+   28
+  ],
+  "locks_auxiliary_vars/Peterson": [
+   "pass",
+   42
+  ],
+  "nbacc_ray97/nbacc_ray97": [
+   "pass",
+   3016
+  ],
+  "nbacg_guer01/nbacg_guer01": [
+   "pass",
+   24922
+  ],
+  "spanning/MC_spanning": [
+   "violation",
+   null
+  ],
+  "sums_even/MC_sums_even": [
+   "pass",
+   0
+  ],
+  "tcp/MCtcp": [
+   "pass",
+   1182
+  ],
+  "tower_of_hanoi/Hanoi.toolbox/Model_1/MC": [
+   "violation",
+   null
+  ],
+  "tower_of_hanoi/Hanoi_anim": [
+   "violation",
+   null
+  ],
+  "transaction_commit/2PCwithBTM": [
+   "pass",
+   1245
+  ],
+  "transaction_commit/PaxosCommit": [
+   "pass",
+   1321761
+  ],
+  "transaction_commit/TCommit": [
+   "pass",
+   34
+  ],
+  "transaction_commit/TwoPhase": [
+   "pass",
+   288
+  ]
+ },
+ "runs": [
+  {
+   "model": "Bakery-Boulangerie/MCBakery",
+   "status": 0,
+   "seconds": 5.086,
+   "cpu_seconds": 7.524,
+   "rss_mb": 1569.5,
+   "states": 655200,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3403584,
+   "depth": 1
+  },
+  {
+   "model": "Bakery-Boulangerie/MCBoulanger",
+   "status": 0,
+   "seconds": 58.957,
+   "cpu_seconds": 228.523,
+   "rss_mb": 1918.1,
+   "states": 7866982,
+   "outcome": "agree",
+   "output": "",
+   "generated": 63482135,
+   "depth": 84
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC",
+   "status": 0,
+   "seconds": 0.09,
+   "cpu_seconds": 0.09,
+   "rss_mb": 43.6,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null
+  },
+  {
+   "model": "Chameneos/Chameneos",
+   "status": 0,
+   "seconds": 0.038,
+   "cpu_seconds": 0.135,
+   "rss_mb": 30.4,
+   "states": 34534,
+   "outcome": "agree",
+   "output": "",
+   "generated": 104697,
+   "depth": 13
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordination",
+   "status": 0,
+   "seconds": 22.8,
+   "cpu_seconds": 89.7,
+   "rss_mb": 387.5,
+   "states": 901692,
+   "outcome": "agree",
+   "output": "",
+   "generated": 23109679,
+   "depth": 29
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordinationFailure",
+   "status": 12,
+   "seconds": 1.533,
+   "cpu_seconds": 6.03,
+   "rss_mb": 50.3,
+   "states": 88964,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1315407,
+   "depth": 13
+  },
+  {
+   "model": "CigaretteSmokers/CigaretteSmokers",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 6,
+   "outcome": "agree",
+   "output": "",
+   "generated": 15,
+   "depth": 2
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan1000Beans",
+   "status": 0,
+   "seconds": 1.155,
+   "cpu_seconds": 2.321,
+   "rss_mb": 323.0,
+   "states": 501500,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2000002,
+   "depth": 1
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan100Beans",
+   "status": 0,
+   "seconds": 0.022,
+   "cpu_seconds": 0.035,
+   "rss_mb": 30.4,
+   "states": 5150,
+   "outcome": "agree",
+   "output": "",
+   "generated": 20002,
+   "depth": 1
+  },
+  {
+   "model": "DieHard/DieHard",
+   "status": 12,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 14,
+   "outcome": "agree",
+   "output": "",
+   "generated": 73,
+   "depth": 7
+  },
+  {
+   "model": "DieHard/MCDieHarder",
+   "status": 12,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 14,
+   "outcome": "agree",
+   "output": "",
+   "generated": 73,
+   "depth": 7
+  },
+  {
+   "model": "DieHard/MCDieHardest",
+   "status": 12,
+   "seconds": 0.03,
+   "cpu_seconds": 0.1,
+   "rss_mb": 30.4,
+   "states": 10097,
+   "outcome": "agree",
+   "output": "",
+   "generated": 111863,
+   "depth": 12
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.4,
+   "states": 58,
+   "outcome": "agree",
+   "output": "",
+   "generated": 174,
+   "depth": 6
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophersPCal",
+   "status": 0,
+   "seconds": 0.006,
+   "cpu_seconds": 0.006,
+   "rss_mb": 30.4,
+   "states": 67,
+   "outcome": "agree",
+   "output": "",
+   "generated": 336,
+   "depth": 29
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers_anim",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.4,
+   "states": 58,
+   "outcome": "agree",
+   "output": "",
+   "generated": 174,
+   "depth": 6
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC",
+   "status": 0,
+   "seconds": 0.425,
+   "cpu_seconds": 1.622,
+   "rss_mb": 78.1,
+   "states": 112929,
+   "outcome": "agree",
+   "output": "",
+   "generated": 422781,
+   "depth": 81
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC_liveliness",
+   "status": 0,
+   "seconds": 0.396,
+   "cpu_seconds": 0.617,
+   "rss_mb": 30.4,
+   "states": 14365,
+   "outcome": "agree",
+   "output": "",
+   "generated": 44581,
+   "depth": 61
+  },
+  {
+   "model": "Disruptor/MCDisruptor_SPMC",
+   "status": 0,
+   "seconds": 0.164,
+   "cpu_seconds": 0.285,
+   "rss_mb": 30.4,
+   "states": 8496,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28049,
+   "depth": 82
+  },
+  {
+   "model": "FiniteMonotonic/MCDistributedReplicatedLog",
+   "status": 13,
+   "seconds": 0.009,
+   "cpu_seconds": 0.009,
+   "rss_mb": 30.4,
+   "states": 37,
+   "outcome": "agree",
+   "output": "",
+   "generated": 271,
+   "depth": 4
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutex",
+   "status": 0,
+   "seconds": 0.025,
+   "cpu_seconds": 0.061,
+   "rss_mb": 30.4,
+   "states": 2024,
+   "outcome": "agree",
+   "output": "",
+   "generated": 7432,
+   "depth": 21
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutexLive",
+   "status": 0,
+   "seconds": 0.339,
+   "cpu_seconds": 0.521,
+   "rss_mb": 30.4,
+   "states": 8096,
+   "outcome": "agree",
+   "output": "",
+   "generated": 29716,
+   "depth": 21
+  },
+  {
+   "model": "GameOfLife/GameOfLife",
+   "status": 0,
+   "seconds": 8.225,
+   "cpu_seconds": 31.985,
+   "rss_mb": 64.0,
+   "states": 65536,
+   "outcome": "agree",
+   "output": "",
+   "generated": 131072,
+   "depth": 1
+  },
+  {
+   "model": "GermanProtocol/MCGermanCMPWithMutex",
+   "status": 0,
+   "seconds": 0.009,
+   "cpu_seconds": 0.02,
+   "rss_mb": 30.4,
+   "states": 1107,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3281,
+   "depth": 19
+  },
+  {
+   "model": "GermanProtocol/MCGermanControl",
+   "status": 0,
+   "seconds": 0.012,
+   "cpu_seconds": 0.024,
+   "rss_mb": 30.4,
+   "states": 735,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1946,
+   "depth": 19
+  },
+  {
+   "model": "GermanProtocol/MCGermanData",
+   "status": 0,
+   "seconds": 0.021,
+   "cpu_seconds": 0.045,
+   "rss_mb": 30.4,
+   "states": 852,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2493,
+   "depth": 19
+  },
+  {
+   "model": "Huang/Huang",
+   "status": 0,
+   "seconds": 31.495,
+   "cpu_seconds": 124.839,
+   "rss_mb": 43.1,
+   "states": 81256,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1165101,
+   "depth": 21
+  },
+  {
+   "model": "KeyValueStore/MCKVSSafetySmall",
+   "status": 0,
+   "seconds": 18.22,
+   "cpu_seconds": 70.264,
+   "rss_mb": 1262.6,
+   "states": 3409605,
+   "outcome": "agree",
+   "output": "",
+   "generated": 56349379,
+   "depth": 24
+  },
+  {
+   "model": "KeyValueStore/MCKVsnap",
+   "status": 0,
+   "seconds": 1.457,
+   "cpu_seconds": 5.684,
+   "rss_mb": 32.1,
+   "states": 32293,
+   "outcome": "agree",
+   "output": "",
+   "generated": 63082,
+   "depth": 13
+  },
+  {
+   "model": "LearnProofs/MCFindHighest",
+   "status": 0,
+   "seconds": 0.005,
+   "cpu_seconds": 0.007,
+   "rss_mb": 30.4,
+   "states": 742,
+   "outcome": "agree",
+   "output": "",
+   "generated": 898,
+   "depth": 5
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringMedium",
+   "status": 0,
+   "seconds": 1.435,
+   "cpu_seconds": 5.37,
+   "rss_mb": 169.5,
+   "states": 1007232,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1017073,
+   "depth": 131
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringSmall",
+   "status": 0,
+   "seconds": 0.023,
+   "cpu_seconds": 0.061,
+   "rss_mb": 30.4,
+   "states": 8554,
+   "outcome": "agree",
+   "output": "",
+   "generated": 8681,
+   "depth": 95
+  },
+  {
+   "model": "LoopInvariance/MCBinarySearch",
+   "status": 0,
+   "seconds": 1.367,
+   "cpu_seconds": 1.515,
+   "rss_mb": 236.3,
+   "states": 27953,
+   "outcome": "agree",
+   "output": "",
+   "generated": 34383,
+   "depth": 6
+  },
+  {
+   "model": "LoopInvariance/MCQuicksort",
+   "status": 150,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmp1te2r5_g/spec/MCQuicksort.tla\nParsing file /tmp/tmp1te2r5_g/spec/Quicksort.tla\nParsing file /tmp/tmp1te2r5_g/spec/TLAPS.tla\nParsing file /tmp/tmp1te2r5_g/spec/SequenceTheorems.tla\nParsing file /tmp/tmp1te2r5_g/spec/Functions.tla\nParsing file /tmp/tmp1te2r5_g/spec/Folds.tla\nParsing file /tmp/tmp1te2r5_g/spec/NaturalsInduction.tla\nParsing file /tmp/tmp1te2r5_g/spec/TLAPS.tla\nParsing file /tmp/tmp1te2r5_g/spec/FiniteSetTheorems.tla\nParsing file /tmp/tmp1te2r5_g/spec/Functions.tla\nParsing file /tmp/tmp1te2r5_g/spec/Folds.tla\nParsing file /tmp/tmp1te2r5_g/spec/WellFoundedInduction.tla\nParse error at line 257, col 9: unexpected token\nError: Parse error in spec: /tmp/tmp1te2r5_g/spec/WellFoundedInduction.tla",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "Majority/MCMajority",
+   "status": 0,
+   "seconds": 0.009,
+   "cpu_seconds": 0.018,
+   "rss_mb": 30.4,
+   "states": 2733,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3459,
+   "depth": 6
+  },
+  {
+   "model": "MisraReachability/MCParReach",
+   "status": 0,
+   "seconds": 0.011,
+   "cpu_seconds": 0.014,
+   "rss_mb": 30.4,
+   "states": 393,
+   "outcome": "agree",
+   "output": "",
+   "generated": 747,
+   "depth": 18
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestAllGraphs",
+   "status": 0,
+   "seconds": 24.345,
+   "cpu_seconds": 24.258,
+   "rss_mb": 7825.8,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestRandomGraphs",
+   "status": 0,
+   "seconds": 9.529,
+   "cpu_seconds": 9.528,
+   "rss_mb": 2161.9,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null
+  },
+  {
+   "model": "MissionariesAndCannibals/MissionariesAndCannibals",
+   "status": 12,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.4,
+   "states": 61,
+   "outcome": "agree",
+   "output": "",
+   "generated": 210,
+   "depth": 12
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatEvenBoxes",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 48,
+   "outcome": "agree",
+   "output": "",
+   "generated": 128,
+   "depth": 1
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatOddBoxes",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 30,
+   "outcome": "agree",
+   "output": "",
+   "generated": 78,
+   "depth": 1
+  },
+  {
+   "model": "MultiCarElevator/ElevatorLivenessMedium",
+   "status": 0,
+   "seconds": 0.07,
+   "cpu_seconds": 0.143,
+   "rss_mb": 30.4,
+   "states": 4122,
+   "outcome": "agree",
+   "output": "",
+   "generated": 14296,
+   "depth": 36
+  },
+  {
+   "model": "MultiCarElevator/ElevatorSafetySmall",
+   "status": 0,
+   "seconds": 0.023,
+   "cpu_seconds": 0.065,
+   "rss_mb": 30.4,
+   "states": 4122,
+   "outcome": "agree",
+   "output": "",
+   "generated": 14296,
+   "depth": 36
+  },
+  {
+   "model": "MultiPaxos-SMR/MultiPaxos_MC_small",
+   "status": 0,
+   "seconds": 3.83,
+   "cpu_seconds": 14.79,
+   "rss_mb": 160.3,
+   "states": 343796,
+   "outcome": "agree",
+   "output": "",
+   "generated": 736012,
+   "depth": 28
+  },
+  {
+   "model": "N-Queens/Queens.toolbox/FourQueens/MC",
+   "status": 12,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.4,
+   "states": 40,
+   "outcome": "agree",
+   "output": "",
+   "generated": 62,
+   "depth": 5
+  },
+  {
+   "model": "N-Queens/QueensPluscal.toolbox/FourQueens/MC",
+   "status": 12,
+   "seconds": 0.002,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 40,
+   "outcome": "agree",
+   "output": "",
+   "generated": 62,
+   "depth": 5
+  },
+  {
+   "model": "NanoBlockchain/MCNanoMedium",
+   "status": 0,
+   "seconds": 2.77,
+   "cpu_seconds": 10.677,
+   "rss_mb": 208.1,
+   "states": 530587,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1120079,
+   "depth": 11
+  },
+  {
+   "model": "NanoBlockchain/MCNanoSmall",
+   "status": 0,
+   "seconds": 0.02,
+   "cpu_seconds": 0.06,
+   "rss_mb": 30.4,
+   "states": 3003,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6083,
+   "depth": 7
+  },
+  {
+   "model": "Paxos/MCConsensus",
+   "status": 150,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmpkzfdzwic/spec/MCConsensus.tla\nParsing file /tmp/tmpkzfdzwic/spec/Consensus.tla\nParsing file /tmp/tmpkzfdzwic/spec/TLAPS.tla\nParsing file /tmp/tmpkzfdzwic/spec/FiniteSetTheorems.tla\nParsing file /tmp/tmpkzfdzwic/spec/Functions.tla\nParsing file /tmp/tmpkzfdzwic/spec/Folds.tla\nParsing file /tmp/tmpkzfdzwic/spec/WellFoundedInduction.tla\nParse error at line 257, col 9: unexpected token\nError: Parse error in spec: /tmp/tmpkzfdzwic/spec/WellFoundedInduction.tla",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "Paxos/MCPaxos",
+   "status": 150,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmph5zpqpjc/spec/MCPaxos.tla\nParsing file /tmp/tmph5zpqpjc/spec/Paxos.tla\nParsing file /tmp/tmph5zpqpjc/spec/Voting.tla\nParsing file /tmp/tmph5zpqpjc/spec/TLAPS.tla\nParsing file /tmp/tmph5zpqpjc/spec/Consensus.tla\nParsing file /tmp/tmph5zpqpjc/spec/TLAPS.tla\nParsing file /tmp/tmph5zpqpjc/spec/FiniteSetTheorems.tla\nParsing file /tmp/tmph5zpqpjc/spec/Functions.tla\nParsing file /tmp/tmph5zpqpjc/spec/Folds.tla\nParsing file /tmp/tmph5zpqpjc/spec/WellFoundedInduction.tla\nParse error at line 257, col 9: unexpected token\nError: Parse error in spec: /tmp/tmph5zpqpjc/spec/WellFoundedInduction.tla",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "Paxos/MCVoting",
+   "status": 150,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmpg6yg5flx/spec/MCVoting.tla\nParsing file /tmp/tmpg6yg5flx/spec/Voting.tla\nParsing file /tmp/tmpg6yg5flx/spec/TLAPS.tla\nParsing file /tmp/tmpg6yg5flx/spec/Consensus.tla\nParsing file /tmp/tmpg6yg5flx/spec/TLAPS.tla\nParsing file /tmp/tmpg6yg5flx/spec/FiniteSetTheorems.tla\nParsing file /tmp/tmpg6yg5flx/spec/Functions.tla\nParsing file /tmp/tmpg6yg5flx/spec/Folds.tla\nParsing file /tmp/tmpg6yg5flx/spec/WellFoundedInduction.tla\nParse error at line 257, col 9: unexpected token\nError: Parse error in spec: /tmp/tmpg6yg5flx/spec/WellFoundedInduction.tla",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCConsensus",
+   "status": 150,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmpk3rrag0m/spec/MCConsensus.tla\nParsing file /tmp/tmpk3rrag0m/spec/Consensus.tla\nParsing file /tmp/tmpk3rrag0m/spec/TLAPS.tla\nParsing file /tmp/tmpk3rrag0m/spec/FiniteSetTheorems.tla\nParsing file /tmp/tmpk3rrag0m/spec/Functions.tla\nParsing file /tmp/tmpk3rrag0m/spec/Folds.tla\nParsing file /tmp/tmpk3rrag0m/spec/WellFoundedInduction.tla\nParse error at line 257, col 9: unexpected token\nError: Parse error in spec: /tmp/tmpk3rrag0m/spec/WellFoundedInduction.tla",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosSmall",
+   "status": 150,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmp89nvaypq/spec/MCPaxos.tla\nParsing file /tmp/tmp89nvaypq/spec/Paxos.tla\nParsing file /tmp/tmp89nvaypq/spec/Voting.tla\nParsing file /tmp/tmp89nvaypq/spec/TLAPS.tla\nParsing file /tmp/tmp89nvaypq/spec/Consensus.tla\nParsing file /tmp/tmp89nvaypq/spec/TLAPS.tla\nParsing file /tmp/tmp89nvaypq/spec/FiniteSetTheorems.tla\nParsing file /tmp/tmp89nvaypq/spec/Functions.tla\nParsing file /tmp/tmp89nvaypq/spec/Folds.tla\nParsing file /tmp/tmp89nvaypq/spec/WellFoundedInduction.tla\nParse error at line 257, col 9: unexpected token\nError: Parse error in spec: /tmp/tmp89nvaypq/spec/WellFoundedInduction.tla",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosTiny",
+   "status": 150,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmp4qtu67vh/spec/MCPaxos.tla\nParsing file /tmp/tmp4qtu67vh/spec/Paxos.tla\nParsing file /tmp/tmp4qtu67vh/spec/Voting.tla\nParsing file /tmp/tmp4qtu67vh/spec/TLAPS.tla\nParsing file /tmp/tmp4qtu67vh/spec/Consensus.tla\nParsing file /tmp/tmp4qtu67vh/spec/TLAPS.tla\nParsing file /tmp/tmp4qtu67vh/spec/FiniteSetTheorems.tla\nParsing file /tmp/tmp4qtu67vh/spec/Functions.tla\nParsing file /tmp/tmp4qtu67vh/spec/Folds.tla\nParsing file /tmp/tmp4qtu67vh/spec/WellFoundedInduction.tla\nParse error at line 257, col 9: unexpected token\nError: Parse error in spec: /tmp/tmp4qtu67vh/spec/WellFoundedInduction.tla",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCVoting",
+   "status": 150,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmpwj69z8oq/spec/MCVoting.tla\nParsing file /tmp/tmpwj69z8oq/spec/Voting.tla\nParsing file /tmp/tmpwj69z8oq/spec/TLAPS.tla\nParsing file /tmp/tmpwj69z8oq/spec/Consensus.tla\nParsing file /tmp/tmpwj69z8oq/spec/TLAPS.tla\nParsing file /tmp/tmpwj69z8oq/spec/FiniteSetTheorems.tla\nParsing file /tmp/tmpwj69z8oq/spec/Functions.tla\nParsing file /tmp/tmpwj69z8oq/spec/Folds.tla\nParsing file /tmp/tmpwj69z8oq/spec/WellFoundedInduction.tla\nParse error at line 257, col 9: unexpected token\nError: Parse error in spec: /tmp/tmpwj69z8oq/spec/WellFoundedInduction.tla",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "Prisoners/Prisoners",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.4,
+   "states": 214,
+   "outcome": "agree",
+   "output": "",
+   "generated": 860,
+   "depth": 14
+  },
+  {
+   "model": "Prisoners_Single_Switch/Prisoner",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 16,
+   "outcome": "agree",
+   "output": "",
+   "generated": 49,
+   "depth": 5
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerLightUnknown",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.4,
+   "states": 62,
+   "outcome": "agree",
+   "output": "",
+   "generated": 188,
+   "depth": 10
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSolo",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 2,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3,
+   "depth": 2
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSoloLightUnknown",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6,
+   "depth": 2
+  },
+  {
+   "model": "ReadersWriters/MC",
+   "status": 0,
+   "seconds": 0.187,
+   "cpu_seconds": 0.409,
+   "rss_mb": 30.4,
+   "states": 21527,
+   "outcome": "agree",
+   "output": "",
+   "generated": 59674,
+   "depth": 13
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_New_Solution_Spec/MC",
+   "status": 0,
+   "seconds": 0.17,
+   "cpu_seconds": 0.222,
+   "rss_mb": 30.4,
+   "states": 2881,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6826,
+   "depth": 21
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_Spec/MC",
+   "status": 12,
+   "seconds": 0.009,
+   "cpu_seconds": 0.013,
+   "rss_mb": 30.4,
+   "states": 509,
+   "outcome": "agree",
+   "output": "",
+   "generated": 976,
+   "depth": 11
+  },
+  {
+   "model": "SimplifiedFastPaxos/FastPaxos",
+   "status": 0,
+   "seconds": 0.828,
+   "cpu_seconds": 2.897,
+   "rss_mb": 111.1,
+   "states": 25617,
+   "outcome": "agree",
+   "output": "",
+   "generated": 320053,
+   "depth": 22
+  },
+  {
+   "model": "SimplifiedFastPaxos/Paxos",
+   "status": 0,
+   "seconds": 0.041,
+   "cpu_seconds": 0.104,
+   "rss_mb": 30.4,
+   "states": 1207,
+   "outcome": "agree",
+   "output": "",
+   "generated": 13290,
+   "depth": 22
+  },
+  {
+   "model": "SingleLaneBridge/MC",
+   "status": 0,
+   "seconds": 0.106,
+   "cpu_seconds": 0.174,
+   "rss_mb": 30.4,
+   "states": 3605,
+   "outcome": "agree",
+   "output": "",
+   "generated": 20181,
+   "depth": 29
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles",
+   "status": 12,
+   "seconds": 0.381,
+   "cpu_seconds": 1.343,
+   "rss_mb": 30.4,
+   "states": 23982,
+   "outcome": "agree",
+   "output": "",
+   "generated": 81480,
+   "depth": 117
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles_anim",
+   "status": 12,
+   "seconds": 0.386,
+   "cpu_seconds": 1.345,
+   "rss_mb": 30.4,
+   "states": 23960,
+   "outcome": "agree",
+   "output": "",
+   "generated": 81392,
+   "depth": 117
+  },
+  {
+   "model": "SlushProtocol/SlushMedium",
+   "status": null,
+   "seconds": 28.312,
+   "cpu_seconds": 84.159,
+   "rss_mb": 2724.5,
+   "states": null,
+   "outcome": "out of memory",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmpv3ee6a15/spec/Slush.tla\nComputing initial states...\nFinished computing initial states: 1 distinct state generated.",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "SlushProtocol/SlushSmall",
+   "status": 0,
+   "seconds": 0.935,
+   "cpu_seconds": 3.519,
+   "rss_mb": 96.5,
+   "states": 274678,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1621541,
+   "depth": 43
+  },
+  {
+   "model": "SpanningTree/SpanTree",
+   "status": 0,
+   "seconds": 0.018,
+   "cpu_seconds": 0.053,
+   "rss_mb": 30.4,
+   "states": 1236,
+   "outcome": "agree",
+   "output": "",
+   "generated": 10278,
+   "depth": 5
+  },
+  {
+   "model": "SpanningTree/SpanTreeRandom",
+   "status": 0,
+   "seconds": 0.692,
+   "cpu_seconds": 2.51,
+   "rss_mb": 32.9,
+   "states": 48072,
+   "outcome": "agree",
+   "output": "",
+   "generated": 730826,
+   "depth": 7
+  },
+  {
+   "model": "SpanningTree/SpanTreeTest4Nodes",
+   "status": 0,
+   "seconds": 0.035,
+   "cpu_seconds": 0.113,
+   "rss_mb": 30.4,
+   "states": 3984,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21784,
+   "depth": 4
+  },
+  {
+   "model": "SpecificationRefinement/abstract",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5,
+   "depth": 3
+  },
+  {
+   "model": "SpecificationRefinement/bad",
+   "status": 13,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 11,
+   "outcome": "agree",
+   "output": "",
+   "generated": 13,
+   "depth": 5
+  },
+  {
+   "model": "SpecificationRefinement/good",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.4,
+   "states": 9,
+   "outcome": "agree",
+   "output": "",
+   "generated": 9,
+   "depth": 5
+  },
+  {
+   "model": "SpecifyingSystems/AdvancedExamples/MCInnerSequential",
+   "status": 0,
+   "seconds": 0.042,
+   "cpu_seconds": 0.117,
+   "rss_mb": 30.4,
+   "states": 3528,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24368,
+   "depth": 9
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/AsynchInterface",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 30,
+   "depth": 2
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/Channel",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 30,
+   "depth": 2
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/PrintValues",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCInternalMemory",
+   "status": 0,
+   "seconds": 0.011,
+   "cpu_seconds": 0.033,
+   "rss_mb": 30.4,
+   "states": 4408,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21400,
+   "depth": 10
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCWriteThroughCache",
+   "status": 0,
+   "seconds": 0.064,
+   "cpu_seconds": 0.223,
+   "rss_mb": 30.4,
+   "states": 5196,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28170,
+   "depth": 18
+  },
+  {
+   "model": "SpecifyingSystems/FIFO/MCInnerFIFO",
+   "status": 0,
+   "seconds": 0.009,
+   "cpu_seconds": 0.025,
+   "rss_mb": 30.4,
+   "states": 3864,
+   "outcome": "agree",
+   "output": "",
+   "generated": 9660,
+   "depth": 11
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": 1
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock2",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": 1
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/LiveHourClock",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": 1
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveInternalMemory",
+   "status": 0,
+   "seconds": 0.035,
+   "cpu_seconds": 0.065,
+   "rss_mb": 30.4,
+   "states": 4408,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21400,
+   "depth": 10
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveWriteThroughCache",
+   "status": 0,
+   "seconds": 0.128,
+   "cpu_seconds": 0.275,
+   "rss_mb": 30.4,
+   "states": 5196,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28170,
+   "depth": 18
+  },
+  {
+   "model": "SpecifyingSystems/RealTime/MCRealTimeHourClock",
+   "status": 13,
+   "seconds": 0.003,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.4,
+   "states": 216,
+   "outcome": "agree",
+   "output": "",
+   "generated": 696,
+   "depth": 2
+  },
+  {
+   "model": "SpecifyingSystems/SimpleMath/SimpleMath",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/TLC/ABCorrectness",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 20,
+   "outcome": "agree",
+   "output": "",
+   "generated": 36,
+   "depth": 3
+  },
+  {
+   "model": "SpecifyingSystems/TLC/MCAlternatingBit",
+   "status": 0,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.4,
+   "states": 240,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1392,
+   "depth": 10
+  },
+  {
+   "model": "StaleViewShrink/StaleShrink",
+   "status": 0,
+   "seconds": 0.032,
+   "cpu_seconds": 0.105,
+   "rss_mb": 30.4,
+   "states": 16848,
+   "outcome": "agree",
+   "output": "",
+   "generated": 33477,
+   "depth": 52
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6Wait2x",
+   "status": 0,
+   "seconds": 0.065,
+   "cpu_seconds": 0.229,
+   "rss_mb": 30.4,
+   "states": 43348,
+   "outcome": "agree",
+   "output": "",
+   "generated": 79074,
+   "depth": 64
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV3Cascade",
+   "status": 12,
+   "seconds": 0.052,
+   "cpu_seconds": 0.182,
+   "rss_mb": 30.4,
+   "states": 34260,
+   "outcome": "agree",
+   "output": "",
+   "generated": 61499,
+   "depth": 17
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6TooShort",
+   "status": 12,
+   "seconds": 0.008,
+   "cpu_seconds": 0.021,
+   "rss_mb": 30.4,
+   "states": 2372,
+   "outcome": "agree",
+   "output": "",
+   "generated": 4809,
+   "depth": 10
+  },
+  {
+   "model": "Stones/Stones",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.4,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null
+  },
+  {
+   "model": "TLC/TestGraphs",
+   "status": 75,
+   "seconds": 0.01,
+   "cpu_seconds": 0.01,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmptj9uzh2m/spec/TestGraphs.tla\nParsing file /tmp/tmptj9uzh2m/spec/StateGraphs.tla\nParsing file /tmp/tmptj9uzh2m/spec/IOUtils.tla\nParsing file /tmp/tmptj9uzh2m/spec/SequencesExt.tla\nParsing file /tmp/tmptj9uzh2m/spec/FiniteSetsExt.tla\nParsing file /tmp/tmptj9uzh2m/spec/Folds.tla\nParsing file /tmp/tmptj9uzh2m/spec/Functions.tla\nParsing file /tmp/tmptj9uzh2m/spec/Folds.tla\nParsing file /tmp/tmptj9uzh2m/spec/Folds.tla\nParsing file /tmp/tmptj9uzh2m/spec/Functions.tla\nParsing file /tmp/tmptj9uzh2m/spec/Folds.tla\nParsing file /tmp/tmptj9uzh2m/spec/TLCMC.tla\nParsing file /tmp/tmptj9uzh2m/spec/MCReachability.tla\nComputing initial states...\nError: Undefined identifier (line 111)\nError: Failed to evaluate initial states.",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "TeachingConcurrency/Simple",
+   "status": 0,
+   "seconds": 0.006,
+   "cpu_seconds": 0.012,
+   "rss_mb": 30.4,
+   "states": 723,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1842,
+   "depth": 11
+  },
+  {
+   "model": "TeachingConcurrency/SimpleRegular",
+   "status": 0,
+   "seconds": 1.075,
+   "cpu_seconds": 4.157,
+   "rss_mb": 130.7,
+   "states": 277726,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1454776,
+   "depth": 25
+  },
+  {
+   "model": "TransitiveClosure/TransitiveClosure",
+   "status": 0,
+   "seconds": 2.441,
+   "cpu_seconds": 2.441,
+   "rss_mb": 742.1,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null
+  },
+  {
+   "model": "TwoPhase/MCTwoPhase",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5,
+   "depth": 4
+  },
+  {
+   "model": "YoYo/MCYoYoNoPruning",
+   "status": 0,
+   "seconds": 0.011,
+   "cpu_seconds": 0.011,
+   "rss_mb": 30.4,
+   "states": 60,
+   "outcome": "agree",
+   "output": "",
+   "generated": 110,
+   "depth": 19
+  },
+  {
+   "model": "YoYo/MCYoYoPruning",
+   "status": 0,
+   "seconds": 0.013,
+   "cpu_seconds": 0.013,
+   "rss_mb": 30.4,
+   "states": 102,
+   "outcome": "agree",
+   "output": "",
+   "generated": 157,
+   "depth": 31
+  },
+  {
+   "model": "YoYo/YoYoAllGraphs",
+   "status": 75,
+   "seconds": 0.008,
+   "cpu_seconds": 0.008,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmpv54p95w8/spec/YoYoAllGraphs.tla\nParsing file /tmp/tmpv54p95w8/spec/UndirectedGraphs.tla\nParsing file /tmp/tmpv54p95w8/spec/SequencesExt.tla\nParsing file /tmp/tmpv54p95w8/spec/FiniteSetsExt.tla\nParsing file /tmp/tmpv54p95w8/spec/Folds.tla\nParsing file /tmp/tmpv54p95w8/spec/Functions.tla\nParsing file /tmp/tmpv54p95w8/spec/Folds.tla\nParsing file /tmp/tmpv54p95w8/spec/Folds.tla\nParsing file /tmp/tmpv54p95w8/spec/Functions.tla\nParsing file /tmp/tmpv54p95w8/spec/Folds.tla\nParsing file /tmp/tmpv54p95w8/spec/Folds.tla\nParsing file /tmp/tmpv54p95w8/spec/Functions.tla\nParsing file /tmp/tmpv54p95w8/spec/Folds.tla\nComputing initial states...\nError: Undefined operator (line 54)\nError: Failed to evaluate initial states.",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "acp/ACP_NB_TLC",
+   "status": 0,
+   "seconds": 0.077,
+   "cpu_seconds": 0.175,
+   "rss_mb": 30.4,
+   "states": 4284,
+   "outcome": "agree",
+   "output": "",
+   "generated": 23988,
+   "depth": 19
+  },
+  {
+   "model": "acp/ACP_NB_WRONG_TLC",
+   "status": 12,
+   "seconds": 0.043,
+   "cpu_seconds": 0.143,
+   "rss_mb": 30.4,
+   "states": 12967,
+   "outcome": "agree",
+   "output": "",
+   "generated": 66592,
+   "depth": 14
+  },
+  {
+   "model": "acp/ACP_SB_TLC",
+   "status": 0,
+   "seconds": 0.099,
+   "cpu_seconds": 0.366,
+   "rss_mb": 30.4,
+   "states": 54944,
+   "outcome": "agree",
+   "output": "",
+   "generated": 218352,
+   "depth": 21
+  },
+  {
+   "model": "allocator/AllocatorImplementation",
+   "status": 0,
+   "seconds": 0.411,
+   "cpu_seconds": 1.591,
+   "rss_mb": 30.4,
+   "states": 17701,
+   "outcome": "agree",
+   "output": "",
+   "generated": 64414,
+   "depth": 16
+  },
+  {
+   "model": "allocator/AllocatorRefinement",
+   "status": 0,
+   "seconds": 0.034,
+   "cpu_seconds": 0.116,
+   "rss_mb": 30.4,
+   "states": 1690,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5854,
+   "depth": 7
+  },
+  {
+   "model": "allocator/SchedulingAllocator",
+   "status": 0,
+   "seconds": 0.071,
+   "cpu_seconds": 0.125,
+   "rss_mb": 30.4,
+   "states": 1690,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5854,
+   "depth": 7
+  },
+  {
+   "model": "allocator/SimpleAllocator",
+   "status": 0,
+   "seconds": 0.021,
+   "cpu_seconds": 0.031,
+   "rss_mb": 30.4,
+   "states": 400,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1633,
+   "depth": 6
+  },
+  {
+   "model": "barriers/Barrier",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.4,
+   "states": 64,
+   "outcome": "agree",
+   "output": "",
+   "generated": 194,
+   "depth": 7
+  },
+  {
+   "model": "barriers/Barriers",
+   "status": 150,
+   "seconds": 0.007,
+   "cpu_seconds": 0.007,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmp5dxppg61/spec/Barriers.tla\nParsing file /tmp/tmp5dxppg61/spec/TLAPS.tla\nParsing file /tmp/tmp5dxppg61/spec/FiniteSetTheorems.tla\nParsing file /tmp/tmp5dxppg61/spec/Functions.tla\nParsing file /tmp/tmp5dxppg61/spec/Folds.tla\nParsing file /tmp/tmp5dxppg61/spec/WellFoundedInduction.tla\nParse error at line 257, col 9: unexpected token\nError: Parse error in spec: /tmp/tmp5dxppg61/spec/WellFoundedInduction.tla",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "bcastByz/bcastByz",
+   "status": 150,
+   "seconds": 0.006,
+   "cpu_seconds": 0.006,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmpxkr6w559/spec/bcastByz.tla\nParsing file /tmp/tmpxkr6w559/spec/Functions.tla\nParsing file /tmp/tmpxkr6w559/spec/Folds.tla\nParsing file /tmp/tmpxkr6w559/spec/FunctionTheorems.tla\nParsing file /tmp/tmpxkr6w559/spec/Functions.tla\nParsing file /tmp/tmpxkr6w559/spec/Folds.tla\nParsing file /tmp/tmpxkr6w559/spec/FiniteSetTheorems.tla\nParsing file /tmp/tmpxkr6w559/spec/Functions.tla\nParsing file /tmp/tmpxkr6w559/spec/Folds.tla\nParsing file /tmp/tmpxkr6w559/spec/WellFoundedInduction.tla\nParse error at line 257, col 9: unexpected token\nError: Parse error in spec: /tmp/tmpxkr6w559/spec/WellFoundedInduction.tla",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "bcastByz/bcastByzNoBcast",
+   "status": 150,
+   "seconds": 0.006,
+   "cpu_seconds": 0.006,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmpdtgj3_iy/spec/bcastByz.tla\nParsing file /tmp/tmpdtgj3_iy/spec/Functions.tla\nParsing file /tmp/tmpdtgj3_iy/spec/Folds.tla\nParsing file /tmp/tmpdtgj3_iy/spec/FunctionTheorems.tla\nParsing file /tmp/tmpdtgj3_iy/spec/Functions.tla\nParsing file /tmp/tmpdtgj3_iy/spec/Folds.tla\nParsing file /tmp/tmpdtgj3_iy/spec/FiniteSetTheorems.tla\nParsing file /tmp/tmpdtgj3_iy/spec/Functions.tla\nParsing file /tmp/tmpdtgj3_iy/spec/Folds.tla\nParsing file /tmp/tmpdtgj3_iy/spec/WellFoundedInduction.tla\nParse error at line 257, col 9: unexpected token\nError: Parse error in spec: /tmp/tmpdtgj3_iy/spec/WellFoundedInduction.tla",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "braf/BufferedRandomAccessFile",
+   "status": 0,
+   "seconds": 12.516,
+   "cpu_seconds": 48.016,
+   "rss_mb": 30.4,
+   "states": 3316,
+   "outcome": "agree",
+   "output": "",
+   "generated": 128581,
+   "depth": 11
+  },
+  {
+   "model": "btree/MCbtree",
+   "status": 0,
+   "seconds": 3.72,
+   "cpu_seconds": 14.655,
+   "rss_mb": 115.5,
+   "states": 374727,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2820091,
+   "depth": 38
+  },
+  {
+   "model": "btree/kvstore",
+   "status": 0,
+   "seconds": 0.012,
+   "cpu_seconds": 0.035,
+   "rss_mb": 30.4,
+   "states": 2641,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28585,
+   "depth": 9
+  },
+  {
+   "model": "byihive/VoucherCancel",
+   "status": 0,
+   "seconds": 0.057,
+   "cpu_seconds": 0.206,
+   "rss_mb": 30.4,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": 11
+  },
+  {
+   "model": "byihive/VoucherIssue",
+   "status": 0,
+   "seconds": 0.117,
+   "cpu_seconds": 0.439,
+   "rss_mb": 30.4,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": 11
+  },
+  {
+   "model": "byihive/VoucherLifeCycle",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.4,
+   "states": 64,
+   "outcome": "agree",
+   "output": "",
+   "generated": 193,
+   "depth": 7
+  },
+  {
+   "model": "byihive/VoucherRedeem",
+   "status": 0,
+   "seconds": 0.057,
+   "cpu_seconds": 0.209,
+   "rss_mb": 30.4,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": 11
+  },
+  {
+   "model": "byihive/VoucherTransfer",
+   "status": 0,
+   "seconds": 0.056,
+   "cpu_seconds": 0.201,
+   "rss_mb": 30.4,
+   "states": 4197,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": 11
+  },
+  {
+   "model": "byzpaxos/Consensus",
+   "status": 150,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmpd4v7eqir/spec/Consensus.tla\nParsing file /tmp/tmpd4v7eqir/spec/FiniteSetTheorems.tla\nParsing file /tmp/tmpd4v7eqir/spec/Functions.tla\nParsing file /tmp/tmpd4v7eqir/spec/Folds.tla\nParsing file /tmp/tmpd4v7eqir/spec/WellFoundedInduction.tla\nParse error at line 257, col 9: unexpected token\nError: Parse error in spec: /tmp/tmpd4v7eqir/spec/WellFoundedInduction.tla",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "byzpaxos/VoteProof",
+   "status": 150,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmpoa0rz5u1/spec/VoteProof.tla\nParsing file /tmp/tmpoa0rz5u1/spec/NaturalsInduction.tla\nParsing file /tmp/tmpoa0rz5u1/spec/FiniteSetTheorems.tla\nParsing file /tmp/tmpoa0rz5u1/spec/Functions.tla\nParsing file /tmp/tmpoa0rz5u1/spec/Folds.tla\nParsing file /tmp/tmpoa0rz5u1/spec/WellFoundedInduction.tla\nParse error at line 257, col 9: unexpected token\nError: Parse error in spec: /tmp/tmpoa0rz5u1/spec/WellFoundedInduction.tla",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "cf1s-folklore/cf1s_folklore",
+   "status": 0,
+   "seconds": 8.699,
+   "cpu_seconds": 29.497,
+   "rss_mb": 635.2,
+   "states": 2057174,
+   "outcome": "agree",
+   "output": "",
+   "generated": 22438432,
+   "depth": 25
+  },
+  {
+   "model": "chang_roberts/MCChangRoberts",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.4,
+   "states": 137,
+   "outcome": "agree",
+   "output": "",
+   "generated": 227,
+   "depth": 10
+  },
+  {
+   "model": "dag-consensus/BlockDagTest",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.4,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null
+  },
+  {
+   "model": "dag-consensus/TLCSailfish1",
+   "status": 0,
+   "seconds": 8.447,
+   "cpu_seconds": 33.449,
+   "rss_mb": 111.9,
+   "states": 109604,
+   "outcome": "agree",
+   "output": "",
+   "generated": 314078,
+   "depth": 16
+  },
+  {
+   "model": "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC",
+   "status": 0,
+   "seconds": 1.325,
+   "cpu_seconds": 2.517,
+   "rss_mb": 36.9,
+   "states": 90882,
+   "outcome": "agree",
+   "output": "",
+   "generated": 282810,
+   "depth": 54
+  },
+  {
+   "model": "echo/MCEcho",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.4,
+   "states": 75,
+   "outcome": "agree",
+   "output": "",
+   "generated": 116,
+   "depth": 16
+  },
+  {
+   "model": "ewd426/TokenRing",
+   "status": 0,
+   "seconds": 0.32,
+   "cpu_seconds": 0.439,
+   "rss_mb": 39.0,
+   "states": 46656,
+   "outcome": "agree",
+   "output": "",
+   "generated": 248832,
+   "depth": 1
+  },
+  {
+   "model": "ewd687a/MCEWD687a",
+   "status": 75,
+   "seconds": 0.008,
+   "cpu_seconds": 0.008,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "IronTLA 1.0.11 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmp5x148qen/spec/MCEWD687a.tla\nParsing file /tmp/tmp5x148qen/spec/EWD687a.tla\nParsing file /tmp/tmp5x148qen/spec/Graphs.tla\nParsing file /tmp/tmp5x148qen/spec/SequencesExt.tla\nParsing file /tmp/tmp5x148qen/spec/FiniteSetsExt.tla\nParsing file /tmp/tmp5x148qen/spec/Folds.tla\nParsing file /tmp/tmp5x148qen/spec/Functions.tla\nParsing file /tmp/tmp5x148qen/spec/Folds.tla\nParsing file /tmp/tmp5x148qen/spec/Folds.tla\nParsing file /tmp/tmp5x148qen/spec/Functions.tla\nParsing file /tmp/tmp5x148qen/spec/Folds.tla\nParsing file /tmp/tmp5x148qen/spec/Relation.tla\nComputing initial states...\nError: Undefined operator (line 55)\nError: Failed to evaluate invariant.",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "ewd840/EWD840",
+   "status": 0,
+   "seconds": 0.007,
+   "cpu_seconds": 0.011,
+   "rss_mb": 30.4,
+   "states": 302,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1817,
+   "depth": 9
+  },
+  {
+   "model": "ewd840/SyncTerminationDetection",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.006,
+   "rss_mb": 30.4,
+   "states": 129,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3722,
+   "depth": 1
+  },
+  {
+   "model": "ewd998/AsyncTerminationDetection",
+   "status": 0,
+   "seconds": 0.03,
+   "cpu_seconds": 0.099,
+   "rss_mb": 30.4,
+   "states": 4097,
+   "outcome": "agree",
+   "output": "",
+   "generated": 53271,
+   "depth": 14
+  },
+  {
+   "model": "ewd998/EWD998ChanID",
+   "status": 0,
+   "seconds": 0.352,
+   "cpu_seconds": 0.352,
+   "rss_mb": 30.4,
+   "states": 14,
+   "outcome": "agree",
+   "output": "",
+   "generated": 14,
+   "depth": 14
+  },
+  {
+   "model": "ewd998/EWD998PCal",
+   "status": 0,
+   "seconds": 7.838,
+   "cpu_seconds": 30.753,
+   "rss_mb": 114.2,
+   "states": 321370,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2609134,
+   "depth": 47
+  },
+  {
+   "model": "glowingRaccoon/clean",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.4,
+   "states": 63,
+   "outcome": "agree",
+   "output": "",
+   "generated": 99,
+   "depth": 10
+  },
+  {
+   "model": "glowingRaccoon/product",
+   "status": 0,
+   "seconds": 0.01,
+   "cpu_seconds": 0.015,
+   "rss_mb": 30.4,
+   "states": 305,
+   "outcome": "agree",
+   "output": "",
+   "generated": 376,
+   "depth": 23
+  },
+  {
+   "model": "glowingRaccoon/stages",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.4,
+   "states": 83,
+   "outcome": "agree",
+   "output": "",
+   "generated": 93,
+   "depth": 23
+  },
+  {
+   "model": "lamport_mutex/MCLamportMutex",
+   "status": 0,
+   "seconds": 3.287,
+   "cpu_seconds": 12.778,
+   "rss_mb": 305.8,
+   "states": 724274,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2729079,
+   "depth": 61
+  },
+  {
+   "model": "locks_auxiliary_vars/Lock",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.4,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21,
+   "depth": 5
+  },
+  {
+   "model": "locks_auxiliary_vars/LockHS",
+   "status": 0,
+   "seconds": 0.006,
+   "cpu_seconds": 0.006,
+   "rss_mb": 30.4,
+   "states": 28,
+   "outcome": "agree",
+   "output": "",
+   "generated": 41,
+   "depth": 10
+  },
+  {
+   "model": "locks_auxiliary_vars/Peterson",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.4,
+   "states": 42,
+   "outcome": "agree",
+   "output": "",
+   "generated": 77,
+   "depth": 11
+  },
+  {
+   "model": "nbacc_ray97/nbacc_ray97",
+   "status": 0,
+   "seconds": 0.02,
+   "cpu_seconds": 0.067,
+   "rss_mb": 30.4,
+   "states": 3016,
+   "outcome": "agree",
+   "output": "",
+   "generated": 49592,
+   "depth": 7
+  },
+  {
+   "model": "nbacg_guer01/nbacg_guer01",
+   "status": 0,
+   "seconds": 0.145,
+   "cpu_seconds": 0.399,
+   "rss_mb": 30.4,
+   "states": 24922,
+   "outcome": "agree",
+   "output": "",
+   "generated": 159538,
+   "depth": 16
+  },
+  {
+   "model": "spanning/MC_spanning",
+   "status": 12,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 5,
+   "outcome": "agree",
+   "output": "",
+   "generated": 23,
+   "depth": 3
+  },
+  {
+   "model": "sums_even/MC_sums_even",
+   "status": 0,
+   "seconds": 0.08,
+   "cpu_seconds": 0.08,
+   "rss_mb": 85.2,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null
+  },
+  {
+   "model": "tcp/MCtcp",
+   "status": 0,
+   "seconds": 0.031,
+   "cpu_seconds": 0.031,
+   "rss_mb": 30.4,
+   "states": 1182,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6322,
+   "depth": 14
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi.toolbox/Model_1/MC",
+   "status": 12,
+   "seconds": 0.027,
+   "cpu_seconds": 0.027,
+   "rss_mb": 30.4,
+   "states": 233,
+   "outcome": "agree",
+   "output": "",
+   "generated": 768,
+   "depth": 32
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi_anim",
+   "status": 12,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.4,
+   "states": 25,
+   "outcome": "agree",
+   "output": "",
+   "generated": 80,
+   "depth": 8
+  },
+  {
+   "model": "transaction_commit/2PCwithBTM",
+   "status": 0,
+   "seconds": 0.01,
+   "cpu_seconds": 0.024,
+   "rss_mb": 30.4,
+   "states": 1245,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5123,
+   "depth": 15
+  },
+  {
+   "model": "transaction_commit/PaxosCommit",
+   "status": 0,
+   "seconds": 12.915,
+   "cpu_seconds": 50.425,
+   "rss_mb": 566.2,
+   "states": 1321761,
+   "outcome": "agree",
+   "output": "",
+   "generated": 16375079,
+   "depth": 28
+  },
+  {
+   "model": "transaction_commit/TCommit",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.4,
+   "states": 34,
+   "outcome": "agree",
+   "output": "",
+   "generated": 94,
+   "depth": 7
+  },
+  {
+   "model": "transaction_commit/TwoPhase",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.4,
+   "states": 288,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1146,
+   "depth": 11
+  }
+ ]
+}

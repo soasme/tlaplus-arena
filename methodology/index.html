@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology — TLA⁺ Arena</title>
+<meta name="description" content="How the arena measures correctness and performance.">
+<link rel="canonical" href="https://tlaplus-arena.julin.ai/methodology/">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TLA⁺ Arena">
+<meta property="og:title" content="Methodology — TLA⁺ Arena">
+<meta property="og:description" content="How the arena measures correctness and performance.">
+<meta property="og:url" content="https://tlaplus-arena.julin.ai/methodology/">
+<script>(function(){try{var t=localStorage.getItem("docs-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu">&#9776;</button>
+      <a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+  <path d="M3 20h18" stroke="currentColor" stroke-width="2"/>
+  <path d="M6 20v-7M12 20V5M18 20v-10" stroke="var(--accent)" stroke-width="3"/>
+</svg><span>TLA⁺ Arena</span></a>
+      <nav class="top-nav" aria-label="Primary navigation"><a href="../index.html">Overview</a><a href="../conformance/index.html">Conformance</a><a href="../coverage/index.html">Coverage</a><a href="../real-specs/index.html">Real specs</a><a href="../performance/index.html">Performance</a><a href="../findings/index.html">Findings</a><a href="../methodology/index.html" class="active">Methodology</a><a href="../roadmap/index.html">Roadmap</a></nav>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">&#9790;</button>
+      <a class="icon-btn" href="https://github.com/soasme/tlaplus-arena" title="GitHub" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+</svg></a>
+    </div>
+  </div>
+</header>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Pages"><div class="nav-group"><div class="nav-group-title">Overview</div><ul class="nav-list"><li><a href="../index.html">Overview</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">Tracks</div><ul class="nav-list"><li><a href="../conformance/index.html">Conformance</a></li><li><a href="../coverage/index.html">Coverage</a></li><li><a href="../real-specs/index.html">Real specs</a></li><li><a href="../performance/index.html">Performance</a></li><li><a href="../findings/index.html">Findings</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">Checkers</div><ul class="nav-list"><li><a href="../checkers/tlc/index.html">TLC</a></li><li><a href="../checkers/apalache/index.html">Apalache</a></li><li><a href="../checkers/manyan/index.html">Manyan</a></li><li><a href="../checkers/everystate/index.html">everystate</a></li><li><a href="../checkers/tlx/index.html">tlx</a></li><li><a href="../checkers/tla-rs/index.html">tla-rs</a></li><li><a href="../checkers/warpspec/index.html">WarpSpec</a></li><li><a href="../checkers/ttla/index.html">ttla</a></li><li><a href="../checkers/irontla/index.html">IronTLA</a></li><li><a href="../checkers/bboxy450-tlc/index.html">bboxy450-tlc</a></li><li><a href="../checkers/tla-ts/index.html">tla-ts</a></li><li><a href="../checkers/tlc-rs/index.html">tlc-rs</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">About</div><ul class="nav-list"><li><a href="../methodology/index.html" class="active">Methodology</a></li><li><a href="../roadmap/index.html">Roadmap</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">Sources</div><ul class="nav-list"><li><a href="https://tlaplus.github.io/fuzztla/">FuzzTLA &nearr;</a></li><li><a href="https://github.com/tlaplus/Examples">TLA⁺ Examples &nearr;</a></li></ul></div></nav>
+  <main class="content-col">
+    <article class="content-inner">
+      <div class="breadcrumbs">About</div>
+      <h1>Methodology</h1>
+      <p>The arena answers one question per track, for every TLA⁺ model checker
+that claims to be compatible with TLC: where does it disagree with other
+checkers and who is right, which TLA⁺ does it support, and how fast is it? It follows
+<a href="https://github.com/tlaplus/fuzztla/issues/435">tlaplus/fuzztla#435</a>.</p>
+<p>It is an arena, not a leaderboard: an in-depth analysis of each checker, not
+a contest. Its goal is a checker that is sound, and then fast. So conformance
+comes before performance. Checkers are ranked by their missed and false
+violations, then by the modules they cannot check, and a checker is timed only
+on the models where it reaches the recorded result, and only once it reaches it
+on nearly all of them: a fast checker that misses states or verdicts is not fast
+at anything. Every number links to the
+result it comes from, and a run that fails to its output, so that a checker's
+maintainers can take it further.</p>
+<p>GitHub Actions produces every published number. The workflow runs each week
+and on demand, and publishes the site and its raw results (<code>results/</code>) to
+the <code>gh-pages</code> branch. The result files keep the revision, date and machine of
+each run, and the CI run that measured it. Every page names the commit and the
+CI run that built it, and links the raw results.</p>
+<h2 id="who-runs-the-arena">Who runs the arena</h2>
+<p>Ju Lin (soasme) writes the arena and also writes
+<a href="https://github.com/soasme/manyan">Manyan</a>, one of the checkers it measures.
+The harness, the feature specs and the real specs are public and fixed, so
+Manyan could be tuned to them. Nobody else has reproduced Manyan's numbers
+yet, and a third-party reproduction is wanted (see
+<a href="#running-it-yourself">Running it yourself</a>).</p>
+<h2 id="pins">Pins</h2>
+<p>The arena pins one commit of
+<a href="https://github.com/tlaplus/fuzztla">FuzzTLA</a> as the <code>fuzztla</code>
+git submodule. That commit pins
+TLC and the revision of every checker, and builds each one. To move a
+checker to a new revision, move its pin in FuzzTLA, then move FuzzTLA's pin
+here. Both tracks run the same TLC: FuzzTLA's. tlaplus/Examples, its TLAPS
+modules, and the CommunityModules release are pinned in the <code>Makefile</code>.</p>
+<h2 id="checkers">Checkers</h2>
+<p>The arena measures the checkers of <code>checkers.toml</code> that have a command line.</p>
+<h2 id="no-oracle">No oracle</h2>
+<p>No checker is an oracle. Where two results differ,
+the arena does not decide who is right; it records a <strong>dispute</strong>, named
+for what differs. A dispute is a defect of a checker only when it is judged
+against TLA⁺'s semantics and FuzzTLA files a
+<a href="../findings/index.html">finding</a> against that checker. A finding against TLC
+counts against TLC.</p>
+<h2 id="tlcs-seeds">TLC's seeds</h2>
+<p>Every run of TLC, in every track, gets <code>-fp 0 -seed 0</code>: the fingerprint
+polynomial and the seed of the operators that draw random values. TLC otherwise
+picks both itself, and a result can then differ between two runs of the same
+input.</p>
+<h2 id="outcomes">Outcomes</h2>
+<p>Both correctness tracks compare two results: TLC's and the checker's in a
+conformance campaign, or the checker's and the result tlaplus/Examples records
+for a model. A verdict comes from the exit status, as TLC defines it: 0 pass,
+10 to 14 a violation, 150 and 151 a spec or configuration that cannot be
+parsed, and any other status an error. A signal is a crash. Two violations, or
+two rejections, agree only when they are of the same kind: the same exit status,
+so an invariant violation (12) is not a liveness violation (13), and a parse
+error (150) is not an evaluation error. Three rules say where different statuses or
+a generic one mean something else:</p>
+<ol>
+<li><strong>75 and 255 are one kind, an evaluation error.</strong> Both mean that evaluation
+   stopped on an error, and 255 is often the path TLC's Java exceptions take.
+   Counting them apart would penalise a checker for not copying TLC's internals.
+   150 and 151 are one kind only where both tools report the same error: an
+   invariant that is constantly <code>FALSE</code>, which TLC calls a configuration error
+   (151). The conformance page lists the status pairs that agree under these
+   rules, for information.</li>
+<li><strong>A spec can be declined.</strong> WarpSpec exits 1 with <code>interpreter
+   declined</code> for a spec it does not check. The arena needs both, on every track:
+   exit 1 alone is an error, and WarpSpec also prints the message where it goes
+   on to exit 255 with an error.</li>
+<li><strong>Where TLC rejects the input, a checker that declines it agrees.</strong> A
+   decline has no kind to compare. A declined spec is <code>unsupported</code> only where
+   TLC gives a verdict, a pass or a violation. A parse error is not a decline: a
+   checker that cannot parse input TLC parses lacks the syntax, and that is
+   <code>unsupported</code> whatever TLC then does with the input.</li>
+</ol>
+<p>FuzzTLA records exit 255,
+TLC's status for a general error, as a crash; the arena reads the crash report
+and counts it as an error. A stack overflow stays a crash. The expected status of a
+real spec is 12 for a recorded safety failure and 13 for a liveness failure, and
+<code>features/manifest.toml</code> records each feature's. A checker with
+<code>errors = "nonzero"</code> exits 1 for every failure, so its kinds are not compared.</p>
+<p>FuzzTLA records that a checker finds a violation, not which, and one code for
+every evaluation error. So in PBT, GBT and MT, wherever TLC and the checker both
+find a violation or both reject a module, the arena runs TLC's command line and the
+checker again on the files FuzzTLA writes for it (<code>src/arena/kinds.py</code>) and
+compares the exit statuses. A rerun that does not give the campaign's verdict
+leaves the kind unknown: such a module is judged on the statuses FuzzTLA
+recorded, which mostly agree, and the conformance page says how many there are.
+In GBT and MT, a different kind is <code>kind differs</code> even where FuzzTLA's oracle
+passes the module, since the oracle does not judge kinds. The conformance page
+lists each checker's most frequent pairs of exit statuses.</p>
+<p>When the checker
+prints TLC's statistics line (<code>N states generated, M distinct states found</code>),
+the distinct-state count is compared too.</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Group</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>agree</td>
+<td>agree</td>
+<td>the same verdict; for two passes, the same distinct states; or a decline where TLC rejects</td>
+</tr>
+<tr>
+<td>unsupported</td>
+<td>unsupported</td>
+<td>the checker cannot parse a spec TLC parses, or declines one TLC gives a verdict on</td>
+</tr>
+<tr>
+<td>crash, timeout, out of memory</td>
+<td>failed</td>
+<td>the checker dies, runs out of time, or holds more memory than a run is allowed</td>
+</tr>
+<tr>
+<td>unconfirmed</td>
+<td>failed</td>
+<td>the checker exits 1 for every failure (<code>errors = "nonzero"</code>), where the other side finds a violation</td>
+</tr>
+<tr>
+<td>missed violation</td>
+<td>disputed</td>
+<td>the checker passes where the other side finds a violation</td>
+</tr>
+<tr>
+<td>false violation</td>
+<td>disputed</td>
+<td>the checker finds a violation where the other side passes</td>
+</tr>
+<tr>
+<td>error disputed</td>
+<td>disputed</td>
+<td>one side reports an error, the other does not</td>
+</tr>
+<tr>
+<td>kind differs</td>
+<td>disputed</td>
+<td>both find a violation or both reject, with different kinds</td>
+</tr>
+<tr>
+<td>state count</td>
+<td>disputed</td>
+<td>both pass, with different numbers of distinct states</td>
+</tr>
+</tbody>
+</table>
+<p>Unsupported features are counted apart from disputes.</p>
+<h2 id="settling-disputes">Settling disputes</h2>
+<p>FuzzTLA's triager (<code>script/triager.py</code>) matches each disagreement of a
+campaign with the document that explains it, and the arena reads its
+answer:</p>
+<table>
+<thead>
+<tr>
+<th>Judgment</th>
+<th>The triager names</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>checker defect</td>
+<td>a finding labelled with the checker</td>
+</tr>
+<tr>
+<td>TLC defect</td>
+<td>a finding labelled <code>tlc</code> or <code>sany</code></td>
+</tr>
+<tr>
+<td>documented difference</td>
+<td>a conformance document: TLA⁺ leaves the result open, or the tools knowingly differ</td>
+</tr>
+<tr>
+<td>unresolved</td>
+<td>nothing yet: <code>NEW</code>, <code>STATE_COUNT</code>, or a finding against another tool</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ranking">Ranking</h2>
+<p>No checker is an oracle. The ranking uses disagreement with TLC as provisional
+evidence. A finding settles a dispute, and a settled finding where TLC is wrong
+removes the count from the checker.</p>
+<p>The overview ranks checkers on PBT and GBT, pooled, by two numbers:</p>
+<ol>
+<li><strong>Missed and false violations</strong>, as a count, shown as "disagrees with TLC:
+   missed / false violation". A checker that passes where TLC finds a violation,
+   or finds one where TLC passes, ranks below one that does not, whatever else
+   they do. GBT also counts a disagreement with the graph's known answer. These
+   count before anyone has judged them, so a checker's rank does not wait for a
+   finding to be filed, and none of them is a settled defect. A finding against
+   TLC (the <code>TLC defect</code> judgment) takes one out, from the campaign measured
+   after the finding, since the triager judges each campaign as it runs. A
+   documented difference does not.</li>
+<li><strong>The share of compared modules the checker cannot check</strong>: <code>unsupported</code>,
+   <code>crash</code>, <code>timeout</code>, <code>out of memory</code> and <code>unconfirmed</code>, to 0.01%.</li>
+</ol>
+<p>Checkers with equal numbers share a place (<code>2=</code>), and are listed by name. Other
+disputes, <code>error disputed</code>, <code>kind differs</code> and <code>state count</code>, are shown and do
+not move the rank. MT is left out: it compares a checker with itself. A checker
+is not ranked if it lacks a result on PBT or GBT for the same corpus as most, so
+that every ranked number covers the same modules: a checker that exits 1 for
+every failure, which GBT cannot run, or one whose job failed.</p>
+<p>TLC is the reference of PBT, so it is pinned at the top and not ranked: by
+construction its PBT cells show <code>100.0%*</code> agreement and <code>0*</code> violations,
+failures and disputes, while modules where TLC crashed or timed out are excluded
+and reported on the Conformance page. TLC's <code>Defects / 1k</code> counts only disputes
+settled against TLC across every campaign (not other checkers' unresolved
+disputes). Open findings accumulate over FuzzTLA's history, so checkers fuzzed
+longer have more filed findings than recently added ones. An unresolved dispute
+is a question for a person, not a defect: judging it against TLA⁺'s semantics,
+and filing the finding, is how it becomes one.</p>
+<h2 id="conformance">Conformance</h2>
+<p>FuzzTLA evaluates checkers with three complementary techniques, reported
+separately:</p>
+<ul>
+<li><strong>PBT (differential conformance)</strong>: generates random TLA⁺ modules and checks
+  each one with TLC and with the checker, which FuzzTLA runs as its
+  <a href="https://github.com/tlaplus/fuzztla/blob/main/docs/manual/generic-checker.md">generic checker</a>.</li>
+<li><strong>GBT (graph-based testing)</strong>: generates state-graph modules with known
+  ground-truth expected verdicts, testing checkers directly against
+  FuzzTLA's graph oracle. FuzzTLA does not run it for a checker that exits 1
+  for every failure (<code>errors = "nonzero"</code>): such a checker cannot report a
+  counterexample.</li>
+<li><strong>MT (metamorphic testing)</strong>, a self-consistency check: applies proven
+  semantic rewrites and checks whether each checker gives the same result for a
+  module and its rewrite. A checker that is consistently wrong passes it, so it
+  does not count in the rank.</li>
+</ul>
+<p>GBT and MT also run TLC on the same modules. A generated graph module can raise
+an evaluation error, such as <code>Head</code> of an empty sequence, and most do. The graph
+oracle accepts an error, so those modules test that a checker reports it, and
+the comparison with TLC tests which error. TLC
+exits 75 on most of them, and 255 on some. FuzzTLA records 255 as a crash and
+judges nothing, so the arena compares the checker's result with TLC's there.
+That is why Manyan and everystate both showed 47 GBT "crashes" on 2026-12-21:
+both exit 255 where TLC does, on the same corpus.</p>
+<p>Each checker gets its own corpus with the same settings, so each sees the same
+stream of modules:</p>
+<ul>
+<li>one seed for the whole run, a new one each run, so that the generated corpus
+  cannot be tuned to. A run of only some checkers reuses the published seed;</li>
+<li>no mutation feedback (<code>feedback_ratio = 0</code>): what is generated does not depend
+  on the verdicts;</li>
+<li>no known-defect quarantine: every checker is judged on every module, even the
+  modules that would hit a defect already filed;</li>
+<li>modules extend neither <code>Apalache</code> nor <code>Variants</code>, which TLC reads and most
+  checkers do not;</li>
+<li>the checker's own preset from FuzzTLA otherwise, with its arguments and its
+  <code>fairness</code> setting.</li>
+</ul>
+<p>Each campaign records its seed and a content-addressed <code>corpus_id</code> (the SHA-256
+prefix of its sorted module hashes), and the conformance page shows both, so it
+says when checkers did not run on the same corpus. A checker whose job failed
+keeps its older results, with their older seed. TLC's own GBT and MT campaigns
+run no generic checker, so FuzzTLA's preset does not shape their corpus, and it
+differs from the others'.</p>
+<p>To repeat a campaign, check out the commit that published it and pass the seed
+of its result file, with the CPU count of its machine (FuzzTLA's corpus depends
+on it):</p>
+<pre><code class="language-sh">make conformance CHECKER=manyan SEED=20261211 MAX_CPUS=4
+</code></pre>
+<p>The <code>corpus_id</code> it records should equal the published one.</p>
+<p>The feature specs and the real specs do not change from run to run.</p>
+<p>Every generated module is accounted for in the conformance tables (<code>Total</code>,
+<code>Excluded</code>, and <code>Compared</code>), where <code>Total = Compared + Excluded</code>:</p>
+<ul>
+<li><code>Compared</code> holds every module checked by both sides (or judged by the oracle
+  in GBT and MT), including every checker's own crashes, timeouts, out-of-memory
+  failures, unsupported inputs, and disputes. Agreement shares, <code>per_1k</code> rates,
+  and the segmented bars use <code>Compared</code> as the denominator.</li>
+<li><code>Excluded</code> holds modules where TLC crashed or timed out, or where only one
+  side produced a record. In other words, PBT drops modules where TLC itself
+  crashes (a signal or a stack overflow), runs out of memory or times out, and
+  GBT and MT drop them too. The conformance page
+  counts them. Because there is nothing to compare against, excluded
+  modules are reported in the table and prose only and are omitted from the
+  agreement bar and shares so TLC's failures do not lower another checker's
+  conformance percentage. In PBT the conformance page still shows what each
+  checker gave on the modules TLC gave no verdict on, as information that no
+  share, rate or ranking counts.</li>
+</ul>
+<p>When FuzzTLA's exported
+database includes expression-construct counts, the conformance page also
+reports which TLA⁺ constructs appear in the generated corpus and how many
+modules using each construct each checker marked unsupported. The checker pages
+list up to three modules for each kind of disagreement, each with its full text
+and judgment, so that anyone can reproduce and judge it.</p>
+<h2 id="coverage">Coverage</h2>
+<p>Coverage of TLC's supported TLA⁺ fragment is measured in two ways:</p>
+<ul>
+<li><strong>Feature coverage</strong>: targeted specs in <code>features/</code>, each testing one thing:
+  language constructs, standard modules (<code>Integers</code>, <code>Sequences</code>, <code>FiniteSets</code>,
+  <code>Bags</code>, <code>TLC</code>, <code>TLCExt</code>, <code>Randomization</code>, <code>RealTime</code>), the community <code>Json</code>
+  module, temporal properties and fairness (<code>&lt;&gt;</code>, <code>[]&lt;&gt;</code>, <code>&lt;&gt;[]</code>, <code>~&gt;</code>,
+  <code>[][A]_v</code>, <code>WF</code>, <code>SF</code>, and their failures under stuttering), and
+  configuration options (<code>CONSTANT</code> model values, <code>CONSTRAINT</code>,
+  <code>ACTION_CONSTRAINT</code>, <code>SYMMETRY</code>, <code>VIEW</code>, <code>ALIAS</code>, <code>POSTCONDITION</code>,
+  <code>CHECK_DEADLOCK</code>). A spec expects a pass, a violation, an error, or an
+  unsupported spec, as TLC gives it, and the distinct states of a pass. Each spec is
+  checked with the same runner and outcome classification as the real-specs
+  track.</li>
+<li><strong>Practical coverage</strong>: the share of <code>tlaplus/Examples</code> models each checker
+  completes with the recorded result, paired with its unsupported share on
+  FuzzTLA conformance modules.</li>
+</ul>
+<h2 id="real-specs">Real specs</h2>
+<p>Every model of <a href="https://github.com/tlaplus/Examples">tlaplus/Examples</a> whose
+manifest records an exhaustive search, its result, and a runtime of at most
+one minute on Examples' CI. Models that need TLC's action composition flag are
+left out, and so are the models in <code>SKIP</code> (<code>examples.py</code>), each with its reason:
+one needs a setup Examples' CI gives it, such as a trace file another workflow
+writes, and <code>ewd840/EWD840_json</code> uses <code>TLCExt!Trace</code>, which TLC removed in
+3ebc60ced, so the recorded result is one TLC no longer reaches. The site lists
+them with the TLC revision. Each
+checker is compared with the result the manifest records, and
+the distinct states when it records them. That result is what the spec's
+authors expect and what TLC reached in Examples' CI, so a difference is a
+dispute, not a verdict on either side. Each checker runs in a
+job of its own. Each model runs with one
+worker, killed after 300 seconds or once its processes hold more than 8 GB
+of resident memory, half of a hosted runner's, so that one run cannot take the
+runner and the checker's other results down with it. The memory cap reads
+<code>/proc</code>, so it holds on Linux, where CI runs, and not on macOS. The
+CommunityModules and TLAPS modules are placed beside the spec, unless the spec has a module of that name. TLC also
+gets the CommunityModules jar on its class path, as Examples' CI gives it.
+Each checker's command enables what TLC allows by default, such as Manyan's
+<code>-allow-io</code> for <code>IOUtils</code>. Of a run that does not reach the recorded result,
+the last 40 lines of output are kept, and the checker's page shows them, so
+that anyone can judge it.</p>
+<p>Each checker whose command supports multiple workers (<code>{workers}</code>) also runs
+the same suite with 4 workers (<code>make multiworker</code>), and the real-specs page
+checks verdict and distinct-state parity against its single-worker run to catch
+concurrency defects.</p>
+<h2 id="repeatability">Repeatability</h2>
+<p>A search with several workers can lose states, or a violation, in one run and
+not in the next, so a single run can hide the bug. The repeatability track runs
+every model of the real-specs track, and the two specs of
+<a href="https://github.com/tlaplus/tlaplus/issues/1569">tlaplus/tlaplus#1569</a>, 20 times
+each with 1, 4 and 8 workers (<code>make repeatability</code>), for every checker whose
+command supports workers, with the same rules for each.</p>
+<p>A run gives a verdict with its exit status (75 and 255 as one) and, for a pass,
+the distinct states where the checker prints them. A search that stops at a
+violation or an error has seen as many states as its schedule let it, so their
+number is not compared. A checker's usual 1-worker result of a model is the
+reference. The page shows, per worker count, the share of runs that give it, and
+lists every model where any run did not, with 1 worker too. It is not compared
+with another checker's result, so a checker that is wrong in every run has a
+full share.</p>
+<p>A model is not repeated where the first 1-worker run times out or runs out of
+memory. The runs are split into ten shards per checker, and a shard starts no
+run after five hours; the page counts the models a checker was repeated on.</p>
+<p>Two specs come from #1569. Both bound the search with a <code>CONSTRAINT</code> on
+<code>TLCGet("level")</code>, the length of the path by which a state was first reached,
+which can depend on the order of the search. TLC's maintainer answers there that
+a constraint on it may miss violations with several workers, so read a
+difference on these two with that in mind. They are feature tests too.</p>
+<p>The share is measured on a hosted runner with four CPUs, so 8 workers are more
+threads than CPUs. It says nothing about another machine or more workers, and 20
+runs can miss a result that comes up rarely.</p>
+<h2 id="performance">Performance</h2>
+<p>No number is a ratio to another checker.</p>
+<p>A checker is timed when it solves at least 90% of the models of the real-specs
+track, that is, reaches the recorded result on them within the timeout. Every
+number is taken over the same models for every timed checker: those every timed
+checker solves. A model one timed checker fails is left out for all, so a
+failure neither adds time nor saves it. A checker that solves models the others
+do not gets no credit for them here; the real-specs track counts them. A checker
+that solves fewer is not timed at all, so that one weak checker does not narrow
+the models every other checker is timed on.</p>
+<p>One job on one GitHub-hosted runner times every timed checker (<code>make timing</code>),
+with one worker. The checkers take turns on each model, so that a slow spell of
+the machine falls on all of them, and each of the three rounds starts with the
+next checker, so that none always runs first. A model counts for a checker only
+if it reaches the recorded result in every round.</p>
+<ul>
+<li><em>CPU time</em> is the user and system time of the checker's process, every
+  thread included, summed over those models. It is the time the overview shows.
+  TLC's includes the JVM's compiler and garbage-collector threads.</li>
+<li><em>Wall time</em> is the wall-clock time of the same runs, summed.</li>
+<li><em>Memory</em> is the median peak resident memory of the same runs. TLC's
+  includes the JVM's.</li>
+<li><em>Max depth</em>, <em>states generated</em>, <em>distinct states</em>, <em>generated / min</em>, and
+  <em>distinct / min</em> come from each checker's TLC-format statistics and progress
+  lines over the complete-search (passing) models among those shared models;
+  rates divide the summed state counts by the summed wall-clock minutes. A
+  checker whose output omits them is reported as not exposing these metrics.</li>
+</ul>
+<p>CPU time, wall time and memory are taken per round, and the page shows the
+median of the rounds with the least and most of them. The states per minute
+derive from the median wall time and show no range. Checkers are placed by CPU
+time. Checkers whose ranges overlap are tied, and so is a chain of them: a new
+place starts only where a range lies wholly above every range before it. A
+shared place is shown as "2=". The range covers one
+machine on one day. It says nothing about another machine, and three rounds are
+few. Small models mostly measure startup, which for TLC includes starting the
+JVM.</p>
+<p>On the performance page, summary tables separate <em>exhaustive verification</em>
+(passing models that explore the complete state graph) from <em>counterexample
+discovery</em> (models where a violation is expected and search stops early).
+The performance page also gives every timed model's CPU time, peak memory,
+depth, state counts, and states per minute for every timed checker.</p>
+<h3 id="time-by-worker-count">Time by worker count</h3>
+<p>Each checker whose command supports workers also runs six fixed Examples models
+(<code>SCALING_MODELS</code> in <code>timing.py</code>) with 1, 2, and 4 workers (<code>make scaling</code>), in
+one job on one runner, taking turns for three rounds in the same way. The page
+shows the summed wall-clock time at each worker count with its range, over the
+models the checker brings to the recorded result in every run, and marks a time
+that overlaps the checker's one-worker range as a tie.</p>
+<p>It claims no speedup. The models take seconds or less, so for the faster
+checkers much of a time is startup, and a hosted runner has four CPUs. The
+roadmap plans dedicated hardware and larger models.</p>
+<h2 id="running-it-yourself">Running it yourself</h2>
+<p>You need JDK 25, Maven, Python with <a href="https://docs.astral.sh/uv/">uv</a>, and the
+toolchain of the checker (cargo, a C compiler, Zig, or LLVM/lld).</p>
+<pre><code class="language-sh">make conformance CHECKER=manyan ENTRIES=1000   # FuzzTLA campaign, with a new seed
+make examples CHECKER=manyan                   # tlaplus/Examples
+make timing                                    # time the checkers results/examples lets it
+make scaling CHECKERS=&quot;manyan tlc&quot;             # fixed models at 1, 2, 4 workers
+make repeatability CHECKER=manyan              # every model 20 times at 1, 4, 8 workers: hours
+make findings                                  # FuzzTLA's findings
+make site                                      # the site, into .obj/site
+</code></pre>
+<p><code>FUZZTLA=DIR</code> uses an existing FuzzTLA checkout instead of cloning the pin.</p>
+<h2 id="joining">Joining</h2>
+<p>A checker joins the board in two steps:</p>
+<ol>
+<li>Add a generic-checker preset and a build target for it to FuzzTLA
+   (<a href="https://github.com/tlaplus/fuzztla/blob/main/docs/manual/generic-checker.md">guide</a>).</li>
+<li>Add a table for it to <code>checkers.toml</code> here, with the <code>preset</code>, the <code>build</code>
+   target, and the command line that checks a spec (<code>run</code>).</li>
+</ol>
+<p>The next scheduled run measures it. A checker should exit with TLC's
+statuses and print TLC's statistics line. Without them, it can only agree on
+pass or fail.</p>
+<h2 id="appeals">Appeals</h2>
+<p>Every result links to the module, output, and CI run that produced it. To
+contest a result:</p>
+<ul>
+<li>For a semantic dispute or finding (such as a disagreement attributed to the
+  wrong tool, or a fixed finding still marked open), open an issue or pull
+  request in <a href="https://github.com/tlaplus/fuzztla">FuzzTLA</a>
+  naming the finding or module.</li>
+<li>For a checker's command line, build flags, or output parsing here, open an
+  issue or pull request in
+  <a href="https://github.com/soasme/tlaplus-arena">tlaplus-arena</a>.</li>
+</ul>
+<h2 id="charts">Charts</h2>
+<p>Every chart sits beside a table with the same numbers, and draws one number
+per checker, on a scale that starts at zero. Checkers are drawn best first:
+the fewest defects, disputes, findings, seconds or megabytes, and the most
+agreement or recorded results.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>A conformance campaign tests what FuzzTLA generates: small modules that
+  combine many operators, not large state spaces. The real-specs track covers
+  the specs people write.</li>
+<li>Generated modules extend no Apalache module, so the Apalache-specific
+  operators are not tested.</li>
+<li>The real-specs track covers only the models Examples can check within a minute.
+  Larger models need more time than a hosted runner has.</li>
+<li>Apalache is not measured yet. It is a symbolic checker, so it needs a track of
+  its own.</li>
+</ul>
+<h2 id="roadmap">Roadmap</h2>
+<ul>
+<li>A dedicated bare-metal machine as the CI runner, so that every checker runs
+  on unshared hardware. Until then, every number comes from GitHub's hosted
+  runners, which are shared virtual machines.</li>
+</ul>
+      <footer class="provenance">Built on 2026-12-26 from <a href="https://github.com/soasme/tlaplus-arena/commit/67ff34acf048c00cdc1f9d55441c32dc7791d841"><code>67ff34a</code></a> by <a href="https://github.com/soasme/tlaplus-arena/actions/runs/51941329828">workflow run 51941329828</a>. <a href="https://github.com/soasme/tlaplus-arena/tree/gh-pages/results">Raw results</a>.</footer>
+    </article>
+  </main>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

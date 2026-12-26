@@ -1,0 +1,2528 @@
+{
+ "checker": "tla-rs",
+ "revision": "ddadc76ad31d",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-23",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/51418100286",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "max_runtime": "00:01:00",
+ "expected": {
+  "Bakery-Boulangerie/MCBakery": [
+   "pass",
+   655200
+  ],
+  "Bakery-Boulangerie/MCBoulanger": [
+   "pass",
+   null
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC": [
+   "pass",
+   0
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC": [
+   "pass",
+   0
+  ],
+  "Chameneos/Chameneos": [
+   "pass",
+   34534
+  ],
+  "CheckpointCoordination/MCCheckpointCoordination": [
+   "pass",
+   null
+  ],
+  "CheckpointCoordination/MCCheckpointCoordinationFailure": [
+   "violation",
+   null
+  ],
+  "CigaretteSmokers/CigaretteSmokers": [
+   "pass",
+   6
+  ],
+  "CoffeeCan/CoffeeCan1000Beans": [
+   "pass",
+   501500
+  ],
+  "CoffeeCan/CoffeeCan100Beans": [
+   "pass",
+   5150
+  ],
+  "DieHard/DieHard": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHarder": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHardest": [
+   "violation",
+   null
+  ],
+  "DiningPhilosophers/DiningPhilosophers": [
+   "pass",
+   58
+  ],
+  "DiningPhilosophers/DiningPhilosophersPCal": [
+   "pass",
+   67
+  ],
+  "DiningPhilosophers/DiningPhilosophers_anim": [
+   "pass",
+   58
+  ],
+  "Disruptor/MCDisruptor_MPMC": [
+   "pass",
+   112929
+  ],
+  "Disruptor/MCDisruptor_MPMC_liveliness": [
+   "pass",
+   14365
+  ],
+  "Disruptor/MCDisruptor_SPMC": [
+   "pass",
+   8496
+  ],
+  "FiniteMonotonic/MCDistributedReplicatedLog": [
+   "violation",
+   null
+  ],
+  "FlashProtocol/MCFlashWithMutex": [
+   "pass",
+   2024
+  ],
+  "FlashProtocol/MCFlashWithMutexLive": [
+   "pass",
+   8096
+  ],
+  "GameOfLife/GameOfLife": [
+   "pass",
+   65536
+  ],
+  "GermanProtocol/MCGermanCMPWithMutex": [
+   "pass",
+   1107
+  ],
+  "GermanProtocol/MCGermanControl": [
+   "pass",
+   735
+  ],
+  "GermanProtocol/MCGermanData": [
+   "pass",
+   852
+  ],
+  "Huang/Huang": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVSSafetySmall": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVsnap": [
+   "pass",
+   null
+  ],
+  "LearnProofs/MCFindHighest": [
+   "pass",
+   742
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringMedium": [
+   "pass",
+   null
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringSmall": [
+   "pass",
+   8554
+  ],
+  "LoopInvariance/MCBinarySearch": [
+   "pass",
+   27953
+  ],
+  "LoopInvariance/MCQuicksort": [
+   "pass",
+   4548
+  ],
+  "Majority/MCMajority": [
+   "pass",
+   2733
+  ],
+  "MisraReachability/MCParReach": [
+   "pass",
+   393
+  ],
+  "MisraReachability/MCReachabilityTestAllGraphs": [
+   "pass",
+   0
+  ],
+  "MisraReachability/MCReachabilityTestRandomGraphs": [
+   "pass",
+   0
+  ],
+  "MissionariesAndCannibals/MissionariesAndCannibals": [
+   "violation",
+   null
+  ],
+  "Moving_Cat_Puzzle/CatEvenBoxes": [
+   "pass",
+   48
+  ],
+  "Moving_Cat_Puzzle/CatOddBoxes": [
+   "pass",
+   30
+  ],
+  "MultiCarElevator/ElevatorLivenessMedium": [
+   "pass",
+   4122
+  ],
+  "MultiCarElevator/ElevatorSafetySmall": [
+   "pass",
+   4122
+  ],
+  "MultiPaxos-SMR/MultiPaxos_MC_small": [
+   "pass",
+   343796
+  ],
+  "N-Queens/Queens.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "N-Queens/QueensPluscal.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "NanoBlockchain/MCNanoMedium": [
+   "pass",
+   530587
+  ],
+  "NanoBlockchain/MCNanoSmall": [
+   "pass",
+   3003
+  ],
+  "Paxos/MCConsensus": [
+   "pass",
+   4
+  ],
+  "Paxos/MCPaxos": [
+   "pass",
+   25
+  ],
+  "Paxos/MCVoting": [
+   "pass",
+   77
+  ],
+  "PaxosHowToWinATuringAward/MCConsensus": [
+   "pass",
+   4
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosSmall": [
+   "pass",
+   null
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosTiny": [
+   "pass",
+   3921
+  ],
+  "PaxosHowToWinATuringAward/MCVoting": [
+   "pass",
+   6752
+  ],
+  "Prisoners/Prisoners": [
+   "pass",
+   214
+  ],
+  "Prisoners_Single_Switch/Prisoner": [
+   "pass",
+   16
+  ],
+  "Prisoners_Single_Switch/PrisonerLightUnknown": [
+   "pass",
+   62
+  ],
+  "Prisoners_Single_Switch/PrisonerSolo": [
+   "pass",
+   2
+  ],
+  "Prisoners_Single_Switch/PrisonerSoloLightUnknown": [
+   "pass",
+   4
+  ],
+  "ReadersWriters/MC": [
+   "pass",
+   21527
+  ],
+  "SDP_Verification/SDP_Attack_New_Solution_Spec/MC": [
+   "pass",
+   2881
+  ],
+  "SDP_Verification/SDP_Attack_Spec/MC": [
+   "violation",
+   null
+  ],
+  "SimplifiedFastPaxos/FastPaxos": [
+   "pass",
+   25617
+  ],
+  "SimplifiedFastPaxos/Paxos": [
+   "pass",
+   1207
+  ],
+  "SingleLaneBridge/MC": [
+   "pass",
+   3605
+  ],
+  "SlidingPuzzles/SlidingPuzzles": [
+   "violation",
+   null
+  ],
+  "SlidingPuzzles/SlidingPuzzles_anim": [
+   "violation",
+   null
+  ],
+  "SlushProtocol/SlushMedium": [
+   "pass",
+   null
+  ],
+  "SlushProtocol/SlushSmall": [
+   "pass",
+   274678
+  ],
+  "SpanningTree/SpanTree": [
+   "pass",
+   1236
+  ],
+  "SpanningTree/SpanTreeRandom": [
+   "pass",
+   null
+  ],
+  "SpanningTree/SpanTreeTest4Nodes": [
+   "pass",
+   3984
+  ],
+  "SpecificationRefinement/abstract": [
+   "pass",
+   4
+  ],
+  "SpecificationRefinement/bad": [
+   "violation",
+   null
+  ],
+  "SpecificationRefinement/good": [
+   "pass",
+   9
+  ],
+  "SpecifyingSystems/AdvancedExamples/MCInnerSequential": [
+   "pass",
+   3528
+  ],
+  "SpecifyingSystems/AsynchronousInterface/AsynchInterface": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/Channel": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/PrintValues": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/CachingMemory/MCInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/CachingMemory/MCWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/FIFO/MCInnerFIFO": [
+   "pass",
+   3864
+  ],
+  "SpecifyingSystems/HourClock/HourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/HourClock/HourClock2": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/LiveHourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/MCLiveInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/Liveness/MCLiveWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/RealTime/MCRealTimeHourClock": [
+   "violation",
+   null
+  ],
+  "SpecifyingSystems/SimpleMath/SimpleMath": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/TLC/ABCorrectness": [
+   "pass",
+   20
+  ],
+  "SpecifyingSystems/TLC/MCAlternatingBit": [
+   "pass",
+   240
+  ],
+  "StaleViewShrink/StaleShrink": [
+   "pass",
+   16848
+  ],
+  "StaleViewShrink/StaleShrinkV6Wait2x": [
+   "pass",
+   43348
+  ],
+  "StaleViewShrink/StaleShrinkV3Cascade": [
+   "violation",
+   null
+  ],
+  "StaleViewShrink/StaleShrinkV6TooShort": [
+   "violation",
+   null
+  ],
+  "Stones/Stones": [
+   "pass",
+   0
+  ],
+  "TLC/TestGraphs": [
+   "pass",
+   2590
+  ],
+  "TeachingConcurrency/Simple": [
+   "pass",
+   723
+  ],
+  "TeachingConcurrency/SimpleRegular": [
+   "pass",
+   277726
+  ],
+  "TransitiveClosure/TransitiveClosure": [
+   "pass",
+   0
+  ],
+  "TwoPhase/MCTwoPhase": [
+   "pass",
+   4
+  ],
+  "YoYo/MCYoYoNoPruning": [
+   "pass",
+   60
+  ],
+  "YoYo/MCYoYoPruning": [
+   "pass",
+   102
+  ],
+  "YoYo/YoYoAllGraphs": [
+   "pass",
+   26731
+  ],
+  "acp/ACP_NB_TLC": [
+   "pass",
+   4284
+  ],
+  "acp/ACP_NB_WRONG_TLC": [
+   "violation",
+   null
+  ],
+  "acp/ACP_SB_TLC": [
+   "pass",
+   54944
+  ],
+  "allocator/AllocatorImplementation": [
+   "pass",
+   17701
+  ],
+  "allocator/AllocatorRefinement": [
+   "pass",
+   1690
+  ],
+  "allocator/SchedulingAllocator": [
+   "pass",
+   1690
+  ],
+  "allocator/SimpleAllocator": [
+   "pass",
+   400
+  ],
+  "barriers/Barrier": [
+   "pass",
+   64
+  ],
+  "barriers/Barriers": [
+   "pass",
+   29279
+  ],
+  "bcastByz/bcastByz": [
+   "pass",
+   14424
+  ],
+  "bcastByz/bcastByzNoBcast": [
+   "pass",
+   45
+  ],
+  "braf/BufferedRandomAccessFile": [
+   "pass",
+   3316
+  ],
+  "btree/MCbtree": [
+   "pass",
+   374727
+  ],
+  "btree/kvstore": [
+   "pass",
+   2641
+  ],
+  "byihive/VoucherCancel": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherIssue": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherLifeCycle": [
+   "pass",
+   64
+  ],
+  "byihive/VoucherRedeem": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherTransfer": [
+   "pass",
+   4197
+  ],
+  "byzpaxos/Consensus": [
+   "pass",
+   4
+  ],
+  "byzpaxos/VoteProof": [
+   "pass",
+   6962
+  ],
+  "cf1s-folklore/cf1s_folklore": [
+   "pass",
+   null
+  ],
+  "chang_roberts/MCChangRoberts": [
+   "pass",
+   137
+  ],
+  "dag-consensus/BlockDagTest": [
+   "pass",
+   null
+  ],
+  "dag-consensus/TLCSailfish1": [
+   "pass",
+   109604
+  ],
+  "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC": [
+   "pass",
+   null
+  ],
+  "echo/MCEcho": [
+   "pass",
+   75
+  ],
+  "ewd426/TokenRing": [
+   "pass",
+   46656
+  ],
+  "ewd687a/MCEWD687a": [
+   "pass",
+   null
+  ],
+  "ewd840/EWD840": [
+   "pass",
+   302
+  ],
+  "ewd840/SyncTerminationDetection": [
+   "pass",
+   129
+  ],
+  "ewd998/AsyncTerminationDetection": [
+   "pass",
+   4097
+  ],
+  "ewd998/EWD998ChanID": [
+   "pass",
+   14
+  ],
+  "ewd998/EWD998PCal": [
+   "pass",
+   321370
+  ],
+  "glowingRaccoon/clean": [
+   "pass",
+   63
+  ],
+  "glowingRaccoon/product": [
+   "pass",
+   305
+  ],
+  "glowingRaccoon/stages": [
+   "pass",
+   83
+  ],
+  "lamport_mutex/MCLamportMutex": [
+   "pass",
+   724274
+  ],
+  "locks_auxiliary_vars/Lock": [
+   "pass",
+   12
+  ],
+  "locks_auxiliary_vars/LockHS": [
+   "pass",
+   28
+  ],
+  "locks_auxiliary_vars/Peterson": [
+   "pass",
+   42
+  ],
+  "nbacc_ray97/nbacc_ray97": [
+   "pass",
+   3016
+  ],
+  "nbacg_guer01/nbacg_guer01": [
+   "pass",
+   24922
+  ],
+  "spanning/MC_spanning": [
+   "violation",
+   null
+  ],
+  "sums_even/MC_sums_even": [
+   "pass",
+   0
+  ],
+  "tcp/MCtcp": [
+   "pass",
+   1182
+  ],
+  "tower_of_hanoi/Hanoi.toolbox/Model_1/MC": [
+   "violation",
+   null
+  ],
+  "tower_of_hanoi/Hanoi_anim": [
+   "violation",
+   null
+  ],
+  "transaction_commit/2PCwithBTM": [
+   "pass",
+   1245
+  ],
+  "transaction_commit/PaxosCommit": [
+   "pass",
+   1321761
+  ],
+  "transaction_commit/TCommit": [
+   "pass",
+   34
+  ],
+  "transaction_commit/TwoPhase": [
+   "pass",
+   288
+  ]
+ },
+ "runs": [
+  {
+   "model": "Bakery-Boulangerie/MCBakery",
+   "status": 0,
+   "seconds": 138.365,
+   "cpu_seconds": 138.344,
+   "rss_mb": 294.8,
+   "states": 655200,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3403584,
+   "depth": null
+  },
+  {
+   "model": "Bakery-Boulangerie/MCBoulanger",
+   "status": null,
+   "seconds": 300.119,
+   "cpu_seconds": 299.88,
+   "rss_mb": 759.0,
+   "states": null,
+   "outcome": "timeout",
+   "output": "  1065000 states explored | 3681/s | depth: 44 | queue: 159334\n  1066000 states explored | 3681/s | depth: 44 | queue: 159303\n  1067000 states explored | 3681/s | depth: 44 | queue: 159376\n  1068000 states explored | 3681/s | depth: 44 | queue: 159303\n  1069000 states explored | 3681/s | depth: 44 | queue: 159327\n  1070000 states explored | 3681/s | depth: 44 | queue: 159304\n  1071000 states explored | 3681/s | depth: 44 | queue: 159295\n  1072000 states explored | 3681/s | depth: 44 | queue: 159184\n  1073000 states explored | 3681/s | depth: 44 | queue: 159136\n  1074000 states explored | 3681/s | depth: 44 | queue: 159046\n  1075000 states explored | 3681/s | depth: 44 | queue: 158949\n  1076000 states explored | 3681/s | depth: 44 | queue: 158716\n  1077000 states explored | 3681/s | depth: 44 | queue: 158701\n  1078000 states explored | 3681/s | depth: 44 | queue: 158710\n  1079000 states explored | 3681/s | depth: 44 | queue: 158670\n  1080000 states explored | 3681/s | depth: 44 | queue: 158599\n  1081000 states explored | 3681/s | depth: 44 | queue: 158665\n  1082000 states explored | 3681/s | depth: 44 | queue: 158679\n  1083000 states explored | 3681/s | depth: 44 | queue: 158879\n  1084000 states explored | 3681/s | depth: 44 | queue: 158991\n  1085000 states explored | 3681/s | depth: 44 | queue: 158996\n  1086000 states explored | 3681/s | depth: 44 | queue: 159157\n  1087000 states explored | 3681/s | depth: 44 | queue: 159098\n  1088000 states explored | 3681/s | depth: 44 | queue: 159085\n  1089000 states explored | 3681/s | depth: 44 | queue: 158968\n  1090000 states explored | 3681/s | depth: 44 | queue: 158898\n  1091000 states explored | 3681/s | depth: 44 | queue: 158965\n  1092000 states explored | 3681/s | depth: 44 | queue: 158881\n  1093000 states explored | 3681/s | depth: 44 | queue: 158800\n  1094000 states explored | 3681/s | depth: 44 | queue: 158782\n  1095000 states explored | 3681/s | depth: 44 | queue: 158711\n  1096000 states explored | 3681/s | depth: 44 | queue: 158783\n  1097000 states explored | 3681/s | depth: 44 | queue: 158904\n  1098000 states explored | 3681/s | depth: 44 | queue: 158883\n  1099000 states explored | 3681/s | depth: 44 | queue: 158767\n  1100000 states explored | 3681/s | depth: 44 | queue: 158878\n  1101000 states explored | 3681/s | depth: 44 | queue: 158940\n  1102000 states explored | 3681/s | depth: 44 | queue: 158974\n  1103000 states explored | 3681/s | depth: 44 | queue: 158968\n  1104000 states explored | 3681/s | depth: 44 | queue: 159068",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC",
+   "status": 151,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpn4_7i4cc/spec/MC.tla\n  Extends: CarTalkPuzzle, TLC\n  Variables: \n  Constants: N, P\n  Invariants: 0\n\n[Print] <<\"$!@$!@$!@$!@$!\", <<242, 121>>>>\nerror: missing Init definition\n   |\n   = note: error occurred while evaluating Init\n",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC",
+   "status": 151,
+   "seconds": 0.192,
+   "cpu_seconds": 0.192,
+   "rss_mb": 34.9,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpau4ualpm/spec/MC.tla\n  Extends: CarTalkPuzzle, TLC\n  Variables: \n  Constants: N, P\n  Invariants: 0\n\n[Print] <<\"$!@$!@$!@$!@$!\", {<<1, 1, 3, 10>>, <<1, 1, 4, 9>>, <<1, 1, 5, 8>>, <<1, 2, 2, 10>>, <<1, 2, 3, 9>>, <<1, 2, 4, 8>>, <<1, 2, 5, 7>>, <<1, 2, 6, 6>>, <<1, 3, 3, 8>>, <<1, 3, 4, 7>>, <<1, 3, 5, 6>>}>>\nerror: missing Init definition\n   |\n   = note: error occurred while evaluating Init\n",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "Chameneos/Chameneos",
+   "status": 0,
+   "seconds": 1.409,
+   "cpu_seconds": 1.409,
+   "rss_mb": 30.3,
+   "states": 34534,
+   "outcome": "agree",
+   "output": "",
+   "generated": 104697,
+   "depth": null
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordination",
+   "status": null,
+   "seconds": 300.263,
+   "cpu_seconds": 296.193,
+   "rss_mb": 2921.4,
+   "states": null,
+   "outcome": "timeout",
+   "output": "  193000 states explored | 774/s | depth: 12 | queue: 131073\n  194000 states explored | 774/s | depth: 12 | queue: 131542\n  195000 states explored | 774/s | depth: 12 | queue: 132194\n  196000 states explored | 774/s | depth: 12 | queue: 132646\n  197000 states explored | 775/s | depth: 12 | queue: 133238\n  198000 states explored | 775/s | depth: 12 | queue: 133517\n  199000 states explored | 775/s | depth: 12 | queue: 133874\n  200000 states explored | 775/s | depth: 12 | queue: 134424\n  201000 states explored | 775/s | depth: 12 | queue: 134947\n  202000 states explored | 775/s | depth: 12 | queue: 135411\n  203000 states explored | 775/s | depth: 12 | queue: 135978\n  204000 states explored | 775/s | depth: 12 | queue: 136590\n  205000 states explored | 775/s | depth: 12 | queue: 137476\n  206000 states explored | 775/s | depth: 12 | queue: 137671\n  207000 states explored | 775/s | depth: 12 | queue: 138131\n  208000 states explored | 775/s | depth: 12 | queue: 138682\n  209000 states explored | 775/s | depth: 12 | queue: 138955\n  210000 states explored | 775/s | depth: 12 | queue: 139396\n  211000 states explored | 775/s | depth: 12 | queue: 139934\n  212000 states explored | 776/s | depth: 12 | queue: 140184\n  213000 states explored | 776/s | depth: 12 | queue: 140618\n  214000 states explored | 776/s | depth: 12 | queue: 140964\n  215000 states explored | 776/s | depth: 12 | queue: 141244\n  216000 states explored | 776/s | depth: 12 | queue: 141928\n  217000 states explored | 776/s | depth: 12 | queue: 142283\n  218000 states explored | 776/s | depth: 12 | queue: 143141\n  219000 states explored | 776/s | depth: 12 | queue: 143626\n  220000 states explored | 776/s | depth: 12 | queue: 144074\n  221000 states explored | 776/s | depth: 12 | queue: 144428\n  222000 states explored | 776/s | depth: 12 | queue: 144922\n  223000 states explored | 776/s | depth: 12 | queue: 145305\n  224000 states explored | 776/s | depth: 12 | queue: 145639\n  225000 states explored | 776/s | depth: 12 | queue: 146271\n  226000 states explored | 776/s | depth: 12 | queue: 146664\n  227000 states explored | 776/s | depth: 12 | queue: 146819\n  228000 states explored | 776/s | depth: 12 | queue: 147207\n  229000 states explored | 776/s | depth: 12 | queue: 147720\n  230000 states explored | 776/s | depth: 12 | queue: 148147\n  231000 states explored | 776/s | depth: 12 | queue: 148564\n  232000 states explored | 776/s | depth: 12 | queue: 149029",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordinationFailure",
+   "status": 12,
+   "seconds": 204.467,
+   "cpu_seconds": 202.304,
+   "rss_mb": 2180.1,
+   "states": 284526,
+   "outcome": "unconfirmed",
+   "output": "  CurrentLease       = (n1 :> [counter |-> 1, node |-> n2] @@ n2 :> NoCheckpointLease @@ n3 :> NoCheckpointLease)  (was: (n1 :> NoCheckpointLease @@ n2 :> NoCheckpointLease @@ n3 :> NoCheckpointLease)) *\n  CanTakeCheckpoint  = (n1 :> false @@ n2 :> false @@ n3 :> false)\n  IsTakingCheckpoint = (n1 :> false @@ n2 :> false @@ n3 :> false)\n  TimeoutCounter     = 1\n  LatestCheckpoint   = [counter |-> 1, log |-> <<NoNode, NoNode, NoNode>>]\n\n  --[ (unnamed) ]-->\n\nState 10 of 11\n  IsNodeUp           = (n1 :> true @@ n2 :> true @@ n3 :> false)\n  NetworkPath        = (<<n1, n1>> :> true @@ <<n1, n2>> :> true @@ <<n1, n3>> :> true @@ <<n2, n1>> :> true @@ <<n2, n2>> :> true @@ <<n2, n3>> :> true @@ <<n3, n1>> :> true @@ <<n3, n2>> :> true @@ <<n3, n3>> :> true)\n  Leader             = NoNode\n  ReplicatedLog      = (n1 :> <<n2, n1, NoNode>> @@ n2 :> <<n2, n1, NoNode>> @@ n3 :> <<n2, NoNode, NoNode>>)\n  ExecutionCounter   = (n1 :> 3 @@ n2 :> 1 @@ n3 :> 1)  (was: (n1 :> 2 @@ n2 :> 1 @@ n3 :> 1)) *\n  LastVotePayload    = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)\n  CurrentLease       = (n1 :> [counter |-> 2, node |-> n1] @@ n2 :> NoCheckpointLease @@ n3 :> NoCheckpointLease)  (was: (n1 :> [counter |-> 1, node |-> n2] @@ n2 :> NoCheckpointLease @@ n3 :> NoCheckpointLease)) *\n  CanTakeCheckpoint  = (n1 :> true @@ n2 :> false @@ n3 :> false)  (was: (n1 :> false @@ n2 :> false @@ n3 :> false)) *\n  IsTakingCheckpoint = (n1 :> false @@ n2 :> false @@ n3 :> false)\n  TimeoutCounter     = 1\n  LatestCheckpoint   = [counter |-> 1, log |-> <<NoNode, NoNode, NoNode>>]\n\n  --[ (unnamed) ]-->\n\nState 11 of 11 [FINAL]\n  IsNodeUp           = (n1 :> true @@ n2 :> true @@ n3 :> false)\n  NetworkPath        = (<<n1, n1>> :> true @@ <<n1, n2>> :> true @@ <<n1, n3>> :> true @@ <<n2, n1>> :> true @@ <<n2, n2>> :> true @@ <<n2, n3>> :> true @@ <<n3, n1>> :> true @@ <<n3, n2>> :> true @@ <<n3, n3>> :> true)\n  Leader             = NoNode\n  ReplicatedLog      = (n1 :> <<n2, n1, NoNode>> @@ n2 :> <<n2, n1, NoNode>> @@ n3 :> <<n2, NoNode, NoNode>>)\n  ExecutionCounter   = (n1 :> 3 @@ n2 :> 2 @@ n3 :> 1)  (was: (n1 :> 3 @@ n2 :> 1 @@ n3 :> 1)) *\n  LastVotePayload    = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)\n  CurrentLease       = (n1 :> [counter |-> 2, node |-> n1] @@ n2 :> [counter |-> 1, node |-> n2] @@ n3 :> NoCheckpointLease)  (was: (n1 :> [counter |-> 2, node |-> n1] @@ n2 :> NoCheckpointLease @@ n3 :> NoCheckpointLease)) *\n  CanTakeCheckpoint  = (n1 :> true @@ n2 :> true @@ n3 :> false)  (was: (n1 :> true @@ n2 :> false @@ n3 :> false)) *\n  IsTakingCheckpoint = (n1 :> false @@ n2 :> false @@ n3 :> false)\n  TimeoutCounter     = 1\n  LatestCheckpoint   = [counter |-> 1, log |-> <<NoNode, NoNode, NoNode>>]\n\n4331225 states generated, 284526 distinct states found, 121544 states left on queue.\n  States explored: 162981\n  Transitions: 2489255\n  Time: 202.895s",
+   "generated": 4331225,
+   "depth": null
+  },
+  {
+   "model": "CigaretteSmokers/CigaretteSmokers",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": 6,
+   "outcome": "agree",
+   "output": "",
+   "generated": 15,
+   "depth": null
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan1000Beans",
+   "status": 10,
+   "seconds": 0.002,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpe69dwxas/spec/CoffeeCan.tla\n  Extends: Naturals\n  Variables: can\n  Constants: MaxBeanCount\n  Invariants: 1\n\nWarning: 1000 \\in Nat was FALSE only because Nat is bounded to 0..100 by default; TLC finds it TRUE. Results that depend on it may be wrong: pass --symbolic-integers (cfg SYMBOLIC_INTEGERS TRUE) to treat Nat and Int as infinite\nerror: ASSUME constraint evaluated to FALSE\n   |\n   = note: ASSUME constraint 0 is not satisfied by current constant values\n   = help: check that --constant values satisfy all ASSUME constraints\n",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan100Beans",
+   "status": 0,
+   "seconds": 0.123,
+   "cpu_seconds": 0.122,
+   "rss_mb": 30.3,
+   "states": 5150,
+   "outcome": "agree",
+   "output": "",
+   "generated": 20002,
+   "depth": null
+  },
+  {
+   "model": "DieHard/DieHard",
+   "status": 12,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": 14,
+   "outcome": "unconfirmed",
+   "output": "  --[ FillBigJug ]-->\n\nState 1 of 6\n  big   = 5  (was: 0) *\n  small = 0\n\n  --[ BigToSmall ]-->\n\nState 2 of 6\n  big   = 2  (was: 5) *\n  small = 3  (was: 0) *\n\n  --[ EmptySmallJug ]-->\n\nState 3 of 6\n  big   = 2\n  small = 0  (was: 3) *\n\n  --[ BigToSmall ]-->\n\nState 4 of 6\n  big   = 0  (was: 2) *\n  small = 2  (was: 0) *\n\n  --[ FillBigJug ]-->\n\nState 5 of 6\n  big   = 5  (was: 0) *\n  small = 2\n\n  --[ BigToSmall ]-->\n\nState 6 of 6 [FINAL]\n  big   = 4  (was: 5) *\n  small = 3  (was: 2) *\n\n73 states generated, 14 distinct states found, 1 states left on queue.\n  States explored: 12\n  Transitions: 72\n  Time: 0.000s",
+   "generated": 73,
+   "depth": null
+  },
+  {
+   "model": "DieHard/MCDieHarder",
+   "status": 12,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": 14,
+   "outcome": "unconfirmed",
+   "output": "Counterexample trace (7 states):\n  (* marks changed variables)\n\nState 0 of 6\n  contents = [j1 |-> 0, j2 |-> 0]\n\n  --[ FillJug ]-->\n\nState 1 of 6\n  contents = [j1 |-> 0, j2 |-> 5]  (was: [j1 |-> 0, j2 |-> 0]) *\n\n  --[ (unnamed) ]-->\n\nState 2 of 6\n  contents = [j1 |-> 3, j2 |-> 2]  (was: [j1 |-> 0, j2 |-> 5]) *\n\n  --[ EmptyJug ]-->\n\nState 3 of 6\n  contents = [j1 |-> 0, j2 |-> 2]  (was: [j1 |-> 3, j2 |-> 2]) *\n\n  --[ (unnamed) ]-->\n\nState 4 of 6\n  contents = [j1 |-> 2, j2 |-> 0]  (was: [j1 |-> 0, j2 |-> 2]) *\n\n  --[ FillJug ]-->\n\nState 5 of 6\n  contents = [j1 |-> 2, j2 |-> 5]  (was: [j1 |-> 2, j2 |-> 0]) *\n\n  --[ (unnamed) ]-->\n\nState 6 of 6 [FINAL]\n  contents = [j1 |-> 3, j2 |-> 4]  (was: [j1 |-> 2, j2 |-> 5]) *\n\n73 states generated, 14 distinct states found, 1 states left on queue.\n  States explored: 12\n  Transitions: 68\n  Time: 0.001s",
+   "generated": 73,
+   "depth": null
+  },
+  {
+   "model": "DieHard/MCDieHardest",
+   "status": 12,
+   "seconds": 0.989,
+   "cpu_seconds": 0.989,
+   "rss_mb": 30.3,
+   "states": 11566,
+   "outcome": "unconfirmed",
+   "output": "  c2 = [j1 |-> 5, j2 |-> 0, j3 |-> 0]  (was: [j1 |-> 0, j2 |-> 0, j3 |-> 0]) *\n  s1 = 6\n  s2 = 1  (was: 0) *\n\n  --[ (unnamed) ]-->\n\nState 8 of 11\n  c1 = [j1 |-> 4, j2 |-> 3]\n  c2 = [j1 |-> 2, j2 |-> 3, j3 |-> 0]  (was: [j1 |-> 5, j2 |-> 0, j3 |-> 0]) *\n  s1 = 6\n  s2 = 2  (was: 1) *\n\n  --[ (unnamed) ]-->\n\nState 9 of 11\n  c1 = [j1 |-> 4, j2 |-> 3]\n  c2 = [j1 |-> 0, j2 |-> 3, j3 |-> 2]  (was: [j1 |-> 2, j2 |-> 3, j3 |-> 0]) *\n  s1 = 6\n  s2 = 3  (was: 2) *\n\n  --[ D2.FillJug ]-->\n\nState 10 of 11\n  c1 = [j1 |-> 4, j2 |-> 3]\n  c2 = [j1 |-> 5, j2 |-> 3, j3 |-> 2]  (was: [j1 |-> 0, j2 |-> 3, j3 |-> 2]) *\n  s1 = 6\n  s2 = 4  (was: 3) *\n\n  --[ (unnamed) ]-->\n\nState 11 of 11 [FINAL]\n  c1 = [j1 |-> 4, j2 |-> 3]\n  c2 = [j1 |-> 4, j2 |-> 3, j3 |-> 3]  (was: [j1 |-> 5, j2 |-> 3, j3 |-> 2]) *\n  s1 = 6\n  s2 = 5  (was: 4) *\n\n140897 states generated, 11566 distinct states found, 3737 states left on queue.\n  States explored: 7828\n  Transitions: 110551\n  Time: 0.983s",
+   "generated": 140897,
+   "depth": null
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers",
+   "status": 0,
+   "seconds": 0.009,
+   "cpu_seconds": 0.009,
+   "rss_mb": 30.3,
+   "states": 58,
+   "outcome": "agree",
+   "output": "",
+   "generated": 174,
+   "depth": null
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophersPCal",
+   "status": 0,
+   "seconds": 0.016,
+   "cpu_seconds": 0.016,
+   "rss_mb": 30.3,
+   "states": 67,
+   "outcome": "agree",
+   "output": "",
+   "generated": 336,
+   "depth": null
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers_anim",
+   "status": 0,
+   "seconds": 0.024,
+   "cpu_seconds": 0.024,
+   "rss_mb": 30.3,
+   "states": 58,
+   "outcome": "agree",
+   "output": "",
+   "generated": 174,
+   "depth": null
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC",
+   "status": 0,
+   "seconds": 35.276,
+   "cpu_seconds": 35.246,
+   "rss_mb": 327.2,
+   "states": 112929,
+   "outcome": "agree",
+   "output": "",
+   "generated": 422781,
+   "depth": null
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC_liveliness",
+   "status": 0,
+   "seconds": 9.659,
+   "cpu_seconds": 9.659,
+   "rss_mb": 72.6,
+   "states": 14365,
+   "outcome": "agree",
+   "output": "",
+   "generated": 44581,
+   "depth": null
+  },
+  {
+   "model": "Disruptor/MCDisruptor_SPMC",
+   "status": 0,
+   "seconds": 2.963,
+   "cpu_seconds": 2.963,
+   "rss_mb": 40.9,
+   "states": 8496,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28049,
+   "depth": null
+  },
+  {
+   "model": "FiniteMonotonic/MCDistributedReplicatedLog",
+   "status": 13,
+   "seconds": 0.013,
+   "cpu_seconds": 0.013,
+   "rss_mb": 30.3,
+   "states": 37,
+   "outcome": "unconfirmed",
+   "output": "State 10 of 15\n  cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>)  (was: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>)) *\n\n  --[ (unnamed) ]-->\n\nState 11 of 15\n  cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>)  (was: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>)) *\n\n  --[ (unnamed) ]-->\n\nState 12 of 15\n  cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v>>)  (was: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>)) *\n\n  --[ (unnamed) ]-->\n\nState 13 of 15\n  cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)  (was: (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v>>)) *\n\n  --[ (unnamed) ]-->\n\nState 14 of 15\n  cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>)  (was: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)) *\n\n  --[ (unnamed) ]-->\n\nState 15 of 15 [FINAL]\n  cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v>>)  (was: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>)) *\n\nFairness information:\n  WF(action): enabled=true, taken=true: satisfied\n  WF(action): enabled=true, taken=true: satisfied\n  WF(action): enabled=true, taken=true: satisfied\n  WF(action): enabled=true, taken=true: satisfied\n  WF(action): enabled=true, taken=true: satisfied\n  WF(action): enabled=true, taken=true: satisfied\n\n271 states generated, 37 distinct states found, 0 states left on queue.\n  States explored: 37\n  Transitions: 220\n  Time: 0.006s",
+   "generated": 271,
+   "depth": null
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutex",
+   "status": 0,
+   "seconds": 1.104,
+   "cpu_seconds": 1.104,
+   "rss_mb": 30.3,
+   "states": 2028,
+   "outcome": "state count",
+   "output": "Checking spec: /tmp/tmp4qckn1o2/spec/MCFlashWithMutex.tla\n  Extends: FlashWithMutex, TLC\n  Variables: Home, Proc, Dir, MemData, UniMsg, InvMsg, RpMsg, WbMsg, ShWbMsg, NakcMsg, CurrData, PrevData, PendReqSrc, PendReqCmd, Collecting, FwdCmd, FwdSrc\n  Constants: NODE, DATA, Undefined\n  Invariants: 9\n\n  Symmetry reduction enabled for: SYMMETRY Symmetry\n  Computing initial states...\n  Found 4 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\n  Progress: 10 states explored, queue: 9\n  Progress: 100 states explored, queue: 75\n  1000 states explored | 1874/s | depth: 12 | queue: 263\n  2000 states explored | 1878/s | depth: 19 | queue: 21\nModel checking complete. No errors found.\n\n7453 states generated, 2028 distinct states found, 0 states left on queue.\n  Reachable states: 2028\n  Transitions: 7449\n  Max depth: 21\n  Time: 1.079s",
+   "generated": 7453,
+   "depth": null
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutexLive",
+   "status": 0,
+   "seconds": 6.528,
+   "cpu_seconds": 6.527,
+   "rss_mb": 47.3,
+   "states": 8096,
+   "outcome": "agree",
+   "output": "",
+   "generated": 29716,
+   "depth": null
+  },
+  {
+   "model": "GameOfLife/GameOfLife",
+   "status": 0,
+   "seconds": 116.465,
+   "cpu_seconds": 116.457,
+   "rss_mb": 173.7,
+   "states": 65536,
+   "outcome": "agree",
+   "output": "",
+   "generated": 131072,
+   "depth": null
+  },
+  {
+   "model": "GermanProtocol/MCGermanCMPWithMutex",
+   "status": 0,
+   "seconds": 0.127,
+   "cpu_seconds": 0.127,
+   "rss_mb": 30.3,
+   "states": 1539,
+   "outcome": "state count",
+   "output": "Checking spec: /tmp/tmpm3qr5zzs/spec/MCGermanCMPWithMutex.tla\n  Extends: GermanCMPWithMutex, TLC\n  Variables: cache, chan1, chan2, chan3, invSet, shrSet, exGntd, curCmd, curPtr\n  Constants: NODE, Other, NoNode\n  Invariants: 3\n\n  Symmetry reduction enabled for: SYMMETRY Symmetry\n  Computing initial states...\n  Found 1 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\n  Progress: 10 states explored, queue: 22\n  Progress: 100 states explored, queue: 99\n  1000 states explored | 12567/s | depth: 12 | queue: 120\nModel checking complete. No errors found.\n\n4598 states generated, 1539 distinct states found, 0 states left on queue.\n  Reachable states: 1539\n  Transitions: 4597\n  Max depth: 19\n  Time: 0.123s",
+   "generated": 4598,
+   "depth": null
+  },
+  {
+   "model": "GermanProtocol/MCGermanControl",
+   "status": 0,
+   "seconds": 0.114,
+   "cpu_seconds": 0.114,
+   "rss_mb": 30.3,
+   "states": 1017,
+   "outcome": "state count",
+   "output": "Checking spec: /tmp/tmp0iuit7og/spec/MCGermanControl.tla\n  Extends: GermanControl, TLC\n  Variables: cache, chan1, chan2, chan3, invSet, shrSet, exGntd, curCmd, curPtr\n  Constants: NODE, NoNode, Other\n  Invariants: 2\n\n  Resolved 1 instance(s)\n  Symmetry reduction enabled for: SYMMETRY Symmetry\n  Computing initial states...\n  Found 1 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\n  Progress: 10 states explored, queue: 12\n  Progress: 100 states explored, queue: 75\n  1000 states explored | 9406/s | depth: 18 | queue: 11\nModel checking complete. No errors found.\n\n  Properties checked: Refinement\n\n2717 states generated, 1017 distinct states found, 0 states left on queue.\n  Reachable states: 1017\n  Transitions: 2716\n  Max depth: 19\n  Time: 0.108s",
+   "generated": 2717,
+   "depth": null
+  },
+  {
+   "model": "GermanProtocol/MCGermanData",
+   "status": 0,
+   "seconds": 0.272,
+   "cpu_seconds": 0.249,
+   "rss_mb": 30.3,
+   "states": 1134,
+   "outcome": "state count",
+   "output": "Checking spec: /tmp/tmps3i_y7kc/spec/MCGermanData.tla\n  Extends: GermanData, TLC\n  Variables: cache, chan1, chan2, chan3, invSet, shrSet, exGntd, curCmd, curPtr, memData, auxData\n  Constants: NODE, DATA, NoData, NoNode\n  Invariants: 7\n\n  Resolved 1 instance(s)\n  Symmetry reduction enabled for: SYMMETRY Symmetry\n  Computing initial states...\n  Found 2 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\n  Progress: 10 states explored, queue: 12\n  Progress: 100 states explored, queue: 77\n  1000 states explored | 4701/s | depth: 15 | queue: 58\nModel checking complete. No errors found.\n\n  Properties checked: Refinement\n\n3264 states generated, 1134 distinct states found, 0 states left on queue.\n  Reachable states: 1134\n  Transitions: 3262\n  Max depth: 19\n  Time: 0.239s",
+   "generated": 3264,
+   "depth": null
+  },
+  {
+   "model": "Huang/Huang",
+   "status": 0,
+   "seconds": 53.246,
+   "cpu_seconds": 52.902,
+   "rss_mb": 1335.2,
+   "states": 81256,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1165101,
+   "depth": null
+  },
+  {
+   "model": "KeyValueStore/MCKVSSafetySmall",
+   "status": null,
+   "seconds": 300.405,
+   "cpu_seconds": 294.941,
+   "rss_mb": 3353.1,
+   "states": null,
+   "outcome": "timeout",
+   "output": "  885000 states explored | 3085/s | depth: 15 | queue: 482814\n  886000 states explored | 3084/s | depth: 15 | queue: 483334\n  887000 states explored | 3084/s | depth: 15 | queue: 483663\n  888000 states explored | 3084/s | depth: 15 | queue: 483970\n  889000 states explored | 3084/s | depth: 15 | queue: 484336\n  890000 states explored | 3084/s | depth: 15 | queue: 484756\n  891000 states explored | 3084/s | depth: 15 | queue: 485102\n  892000 states explored | 3084/s | depth: 15 | queue: 485449\n  893000 states explored | 3084/s | depth: 15 | queue: 485611\n  894000 states explored | 3084/s | depth: 15 | queue: 485734\n  895000 states explored | 3084/s | depth: 15 | queue: 486005\n  896000 states explored | 3084/s | depth: 15 | queue: 486399\n  897000 states explored | 3084/s | depth: 15 | queue: 486785\n  898000 states explored | 3084/s | depth: 15 | queue: 487051\n  899000 states explored | 3083/s | depth: 15 | queue: 487466\n  900000 states explored | 3083/s | depth: 15 | queue: 487490\n  901000 states explored | 3083/s | depth: 15 | queue: 487079\n  902000 states explored | 3083/s | depth: 15 | queue: 486819\n  903000 states explored | 3083/s | depth: 15 | queue: 486459\n  904000 states explored | 3083/s | depth: 15 | queue: 486072\n  905000 states explored | 3082/s | depth: 15 | queue: 485944\n  906000 states explored | 3082/s | depth: 15 | queue: 486535\n  907000 states explored | 3082/s | depth: 15 | queue: 487011\n  908000 states explored | 3082/s | depth: 15 | queue: 487302\n  909000 states explored | 3082/s | depth: 15 | queue: 487575\n  910000 states explored | 3082/s | depth: 15 | queue: 488033\n  911000 states explored | 3081/s | depth: 15 | queue: 488181\n  912000 states explored | 3081/s | depth: 15 | queue: 488512\n  913000 states explored | 3081/s | depth: 15 | queue: 488626\n  914000 states explored | 3081/s | depth: 15 | queue: 488373\n  915000 states explored | 3081/s | depth: 15 | queue: 488884\n  916000 states explored | 3081/s | depth: 15 | queue: 489299\n  917000 states explored | 3081/s | depth: 15 | queue: 489592\n  918000 states explored | 3080/s | depth: 15 | queue: 489963\n  919000 states explored | 3080/s | depth: 15 | queue: 490176\n  920000 states explored | 3080/s | depth: 15 | queue: 490152\n  921000 states explored | 3080/s | depth: 15 | queue: 490053\n  922000 states explored | 3080/s | depth: 15 | queue: 489916\n  923000 states explored | 3080/s | depth: 15 | queue: 489958\n  924000 states explored | 3079/s | depth: 15 | queue: 490010",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "KeyValueStore/MCKVsnap",
+   "status": 0,
+   "seconds": 82.865,
+   "cpu_seconds": 82.395,
+   "rss_mb": 3170.0,
+   "states": 60454,
+   "outcome": "agree",
+   "output": "",
+   "generated": 133129,
+   "depth": null
+  },
+  {
+   "model": "LearnProofs/MCFindHighest",
+   "status": 0,
+   "seconds": 0.55,
+   "cpu_seconds": 0.55,
+   "rss_mb": 30.3,
+   "states": 742,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1523,
+   "depth": null
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringMedium",
+   "status": 75,
+   "seconds": 0.105,
+   "cpu_seconds": 0.104,
+   "rss_mb": 36.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmp6wmldpoe/spec/MCLeastCircularSubstring.tla\n  Extends: Naturals, LeastCircularSubstring\n  Variables: b, n, f, i, j, k, pc\n  Constants: CharacterSet, CharSetSize, MaxStringLength\n  Invariants: 2\n\n  Computing initial states...\n  Found 9841 initial states\n  Starting exploration (no state limit)...\nerror: type mismatch: expected Set, got Int\n   |\n   = note: value was: 2\n   = note: error occurred while evaluating invariant\n\nState when error occurred:\nState 0\n  b  = (0 :> 0)\n  n  = 1\n  f  = (0 :> -1 @@ 1 :> -1 @@ 2 :> -1)\n  i  = -1\n  j  = 1\n  k  = 0\n  pc = \"L3\"",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringSmall",
+   "status": 75,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpc015q1ur/spec/MCLeastCircularSubstring.tla\n  Extends: Naturals, LeastCircularSubstring\n  Variables: b, n, f, i, j, k, pc\n  Constants: CharacterSet, CharSetSize, MaxStringLength\n  Invariants: 2\n\n  Computing initial states...\n  Found 127 initial states\n  Starting exploration (no state limit)...\nerror: type mismatch: expected Set, got Int\n   |\n   = note: value was: 2\n   = note: error occurred while evaluating invariant\n\nState when error occurred:\nState 0\n  b  = (0 :> 0)\n  n  = 1\n  f  = (0 :> -1 @@ 1 :> -1 @@ 2 :> -1)\n  i  = -1\n  j  = 1\n  k  = 0\n  pc = \"L3\"",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "LoopInvariance/MCBinarySearch",
+   "status": null,
+   "seconds": 300.188,
+   "cpu_seconds": 300.166,
+   "rss_mb": 295.3,
+   "states": null,
+   "outcome": "timeout",
+   "output": "Checking spec: /tmp/tmp687gb4qf/spec/MCBinarySearch.tla\n  Extends: BinarySearch\n  Variables: seq, val, low, high, result, pc\n  Constants: Values, MaxSeqLen\n  Invariants: 3\n\n  Computing initial states...\n  Found 6430 initial states\n  Starting exploration (no state limit)...",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "LoopInvariance/MCQuicksort",
+   "status": 75,
+   "seconds": 0.013,
+   "cpu_seconds": 0.013,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpo22w4amz/spec/MCQuicksort.tla\n  Extends: Quicksort\n  Variables: pc, seq, seq0, U\n  Constants: Values, MaxSeqLen\n  Invariants: 3\n\n  Computing initial states...\n  Found 120 initial states\n  Starting exploration (no state limit)...\nerror: type mismatch: expected Set, got Int\n   |\n   = note: value was: 1\n   = note: error occurred while evaluating invariant\n\nState when error occurred:\nState 0\n  pc   = \"a\"\n  seq  = <<1>>\n  seq0 = <<1>>\n  U    = {{1}}",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "Majority/MCMajority",
+   "status": 0,
+   "seconds": 0.688,
+   "cpu_seconds": 0.688,
+   "rss_mb": 30.3,
+   "states": 2733,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3459,
+   "depth": null
+  },
+  {
+   "model": "MisraReachability/MCParReach",
+   "status": 255,
+   "seconds": 0.074,
+   "cpu_seconds": 0.074,
+   "rss_mb": 46.7,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpealjcpzq/spec/MCParReach.tla\n  Extends: ParReach\n  Variables: marked, vroot, pc, u, toVroot\n  Constants: Nodes, Succ, Root, Procs\n  Invariants: 1\n\n  Resolved 1 instance(s)\n  Computing initial states...\n  Found 1 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\n  Progress: 10 states explored, queue: 7\n  Progress: 100 states explored, queue: 29\n  Running liveness checking...\nerror: `R!Spec` has a fairness condition or ENABLED over the variables of an instance that maps them to expressions rather than to distinct variables; TLA+ evaluates ENABLED there over the instance's variables, which tla-rs does not support yet\n   |\n   = note: error occurred while checking liveness property Refines\n\nThe state search completed (393 states) before the error.",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestAllGraphs",
+   "status": 151,
+   "seconds": 35.437,
+   "cpu_seconds": 35.434,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmph0uz4nkh/spec/MCReachabilityTest.tla\n  Extends: ReachabilityTest, Sequences\n  Variables: \n  Constants: Nodes, SuccSet, RandomSuccCount\n  Invariants: 0\n\n  Resolved 1 instance(s)\nerror: missing Init definition\n   |\n   = note: error occurred while evaluating Init\n",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestRandomGraphs",
+   "status": 151,
+   "seconds": 15.55,
+   "cpu_seconds": 15.549,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpha4ow7n6/spec/MCReachabilityTest.tla\n  Extends: ReachabilityTest, Sequences\n  Variables: \n  Constants: Nodes, SuccSet, RandomSuccCount\n  Invariants: 0\n\n  Resolved 1 instance(s)\nerror: missing Init definition\n   |\n   = note: error occurred while evaluating Init\n",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "MissionariesAndCannibals/MissionariesAndCannibals",
+   "status": 12,
+   "seconds": 0.016,
+   "cpu_seconds": 0.016,
+   "rss_mb": 30.3,
+   "states": 61,
+   "outcome": "unconfirmed",
+   "output": "  --[ Move ]-->\n\nState 6 of 11\n  bank_of_boat   = \"E\"  (was: \"W\") *\n  who_is_on_bank = [E |-> {c1, c2, m1, m3}, W |-> {c3, m2}]  (was: [E |-> {c1, m3}, W |-> {c2, c3, m1, m2}]) *\n\n  --[ Move ]-->\n\nState 7 of 11\n  bank_of_boat   = \"W\"  (was: \"E\") *\n  who_is_on_bank = [E |-> {c1, c2}, W |-> {c3, m1, m2, m3}]  (was: [E |-> {c1, c2, m1, m3}, W |-> {c3, m2}]) *\n\n  --[ Move ]-->\n\nState 8 of 11\n  bank_of_boat   = \"E\"  (was: \"W\") *\n  who_is_on_bank = [E |-> {c1, c2, c3}, W |-> {m1, m2, m3}]  (was: [E |-> {c1, c2}, W |-> {c3, m1, m2, m3}]) *\n\n  --[ Move ]-->\n\nState 9 of 11\n  bank_of_boat   = \"W\"  (was: \"E\") *\n  who_is_on_bank = [E |-> {c3}, W |-> {c1, c2, m1, m2, m3}]  (was: [E |-> {c1, c2, c3}, W |-> {m1, m2, m3}]) *\n\n  --[ Move ]-->\n\nState 10 of 11\n  bank_of_boat   = \"E\"  (was: \"W\") *\n  who_is_on_bank = [E |-> {c1, c3}, W |-> {c2, m1, m2, m3}]  (was: [E |-> {c3}, W |-> {c1, c2, m1, m2, m3}]) *\n\n  --[ Move ]-->\n\nState 11 of 11 [FINAL]\n  bank_of_boat   = \"W\"  (was: \"E\") *\n  who_is_on_bank = [E |-> {}, W |-> {c1, c2, c3, m1, m2, m3}]  (was: [E |-> {c1, c3}, W |-> {c2, m1, m2, m3}]) *\n\n210 states generated, 61 distinct states found, 11 states left on queue.\n  States explored: 49\n  Transitions: 209\n  Time: 0.014s",
+   "generated": 210,
+   "depth": null
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatEvenBoxes",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": 48,
+   "outcome": "agree",
+   "output": "",
+   "generated": 128,
+   "depth": null
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatOddBoxes",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": 30,
+   "outcome": "agree",
+   "output": "",
+   "generated": 78,
+   "depth": null
+  },
+  {
+   "model": "MultiCarElevator/ElevatorLivenessMedium",
+   "status": 255,
+   "seconds": 3.641,
+   "cpu_seconds": 3.641,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpem08stmq/spec/Elevator.tla\n  Extends: Integers\n  Variables: PersonState, ActiveElevatorCalls, ElevatorState\n  Constants: Person, Elevator, FloorCount\n  Invariants: 2\n\n  Computing initial states...\n  Found 64 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\n  Progress: 10 states explored, queue: 59\n  Progress: 100 states explored, queue: 63\n  1000 states explored | 1717/s | depth: 12 | queue: 162\n  2000 states explored | 1752/s | depth: 17 | queue: 227\n  3000 states explored | 1776/s | depth: 21 | queue: 201\n  4000 states explored | 1788/s | depth: 33 | queue: 55\n  Running liveness checking...\n  Reusing 4122 collected forward edge lists...\nWarning: Nat was enumerated as 0..100 (a quantifier, CHOOSE, Cardinality, set construction or assignment over it), where TLC treats Nat as infinite: it rejects enumerating it and decides membership exactly, so results that depend on it may differ from TLC: pass --symbolic-integers (cfg SYMBOLIC_INTEGERS TRUE) to treat Nat and Int as infinite\nerror: key <<1, \"Stationary\">> not in function domain\n   |\n   = note: error occurred while checking the fairness constraints for liveness\n\nThe state search completed (4122 states) before the error.",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "MultiCarElevator/ElevatorSafetySmall",
+   "status": 0,
+   "seconds": 2.28,
+   "cpu_seconds": 2.28,
+   "rss_mb": 30.3,
+   "states": 4122,
+   "outcome": "agree",
+   "output": "",
+   "generated": 14296,
+   "depth": null
+  },
+  {
+   "model": "MultiPaxos-SMR/MultiPaxos_MC_small",
+   "status": null,
+   "seconds": 300.26,
+   "cpu_seconds": 299.393,
+   "rss_mb": 1473.6,
+   "states": null,
+   "outcome": "timeout",
+   "output": "Checking spec: /tmp/tmp0is1gdvh/spec/MultiPaxos_MC.tla\n  Extends: MultiPaxos\n  Variables: msgs, node, pending, observed, pc\n  Constants: Replicas, Writes, Reads, MaxBallot\n  Invariants: 2\n\n  Symmetry reduction enabled for: SYMMETRY SymmetricPerms\n  Computing initial states...\n  Found 1 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\n  Progress: 10 states explored, queue: 10",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "N-Queens/Queens.toolbox/FourQueens/MC",
+   "status": 12,
+   "seconds": 0.02,
+   "cpu_seconds": 0.02,
+   "rss_mb": 30.3,
+   "states": 34,
+   "outcome": "unconfirmed",
+   "output": "  Starting exploration (no state limit)...\n  Exploring states...\n  Progress: 10 states explored, queue: 19\nInvariant 2 (NoSolutions) violated!\n\nCounterexample trace (5 states):\n  (* marks changed variables)\n\nState 0 of 4\n  todo = {<<>>}\n  sols = {}\n\n  --[ PlaceQueen ]-->\n\nState 1 of 4\n  todo = {<<1>>, <<2>>, <<3>>, <<4>>}  (was: {<<>>}) *\n  sols = {}\n\n  --[ PlaceQueen ]-->\n\nState 2 of 4\n  todo = {<<1>>, <<2, 4>>, <<3>>, <<4>>}  (was: {<<1>>, <<2>>, <<3>>, <<4>>}) *\n  sols = {}\n\n  --[ PlaceQueen ]-->\n\nState 3 of 4\n  todo = {<<1>>, <<2, 4, 1>>, <<3>>, <<4>>}  (was: {<<1>>, <<2, 4>>, <<3>>, <<4>>}) *\n  sols = {}\n\n  --[ PlaceQueen ]-->\n\nState 4 of 4 [FINAL]\n  todo = {<<1>>, <<3>>, <<4>>}  (was: {<<1>>, <<2, 4, 1>>, <<3>>, <<4>>}) *\n  sols = {<<2, 4, 1, 3>>}  (was: {}) *\n\n51 states generated, 34 distinct states found, 21 states left on queue.\n  States explored: 12\n  Transitions: 50\n  Time: 0.018s",
+   "generated": 51,
+   "depth": null
+  },
+  {
+   "model": "N-Queens/QueensPluscal.toolbox/FourQueens/MC",
+   "status": 12,
+   "seconds": 0.02,
+   "cpu_seconds": 0.019,
+   "rss_mb": 30.3,
+   "states": 34,
+   "outcome": "unconfirmed",
+   "output": "Counterexample trace (5 states):\n  (* marks changed variables)\n\nState 0 of 4\n  todo = {<<>>}\n  sols = {}\n  pc   = \"nxtQ\"\n\n  --[ nxtQ ]-->\n\nState 1 of 4\n  todo = {<<1>>, <<2>>, <<3>>, <<4>>}  (was: {<<>>}) *\n  sols = {}\n  pc   = \"nxtQ\"\n\n  --[ nxtQ ]-->\n\nState 2 of 4\n  todo = {<<1>>, <<2, 4>>, <<3>>, <<4>>}  (was: {<<1>>, <<2>>, <<3>>, <<4>>}) *\n  sols = {}\n  pc   = \"nxtQ\"\n\n  --[ nxtQ ]-->\n\nState 3 of 4\n  todo = {<<1>>, <<2, 4, 1>>, <<3>>, <<4>>}  (was: {<<1>>, <<2, 4>>, <<3>>, <<4>>}) *\n  sols = {}\n  pc   = \"nxtQ\"\n\n  --[ nxtQ ]-->\n\nState 4 of 4 [FINAL]\n  todo = {<<1>>, <<3>>, <<4>>}  (was: {<<1>>, <<2, 4, 1>>, <<3>>, <<4>>}) *\n  sols = {<<2, 4, 1, 3>>}  (was: {}) *\n  pc   = \"nxtQ\"\n\n51 states generated, 34 distinct states found, 21 states left on queue.\n  States explored: 12\n  Transitions: 50\n  Time: 0.018s",
+   "generated": 51,
+   "depth": null
+  },
+  {
+   "model": "NanoBlockchain/MCNanoMedium",
+   "status": 151,
+   "seconds": 0.012,
+   "cpu_seconds": 0.012,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpnkafd7_7/spec/MCNano.tla\n  Extends: Naturals, FiniteSets\n  Variables: hashFunction, lastHash, distributedLedger, received\n  Constants: CalculateHash, Hash, NoHashVal, PrivateKey, PublicKey, Node, GenesisBalance, NoBlockVal\n  Invariants: 2\n\n  Resolved 1 instance(s)\nerror: substitution 'CalculateHash <- CalculateHashImpl': 'CalculateHashImpl' takes parameters, and a constant can only be replaced by a definition without them\n",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "NanoBlockchain/MCNanoSmall",
+   "status": 151,
+   "seconds": 0.012,
+   "cpu_seconds": 0.012,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpz799w3cf/spec/MCNano.tla\n  Extends: Naturals, FiniteSets\n  Variables: hashFunction, lastHash, distributedLedger, received\n  Constants: CalculateHash, Hash, NoHashVal, PrivateKey, PublicKey, Node, GenesisBalance, NoBlockVal\n  Invariants: 2\n\n  Resolved 1 instance(s)\nerror: substitution 'CalculateHash <- CalculateHashImpl': 'CalculateHashImpl' takes parameters, and a constant can only be replaced by a definition without them\n",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "Paxos/MCConsensus",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.3,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 7,
+   "depth": null
+  },
+  {
+   "model": "Paxos/MCPaxos",
+   "status": 150,
+   "seconds": 0.011,
+   "cpu_seconds": 0.011,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "  Warning: failed to parse operator 'IInv': unexpected integer `2` (expected identifier, found integer `2`)\n    --> /tmp/tmprg9wyh79/spec/MCPaxos.tla:42:16\n  Warning: failed to parse operator 'Inv1': unexpected integer `1` (expected identifier, found integer `1`)\n    --> /tmp/tmprg9wyh79/spec/MCPaxos.tla:58:13\n  Warning: failed to parse operator 'Inv2': unexpected integer `2` (expected identifier, found integer `2`)\n    --> /tmp/tmprg9wyh79/spec/MCPaxos.tla:59:13\n  Warning: failed to parse operator 'Inv3': unexpected integer `3` (expected identifier, found integer `3`)\n    --> /tmp/tmprg9wyh79/spec/MCPaxos.tla:60:13\n  Warning: failed to parse operator 'Inv4': unexpected integer `4` (expected identifier, found integer `4`)\n    --> /tmp/tmprg9wyh79/spec/MCPaxos.tla:61:13\nerror applying /tmp/tmprg9wyh79/spec/MCPaxos.cfg: INVARIANT `Inv1` is defined, but its definition did not parse: line 58, column 13: unexpected integer `1` (expected identifier, found integer `1`)",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "Paxos/MCVoting",
+   "status": 0,
+   "seconds": 0.081,
+   "cpu_seconds": 0.081,
+   "rss_mb": 30.3,
+   "states": 113,
+   "outcome": "state count",
+   "output": "Checking spec: /tmp/tmpzicmq7ct/spec/MCVoting.tla\n  Extends: Voting, TLC\n  Variables: votes, maxBal\n  Constants: Value, Acceptor, Quorum, a1, a2, a3, v1, v2\n  Invariants: 1\n\n  Resolved 1 instance(s)\n  Symmetry reduction enabled for: SYMMETRY MCSymmetry\n  Computing initial states...\n  Found 1 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\n  Progress: 10 states explored, queue: 17\n  Progress: 100 states explored, queue: 9\nModel checking complete. No errors found.\n\n  Properties checked: ConsensusSpecBar\n\n481 states generated, 113 distinct states found, 0 states left on queue.\n  Reachable states: 113\n  Transitions: 480\n  Max depth: 11\n  Time: 0.065s",
+   "generated": 481,
+   "depth": null
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCConsensus",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.3,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 4,
+   "depth": null
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosSmall",
+   "status": 0,
+   "seconds": 122.064,
+   "cpu_seconds": 121.991,
+   "rss_mb": 567.7,
+   "states": 185369,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1316584,
+   "depth": null
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosTiny",
+   "status": 0,
+   "seconds": 1.608,
+   "cpu_seconds": 1.608,
+   "rss_mb": 30.3,
+   "states": 3921,
+   "outcome": "agree",
+   "output": "",
+   "generated": 22995,
+   "depth": null
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCVoting",
+   "status": 0,
+   "seconds": 5.702,
+   "cpu_seconds": 5.701,
+   "rss_mb": 30.3,
+   "states": 6752,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26905,
+   "depth": null
+  },
+  {
+   "model": "Prisoners/Prisoners",
+   "status": 0,
+   "seconds": 0.009,
+   "cpu_seconds": 0.009,
+   "rss_mb": 30.3,
+   "states": 214,
+   "outcome": "agree",
+   "output": "",
+   "generated": 860,
+   "depth": null
+  },
+  {
+   "model": "Prisoners_Single_Switch/Prisoner",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": 16,
+   "outcome": "agree",
+   "output": "",
+   "generated": 49,
+   "depth": null
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerLightUnknown",
+   "status": 0,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.3,
+   "states": 62,
+   "outcome": "agree",
+   "output": "",
+   "generated": 188,
+   "depth": null
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSolo",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": 2,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3,
+   "depth": null
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSoloLightUnknown",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6,
+   "depth": null
+  },
+  {
+   "model": "ReadersWriters/MC",
+   "status": 0,
+   "seconds": 2.011,
+   "cpu_seconds": 2.01,
+   "rss_mb": 44.5,
+   "states": 21527,
+   "outcome": "agree",
+   "output": "",
+   "generated": 59674,
+   "depth": null
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_New_Solution_Spec/MC",
+   "status": 150,
+   "seconds": 0.007,
+   "cpu_seconds": 0.007,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "error: parse error in module Bitwise: /tmp/tmpcitowexk/spec/Bitwise.tla:16:3: unexpected `&` (expected `==`, found `&`)\n",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_Spec/MC",
+   "status": 150,
+   "seconds": 0.006,
+   "cpu_seconds": 0.006,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "error: parse error in module Bitwise: /tmp/tmp3tmto2xe/spec/Bitwise.tla:16:3: unexpected `&` (expected `==`, found `&`)\n",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "SimplifiedFastPaxos/FastPaxos",
+   "status": null,
+   "seconds": 300.341,
+   "cpu_seconds": 293.41,
+   "rss_mb": 3883.6,
+   "states": null,
+   "outcome": "timeout",
+   "output": "  347000 states explored | 1295/s | depth: 17 | queue: 33093\n  348000 states explored | 1295/s | depth: 17 | queue: 32639\n  349000 states explored | 1295/s | depth: 17 | queue: 32253\n  350000 states explored | 1295/s | depth: 17 | queue: 31769\n  351000 states explored | 1294/s | depth: 17 | queue: 31410\n  352000 states explored | 1294/s | depth: 17 | queue: 31009\n  353000 states explored | 1294/s | depth: 17 | queue: 30641\n  354000 states explored | 1294/s | depth: 17 | queue: 30259\n  355000 states explored | 1294/s | depth: 17 | queue: 29730\n  356000 states explored | 1293/s | depth: 17 | queue: 29175\n  357000 states explored | 1294/s | depth: 17 | queue: 28562\n  358000 states explored | 1294/s | depth: 17 | queue: 27935\n  359000 states explored | 1294/s | depth: 17 | queue: 27295\n  360000 states explored | 1294/s | depth: 17 | queue: 26639\n  361000 states explored | 1295/s | depth: 17 | queue: 25965\n  362000 states explored | 1295/s | depth: 17 | queue: 25339\n  363000 states explored | 1295/s | depth: 18 | queue: 24660\n  364000 states explored | 1294/s | depth: 18 | queue: 23973\n  365000 states explored | 1294/s | depth: 18 | queue: 23284\n  366000 states explored | 1294/s | depth: 18 | queue: 22642\n  367000 states explored | 1294/s | depth: 18 | queue: 21994\n  368000 states explored | 1294/s | depth: 18 | queue: 21255\n  369000 states explored | 1293/s | depth: 18 | queue: 20648\n  370000 states explored | 1293/s | depth: 18 | queue: 20044\n  371000 states explored | 1293/s | depth: 18 | queue: 19506\n  372000 states explored | 1292/s | depth: 18 | queue: 18891\n  373000 states explored | 1292/s | depth: 18 | queue: 18243\n  374000 states explored | 1292/s | depth: 18 | queue: 17590\n  375000 states explored | 1292/s | depth: 18 | queue: 16917\n  376000 states explored | 1292/s | depth: 18 | queue: 16322\n  377000 states explored | 1291/s | depth: 18 | queue: 15783\n  378000 states explored | 1291/s | depth: 18 | queue: 15189\n  379000 states explored | 1291/s | depth: 18 | queue: 14616\n  380000 states explored | 1290/s | depth: 18 | queue: 14073\n  381000 states explored | 1290/s | depth: 18 | queue: 13462\n  382000 states explored | 1290/s | depth: 18 | queue: 12852\n  383000 states explored | 1289/s | depth: 18 | queue: 12304\n  384000 states explored | 1289/s | depth: 18 | queue: 11769\n  385000 states explored | 1289/s | depth: 18 | queue: 11146\n  386000 states explored | 1289/s | depth: 18 | queue: 10378",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "SimplifiedFastPaxos/Paxos",
+   "status": 0,
+   "seconds": 5.619,
+   "cpu_seconds": 5.618,
+   "rss_mb": 107.3,
+   "states": 9514,
+   "outcome": "state count",
+   "output": "Checking spec: /tmp/tmppadnlo_7/spec/Paxos.tla\n  Extends: TLC, Naturals, FiniteSets, Integers\n  Variables: messages, decision, maxBallot, maxVBallot, maxValue\n  Constants: any, none, Replicas, Values, Ballots, Quorums\n  Invariants: 2\n\n  Symmetry reduction enabled for: SYMMETRY PaxosSymmetry\n  Computing initial states...\n  Found 1 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\n  Progress: 10 states explored, queue: 6\n  Progress: 100 states explored, queue: 111\n  1000 states explored | 1720/s | depth: 11 | queue: 653\n  2000 states explored | 1712/s | depth: 13 | queue: 1063\n  3000 states explored | 1724/s | depth: 14 | queue: 1308\n  4000 states explored | 1736/s | depth: 15 | queue: 1447\n  5000 states explored | 1750/s | depth: 15 | queue: 1520\n  6000 states explored | 1772/s | depth: 16 | queue: 1346\n  7000 states explored | 1777/s | depth: 17 | queue: 1283\n  8000 states explored | 1777/s | depth: 17 | queue: 979\n  9000 states explored | 1776/s | depth: 18 | queue: 397\n  Running liveness checking...\n  Reusing 9514 collected forward edge lists...\nModel checking complete. No errors found.\n\n  Properties checked: PaxosConsistency\n\n94147 states generated, 9514 distinct states found, 0 states left on queue.\n  Reachable states: 9514\n  Transitions: 48029\n  Max depth: 22\n  Time: 5.367s",
+   "generated": 94147,
+   "depth": null
+  },
+  {
+   "model": "SingleLaneBridge/MC",
+   "status": 0,
+   "seconds": 1.969,
+   "cpu_seconds": 1.968,
+   "rss_mb": 30.3,
+   "states": 3605,
+   "outcome": "agree",
+   "output": "",
+   "generated": 20181,
+   "depth": null
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles",
+   "status": 12,
+   "seconds": 4.012,
+   "cpu_seconds": 4.012,
+   "rss_mb": 30.3,
+   "states": 24005,
+   "outcome": "unconfirmed",
+   "output": "\n  --[ (unnamed) ]-->\n\nState 110 of 116\n  board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}}  (was: {{<<0, 0>>, <<0, 1>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}}) *\n\n  --[ (unnamed) ]-->\n\nState 111 of 116\n  board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}  (was: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}}) *\n\n  --[ (unnamed) ]-->\n\nState 112 of 116\n  board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}  (was: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}) *\n\n  --[ (unnamed) ]-->\n\nState 113 of 116\n  board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}  (was: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}) *\n\n  --[ (unnamed) ]-->\n\nState 114 of 116\n  board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<2, 3>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}  (was: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}) *\n\n  --[ (unnamed) ]-->\n\nState 115 of 116\n  board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 3>>}, {<<3, 4>>}}  (was: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<2, 3>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}) *\n\n  --[ (unnamed) ]-->\n\nState 116 of 116 [FINAL]\n  board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<1, 3>>, <<1, 4>>, <<2, 3>>, <<2, 4>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 3>>}, {<<3, 4>>}}  (was: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 3>>}, {<<3, 4>>}}) *\n\n81561 states generated, 24005 distinct states found, 74 states left on queue.\n  States explored: 23930\n  Transitions: 77735\n  Time: 3.986s",
+   "generated": 81561,
+   "depth": null
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles_anim",
+   "status": 12,
+   "seconds": 4.731,
+   "cpu_seconds": 4.731,
+   "rss_mb": 30.3,
+   "states": 24005,
+   "outcome": "unconfirmed",
+   "output": "\n  --[ (unnamed) ]-->\n\nState 110 of 116\n  board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}}  (was: {{<<0, 0>>, <<0, 1>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}}) *\n\n  --[ (unnamed) ]-->\n\nState 111 of 116\n  board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}  (was: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}}) *\n\n  --[ (unnamed) ]-->\n\nState 112 of 116\n  board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}  (was: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}) *\n\n  --[ (unnamed) ]-->\n\nState 113 of 116\n  board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}  (was: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}) *\n\n  --[ (unnamed) ]-->\n\nState 114 of 116\n  board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<2, 3>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}  (was: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}) *\n\n  --[ (unnamed) ]-->\n\nState 115 of 116\n  board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 3>>}, {<<3, 4>>}}  (was: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<2, 3>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}) *\n\n  --[ (unnamed) ]-->\n\nState 116 of 116 [FINAL]\n  board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<1, 3>>, <<1, 4>>, <<2, 3>>, <<2, 4>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 3>>}, {<<3, 4>>}}  (was: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 3>>}, {<<3, 4>>}}) *\n\n81561 states generated, 24005 distinct states found, 74 states left on queue.\n  States explored: 23930\n  Transitions: 77735\n  Time: 4.684s",
+   "generated": 81561,
+   "depth": null
+  },
+  {
+   "model": "SlushProtocol/SlushMedium",
+   "status": null,
+   "seconds": 300.186,
+   "cpu_seconds": 297.531,
+   "rss_mb": 2209.7,
+   "states": null,
+   "outcome": "timeout",
+   "output": "  1085000 states explored | 3750/s | depth: 33 | queue: 144807\n  1086000 states explored | 3750/s | depth: 33 | queue: 144754\n  1087000 states explored | 3749/s | depth: 34 | queue: 144682\n  1088000 states explored | 3749/s | depth: 34 | queue: 144920\n  1089000 states explored | 3749/s | depth: 34 | queue: 145293\n  1090000 states explored | 3749/s | depth: 34 | queue: 145447\n  1091000 states explored | 3749/s | depth: 34 | queue: 145633\n  1092000 states explored | 3748/s | depth: 34 | queue: 145920\n  1093000 states explored | 3748/s | depth: 34 | queue: 146150\n  1094000 states explored | 3748/s | depth: 34 | queue: 146369\n  1095000 states explored | 3748/s | depth: 34 | queue: 146579\n  1096000 states explored | 3748/s | depth: 34 | queue: 146582\n  1097000 states explored | 3748/s | depth: 34 | queue: 146751\n  1098000 states explored | 3748/s | depth: 34 | queue: 146881\n  1099000 states explored | 3748/s | depth: 34 | queue: 146849\n  1100000 states explored | 3747/s | depth: 34 | queue: 146790\n  1101000 states explored | 3747/s | depth: 34 | queue: 147183\n  1102000 states explored | 3747/s | depth: 34 | queue: 147543\n  1103000 states explored | 3748/s | depth: 34 | queue: 147875\n  1104000 states explored | 3747/s | depth: 34 | queue: 148203\n  1105000 states explored | 3747/s | depth: 34 | queue: 148317\n  1106000 states explored | 3748/s | depth: 34 | queue: 148410\n  1107000 states explored | 3748/s | depth: 34 | queue: 148626\n  1108000 states explored | 3748/s | depth: 34 | queue: 148839\n  1109000 states explored | 3748/s | depth: 34 | queue: 149059\n  1110000 states explored | 3748/s | depth: 34 | queue: 149310\n  1111000 states explored | 3748/s | depth: 34 | queue: 149540\n  1112000 states explored | 3748/s | depth: 34 | queue: 149750\n  1113000 states explored | 3748/s | depth: 34 | queue: 149782\n  1114000 states explored | 3749/s | depth: 34 | queue: 150036\n  1115000 states explored | 3749/s | depth: 34 | queue: 150246\n  1116000 states explored | 3748/s | depth: 34 | queue: 150405\n  1117000 states explored | 3749/s | depth: 34 | queue: 150615\n  1118000 states explored | 3749/s | depth: 34 | queue: 150734\n  1119000 states explored | 3749/s | depth: 34 | queue: 150735\n  1120000 states explored | 3748/s | depth: 34 | queue: 150898\n  1121000 states explored | 3749/s | depth: 34 | queue: 151031\n  1122000 states explored | 3749/s | depth: 34 | queue: 151171\n  1123000 states explored | 3749/s | depth: 34 | queue: 151279\n  1124000 states explored | 3749/s | depth: 34 | queue: 151307",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "SlushProtocol/SlushSmall",
+   "status": 0,
+   "seconds": 68.638,
+   "cpu_seconds": 68.595,
+   "rss_mb": 405.2,
+   "states": 274678,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1621541,
+   "depth": null
+  },
+  {
+   "model": "SpanningTree/SpanTree",
+   "status": 0,
+   "seconds": 0.093,
+   "cpu_seconds": 0.093,
+   "rss_mb": 30.3,
+   "states": 1236,
+   "outcome": "agree",
+   "output": "",
+   "generated": 10278,
+   "depth": null
+  },
+  {
+   "model": "SpanningTree/SpanTreeRandom",
+   "status": 151,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpf30dyvcb/spec/SpanTreeRandom.tla\n  Extends: Integers, FiniteSets, TLC\n  Variables: mom, dist\n  Constants: Nodes, Root, MaxCardinality\n  Invariants: 2\n\n  Computing initial states...\n  Found 1 initial states\n  Starting exploration (no state limit)...\nerror: PROPERTY 'Liveness': TLCGet, RandomElement, the time built-ins and TLCExt's Trace and TLCGetOrDefault are not supported in a temporal formula: their value depends on the run, not on the state\n",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "SpanningTree/SpanTreeTest4Nodes",
+   "status": 0,
+   "seconds": 0.466,
+   "cpu_seconds": 0.466,
+   "rss_mb": 30.4,
+   "states": 3984,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21784,
+   "depth": null
+  },
+  {
+   "model": "SpecificationRefinement/abstract",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5,
+   "depth": null
+  },
+  {
+   "model": "SpecificationRefinement/bad",
+   "status": 13,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": 12,
+   "outcome": "unconfirmed",
+   "output": "Counterexample trace (5 states):\n  (* marks changed variables)\n\nState 0 of 4\n  pc      = <<\"start\", \"start\">>\n  counter = 0\n  tmp     = <<0, 0>>\n\n  --[ Next ]-->\n\nState 1 of 4\n  pc      = <<\"inc\", \"start\">>  (was: <<\"start\", \"start\">>) *\n  counter = 0\n  tmp     = <<0, 0>>\n\n  --[ Next ]-->\n\nState 2 of 4\n  pc      = <<\"inc\", \"inc\">>  (was: <<\"inc\", \"start\">>) *\n  counter = 0\n  tmp     = <<0, 0>>\n\n  --[ Next ]-->\n\nState 3 of 4\n  pc      = <<\"done\", \"inc\">>  (was: <<\"inc\", \"inc\">>) *\n  counter = 1  (was: 0) *\n  tmp     = <<0, 0>>\n\n  --[ Next ]-->\n\nState 4 of 4 [FINAL]\n  pc      = <<\"done\", \"done\">>  (was: <<\"done\", \"inc\">>) *\n  counter = 1\n  tmp     = <<0, 0>>\n\n13 states generated, 12 distinct states found, 3 states left on queue.\n  States explored: 8\n  Transitions: 12\n  Time: 0.000s",
+   "generated": 13,
+   "depth": null
+  },
+  {
+   "model": "SpecificationRefinement/good",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": 9,
+   "outcome": "agree",
+   "output": "",
+   "generated": 9,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/AdvancedExamples/MCInnerSequential",
+   "status": 0,
+   "seconds": 0.896,
+   "cpu_seconds": 0.896,
+   "rss_mb": 53.5,
+   "states": 3528,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24368,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/AsynchInterface",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 30,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/Channel",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.3,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 30,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/PrintValues",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.3,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCInternalMemory",
+   "status": 151,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpcifx62at/spec/MCInternalMemory.tla\n  Extends: InternalMemory\n  Variables: memInt, mem, ctl, buf\n  Constants: Send, Reply, InitMemInt, Proc, Adr, Val\n  Invariants: 1\n\nerror: substitution 'Send <- MCSend': 'MCSend' takes parameters, and a constant can only be replaced by a definition without them\n",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCWriteThroughCache",
+   "status": 151,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmp1om8m2g_/spec/MCWriteThroughCache.tla\n  Extends: WriteThroughCacheInstanced\n  Variables: memInt, wmem, ctl, buf, cache, memQ\n  Constants: Send, Reply, InitMemInt, Proc, Adr, Val, QLen\n  Invariants: 3\n\nerror: substitution 'Send <- MCSend': 'MCSend' takes parameters, and a constant can only be replaced by a definition without them\n",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/FIFO/MCInnerFIFO",
+   "status": 0,
+   "seconds": 0.061,
+   "cpu_seconds": 0.06,
+   "rss_mb": 30.3,
+   "states": 3864,
+   "outcome": "agree",
+   "output": "",
+   "generated": 9660,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.3,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock2",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.3,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/LiveHourClock",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.3,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveInternalMemory",
+   "status": 151,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpuo74kc2k/spec/MCLiveInternalMemory.tla\n  Extends: LiveInternalMemory\n  Variables: memInt, mem, ctl, buf\n  Constants: Send, Reply, InitMemInt, Proc, Adr, Val\n  Invariants: 0\n\nerror: substitution 'Send <- MCSend': 'MCSend' takes parameters, and a constant can only be replaced by a definition without them\n",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveWriteThroughCache",
+   "status": 151,
+   "seconds": 0.006,
+   "cpu_seconds": 0.006,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpsvk3figp/spec/MCLiveWriteThroughCache.tla\n  Extends: LiveWriteThroughCache\n  Variables: memInt, wmem, ctl, buf, cache, memQ\n  Constants: Send, Reply, InitMemInt, Proc, Adr, Val, QLen\n  Invariants: 0\n\nerror: substitution 'Send <- MCSend': 'MCSend' takes parameters, and a constant can only be replaced by a definition without them\n",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/RealTime/MCRealTimeHourClock",
+   "status": 13,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.3,
+   "states": 216,
+   "outcome": "unconfirmed",
+   "output": "  Exploring states...\n  Progress: 10 states explored, queue: 83\n  Progress: 100 states explored, queue: 116\n  Running liveness checking...\n  Reusing 216 collected forward edge lists...\nLiveness property violated: ErrorTemporal\n\nPrefix trace (2 states):\n  (* marks changed variables)\n\nState 0 of 1\n  hr  = 1\n  now = 1\n  t   = 0\n\n  --[ (unnamed) ]-->\n\nState 1 of 1 [FINAL]\n  hr  = 1\n  now = 4  (was: 1) *\n  t   = 3  (was: 0) *\n\nCycle (2 states):\n\nState 0 of 1\n  hr  = 1\n  now = 4\n  t   = 3\n\n  --[ (unnamed) ]-->\n\nState 1 of 1 [FINAL]\n  hr  = 1\n  now = 4\n  t   = 3\n\n696 states generated, 216 distinct states found, 0 states left on queue.\n  States explored: 216\n  Transitions: 624\n  Time: 0.002s",
+   "generated": 696,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/SimpleMath/SimpleMath",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/TLC/ABCorrectness",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.3,
+   "states": 20,
+   "outcome": "agree",
+   "output": "",
+   "generated": 36,
+   "depth": null
+  },
+  {
+   "model": "SpecifyingSystems/TLC/MCAlternatingBit",
+   "status": 0,
+   "seconds": 0.018,
+   "cpu_seconds": 0.018,
+   "rss_mb": 30.3,
+   "states": 240,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1392,
+   "depth": null
+  },
+  {
+   "model": "StaleViewShrink/StaleShrink",
+   "status": 0,
+   "seconds": 1.611,
+   "cpu_seconds": 1.611,
+   "rss_mb": 30.3,
+   "states": 16848,
+   "outcome": "agree",
+   "output": "",
+   "generated": 33477,
+   "depth": null
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6Wait2x",
+   "status": 0,
+   "seconds": 4.081,
+   "cpu_seconds": 4.081,
+   "rss_mb": 35.5,
+   "states": 43348,
+   "outcome": "agree",
+   "output": "",
+   "generated": 79074,
+   "depth": null
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV3Cascade",
+   "status": 12,
+   "seconds": 2.535,
+   "cpu_seconds": 2.535,
+   "rss_mb": 30.3,
+   "states": 32551,
+   "outcome": "unconfirmed",
+   "output": "  --[ AdvanceTime ]-->\n\nState 12 of 15\n  now       = 6  (was: 5) *\n  holds     = {1, 2}\n  intent    = <<7, 6, 0, 0>>\n  announced = {1, 2, 3, 4}\n  snapshots = <<<<{1, 2, 3}, {1, 2, 3}>>, <<{1, 2}, {1, 2}>>>>  (was: <<<<{1, 2, 3, 4}, {1, 2, 3, 4}>>, <<{1, 2, 3}, {1, 2, 3}>>>>) *\n\n  --[ Recheck ]-->\n\nState 13 of 15\n  now       = 6\n  holds     = {1}  (was: {1, 2}) *\n  intent    = <<7, 0, 0, 0>>  (was: <<7, 6, 0, 0>>) *\n  announced = {1, 2, 3, 4}\n  snapshots = <<<<{1, 2, 3}, {1, 2, 3}>>, <<{1, 2}, {1, 2}>>>>\n\n  --[ AdvanceTime ]-->\n\nState 14 of 15\n  now       = 7  (was: 6) *\n  holds     = {1}\n  intent    = <<7, 0, 0, 0>>\n  announced = {1, 2, 3, 4}\n  snapshots = <<<<{1, 2}, {1, 2}>>, <<{1}, {1}>>>>  (was: <<<<{1, 2, 3}, {1, 2, 3}>>, <<{1, 2}, {1, 2}>>>>) *\n\n  --[ Recheck ]-->\n\nState 15 of 15 [FINAL]\n  now       = 7\n  holds     = {}  (was: {1}) *\n  intent    = <<0, 0, 0, 0>>  (was: <<7, 0, 0, 0>>) *\n  announced = {1, 2, 3, 4}\n  snapshots = <<<<{1, 2}, {1, 2}>>, <<{1}, {1}>>>>\n\n57417 states generated, 32551 distinct states found, 3841 states left on queue.\n  States explored: 28709\n  Transitions: 44698\n  Time: 2.512s",
+   "generated": 57417,
+   "depth": null
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6TooShort",
+   "status": 12,
+   "seconds": 0.15,
+   "cpu_seconds": 0.15,
+   "rss_mb": 30.3,
+   "states": 2132,
+   "outcome": "unconfirmed",
+   "output": "  --[ Recheck ]-->\n\nState 6 of 9\n  now       = 1\n  holds     = {2, 3, 4}  (was: {1, 2, 3, 4}) *\n  intent    = <<0, 1, 1, 1>>  (was: <<1, 1, 1, 1>>) *\n  announced = {1, 2, 3, 4}\n  snapshots = <<<<{1, 2, 3, 4}, {1, 2, 3, 4}>>>>\n\n  --[ Recheck ]-->\n\nState 7 of 9\n  now       = 1\n  holds     = {3, 4}  (was: {2, 3, 4}) *\n  intent    = <<0, 0, 1, 1>>  (was: <<0, 1, 1, 1>>) *\n  announced = {1, 2, 3, 4}\n  snapshots = <<<<{1, 2, 3, 4}, {1, 2, 3, 4}>>>>\n\n  --[ Recheck ]-->\n\nState 8 of 9\n  now       = 1\n  holds     = {4}  (was: {3, 4}) *\n  intent    = <<0, 0, 0, 1>>  (was: <<0, 0, 1, 1>>) *\n  announced = {1, 2, 3, 4}\n  snapshots = <<<<{1, 2, 3, 4}, {1, 2, 3, 4}>>>>\n\n  --[ Recheck ]-->\n\nState 9 of 9 [FINAL]\n  now       = 1\n  holds     = {}  (was: {4}) *\n  intent    = <<0, 0, 0, 0>>  (was: <<0, 0, 0, 1>>) *\n  announced = {1, 2, 3, 4}\n  snapshots = <<<<{1, 2, 3, 4}, {1, 2, 3, 4}>>>>\n\n4451 states generated, 2132 distinct states found, 844 states left on queue.\n  States explored: 1287\n  Transitions: 3454\n  Time: 0.147s",
+   "generated": 4451,
+   "depth": null
+  },
+  {
+   "model": "Stones/Stones",
+   "status": 0,
+   "seconds": 0.042,
+   "cpu_seconds": 0.042,
+   "rss_mb": 30.3,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null
+  },
+  {
+   "model": "TLC/TestGraphs",
+   "status": 255,
+   "seconds": 0.679,
+   "cpu_seconds": 0.679,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpvtdnpyby/spec/TestGraphs.tla\n  Extends: StateGraphs\n  Variables: S, C, state, successors, i, counterexample, T, L, pc\n  Constants: null\n  Invariants: 0\n\n  Resolved 2 instance(s)\n  Computing initial states...\n  Found 1 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\n  Progress: 10 states explored, queue: 1\n  Progress: 100 states explored, queue: 23\n  1000 states explored | 3153/s | depth: 37 | queue: 88\n  2000 states explored | 3491/s | depth: 44 | queue: 159\n  Running liveness checking...\nerror: `TLCMC!MCR#8!Spec` has a fairness condition or ENABLED over the variables of an instance that maps them to expressions rather than to distinct variables; TLA+ evaluates ENABLED there over the instance's variables, which tla-rs does not support yet\n   |\n   = note: error occurred while checking liveness property Refinement\n\nThe state search completed (2590 states) before the error.",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "TeachingConcurrency/Simple",
+   "status": 0,
+   "seconds": 0.035,
+   "cpu_seconds": 0.035,
+   "rss_mb": 30.3,
+   "states": 723,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1842,
+   "depth": null
+  },
+  {
+   "model": "TeachingConcurrency/SimpleRegular",
+   "status": 0,
+   "seconds": 29.506,
+   "cpu_seconds": 29.453,
+   "rss_mb": 426.1,
+   "states": 277726,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1454776,
+   "depth": null
+  },
+  {
+   "model": "TransitiveClosure/TransitiveClosure",
+   "status": 0,
+   "seconds": 3.438,
+   "cpu_seconds": 3.438,
+   "rss_mb": 30.3,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null
+  },
+  {
+   "model": "TwoPhase/MCTwoPhase",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5,
+   "depth": null
+  },
+  {
+   "model": "YoYo/MCYoYoNoPruning",
+   "status": 0,
+   "seconds": 0.078,
+   "cpu_seconds": 0.078,
+   "rss_mb": 30.3,
+   "states": 60,
+   "outcome": "agree",
+   "output": "",
+   "generated": 110,
+   "depth": null
+  },
+  {
+   "model": "YoYo/MCYoYoPruning",
+   "status": 0,
+   "seconds": 0.208,
+   "cpu_seconds": 0.208,
+   "rss_mb": 30.3,
+   "states": 102,
+   "outcome": "agree",
+   "output": "",
+   "generated": 157,
+   "depth": null
+  },
+  {
+   "model": "YoYo/YoYoAllGraphs",
+   "status": 0,
+   "seconds": 58.474,
+   "cpu_seconds": 58.468,
+   "rss_mb": 92.9,
+   "states": 26731,
+   "outcome": "agree",
+   "output": "",
+   "generated": 48535,
+   "depth": null
+  },
+  {
+   "model": "acp/ACP_NB_TLC",
+   "status": 0,
+   "seconds": 2.12,
+   "cpu_seconds": 2.12,
+   "rss_mb": 30.3,
+   "states": 4284,
+   "outcome": "agree",
+   "output": "",
+   "generated": 23972,
+   "depth": null
+  },
+  {
+   "model": "acp/ACP_NB_WRONG_TLC",
+   "status": 12,
+   "seconds": 3.24,
+   "cpu_seconds": 3.24,
+   "rss_mb": 30.3,
+   "states": 12645,
+   "outcome": "unconfirmed",
+   "output": "  --[ coordProgN ]-->\n\nState 7 of 12\n  participant = (p0 :> [alive |-> true, decision |-> undecided, faulty |-> false, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true] @@ p1 :> [alive |-> true, decision |-> undecided, faulty |-> false, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true])\n  coordinator = [alive |-> true, broadcast |-> (p0 :> notsent @@ p1 :> notsent), decision |-> commit, faulty |-> false, request |-> (p0 :> true @@ p1 :> true), vote |-> (p0 :> yes @@ p1 :> yes)]  (was: [alive |-> true, broadcast |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, faulty |-> false, request |-> (p0 :> true @@ p1 :> true), vote |-> (p0 :> yes @@ p1 :> yes)]) *\n\n  --[ coordProgN ]-->\n\nState 8 of 12\n  participant = (p0 :> [alive |-> true, decision |-> undecided, faulty |-> false, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true] @@ p1 :> [alive |-> true, decision |-> undecided, faulty |-> false, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true])\n  coordinator = [alive |-> true, broadcast |-> (p0 :> commit @@ p1 :> notsent), decision |-> commit, faulty |-> false, request |-> (p0 :> true @@ p1 :> true), vote |-> (p0 :> yes @@ p1 :> yes)]  (was: [alive |-> true, broadcast |-> (p0 :> notsent @@ p1 :> notsent), decision |-> commit, faulty |-> false, request |-> (p0 :> true @@ p1 :> true), vote |-> (p0 :> yes @@ p1 :> yes)]) *\n\n  --[ parProgNB ]-->\n\nState 9 of 12\n  participant = (p0 :> [alive |-> true, decision |-> commit, faulty |-> false, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true] @@ p1 :> [alive |-> true, decision |-> undecided, faulty |-> false, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true])  (was: (p0 :> [alive |-> true, decision |-> undecided, faulty |-> false, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true] @@ p1 :> [alive |-> true, decision |-> undecided, faulty |-> false, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true])) *\n  coordinator = [alive |-> true, broadcast |-> (p0 :> commit @@ p1 :> notsent), decision |-> commit, faulty |-> false, request |-> (p0 :> true @@ p1 :> true), vote |-> (p0 :> yes @@ p1 :> yes)]\n\n  --[ parDie ]-->\n\nState 10 of 12\n  participant = (p0 :> [alive |-> false, decision |-> commit, faulty |-> true, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true] @@ p1 :> [alive |-> true, decision |-> undecided, faulty |-> false, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true])  (was: (p0 :> [alive |-> true, decision |-> commit, faulty |-> false, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true] @@ p1 :> [alive |-> true, decision |-> undecided, faulty |-> false, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true])) *\n  coordinator = [alive |-> true, broadcast |-> (p0 :> commit @@ p1 :> notsent), decision |-> commit, faulty |-> false, request |-> (p0 :> true @@ p1 :> true), vote |-> (p0 :> yes @@ p1 :> yes)]\n\n  --[ coordProgN ]-->\n\nState 11 of 12\n  participant = (p0 :> [alive |-> false, decision |-> commit, faulty |-> true, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true] @@ p1 :> [alive |-> true, decision |-> undecided, faulty |-> false, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true])\n  coordinator = [alive |-> false, broadcast |-> (p0 :> commit @@ p1 :> notsent), decision |-> commit, faulty |-> true, request |-> (p0 :> true @@ p1 :> true), vote |-> (p0 :> yes @@ p1 :> yes)]  (was: [alive |-> true, broadcast |-> (p0 :> commit @@ p1 :> notsent), decision |-> commit, faulty |-> false, request |-> (p0 :> true @@ p1 :> true), vote |-> (p0 :> yes @@ p1 :> yes)]) *\n\n  --[ parProgNB ]-->\n\nState 12 of 12 [FINAL]\n  participant = (p0 :> [alive |-> false, decision |-> commit, faulty |-> true, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true] @@ p1 :> [alive |-> true, decision |-> abort, faulty |-> false, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true])  (was: (p0 :> [alive |-> false, decision |-> commit, faulty |-> true, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true] @@ p1 :> [alive |-> true, decision |-> undecided, faulty |-> false, forward |-> (p0 :> notsent @@ p1 :> notsent), vote |-> yes, voteSent |-> true])) *\n  coordinator = [alive |-> false, broadcast |-> (p0 :> commit @@ p1 :> notsent), decision |-> commit, faulty |-> true, request |-> (p0 :> true @@ p1 :> true), vote |-> (p0 :> yes @@ p1 :> yes)]\n\n64262 states generated, 12645 distinct states found, 970 states left on queue.\n  States explored: 11674\n  Transitions: 35933\n  Time: 3.228s",
+   "generated": 64262,
+   "depth": null
+  },
+  {
+   "model": "acp/ACP_SB_TLC",
+   "status": 0,
+   "seconds": 6.318,
+   "cpu_seconds": 6.317,
+   "rss_mb": 56.9,
+   "states": 54944,
+   "outcome": "agree",
+   "output": "",
+   "generated": 218128,
+   "depth": null
+  },
+  {
+   "model": "allocator/AllocatorImplementation",
+   "status": 75,
+   "seconds": 0.014,
+   "cpu_seconds": 0.014,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "  Invariants: 3\n\n  Resolved 1 instance(s)\n  Computing initial states...\n  Found 1 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\n  Progress: 10 states explored, queue: 35\nerror: undefined custom operator: \\circ\n   |\n   = note: error occurred while evaluating Next\n\nState when error occurred:\nState 0 of 2\n  unsat    = (c1 :> {} @@ c2 :> {} @@ c3 :> {})\n  alloc    = (c1 :> {} @@ c2 :> {} @@ c3 :> {})\n  sched    = <<>>\n  requests = (c1 :> {} @@ c2 :> {} @@ c3 :> {})\n  holding  = (c1 :> {} @@ c2 :> {} @@ c3 :> {})\n  network  = {}\n\n  --[ Request ]-->\n\nState 1 of 2\n  unsat    = (c1 :> {} @@ c2 :> {} @@ c3 :> {})\n  alloc    = (c1 :> {} @@ c2 :> {} @@ c3 :> {})\n  sched    = <<>>\n  requests = (c1 :> {r1} @@ c2 :> {} @@ c3 :> {})  (was: (c1 :> {} @@ c2 :> {} @@ c3 :> {})) *\n  holding  = (c1 :> {} @@ c2 :> {} @@ c3 :> {})\n  network  = {[clt |-> c1, rsrc |-> {r1}, type |-> \"request\"]}  (was: {}) *\n\n  --[ RReq ]-->\n\nState 2 of 2 [FINAL]\n  unsat    = (c1 :> {r1} @@ c2 :> {} @@ c3 :> {})  (was: (c1 :> {} @@ c2 :> {} @@ c3 :> {})) *\n  alloc    = (c1 :> {} @@ c2 :> {} @@ c3 :> {})\n  sched    = <<>>\n  requests = (c1 :> {r1} @@ c2 :> {} @@ c3 :> {})\n  holding  = (c1 :> {} @@ c2 :> {} @@ c3 :> {})\n  network  = {}  (was: {[clt |-> c1, rsrc |-> {r1}, type |-> \"request\"]}) *",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "allocator/AllocatorRefinement",
+   "status": 75,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmp46sg_j5w/spec/AllocatorRefinement.tla\n  Extends: SchedulingAllocator\n  Variables: unsat, alloc, sched\n  Constants: Clients, Resources\n  Invariants: 0\n\n  Resolved 1 instance(s)\n  Computing initial states...\n  Found 1 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\nerror: undefined custom operator: \\circ\n   |\n   = note: error occurred while evaluating Next\n\nState when error occurred:\nState 0 of 1\n  unsat = (c1 :> {} @@ c2 :> {} @@ c3 :> {})\n  alloc = (c1 :> {} @@ c2 :> {} @@ c3 :> {})\n  sched = <<>>\n\n  --[ Request ]-->\n\nState 1 of 1 [FINAL]\n  unsat = (c1 :> {r1} @@ c2 :> {} @@ c3 :> {})  (was: (c1 :> {} @@ c2 :> {} @@ c3 :> {})) *\n  alloc = (c1 :> {} @@ c2 :> {} @@ c3 :> {})\n  sched = <<>>",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "allocator/SchedulingAllocator",
+   "status": 75,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpk696erjh/spec/SchedulingAllocator.tla\n  Extends: FiniteSets, Sequences, Naturals, TLC\n  Variables: unsat, alloc, sched\n  Constants: Clients, Resources\n  Invariants: 3\n\n  Computing initial states...\n  Found 1 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\nerror: undefined custom operator: \\circ\n   |\n   = note: error occurred while evaluating Next\n\nState when error occurred:\nState 0 of 1\n  unsat = (c1 :> {} @@ c2 :> {} @@ c3 :> {})\n  alloc = (c1 :> {} @@ c2 :> {} @@ c3 :> {})\n  sched = <<>>\n\n  --[ Request ]-->\n\nState 1 of 1 [FINAL]\n  unsat = (c1 :> {r1} @@ c2 :> {} @@ c3 :> {})  (was: (c1 :> {} @@ c2 :> {} @@ c3 :> {})) *\n  alloc = (c1 :> {} @@ c2 :> {} @@ c3 :> {})\n  sched = <<>>",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "allocator/SimpleAllocator",
+   "status": 0,
+   "seconds": 0.103,
+   "cpu_seconds": 0.103,
+   "rss_mb": 30.3,
+   "states": 400,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1633,
+   "depth": null
+  },
+  {
+   "model": "barriers/Barrier",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.3,
+   "states": 64,
+   "outcome": "agree",
+   "output": "",
+   "generated": 194,
+   "depth": null
+  },
+  {
+   "model": "barriers/Barriers",
+   "status": 0,
+   "seconds": 13.297,
+   "cpu_seconds": 13.296,
+   "rss_mb": 30.3,
+   "states": 29279,
+   "outcome": "agree",
+   "output": "",
+   "generated": 104515,
+   "depth": null
+  },
+  {
+   "model": "bcastByz/bcastByz",
+   "status": 0,
+   "seconds": 9.271,
+   "cpu_seconds": 9.27,
+   "rss_mb": 47.9,
+   "states": 14424,
+   "outcome": "agree",
+   "output": "",
+   "generated": 227344,
+   "depth": null
+  },
+  {
+   "model": "bcastByz/bcastByzNoBcast",
+   "status": 0,
+   "seconds": 0.037,
+   "cpu_seconds": 0.037,
+   "rss_mb": 30.3,
+   "states": 45,
+   "outcome": "agree",
+   "output": "",
+   "generated": 90,
+   "depth": null
+  },
+  {
+   "model": "braf/BufferedRandomAccessFile",
+   "status": 151,
+   "seconds": 0.004,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "error applying /tmp/tmpwg9y0a8d/spec/BufferedRandomAccessFile.cfg: PROPERTY 'Safety': module RandomAccessFile not found (no file RandomAccessFile.tla in spec directory)",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "btree/MCbtree",
+   "status": null,
+   "seconds": 300.133,
+   "cpu_seconds": 300.098,
+   "rss_mb": 170.5,
+   "states": null,
+   "outcome": "timeout",
+   "output": "  105000 states explored | 480/s | depth: 20 | queue: 23927\n  106000 states explored | 478/s | depth: 20 | queue: 30191\n  107000 states explored | 477/s | depth: 20 | queue: 34815\n  108000 states explored | 475/s | depth: 20 | queue: 40047\n  109000 states explored | 473/s | depth: 20 | queue: 45567\n  110000 states explored | 473/s | depth: 20 | queue: 46331\n  111000 states explored | 472/s | depth: 21 | queue: 47933\n  112000 states explored | 472/s | depth: 21 | queue: 47229\n  113000 states explored | 473/s | depth: 21 | queue: 46533\n  114000 states explored | 473/s | depth: 21 | queue: 45837\n  115000 states explored | 473/s | depth: 21 | queue: 45135\n  116000 states explored | 473/s | depth: 21 | queue: 44440\n  117000 states explored | 473/s | depth: 21 | queue: 43935\n  118000 states explored | 474/s | depth: 21 | queue: 43360\n  119000 states explored | 474/s | depth: 21 | queue: 42852\n  120000 states explored | 474/s | depth: 21 | queue: 42249\n  121000 states explored | 475/s | depth: 21 | queue: 41693\n  122000 states explored | 475/s | depth: 21 | queue: 40985\n  123000 states explored | 475/s | depth: 21 | queue: 40285\n  124000 states explored | 475/s | depth: 21 | queue: 39585\n  125000 states explored | 475/s | depth: 21 | queue: 38887\n  126000 states explored | 475/s | depth: 21 | queue: 38187\n  127000 states explored | 476/s | depth: 21 | queue: 37496\n  128000 states explored | 476/s | depth: 21 | queue: 36842\n  129000 states explored | 476/s | depth: 21 | queue: 36150\n  130000 states explored | 476/s | depth: 21 | queue: 35445\n  131000 states explored | 476/s | depth: 21 | queue: 34747\n  132000 states explored | 477/s | depth: 21 | queue: 34139\n  133000 states explored | 477/s | depth: 21 | queue: 33567\n  134000 states explored | 477/s | depth: 21 | queue: 32959\n  135000 states explored | 478/s | depth: 21 | queue: 32305\n  136000 states explored | 478/s | depth: 21 | queue: 31691\n  137000 states explored | 479/s | depth: 21 | queue: 30997\n  138000 states explored | 479/s | depth: 21 | queue: 30337\n  139000 states explored | 479/s | depth: 21 | queue: 29635\n  140000 states explored | 480/s | depth: 21 | queue: 28925\n  141000 states explored | 480/s | depth: 21 | queue: 28211\n  142000 states explored | 480/s | depth: 21 | queue: 27561\n  143000 states explored | 480/s | depth: 21 | queue: 26884\n  144000 states explored | 481/s | depth: 21 | queue: 26176",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "btree/kvstore",
+   "status": 0,
+   "seconds": 0.23,
+   "cpu_seconds": 0.23,
+   "rss_mb": 30.3,
+   "states": 2641,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28585,
+   "depth": null
+  },
+  {
+   "model": "byihive/VoucherCancel",
+   "status": 0,
+   "seconds": 1.675,
+   "cpu_seconds": 1.675,
+   "rss_mb": 30.3,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": null
+  },
+  {
+   "model": "byihive/VoucherIssue",
+   "status": 0,
+   "seconds": 1.675,
+   "cpu_seconds": 1.674,
+   "rss_mb": 30.3,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": null
+  },
+  {
+   "model": "byihive/VoucherLifeCycle",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.3,
+   "states": 64,
+   "outcome": "agree",
+   "output": "",
+   "generated": 193,
+   "depth": null
+  },
+  {
+   "model": "byihive/VoucherRedeem",
+   "status": 0,
+   "seconds": 1.68,
+   "cpu_seconds": 1.68,
+   "rss_mb": 30.3,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": null
+  },
+  {
+   "model": "byihive/VoucherTransfer",
+   "status": 0,
+   "seconds": 1.652,
+   "cpu_seconds": 1.652,
+   "rss_mb": 30.3,
+   "states": 4197,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": null
+  },
+  {
+   "model": "byzpaxos/Consensus",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.3,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 4,
+   "depth": null
+  },
+  {
+   "model": "byzpaxos/VoteProof",
+   "status": 0,
+   "seconds": 5.216,
+   "cpu_seconds": 5.215,
+   "rss_mb": 30.3,
+   "states": 6962,
+   "outcome": "agree",
+   "output": "",
+   "generated": 27727,
+   "depth": null
+  },
+  {
+   "model": "cf1s-folklore/cf1s_folklore",
+   "status": null,
+   "seconds": 300.235,
+   "cpu_seconds": 299.329,
+   "rss_mb": 1485.0,
+   "states": null,
+   "outcome": "timeout",
+   "output": "  2015000 states explored | 6892/s | depth: 21 | queue: 26497\n  2016000 states explored | 6890/s | depth: 21 | queue: 26006\n  2017000 states explored | 6889/s | depth: 21 | queue: 25363\n  2018000 states explored | 6888/s | depth: 21 | queue: 24884\n  2019000 states explored | 6887/s | depth: 21 | queue: 24231\n  2020000 states explored | 6886/s | depth: 21 | queue: 23921\n  2021000 states explored | 6884/s | depth: 21 | queue: 23435\n  2022000 states explored | 6883/s | depth: 21 | queue: 22774\n  2023000 states explored | 6882/s | depth: 21 | queue: 22329\n  2024000 states explored | 6881/s | depth: 21 | queue: 21943\n  2025000 states explored | 6880/s | depth: 21 | queue: 21331\n  2026000 states explored | 6879/s | depth: 22 | queue: 20792\n  2027000 states explored | 6878/s | depth: 22 | queue: 20302\n  2028000 states explored | 6877/s | depth: 22 | queue: 19620\n  2029000 states explored | 6876/s | depth: 22 | queue: 19162\n  2030000 states explored | 6875/s | depth: 22 | queue: 18447\n  2031000 states explored | 6874/s | depth: 22 | queue: 17772\n  2032000 states explored | 6873/s | depth: 22 | queue: 17231\n  2033000 states explored | 6871/s | depth: 22 | queue: 16567\n  2034000 states explored | 6870/s | depth: 22 | queue: 15886\n  2035000 states explored | 6869/s | depth: 22 | queue: 15259\n  2036000 states explored | 6868/s | depth: 22 | queue: 14723\n  2037000 states explored | 6867/s | depth: 22 | queue: 14077\n  2038000 states explored | 6867/s | depth: 22 | queue: 13552\n  2039000 states explored | 6865/s | depth: 22 | queue: 12881\n  2040000 states explored | 6864/s | depth: 22 | queue: 12190\n  2041000 states explored | 6863/s | depth: 22 | queue: 11632\n  2042000 states explored | 6862/s | depth: 22 | queue: 10990\n  2043000 states explored | 6861/s | depth: 22 | queue: 10304\n  2044000 states explored | 6860/s | depth: 22 | queue: 9771\n  2045000 states explored | 6859/s | depth: 22 | queue: 9089\n  2046000 states explored | 6858/s | depth: 22 | queue: 8535\n  2047000 states explored | 6857/s | depth: 23 | queue: 7858\n  2048000 states explored | 6856/s | depth: 23 | queue: 7195\n  2049000 states explored | 6855/s | depth: 23 | queue: 6427\n  2050000 states explored | 6854/s | depth: 23 | queue: 5626\n  2051000 states explored | 6853/s | depth: 23 | queue: 4936\n  2052000 states explored | 6851/s | depth: 23 | queue: 4168\n  2053000 states explored | 6849/s | depth: 23 | queue: 3440\n  2054000 states explored | 6848/s | depth: 23 | queue: 2689",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "chang_roberts/MCChangRoberts",
+   "status": 0,
+   "seconds": 0.015,
+   "cpu_seconds": 0.015,
+   "rss_mb": 30.3,
+   "states": 137,
+   "outcome": "agree",
+   "output": "",
+   "generated": 227,
+   "depth": null
+  },
+  {
+   "model": "dag-consensus/BlockDagTest",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null
+  },
+  {
+   "model": "dag-consensus/TLCSailfish1",
+   "status": 0,
+   "seconds": 127.22,
+   "cpu_seconds": 127.165,
+   "rss_mb": 390.1,
+   "states": 109604,
+   "outcome": "agree",
+   "output": "",
+   "generated": 300492,
+   "depth": null
+  },
+  {
+   "model": "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC",
+   "status": 0,
+   "seconds": 16.605,
+   "cpu_seconds": 16.599,
+   "rss_mb": 236.5,
+   "states": 90882,
+   "outcome": "agree",
+   "output": "",
+   "generated": 282810,
+   "depth": null
+  },
+  {
+   "model": "echo/MCEcho",
+   "status": 0,
+   "seconds": 0.015,
+   "cpu_seconds": 0.015,
+   "rss_mb": 30.3,
+   "states": 75,
+   "outcome": "agree",
+   "output": "",
+   "generated": 116,
+   "depth": null
+  },
+  {
+   "model": "ewd426/TokenRing",
+   "status": 0,
+   "seconds": 1.285,
+   "cpu_seconds": 1.285,
+   "rss_mb": 97.8,
+   "states": 46656,
+   "outcome": "agree",
+   "output": "",
+   "generated": 248832,
+   "depth": null
+  },
+  {
+   "model": "ewd687a/MCEWD687a",
+   "status": 0,
+   "seconds": 5.146,
+   "cpu_seconds": 5.145,
+   "rss_mb": 83.5,
+   "states": 18028,
+   "outcome": "agree",
+   "output": "",
+   "generated": 135863,
+   "depth": null
+  },
+  {
+   "model": "ewd840/EWD840",
+   "status": 255,
+   "seconds": 0.028,
+   "cpu_seconds": 0.028,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpysnb0bqz/spec/EWD840.tla\n  Extends: Naturals, TLAPS\n  Variables: active, color, tpos, tcolor\n  Constants: N\n  Invariants: 3\n\n  Resolved 1 instance(s)\n  Computing initial states...\n  Found 192 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\n  Progress: 10 states explored, queue: 185\n  Progress: 100 states explored, queue: 109\n  Running liveness checking...\nWarning: Nat was enumerated as 0..100 (a quantifier, CHOOSE, Cardinality, set construction or assignment over it), where TLC treats Nat as infinite: it rejects enumerating it and decides membership exactly, so results that depend on it may differ from TLC: pass --symbolic-integers (cfg SYMBOLIC_INTEGERS TRUE) to treat Nat and Int as infinite\nerror: `TD!Spec` has a fairness condition or ENABLED over the variables of an instance that maps them to expressions rather than to distinct variables; TLA+ evaluates ENABLED there over the instance's variables, which tla-rs does not support yet\n   |\n   = note: error occurred while checking liveness property TDSpec\n\nThe state search completed (302 states) before the error.",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "ewd840/SyncTerminationDetection",
+   "status": 0,
+   "seconds": 0.018,
+   "cpu_seconds": 0.018,
+   "rss_mb": 30.3,
+   "states": 129,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3722,
+   "depth": null
+  },
+  {
+   "model": "ewd998/AsyncTerminationDetection",
+   "status": 0,
+   "seconds": 0.362,
+   "cpu_seconds": 0.362,
+   "rss_mb": 30.3,
+   "states": 4097,
+   "outcome": "agree",
+   "output": "",
+   "generated": 53271,
+   "depth": null
+  },
+  {
+   "model": "ewd998/EWD998ChanID",
+   "status": 255,
+   "seconds": 218.722,
+   "cpu_seconds": 218.694,
+   "rss_mb": 38.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpj64knmn2/spec/EWD998ChanID.tla\n  Extends: Integers, Sequences, SequencesExt, FiniteSets, Naturals, Utils\n  Variables: active, color, counter, inbox, clock, passes\n  Constants: Node\n  Invariants: 2\n\n  Resolved 3 instance(s)\n  Computing initial states...\n  Found 1 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\n  Progress: 10 states explored, queue: 0\n  Running liveness checking...\nerror: `EWD998Chan!Spec` has a fairness condition or ENABLED over the variables of an instance that maps them to expressions rather than to distinct variables; TLA+ evaluates ENABLED there over the instance's variables, which tla-rs does not support yet\n   |\n   = note: error occurred while checking liveness property EWD998ChanSpec\n\nThe state search completed (14 states) before the error.",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "ewd998/EWD998PCal",
+   "status": 0,
+   "seconds": 242.626,
+   "cpu_seconds": 241.549,
+   "rss_mb": 1683.3,
+   "states": 321370,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2609134,
+   "depth": null
+  },
+  {
+   "model": "glowingRaccoon/clean",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": 63,
+   "outcome": "agree",
+   "output": "",
+   "generated": 99,
+   "depth": null
+  },
+  {
+   "model": "glowingRaccoon/product",
+   "status": 255,
+   "seconds": 0.027,
+   "cpu_seconds": 0.027,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpzc2od7m1/spec/product.tla\n  Extends: Naturals, Sequences\n  Variables: tee, stage, cycle, primer, longTemplate, shortTemplate, tinyTemplate, longHybrid, shortHybrid, tinyHybrid, longLongDouble, shortLongDouble, tinyShortDouble, product\n  Constants: DNA, PRIMER\n  Invariants: 2\n\n  Resolved 2 instance(s)\n  Computing initial states...\n  Found 1 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\n  Progress: 10 states explored, queue: 4\n  Progress: 100 states explored, queue: 39\n  Running liveness checking...\nerror: `stagesInstance!Spec` has a fairness condition or ENABLED over the variables of an instance that maps them to expressions rather than to distinct variables; TLA+ evaluates ENABLED there over the instance's variables, which tla-rs does not support yet\n   |\n   = note: error occurred while checking liveness property stagesSpec\n\nThe state search completed (305 states) before the error.",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "glowingRaccoon/stages",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.3,
+   "states": 83,
+   "outcome": "agree",
+   "output": "",
+   "generated": 93,
+   "depth": null
+  },
+  {
+   "model": "lamport_mutex/MCLamportMutex",
+   "status": 0,
+   "seconds": 209.669,
+   "cpu_seconds": 209.393,
+   "rss_mb": 828.8,
+   "states": 724274,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2729079,
+   "depth": null
+  },
+  {
+   "model": "locks_auxiliary_vars/Lock",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21,
+   "depth": null
+  },
+  {
+   "model": "locks_auxiliary_vars/LockHS",
+   "status": 0,
+   "seconds": 0.036,
+   "cpu_seconds": 0.036,
+   "rss_mb": 30.3,
+   "states": 28,
+   "outcome": "agree",
+   "output": "",
+   "generated": 41,
+   "depth": null
+  },
+  {
+   "model": "locks_auxiliary_vars/Peterson",
+   "status": 0,
+   "seconds": 0.012,
+   "cpu_seconds": 0.012,
+   "rss_mb": 30.3,
+   "states": 42,
+   "outcome": "agree",
+   "output": "",
+   "generated": 77,
+   "depth": null
+  },
+  {
+   "model": "nbacc_ray97/nbacc_ray97",
+   "status": 0,
+   "seconds": 0.423,
+   "cpu_seconds": 0.423,
+   "rss_mb": 30.3,
+   "states": 3016,
+   "outcome": "agree",
+   "output": "",
+   "generated": 49592,
+   "depth": null
+  },
+  {
+   "model": "nbacg_guer01/nbacg_guer01",
+   "status": 0,
+   "seconds": 3.237,
+   "cpu_seconds": 3.236,
+   "rss_mb": 42.7,
+   "states": 24922,
+   "outcome": "agree",
+   "output": "",
+   "generated": 159538,
+   "depth": null
+  },
+  {
+   "model": "spanning/MC_spanning",
+   "status": 12,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": 5,
+   "outcome": "unconfirmed",
+   "output": "Checking spec: /tmp/tmpyd_jvigd/spec/MC_spanning.tla\n  Extends: spanning\n  Variables: prnt, rpt, msg\n  Constants: Proc, NoPrnt, root, nbrs\n  Invariants: 2\n\n  Computing initial states...\n  Found 1 initial states\n  Starting exploration (no state limit)...\n  Exploring states...\nInvariant 0 (TypeOK) violated!\n\nCounterexample trace (3 states):\n  (* marks changed variables)\n\nState 0 of 2\n  prnt = <<NoPrnt, NoPrnt, NoPrnt>>\n  rpt  = <<false, false, false>>\n  msg  = {}\n\n  --[ Next ]-->\n\nState 1 of 2\n  prnt = <<NoPrnt, NoPrnt, NoPrnt>>\n  rpt  = <<false, false, false>>\n  msg  = {<<1, 2>>}  (was: {}) *\n\n  --[ Next ]-->\n\nState 2 of 2 [FINAL]\n  prnt = <<NoPrnt, 1, NoPrnt>>  (was: <<NoPrnt, NoPrnt, NoPrnt>>) *\n  rpt  = <<false, false, false>>\n  msg  = {<<1, 2>>}\n\n23 states generated, 5 distinct states found, 2 states left on queue.\n  States explored: 2\n  Transitions: 6\n  Time: 0.000s",
+   "generated": 23,
+   "depth": null
+  },
+  {
+   "model": "sums_even/MC_sums_even",
+   "status": 151,
+   "seconds": 0.204,
+   "cpu_seconds": 0.204,
+   "rss_mb": 53.9,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Checking spec: /tmp/tmpgfmw7_7j/spec/MC_sums_even.tla\n  Extends: sums_even\n  Variables: \n  Constants: MaxNat\n  Invariants: 0\n\nerror: missing Init definition\n   |\n   = note: error occurred while evaluating Init\n",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "tcp/MCtcp",
+   "status": 0,
+   "seconds": 0.631,
+   "cpu_seconds": 0.63,
+   "rss_mb": 30.3,
+   "states": 1182,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6322,
+   "depth": null
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi.toolbox/Model_1/MC",
+   "status": 12,
+   "seconds": 0.096,
+   "cpu_seconds": 0.096,
+   "rss_mb": 30.3,
+   "states": 233,
+   "outcome": "unconfirmed",
+   "output": "\n  --[ Next ]-->\n\nState 25 of 31\n  towers = <<6, 0, 25>>  (was: <<7, 0, 24>>) *\n\n  --[ Next ]-->\n\nState 26 of 31\n  towers = <<4, 2, 25>>  (was: <<6, 0, 25>>) *\n\n  --[ Next ]-->\n\nState 27 of 31\n  towers = <<4, 3, 24>>  (was: <<4, 2, 25>>) *\n\n  --[ Next ]-->\n\nState 28 of 31\n  towers = <<0, 3, 28>>  (was: <<4, 3, 24>>) *\n\n  --[ Next ]-->\n\nState 29 of 31\n  towers = <<1, 2, 28>>  (was: <<0, 3, 28>>) *\n\n  --[ Next ]-->\n\nState 30 of 31\n  towers = <<1, 0, 30>>  (was: <<1, 2, 28>>) *\n\n  --[ Next ]-->\n\nState 31 of 31 [FINAL]\n  towers = <<0, 0, 31>>  (was: <<1, 0, 30>>) *\n\n617 states generated, 233 distinct states found, 26 states left on queue.\n  States explored: 206\n  Transitions: 616\n  Time: 0.094s",
+   "generated": 617,
+   "depth": null
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi_anim",
+   "status": 12,
+   "seconds": 0.029,
+   "cpu_seconds": 0.029,
+   "rss_mb": 30.3,
+   "states": 25,
+   "outcome": "unconfirmed",
+   "output": "\n  --[ Next ]-->\n\nState 1 of 7\n  towers = <<6, 0, 1>>  (was: <<7, 0, 0>>) *\n\n  --[ Next ]-->\n\nState 2 of 7\n  towers = <<4, 2, 1>>  (was: <<6, 0, 1>>) *\n\n  --[ Next ]-->\n\nState 3 of 7\n  towers = <<4, 3, 0>>  (was: <<4, 2, 1>>) *\n\n  --[ Next ]-->\n\nState 4 of 7\n  towers = <<0, 3, 4>>  (was: <<4, 3, 0>>) *\n\n  --[ Next ]-->\n\nState 5 of 7\n  towers = <<1, 2, 4>>  (was: <<0, 3, 4>>) *\n\n  --[ Next ]-->\n\nState 6 of 7\n  towers = <<1, 0, 6>>  (was: <<1, 2, 4>>) *\n\n  --[ Next ]-->\n\nState 7 of 7 [FINAL]\n  towers = <<0, 0, 7>>  (was: <<1, 0, 6>>) *\n\n53 states generated, 25 distinct states found, 6 states left on queue.\n  States explored: 18\n  Transitions: 52\n  Time: 0.007s",
+   "generated": 53,
+   "depth": null
+  },
+  {
+   "model": "transaction_commit/2PCwithBTM",
+   "status": 0,
+   "seconds": 0.068,
+   "cpu_seconds": 0.067,
+   "rss_mb": 30.3,
+   "states": 1245,
+   "outcome": "agree",
+   "output": "",
+   "generated": 4851,
+   "depth": null
+  },
+  {
+   "model": "transaction_commit/PaxosCommit",
+   "status": null,
+   "seconds": 300.324,
+   "cpu_seconds": 298.12,
+   "rss_mb": 2101.5,
+   "states": null,
+   "outcome": "timeout",
+   "output": "  523000 states explored | 1851/s | depth: 17 | queue: 173472\n  524000 states explored | 1852/s | depth: 17 | queue: 173513\n  525000 states explored | 1852/s | depth: 17 | queue: 173691\n  526000 states explored | 1853/s | depth: 17 | queue: 173942\n  527000 states explored | 1854/s | depth: 17 | queue: 174109\n  528000 states explored | 1855/s | depth: 17 | queue: 174369\n  529000 states explored | 1854/s | depth: 17 | queue: 174607\n  530000 states explored | 1855/s | depth: 17 | queue: 174784\n  531000 states explored | 1855/s | depth: 17 | queue: 175057\n  532000 states explored | 1856/s | depth: 17 | queue: 175308\n  533000 states explored | 1856/s | depth: 17 | queue: 175465\n  534000 states explored | 1856/s | depth: 17 | queue: 175719\n  535000 states explored | 1856/s | depth: 17 | queue: 176001\n  536000 states explored | 1856/s | depth: 17 | queue: 176269\n  537000 states explored | 1856/s | depth: 17 | queue: 176463\n  538000 states explored | 1855/s | depth: 17 | queue: 176711\n  539000 states explored | 1855/s | depth: 17 | queue: 176778\n  540000 states explored | 1855/s | depth: 17 | queue: 176493\n  541000 states explored | 1856/s | depth: 17 | queue: 176283\n  542000 states explored | 1857/s | depth: 17 | queue: 176321\n  543000 states explored | 1858/s | depth: 17 | queue: 176332\n  544000 states explored | 1860/s | depth: 17 | queue: 176361\n  545000 states explored | 1861/s | depth: 17 | queue: 176377\n  546000 states explored | 1861/s | depth: 17 | queue: 176542\n  547000 states explored | 1863/s | depth: 17 | queue: 176561\n  548000 states explored | 1864/s | depth: 17 | queue: 176695\n  549000 states explored | 1865/s | depth: 17 | queue: 176827\n  550000 states explored | 1865/s | depth: 17 | queue: 176889\n  551000 states explored | 1866/s | depth: 17 | queue: 176945\n  552000 states explored | 1867/s | depth: 17 | queue: 177091\n  553000 states explored | 1868/s | depth: 17 | queue: 177231\n  554000 states explored | 1868/s | depth: 17 | queue: 177407\n  555000 states explored | 1869/s | depth: 17 | queue: 177588\n  556000 states explored | 1869/s | depth: 17 | queue: 177650\n  557000 states explored | 1870/s | depth: 17 | queue: 177674\n  558000 states explored | 1871/s | depth: 17 | queue: 177711\n  559000 states explored | 1872/s | depth: 17 | queue: 177836\n  560000 states explored | 1873/s | depth: 17 | queue: 177940\n  561000 states explored | 1874/s | depth: 17 | queue: 178022\n  562000 states explored | 1874/s | depth: 17 | queue: 178162",
+   "generated": null,
+   "depth": null
+  },
+  {
+   "model": "transaction_commit/TCommit",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": 34,
+   "outcome": "agree",
+   "output": "",
+   "generated": 94,
+   "depth": null
+  },
+  {
+   "model": "transaction_commit/TwoPhase",
+   "status": 0,
+   "seconds": 0.012,
+   "cpu_seconds": 0.012,
+   "rss_mb": 30.3,
+   "states": 288,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1146,
+   "depth": null
+  }
+ ]
+}
