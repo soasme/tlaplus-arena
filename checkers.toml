@@ -19,7 +19,7 @@ repo = "https://github.com/tlaplus/tlaplus"
 language = "Java"
 build = "package"
 run = ["java", "-XX:+UseParallelGC", "-cp", "{fuzztla}/target/tla2tools.jar:{mailapi}:{community}/modules.jar", "tlc2.TLC",
-       "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
+       "-fp", "0", "-seed", "0", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
 findings = ["tlc", "sany"]
 
 [apalache]
@@ -73,6 +73,7 @@ build = "warpspec-build"
 preset = "generic/warpspec.toml"
 run = ["{exe}", "check", "--cpu", "--threads", "{workers}", "{module}", "{config}"]
 findings = ["warpspec"]
+unstable = "https://github.com/soasme/tlaplus-arena/issues/21"
 
 [irontla]
 name = "IronTLA"
