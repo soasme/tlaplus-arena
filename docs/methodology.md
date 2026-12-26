@@ -319,7 +319,8 @@ Public specs beyond tlaplus/Examples are listed in tiers, one manifest each in
 The runner fetches each source at that commit when it runs (`make corpus
 CHECKER=manyan TIERS=replication`); the arena keeps no spec text, and a
 repository with no license is left out. The Corpus page shows, per model, each
-checker's verdict, states, time and memory from one run on a hosted runner.
+checker's verdict and states. It shows no times: each checker runs on its own
+runner.
 
 - `replication`: Jack Vanlightly's Raft variants and BookKeeper protocol.
 - `transactions`: PingCAP's specs for TiDB, and Lorin Hochstein's snapshot
