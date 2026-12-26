@@ -5,7 +5,7 @@ Website: [tlaplus-arena.julin.ai](https://tlaplus-arena.julin.ai)
 TLA⁺ Arena is an automated, reproducible evaluation harness and report generator for TLA⁺ model checkers.
 It evaluates every supported TLA+ checkers on identical inputs across independent dimensions rather than collapsing results into a single score.
 
-Note: This arena is WIP and a prototype. If you have built your own TLA+ model checker and want to join, please onboard to <https://github.com/tlaplus/model-checker-hardening/> first. :)
+Note: This arena is WIP and a prototype. If you have built your own TLA+ model checker and want to join, please onboard to <https://github.com/tlaplus/fuzztla/> first. :)
 
 ## Disclosure
 
@@ -13,7 +13,7 @@ The arena's author, Ju Lin ([soasme](https://github.com/soasme)), also writes [M
 
 ## Evaluation Tracks
 
-- **Conformance**: Automated testing via [FuzzTLA](https://github.com/tlaplus/model-checker-hardening) across three separately reported techniques: differential property-based testing (PBT), graph-based ground-truth testing (GBT), and metamorphic testing (MT), a self-consistency check. No checker is treated as an oracle; disagreements remain disputes until settled against TLA⁺ semantics by a FuzzTLA finding. Missed violations, false violations, unsupported inputs, crashes, and timeouts are accounted for in the compared denominator, while modules where TLC could not run are reported apart as excluded; each campaign records a content-addressed `corpus_id` and per-construct coverage profile.
+- **Conformance**: Automated testing via [FuzzTLA](https://github.com/tlaplus/fuzztla) across three separately reported techniques: differential property-based testing (PBT), graph-based ground-truth testing (GBT), and metamorphic testing (MT), a self-consistency check. No checker is treated as an oracle; disagreements remain disputes until settled against TLA⁺ semantics by a FuzzTLA finding. Missed violations, false violations, unsupported inputs, crashes, and timeouts are accounted for in the compared denominator, while modules where TLC could not run are reported apart as excluded; each campaign records a content-addressed `corpus_id` and per-construct coverage profile.
 - **Coverage**: Language-fragment support measured by 46 targeted feature tests in [`features/`](features/manifest.toml) (language constructs, standard and community modules, temporal properties and fairness, and configuration directives), reported alongside practical specification completion rates and conformance unsupported shares.
 - **Real Specifications**: Exhaustive-search models from [tlaplus/Examples](https://github.com/tlaplus/Examples), compared against recorded manifests for verdict and distinct-state agreement. Checkers with multi-worker support are also checked at 4 workers for parity against single-worker runs.
 - **Repeatability**: every real-spec model, and the specs of tlaplus/tlaplus#1569, 20 times each at 1, 4, and 8 workers: the share of runs that give the usual 1-worker verdict and distinct states.
@@ -52,14 +52,14 @@ make site                                      # Build static site into .obj/sit
 make check                                     # Run pytest, ruff, and pyright
 ```
 
-Set `FUZZTLA=/path/to/model-checker-hardening` to use an existing local FuzzTLA checkout instead of cloning the pinned submodule revision.
+Set `FUZZTLA=/path/to/fuzztla` to use an existing local FuzzTLA checkout instead of cloning the pinned submodule revision.
 
 ## Repository Layout
 
 | Path | Description |
 | --- | --- |
 | [`checkers.toml`](checkers.toml) | Registry of checkers, commands, presets, and findings labels |
-| [`fuzztla`](.gitmodules) | Git submodule pinning `tlaplus/model-checker-hardening` |
+| [`fuzztla`](.gitmodules) | Git submodule pinning `tlaplus/fuzztla` |
 | [`features/`](features/manifest.toml) | Targeted TLA⁺ feature coverage specifications and manifest |
 | [`src/arena/`](src/arena/) | Runners (`fuzz.py`, `kinds.py`, `examples.py`, `coverage.py`, `timing.py`, `findings.py`), aggregation (`report.py`), and site generator (`site.py`) |
 | [`tests/`](tests/) | Unit tests for outcome classification, runners, aggregation, and site rendering |
@@ -73,4 +73,4 @@ This project is pre-1.0; result schemas, CLI options, and site structure may cha
 
 ## References
 
-* <https://github.com/tlaplus/model-checker-hardening/issues/435>: @lemmy had initiated the discussion to create such a space for TLA+ MC.
+* <https://github.com/tlaplus/fuzztla/issues/435>: @lemmy had initiated the discussion to create such a space for TLA+ MC.

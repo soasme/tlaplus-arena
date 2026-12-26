@@ -83,7 +83,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
       - run: make fuzztla libraries
-      - run: tar --zstd -cf fuzztla.tar.zst --exclude=.obj/model-checker-hardening/target/checkers .obj/model-checker-hardening .obj/mailapi-*.jar .obj/CommunityModules-*
+      - run: tar --zstd -cf fuzztla.tar.zst --exclude=.obj/fuzztla/target/checkers .obj/fuzztla .obj/mailapi-*.jar .obj/CommunityModules-*
       - uses: actions/upload-artifact@v4
         with:
           name: fuzztla

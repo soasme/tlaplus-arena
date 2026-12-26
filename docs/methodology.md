@@ -3,7 +3,7 @@
 The arena answers one question per track, for every TLA⁺ model checker
 that claims to be compatible with TLC: where does it disagree with other
 checkers and who is right, which TLA⁺ does it support, and how fast is it? It follows
-[tlaplus/model-checker-hardening#435](https://github.com/tlaplus/model-checker-hardening/issues/435).
+[tlaplus/fuzztla#435](https://github.com/tlaplus/fuzztla/issues/435).
 
 It is an arena, not a leaderboard: an in-depth analysis of each checker, not
 a contest. Its goal is a checker that is sound, and then fast. So conformance
@@ -33,7 +33,7 @@ yet, and a third-party reproduction is wanted (see
 ## Pins
 
 The arena pins one commit of
-[FuzzTLA](https://github.com/tlaplus/model-checker-hardening) as the `fuzztla`
+[FuzzTLA](https://github.com/tlaplus/fuzztla) as the `fuzztla`
 git submodule. That commit pins
 TLC and the revision of every checker, and builds each one. To move a
 checker to a new revision, move its pin in FuzzTLA, then move FuzzTLA's pin
@@ -182,7 +182,7 @@ separately:
 
 - **PBT (differential conformance)**: generates random TLA⁺ modules and checks
   each one with TLC and with the checker, which FuzzTLA runs as its
-  [generic checker](https://github.com/tlaplus/model-checker-hardening/blob/main/docs/manual/generic-checker.md).
+  [generic checker](https://github.com/tlaplus/fuzztla/blob/main/docs/manual/generic-checker.md).
 - **GBT (graph-based testing)**: generates state-graph modules with known
   ground-truth expected verdicts, testing checkers directly against
   FuzzTLA's graph oracle. FuzzTLA does not run it for a checker that exits 1
@@ -424,7 +424,7 @@ make site                                      # the site, into .obj/site
 A checker joins the board in two steps:
 
 1. Add a generic-checker preset and a build target for it to FuzzTLA
-   ([guide](https://github.com/tlaplus/model-checker-hardening/blob/main/docs/manual/generic-checker.md)).
+   ([guide](https://github.com/tlaplus/fuzztla/blob/main/docs/manual/generic-checker.md)).
 2. Add a table for it to `checkers.toml` here, with the `preset`, the `build`
    target, and the command line that checks a spec (`run`).
 
@@ -439,7 +439,7 @@ contest a result:
 
 - For a semantic dispute or finding (such as a disagreement attributed to the
   wrong tool, or a fixed finding still marked open), open an issue or pull
-  request in [FuzzTLA](https://github.com/tlaplus/model-checker-hardening)
+  request in [FuzzTLA](https://github.com/tlaplus/fuzztla)
   naming the finding or module.
 - For a checker's command line, build flags, or output parsing here, open an
   issue or pull request in

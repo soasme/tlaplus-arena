@@ -10,7 +10,7 @@ REPO = "https://github.com/soasme/tlaplus-arena"
 DOMAIN = "tlaplus-arena.julin.ai"
 SITE_URL = f"https://{DOMAIN}"
 ECOSYSTEM = [
-    ("FuzzTLA", "https://tlaplus.github.io/model-checker-hardening/"),
+    ("FuzzTLA", "https://tlaplus.github.io/fuzztla/"),
     ("TLA⁺ Examples", "https://github.com/tlaplus/Examples"),
 ]
 

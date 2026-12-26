@@ -19,7 +19,7 @@ SEEDS_NOTE = (
     "<p>From the run of 2026-12-26, seeds are fixed "
     '(<a href="https://github.com/soasme/tlaplus-arena/pull/15">#15</a>); earlier weeks are not directly comparable.</p>'
 )
-FINDINGS_URL = "https://github.com/tlaplus/model-checker-hardening/blob/main/"
+FINDINGS_URL = "https://github.com/tlaplus/fuzztla/blob/main/"
 GROUP_NAMES = {
     "g-agree": "agree",
     "g-unsupported": "unsupported",

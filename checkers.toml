@@ -1,7 +1,7 @@
 # The model checkers in the arena, one table each.
 #
 # - `preset`: the checker's generic-checker preset in FuzzTLA
-#   (tlaplus/model-checker-hardening). It pins the checker's revision, and
+#   (tlaplus/fuzztla). It pins the checker's revision, and
 #   `make <build>` in FuzzTLA builds that revision. The conformance track runs it.
 # - `run`: the command line that checks a TLA+ spec, for the real-specs track.
 #   {exe} is the preset's executable, {fuzztla} the FuzzTLA checkout, and
