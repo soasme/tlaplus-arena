@@ -336,6 +336,12 @@ not finish within 120 s, or could not check, is excluded, and the manifest
 says why. Every checker has the same time limit on a model, set from how long
 TLC took on a hosted runner.
 
+`python -m arena.discover` lists public repositories that may join: the most
+starred of the TLA language on GitHub that have a license file, a `.cfg`
+beside its module, and no manifest yet. It only proposes. A license GitHub
+cannot name (`NOASSERTION`) has to be read, and a model joins only with its TLC
+run.
+
 ## Repeatability
 
 A search with several workers can lose states, or a violation, in one run and
