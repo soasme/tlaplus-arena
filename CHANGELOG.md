@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26
+
+- Restore tiger-tla (`ttla`) after upgrading its license to `MITNC-1.1` (#20) and pin FuzzTLA `fd75dc48` (`ttla` `9071acf`, 0 open findings).
+
 ## 2026-12-25
 
 - Say on the overview that TLC's seeds are fixed from the run of 2026-12-28, and mark WarpSpec's results as unstable (#21).
