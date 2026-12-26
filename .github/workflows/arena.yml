@@ -2,8 +2,10 @@
 # results, to the gh-pages branch, which GitHub Pages serves.
 #
 # The schedule and a manual run measure; a push to main only rebuilds the site
-# from the results last published. A checker whose job fails keeps the results
-# it last published, which carry their own date and revision.
+# from the results last published, with the findings counted again at the pinned
+# FuzzTLA, so a pin that moves shows in the Findings list at once. A checker
+# whose job fails keeps the results it last published, which carry their own
+# date and revision.
 name: arena
 
 on:
@@ -402,7 +404,6 @@ jobs:
                   shutil.rmtree(p) if p.is_dir() else p.unlink()
           EOF
       - name: Count findings
-        if: github.event_name != 'push'
         run: make findings
       - run: make site
       - name: Push to gh-pages
