@@ -16,7 +16,7 @@ from .outcome import GROUPS, JUDGMENTS, OUTCOMES, VERDICTS
 from .registry import ROOT, Checker, ci_run
 
 SEEDS_NOTE = (
-    "<p>From the run of 2026-12-28, seeds are fixed "
+    "<p>From the run of 2026-12-26, seeds are fixed "
     '(<a href="https://github.com/soasme/tlaplus-arena/pull/15">#15</a>); earlier weeks are not directly comparable.</p>'
 )
 FINDINGS_URL = "https://github.com/tlaplus/model-checker-hardening/blob/main/"
