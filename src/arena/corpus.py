@@ -11,6 +11,8 @@ checkout, to write corpora/examples.toml again when its pin moves.
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
 import sys
 import tomllib
 from dataclasses import dataclass
@@ -53,6 +55,23 @@ def load(path: Path) -> list[Source]:
         excluded = {x["config"]: x["reason"] for x in source.get("excluded", [])}
         sources.append(Source(source["repo"], source["commit"], source["license"], models, excluded))
     return sources
+
+
+def fetch(source: Source, directory: Path) -> Path:
+    """The source's checkout under `directory`, fetching its pinned commit alone when not there."""
+    checkout = directory / f"{'-'.join(source.repo.rstrip('/').split('/')[-2:])}-{source.commit}"
+    if not checkout.exists():
+        partial = checkout.with_name(checkout.name + ".tmp")
+        shutil.rmtree(partial, ignore_errors=True)
+        partial.mkdir(parents=True)
+        for arguments in (
+            ["init", "-q"],
+            ["fetch", "-q", "--depth", "1", source.repo, source.commit],
+            ["checkout", "-q", "FETCH_HEAD"],
+        ):
+            subprocess.run(["git", "-C", str(partial), *arguments], check=True)
+        partial.rename(checkout)
+    return checkout
 
 
 def from_examples(checkout: Path, excluded: dict[str, str]) -> list[str]:

@@ -19,7 +19,7 @@ import subprocess
 import tempfile
 import threading
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
 from . import corpus
@@ -173,6 +173,43 @@ def check(
     )
 
 
+def run_models(
+    checker: Checker,
+    chosen: list[tuple[Model, Path, str]],
+    libraries: list[Path],
+    tools: dict[str, str],
+    *,
+    workers: int,
+    timeout: float,
+    memory_mb: float,
+) -> dict:
+    """Check each model, given with its checkout and the name its result goes by, timing each run.
+
+    Returns what every result file of such runs holds.
+    """
+    runs = []
+    for i, (model, root, name) in enumerate(chosen, 1):
+        result = replace(check(checker, model, root, libraries, tools, workers, timeout, memory_mb), model=name)
+        runs.append(result)
+        print(f"[{i}/{len(chosen)}] {name}: {result.outcome} in {result.seconds:.2f} s", flush=True)
+    return {
+        "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs",
+        "date": time.strftime("%Y-%m-%d"),
+        "run": ci_run(),
+        "workers": workers,
+        "timeout": timeout,
+        "memory_mb": memory_mb,
+        "expected": {name: [m.expected, m.states] for m, _, name in chosen},
+        "runs": [asdict(r) for r in runs],
+    }
+
+
+def write(path: Path, data: dict) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=1) + "\n")
+    return path
+
+
 def run(
     checker: Checker,
     examples: Path,
@@ -186,33 +223,32 @@ def run(
     only: str = "",
     out: Path | None = None,
 ) -> Path:
-    """Check every model with the checker, timing each run."""
-    chosen = models(max_runtime, only)
-    runs = []
-    for i, model in enumerate(chosen, 1):
-        result = check(checker, model, examples, libraries, tools, workers, timeout, memory_mb)
-        runs.append(result)
-        print(f"[{i}/{len(chosen)}] {result.model}: {result.outcome} in {result.seconds:.2f} s", flush=True)
-    path = out or RESULTS / "examples" / f"{checker.id}.json"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(
-            {
-                "checker": checker.id,
-                "revision": checker.revision(),
-                "examples": examples.name.rsplit("-", 1)[-1][:12],
-                "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs",
-                "date": time.strftime("%Y-%m-%d"),
-                "run": ci_run(),
-                "workers": workers,
-                "timeout": timeout,
-                "memory_mb": memory_mb,
-                "max_runtime": max_runtime,
-                "expected": {m.path.removeprefix("specifications/").removesuffix(".cfg"): [m.expected, m.states] for m in chosen},
-                "runs": [asdict(r) for r in runs],
-            },
-            indent=1,
-        )
-        + "\n"
-    )
-    return path
+    """Check every model of the examples tier with the checker."""
+    chosen = [(m, examples, m.path.removeprefix("specifications/").removesuffix(".cfg")) for m in models(max_runtime, only)]
+    data = run_models(checker, chosen, libraries, tools, workers=workers, timeout=timeout, memory_mb=memory_mb)
+    head = {"checker": checker.id, "revision": checker.revision(), "examples": examples.name.rsplit("-", 1)[-1][:12]}
+    return write(out or RESULTS / "examples" / f"{checker.id}.json", head | data | {"max_runtime": max_runtime})
+
+
+def run_tier(
+    checker: Checker,
+    tier: str,
+    sources: Path,
+    libraries: list[Path],
+    tools: dict[str, str],
+    *,
+    timeout: float,
+    memory_mb: float,
+    out: Path = RESULTS,
+) -> Path:
+    """Check every model of corpora/<tier>.toml with the checker, fetching its sources into `sources`."""
+    listed = corpus.load(corpus.EXAMPLES.parent / f"{tier}.toml")
+    chosen = []
+    for source in listed:
+        root = corpus.fetch(source, sources)
+        repo = source.repo.rstrip("/").rsplit("/", 1)[-1]
+        chosen += [(m, root, f"{repo}/{m.path.removesuffix('.cfg')}") for m in source.models]
+    data = run_models(checker, chosen, libraries, tools, workers=1, timeout=timeout, memory_mb=memory_mb)
+    pinned = [{"repo": s.repo, "commit": s.commit, "license": s.license} for s in listed]
+    head = {"checker": checker.id, "revision": checker.revision(), "tier": tier, "sources": pinned}
+    return write(out / "corpus" / tier / f"{checker.id}.json", head | data)

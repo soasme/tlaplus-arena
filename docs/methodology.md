@@ -312,6 +312,25 @@ the same suite with 4 workers (`make multiworker`), and the real-specs page
 checks verdict and distinct-state parity against its single-worker run to catch
 concurrency defects.
 
+## Corpus tiers
+
+Public specs beyond tlaplus/Examples are listed in tiers, one manifest each in
+`corpora/`: every source with its commit and license, and the models to check.
+The runner fetches each source at that commit when it runs (`make corpus
+TIER=replication`); the arena keeps no spec text, and a repository with no
+license is left out. No result of these tiers is published yet.
+
+- `replication`: Jack Vanlightly's Raft variants and BookKeeper protocol.
+- `transactions`: PingCAP's specs for TiDB, and Lorin Hochstein's snapshot
+  isolation.
+
+A model's expected result is one TLC run of it as published, with one worker,
+made when it joined: the verdict and, for a pass, the distinct states. Where a
+spec leaves deadlock checking on and TLC reports a deadlock, that is its
+result. TLC is the reference here, not an oracle: a difference is a dispute
+until a finding settles it. A model TLC did not finish within 120 s, or could
+not check, is excluded, and the manifest says why.
+
 ## Repeatability
 
 A search with several workers can lose states, or a violation, in one run and
