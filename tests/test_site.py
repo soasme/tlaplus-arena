@@ -589,3 +589,12 @@ def test_the_corpus_page_lists_each_model_and_marks_a_configured_deadlock(tmp_pa
     site.build(root, out, load())
     html = (out / "corpus" / "index.html").read_text()
     assert "deadlock (as configured)" in html and "1/1" in html and "90 s" in html and "ccccccc" in html
+    assert "100 MB" not in html  # each checker ran on its own runner, so no time is shown
+    timed = root / "corpus-timing" / "raft"
+    timed.mkdir(parents=True)
+    for checker, each in (("tlc", (3.0, 3.5)), ("manyan", (1.0, 1.5))):
+        runs = [{**run("raft/Raft", "agree", s), "round": i} for i, s in enumerate(each)]
+        (timed / f"{checker}.json").write_text(json.dumps({"rounds": 2, "date": "2026-12-27", "runs": runs}))
+    site.build(root, out, load())
+    html = (out / "corpus" / "index.html").read_text()
+    assert "1.2 s · 100 MB" in html and "1.0 to 1.5" in html and "#1" in html

@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- Time the corpus tiers with every checker taking turns on one runner, and show the times on the Corpus page (#29).
 - Measure the corpus tiers in CI and show them on a Corpus page, each model with its own time limit (#29).
 - Add two corpus tiers, `replication` and `transactions`, and `make corpus` to check one (#29). None of their results is published yet.
 - List the real-specs models in `corpora/examples.toml`, with their commit, license and recorded results, as the first tier of a corpus (#29). The models and results are unchanged.
