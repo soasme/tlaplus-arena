@@ -21,7 +21,7 @@ def ci_run() -> str:
 
 def fuzztla() -> Path:
     """The FuzzTLA checkout the checkers are built in: $FUZZTLA, or the fuzztla submodule's pin."""
-    return Path(os.environ.get("FUZZTLA", ROOT / ".obj" / "model-checker-hardening")).resolve()
+    return Path(os.environ.get("FUZZTLA", ROOT / ".obj" / "fuzztla")).resolve()
 
 
 def tlc_revision() -> str:

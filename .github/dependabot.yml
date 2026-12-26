@@ -1,4 +1,4 @@
-# Tracks the pinned FuzzTLA submodule (tlaplus/model-checker-hardening).
+# Tracks the pinned FuzzTLA submodule (tlaplus/fuzztla).
 # Dependabot follows the branch named in .gitmodules and opens a PR when it advances.
 version: 2
 updates:

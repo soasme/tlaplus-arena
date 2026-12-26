@@ -1,6 +1,6 @@
 # The arena's pins, and the commands CI runs. Move a pin with its date in the commit.
 #
-# FuzzTLA (tlaplus/model-checker-hardening) lives as the `fuzztla` git submodule
+# FuzzTLA (tlaplus/fuzztla) lives as the `fuzztla` git submodule
 # so Dependabot tracks it. It pins TLC and every checker's revision, and builds them.
 FUZZTLA_URL = $(shell git config -f .gitmodules --get submodule.fuzztla.url)
 FUZZTLA_REV = $(shell git submodule status -- fuzztla | awk '{ if (substr($$1, 1, 1) == "U") exit 1; sub(/^[-+]/, "", $$1); print $$1 }')
@@ -14,7 +14,7 @@ COMMUNITY_REV = 202611060952
 COMMUNITY_SHA256 = a3b27c40f1fb5085f30c6ead37e918457f8cfc62c1e50a1dc668ef592ad2b5fb
 
 OBJ := .obj
-FUZZTLA ?= $(OBJ)/model-checker-hardening
+FUZZTLA ?= $(OBJ)/fuzztla
 EXAMPLES = $(OBJ)/Examples-$(EXAMPLES_REV)
 TLAPM = $(OBJ)/tlapm-$(TLAPM_REV)
 COMMUNITY = $(OBJ)/CommunityModules-$(COMMUNITY_REV)
