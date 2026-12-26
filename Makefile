@@ -93,11 +93,11 @@ multiworker: checker libraries $(EXAMPLES) $(TLAPM)
 		--library $(COMMUNITY) --library $(TLAPM)/library --workers $(WORKERS) \
 		--max-runtime $(MAX_RUNTIME) --timeout $(TIMEOUT) --out results/multiworker/$(CHECKER).json
 
-# One tier of corpora/, fetching its sources at their pinned commits.
-TIER ?=
+# Each tier of corpora/ beyond the real specs, fetching its sources at their pinned commits.
+TIERS ?= $(filter-out examples,$(basename $(notdir $(wildcard corpora/*.toml))))
 corpus: checker libraries $(TLAPM)
-	$(ARENA) corpus $(CHECKER) $(TIER) --sources $(OBJ)/sources --tool community=$(COMMUNITY) --tool mailapi=$(MAILAPI) \
-		--library $(COMMUNITY) --library $(TLAPM)/library --timeout $(TIMEOUT)
+	for tier in $(TIERS); do $(ARENA) corpus $(CHECKER) $$tier --sources $(OBJ)/sources --tool community=$(COMMUNITY) \
+		--tool mailapi=$(MAILAPI) --library $(COMMUNITY) --library $(TLAPM)/library --timeout $(TIMEOUT) || exit; done
 
 # The timed runs take turns between checkers, so build each one first (make checker CHECKER=...).
 # `timing` times those that results/examples lets it; `scaling` times CHECKERS.

@@ -37,6 +37,7 @@ TABS = [
     ("conformance", "Conformance"),
     ("coverage", "Coverage"),
     ("real-specs", "Real specs"),
+    ("corpus", "Corpus"),
     ("performance", "Performance"),
     ("findings", "Findings"),
     ("methodology", "Methodology"),
@@ -849,6 +850,70 @@ def repeatability_section(checkers: dict[str, Checker], rep: dict[str, dict]) ->
     )
 
 
+def corpus_tier(checkers: dict[str, Checker], tier: str, results: dict[str, dict]) -> str:
+    """One row per model with each checker's verdict, states, time and memory, and each checker's sums."""
+    ids = [id for id in checkers if id in results]
+    runs = {id: {r["model"]: r for r in results[id]["runs"]} for id in ids}
+    first = results[ids[0]]
+    models = list(first["expected"])
+    # Time is summed over the models every checker here gets right, so that each sum is of the same work.
+    shared = [m for m in models if all(runs[id].get(m, {}).get("outcome") == "agree" for id in ids)]
+
+    def cell(r: dict | None) -> str:
+        if r is None:
+            return td("—", "")
+        outcome = e(r["outcome"])
+        if r["outcome"] in GROUPS["disputed"]:
+            outcome = f'<span class="bad">{outcome}</span>'
+        states = f"{compact(r['states'])} dist · " if r.get("states") is not None else ""
+        return td(f'{outcome}<br><span class="muted">{states}{r["seconds"]:.1f} s · {r["rss_mb"]:.0f} MB</span>', r["seconds"])
+
+    rows = []
+    for model in models:
+        want, states = first["expected"][model]
+        note = first["notes"].get(model, want)
+        rows.append(
+            td(e(model).replace("/", "/<wbr>"), None, "wrap")
+            + td(e(note), None, "")
+            + td(f"{states:,}" if states else "—", states or "")
+            + td(f"{first['limits'][model]:.0f} s", first["limits"][model])
+            + "".join(cell(runs[id].get(model)) for id in ids)
+        )
+    sums = []
+    for id in ids:
+        solved = sum(r["outcome"] == "agree" for r in runs[id].values())
+        total = sum(runs[id][m]["seconds"] for m in shared)
+        cpu = sum(runs[id][m]["cpu_seconds"] for m in shared)
+        sums.append(
+            name_cell(checkers[id]) + td(f"{solved}/{len(models)}", solved) + td(f"{total:.1f}", total) + td(f"{cpu:.1f}", cpu)
+        )
+    sources = ", ".join(
+        f'<a href="{e(s["repo"])}/tree/{e(s["commit"])}">{e(s["repo"].removeprefix("https://github.com/"))}</a> '
+        f"(<code>{e(s['commit'][:7])}</code>, {e(s['license'])})"
+        for s in first["sources"]
+    )
+    dates = sorted({results[id]["date"] for id in ids})
+    return (
+        f'<h2 id="{e(tier)}">{e(tier.capitalize())}</h2><p>{sources}. Measured {e(" to ".join(sorted({dates[0], dates[-1]})))}.</p>'
+        + table(
+            ["Checker", "Recorded results", f"Wall time (s), {len(shared)} models", f"CPU time (s), {len(shared)} models"], sums
+        )
+        + table(["Model", "Recorded", "States", "Limit", *(e(checkers[id].name) for id in ids)], rows, text=2)
+    )
+
+
+def corpus_page(checkers: dict[str, Checker], data: dict) -> str:
+    lead = (
+        '<p class="lead">Public specs beyond tlaplus/Examples, pinned at commits, in tiers.</p>'
+        "<p>The recorded result is one TLC run of the model as its repository publishes it, so a difference is a "
+        "dispute, not a verdict on either side. Where a model leaves deadlock checking on and TLC reports a deadlock, "
+        "it reads <b>deadlock (as configured)</b>: that is the spec's configuration, not a checker's defect. Each "
+        "time is one run on a hosted runner, each checker on its own, so small differences are noise.</p>"
+    )
+    tiers = "".join(corpus_tier(checkers, tier, results) for tier, results in data["corpus"].items() if results)
+    return lead + (tiers or "<p>No run yet.</p>")
+
+
 def seconds(x: float | None) -> str:
     return "—" if x is None else f"{x:.1f} s"
 
@@ -1292,6 +1357,13 @@ def build(results: Path, out: Path, checkers: dict[str, Checker]) -> None:
             "Tracks",
             "Each checker's own time and memory on tlaplus/Examples.",
             performance_page(checkers, data),
+        ),
+        page(
+            "corpus",
+            "Corpus",
+            "Tracks",
+            "Each checker on public specs beyond tlaplus/Examples, pinned at commits.",
+            corpus_page(checkers, data),
         ),
         page("findings", "Findings", "Tracks", "Confirmed defects FuzzTLA filed, per checker.", findings_page(checkers, data)),
         *(

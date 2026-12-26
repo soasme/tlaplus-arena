@@ -322,8 +322,33 @@ jobs:
           name: repeatability-${{ matrix.checker }}-${{ matrix.shard }}
           path: results/repeatability
 
+  corpus:
+    needs: [plan, fuzztla, repeatability]
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        checker: ${{ fromJSON(needs.plan.outputs.measured) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          checker: ${{ matrix.checker }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: fuzztla
+      - run: tar --zstd -xf fuzztla.tar.zst
+      - run: make corpus CHECKER=${{ matrix.checker }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corpus-${{ matrix.checker }}
+          path: results/corpus
+
   publish:
-    needs: [plan, fuzztla, conformance, gbt, mt, coverage, examples, multiworker, timing, scaling, repeatability]
+    needs: [plan, fuzztla, conformance, gbt, mt, coverage, examples, multiworker, timing, scaling, repeatability, corpus]
     if: always() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -380,6 +405,11 @@ jobs:
           merge-multiple: true
       - uses: actions/download-artifact@v4
         with:
+          pattern: corpus-*
+          path: results/corpus
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
           pattern: multiworker-*
           path: results/multiworker
           merge-multiple: true
@@ -399,7 +429,9 @@ jobs:
           python3 - <<'EOF'
           import pathlib, shutil, tomllib
           listed = tomllib.load(open("checkers.toml", "rb"))
-          for p in pathlib.Path("results").glob("*/*"):
+          results = pathlib.Path("results")
+          # A corpus result is under its tier's directory; every other one is under its track's.
+          for p in [p for p in results.glob("*/*") if p.parent.name != "corpus"] + list(results.glob("corpus/*/*")):
               if p.stem not in listed:
                   shutil.rmtree(p) if p.is_dir() else p.unlink()
           EOF

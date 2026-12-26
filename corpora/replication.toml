@@ -14,11 +14,11 @@ excluded = [
   { config = "specifications/standard-raft/RaftWithReconfigAddRemove.cfg", reason = "Its .cfg assigns no value to a constant the module declares, so TLC cannot check it." },
 ]
 models = [
-  { config = "specifications/pull-raft/PullRaft.cfg", module = "specifications/pull-raft/PullRaft.tla", runtime = "00:00:25", status = 11, depth = 20 },
-  { config = "specifications/pull-raft/PullRaftVariant2.cfg", module = "specifications/pull-raft/PullRaftVariant2.tla", runtime = "00:00:30", status = 11, depth = 21 },
-  { config = "specifications/raft-and-fsync/RaftFsync.cfg", module = "specifications/raft-and-fsync/RaftFsync.tla", runtime = "00:00:32", status = 11, depth = 20 },
-  { config = "specifications/standard-raft/Raft.cfg", module = "specifications/standard-raft/Raft.tla", runtime = "00:00:22", status = 11, depth = 19 },
-  { config = "specifications/standard-raft/RaftWithReconfigJointConsensus.cfg", module = "specifications/standard-raft/RaftWithReconfigJointConsensus.tla", runtime = "00:00:42", status = 11, depth = 12 },
+  { config = "specifications/pull-raft/PullRaft.cfg", module = "specifications/pull-raft/PullRaft.tla", runtime = "00:00:25", status = 11, depth = 20, note = "deadlock (as configured)" },
+  { config = "specifications/pull-raft/PullRaftVariant2.cfg", module = "specifications/pull-raft/PullRaftVariant2.tla", runtime = "00:00:30", status = 11, depth = 21, note = "deadlock (as configured)" },
+  { config = "specifications/raft-and-fsync/RaftFsync.cfg", module = "specifications/raft-and-fsync/RaftFsync.tla", runtime = "00:00:32", status = 11, depth = 20, note = "deadlock (as configured)" },
+  { config = "specifications/standard-raft/Raft.cfg", module = "specifications/standard-raft/Raft.tla", runtime = "00:00:22", status = 11, depth = 19, note = "deadlock (as configured)" },
+  { config = "specifications/standard-raft/RaftWithReconfigJointConsensus.cfg", module = "specifications/standard-raft/RaftWithReconfigJointConsensus.tla", runtime = "00:00:42", status = 11, depth = 12, note = "deadlock (as configured)" },
 ]
 
 [[source]]
@@ -29,7 +29,7 @@ excluded = [
   { config = "BookKeeperProtocolWithLimbo.cfg", reason = "TLC cannot parse it." },
 ]
 models = [
-  { config = "BookKeeperProtocol.cfg", module = "BookKeeperProtocol.tla", runtime = "00:00:08", status = 11, depth = 4 },
-  { config = "BookKeeperProtocol_v4_13.cfg", module = "BookKeeperProtocol_v4_13.tla", runtime = "00:00:08", status = 11, depth = 4 },
+  { config = "BookKeeperProtocol.cfg", module = "BookKeeperProtocol.tla", runtime = "00:00:08", status = 11, depth = 4, note = "deadlock (as configured)" },
+  { config = "BookKeeperProtocol_v4_13.cfg", module = "BookKeeperProtocol_v4_13.tla", runtime = "00:00:08", status = 11, depth = 4, note = "deadlock (as configured)" },
   { config = "LedgerChaining.cfg", module = "LedgerChaining.tla", runtime = "00:00:59", status = 0, states = 375963, depth = 40 },
 ]
