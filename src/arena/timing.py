@@ -49,11 +49,7 @@ def run(
     falls on all of them, and each round starts with the next checker, so that
     none always runs first.
     """
-    chosen = [
-        m
-        for m in examples.models(examples_dir, "99:99:99")
-        if m.path.removeprefix("specifications/").removesuffix(".cfg") in names
-    ]
+    chosen = [m for m in examples.models("99:99:99") if m.path.removeprefix("specifications/").removesuffix(".cfg") in names]
     runs: dict[str, list[dict]] = {c.id: [] for c in checkers}
     for round in range(rounds):
         for i, model in enumerate(chosen):

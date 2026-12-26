@@ -31,7 +31,7 @@ def models(examples_dir: Path, max_runtime: str) -> list[tuple[examples.Model, P
     extra = [
         examples.Model(f.config, f.module, "00:00:01", f.expected, f.states, f.status) for f in (features[i] for i in FEATURES)
     ]
-    return [(m, examples_dir) for m in examples.models(examples_dir, max_runtime)] + [(m, coverage.FEATURES_DIR) for m in extra]
+    return [(m, examples_dir) for m in examples.models(max_runtime)] + [(m, coverage.FEATURES_DIR) for m in extra]
 
 
 def result(run: examples.Run) -> tuple[str, int | None, int | None]:

@@ -4,7 +4,7 @@
 # so Dependabot tracks it. It pins TLC and every checker's revision, and builds them.
 FUZZTLA_URL = $(shell git config -f .gitmodules --get submodule.fuzztla.url)
 FUZZTLA_REV = $(shell git submodule status -- fuzztla | awk '{ if (substr($$1, 1, 1) == "U") exit 1; sub(/^[-+]/, "", $$1); print $$1 }')
-EXAMPLES_REV = ca168055339d5cbcee95b7eefcb97c1ee59f9914
+EXAMPLES_REV = $(shell python3 -c "import tomllib; print(tomllib.load(open('corpora/examples.toml', 'rb'))['source'][0]['commit'])")
 TLAPM_REV = c8ddc44a80b621989f96a9ee2c371301c52b109f
 # TLC is FuzzTLA's tla2tools snapshot, the TLC its campaigns run. Its
 # command line also needs the one library its POM declares.
