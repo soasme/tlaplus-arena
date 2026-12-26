@@ -6,12 +6,13 @@ from pathlib import Path
 
 import pytest
 
-from arena import timing
+from arena import corpus, timing
 from arena.examples import check, measure, models, parse_metrics
 from arena.registry import Checker
 
 
-def examples(tmp_path):
+def examples(tmp_path, monkeypatch):
+    """A fake Examples checkout, with the tier written from it as the one the arena reads."""
     spec = tmp_path / "Examples" / "specifications" / "Clock"
     spec.mkdir(parents=True)
     (spec / "Clock.tla").write_text("---- MODULE Clock ----\n====\n")
@@ -25,13 +26,19 @@ def examples(tmp_path):
             "distinctStates": 12,
         },
         {"path": "specifications/Clock/Slow.cfg", "runtime": "01:00:00", "mode": "exhaustive search", "result": "success"},
+        {"path": "specifications/Clock/Left.cfg", "runtime": "00:00:01", "mode": "exhaustive search", "result": "success"},
         {"path": "specifications/Clock/Sym.cfg", "runtime": "00:00:01", "mode": "symbolic", "result": "success"},
         {"path": "specifications/Clock/Odd.cfg", "runtime": "00:00:01", "mode": "exhaustive search", "result": "unknown"},
     ]
     (spec / "manifest.json").write_text(
         json.dumps({"modules": [{"path": "specifications/Clock/Clock.tla", "features": [], "models": models}]})
     )
-    return tmp_path / "Examples"
+    root = tmp_path / "Examples"
+    lines = corpus.from_examples(root, {"specifications/Clock/Left.cfg": "why"})
+    tier = tmp_path / "tier.toml"
+    tier.write_text('[[source]]\nrepo = "r"\ncommit = "c"\nlicense = "MIT"\nmodels = [\n' + "\n".join(lines) + "\n]\n")
+    monkeypatch.setattr(corpus, "EXAMPLES", tier)
+    return root
 
 
 def fake(tmp_path, script):
@@ -41,14 +48,16 @@ def fake(tmp_path, script):
     return Checker(id="fake", name="Fake", repo="", language="sh", run=(str(exe), "-config", "{config}", "{module}"))
 
 
-def test_models_keep_exhaustive_ones_with_a_result_in_time(tmp_path):
-    found = models(examples(tmp_path), "00:01:00")
+def test_models_keep_exhaustive_ones_with_a_result_in_time(tmp_path, monkeypatch):
+    examples(tmp_path, monkeypatch)
+    found = models("00:01:00")
     assert [(m.path, m.expected, m.states) for m in found] == [("specifications/Clock/Clock.cfg", "pass", 12)]
+    assert [m.path for m in models("99:99:99")] == ["specifications/Clock/Clock.cfg", "specifications/Clock/Slow.cfg"]
 
 
-def test_check_compares_result_and_states(tmp_path):
-    root = examples(tmp_path)
-    model = models(root, "00:01:00")[0]
+def test_check_compares_result_and_states(tmp_path, monkeypatch):
+    root = examples(tmp_path, monkeypatch)
+    model = models("00:01:00")[0]
     library = tmp_path / "lib"
     library.mkdir()
     (library / "Extra.tla").write_text("")
@@ -109,7 +118,7 @@ def test_parse_metrics_reads_summary_and_progress_lines():
 def test_timing_takes_turns_and_keeps_every_round(tmp_path, monkeypatch):
     monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
     monkeypatch.setattr(Checker, "revision", lambda self: "r1")
-    root = examples(tmp_path)
+    root = examples(tmp_path, monkeypatch)
     log = tmp_path / "log"
     checkers = []
     for id in ("a", "b"):

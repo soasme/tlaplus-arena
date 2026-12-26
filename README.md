@@ -24,7 +24,7 @@ Detailed metric definitions, outcome classifications, and procedures for joining
 
 ## Reproducibility and Automation
 
-- **Pinned revisions**: [`checkers.toml`](checkers.toml) declares each checker's build target, FuzzTLA preset, command line, and findings labels. The `fuzztla` git submodule (tracked by Dependabot) pins FuzzTLA, which in turn pins every checker's revision and build recipe. `tlaplus/Examples`, TLAPS standard modules, and `CommunityModules` are pinned by commit or SHA-256 digest in [`Makefile`](Makefile).
+- **Pinned revisions**: [`checkers.toml`](checkers.toml) declares each checker's build target, FuzzTLA preset, command line, and findings labels. The `fuzztla` git submodule (tracked by Dependabot) pins FuzzTLA, which in turn pins every checker's revision and build recipe. `tlaplus/Examples` is pinned by commit in [`corpora/examples.toml`](corpora/examples.toml), and TLAPS standard modules and `CommunityModules` by commit or SHA-256 digest in [`Makefile`](Makefile).
 - **Published provenance**: All published numbers are produced by scheduled or manually dispatched GitHub Actions runs ([`.github/workflows/arena.yml`](.github/workflows/arena.yml)). The generated static site and raw JSON result files are published together to the `gh-pages` branch, with links from each page to its commit and workflow run.
 
 ## Local Execution
@@ -60,8 +60,9 @@ Set `FUZZTLA=/path/to/fuzztla` to use an existing local FuzzTLA checkout instead
 | --- | --- |
 | [`checkers.toml`](checkers.toml) | Registry of checkers, commands, presets, and findings labels |
 | [`fuzztla`](.gitmodules) | Git submodule pinning `tlaplus/fuzztla` |
+| [`corpora/`](corpora/examples.toml) | Public specs pinned at commits: the models checked and the result each should give |
 | [`features/`](features/manifest.toml) | Targeted TLA⁺ feature coverage specifications and manifest |
-| [`src/arena/`](src/arena/) | Runners (`fuzz.py`, `kinds.py`, `examples.py`, `coverage.py`, `timing.py`, `findings.py`), aggregation (`report.py`), and site generator (`site.py`) |
+| [`src/arena/`](src/arena/) | Runners (`fuzz.py`, `kinds.py`, `corpus.py`, `examples.py`, `coverage.py`, `timing.py`, `findings.py`), aggregation (`report.py`), and site generator (`site.py`) |
 | [`tests/`](tests/) | Unit tests for outcome classification, runners, aggregation, and site rendering |
 | [`docs/methodology.md`](docs/methodology.md) | Evaluation methodology, joining instructions, and appeals process |
 | [`docs/roadmap.md`](docs/roadmap.md) | Planned improvements, including private held-out datasets and scaling tracks |

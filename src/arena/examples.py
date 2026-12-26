@@ -1,9 +1,9 @@
 """The real-specs track: check tlaplus/Examples' models and time them.
 
-Each exhaustive-search model whose manifest records its result runs once with
-the checker, TLC being one checker like the others. Each run is compared with
-the result the manifest records, and the distinct states when it records them:
-what the spec's authors and Examples' CI expect.
+Each model of corpora/examples.toml runs once with the checker, TLC being one
+checker like the others. Each run is compared with the result Examples records,
+and the distinct states when it records them: what the spec's authors and
+Examples' CI expect.
 """
 
 from __future__ import annotations
@@ -22,6 +22,8 @@ import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from . import corpus
+from .corpus import Model
 from .outcome import classify, verdict_of_status
 from .registry import RESULTS, Checker, ci_run
 
@@ -29,18 +31,6 @@ COUNTS = re.compile(r"([\d,]+) states? generated(?:\s*\([^)]*\))?,\s*([\d,]+) di
 DEPTH = re.compile(r"The depth of the complete state graph search is ([\d,]+)\.")
 PROGRESS_DEPTH = re.compile(r"Progress\((\d+)\)")
 TAIL = 40  # lines of output kept from a run that does not agree
-# The recorded results the track runs, each with the exit status TLC gives it.
-EXPECTED = {"success": 0, "safety failure": 12, "liveness failure": 13}
-# Models left out for every checker, each with its reason, which the site shows.
-SKIP = {
-    "specifications/ewd998/EWD998ChanTrace.cfg": (
-        "It needs a setup Examples' CI gives it: its trace, named by the JSON variable, is written by another workflow first."
-    ),
-    "specifications/ewd840/EWD840_json.cfg": (
-        "It uses TLCExt!Trace, which TLC removed in tlaplus/tlaplus 3ebc60ced (2026-12-12). "
-        "The recorded result comes from an older TLC, and TLC now stops with an unknown operator."
-    ),
-}
 # Modules every checker provides, which a library must not shadow.
 STANDARD = {
     "Naturals",
@@ -55,16 +45,6 @@ STANDARD = {
     "Toolbox",
     "TLCExt",
 }
-
-
-@dataclass(frozen=True)
-class Model:
-    path: str  # specifications/<spec>/<model>.cfg
-    module: str  # specifications/<spec>/<module>.tla
-    runtime: str  # hh:mm:ss on Examples' CI
-    expected: str
-    states: int | None
-    status: int | None = None  # the exit status of the expected result
 
 
 @dataclass(frozen=True)
@@ -91,31 +71,9 @@ def parse_metrics(output: str) -> tuple[int | None, int | None, int | None]:
     return generated, states, depth
 
 
-def models(examples: Path, max_runtime: str, only: str = "") -> list[Model]:
-    found = []
-    for manifest in sorted(examples.glob("specifications/*/manifest.json")):
-        for module in json.loads(manifest.read_text())["modules"]:
-            for model in module["models"]:
-                if (
-                    model["mode"] == "exhaustive search"
-                    and model["result"] in EXPECTED
-                    and model["runtime"] != "unknown"
-                    and model["runtime"] <= max_runtime
-                    and only in model["path"]
-                    and "action composition" not in module["features"]
-                    and model["path"] not in SKIP
-                ):
-                    found.append(
-                        Model(
-                            model["path"],
-                            module["path"],
-                            model["runtime"],
-                            verdict_of_status(EXPECTED[model["result"]]),
-                            model.get("distinctStates"),
-                            EXPECTED[model["result"]],
-                        )
-                    )
-    return found
+def models(max_runtime: str, only: str = "") -> list[Model]:
+    """The models of the examples tier that Examples records as running in `max_runtime` or less."""
+    return [m for source in corpus.load(corpus.EXAMPLES) for m in source.models if m.runtime <= max_runtime and only in m.path]
 
 
 def group_rss_mb(group: int) -> float:
@@ -229,7 +187,7 @@ def run(
     out: Path | None = None,
 ) -> Path:
     """Check every model with the checker, timing each run."""
-    chosen = models(examples, max_runtime, only)
+    chosen = models(max_runtime, only)
     runs = []
     for i, model in enumerate(chosen, 1):
         result = check(checker, model, examples, libraries, tools, workers, timeout, memory_mb)

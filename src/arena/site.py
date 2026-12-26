@@ -11,7 +11,7 @@ from pathlib import Path
 
 import markdown
 
-from . import charts, examples, report, theme
+from . import charts, corpus, report, theme
 from .outcome import GROUPS, JUDGMENTS, OUTCOMES, VERDICTS
 from .registry import ROOT, Checker, ci_run
 
@@ -622,7 +622,8 @@ def skipped_note(data: dict) -> str:
     tlc = data["examples"].get("tlc", {}).get("revision")
     items = "".join(
         f"<li><code>{e(path.removeprefix('specifications/').removesuffix('.cfg'))}</code>: {e(reason)}</li>"
-        for path, reason in examples.SKIP.items()
+        for source in corpus.load(corpus.EXAMPLES)
+        for path, reason in source.excluded.items()
     )
     at = f" TLC here is at <code>{e(tlc)}</code>." if tlc else ""
     return f'<p class="muted">Left out of the real-specs track for every checker:{at}</p><ul class="muted">{items}</ul>'
