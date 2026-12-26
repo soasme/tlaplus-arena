@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 from statistics import median
 
-from .outcome import GROUP_OF, GROUPS, OUTCOMES, VIOLATION_DISPUTES, tally
+from .outcome import GROUP_OF, GROUPS, OUTCOMES, VIOLATION_DISPUTES, classify, tally
 
 
 def load(results: Path) -> dict:
@@ -16,10 +16,17 @@ def load(results: Path) -> dict:
         track: {p.stem: json.loads(p.read_text()) for p in sorted((results / track).glob("*.json"))}
         for track in ("conformance", "gbt", "mt", "coverage", "examples", "multiworker", "scaling", "timing")
     }
+    tracks["repeatability"] = {p.name: shards(p) for p in sorted((results / "repeatability").glob("*")) if p.is_dir()}
     tracks["timing"] = timings(tracks["examples"], tracks["timing"])
     findings = results / "findings.json"
     tracks["findings"] = json.loads(findings.read_text()) if findings.exists() else {"fuzztla": "", "findings": []}
     return tracks
+
+
+def shards(directory: Path) -> dict:
+    """A checker's repeatability shards as one result."""
+    files = [json.loads(p.read_text()) for p in sorted(directory.glob("*.json"))]
+    return {**files[0], "models": sorted((m for f in files for m in f["models"]), key=lambda m: m["model"])}
 
 
 def timings(ex: dict[str, dict], timed_runs: dict[str, dict]) -> dict[str, dict]:
@@ -195,6 +202,31 @@ def multiworker_parity(single: dict | None, multi: dict) -> dict:
         "outcome_diff": outcome_diff,
         "state_diff": state_diff,
     }
+
+
+def repeatability(data: dict, *, nonzero: bool = False) -> dict:
+    """The share of runs, per worker count, that agree with a model's usual 1-worker result.
+
+    Two results agree as outcome.classify says they do. A model the checker could not finish with one worker, or that no run reached, is
+    listed apart. `differed` holds every model where any run gave another result.
+    """
+    shares = {n: [0, 0] for n in data["workers"]}
+    differed, skipped = [], []
+    for m in data["models"]:
+        if m["skipped"]:
+            skipped.append((m["model"], m["skipped"]))
+            continue
+        verdict, status, states = max(m["runs"]["1"], key=lambda r: r[-1])[:-1]
+        differs = False
+        for n, results in m["runs"].items():
+            for got, got_status, got_states, count in results:
+                outcome = classify(verdict, got, states, got_states, nonzero=nonzero, other_status=status, got_status=got_status)
+                shares[int(n)][0] += count if outcome == "agree" else 0
+                shares[int(n)][1] += count
+                differs = differs or outcome != "agree"
+        if differs:
+            differed.append(m)
+    return {"shares": shares, "differed": differed, "skipped": skipped}
 
 
 def examples(data: dict) -> dict:

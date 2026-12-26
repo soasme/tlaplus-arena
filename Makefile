@@ -36,7 +36,7 @@ SEED ?=
 MAX_CPUS ?=
 CAMPAIGN = --corpora $(OBJ)/corpora --entries $(ENTRIES) $(if $(SEED),--seed $(SEED)) $(if $(MAX_CPUS),--max-cpus $(MAX_CPUS))
 
-.PHONY: check test lint typecheck fuzztla libraries checker conformance gbt mt coverage examples multiworker timing scaling findings site
+.PHONY: check test lint typecheck fuzztla libraries checker conformance gbt mt coverage examples multiworker timing scaling repeatability findings site
 
 check: test lint typecheck
 
@@ -104,6 +104,15 @@ timing: libraries $(EXAMPLES) $(TLAPM)
 
 scaling: libraries $(EXAMPLES) $(TLAPM)
 	$(ARENA) scaling $(CHECKERS) $(TIMED)
+
+# Every model REPEATS times at 1, 4 and 8 workers: hours of runs, for CI only. SHARD of SHARDS splits them.
+REPEATS ?= 20
+SHARD ?= 0
+SHARDS ?= 1
+
+repeatability: checker libraries $(EXAMPLES) $(TLAPM)
+	$(ARENA) repeatability $(CHECKER) $(TIMED) --max-runtime $(MAX_RUNTIME) \
+		--runs $(REPEATS) --shard $(SHARD) --shards $(SHARDS)
 
 findings: | $(FUZZTLA)
 	$(ARENA) findings

@@ -17,6 +17,9 @@ on:
       checkers:
         description: Checkers to measure, space-separated (all when empty)
         default: ""
+      repeats:
+        description: Runs of each model at each worker count in the repeatability track
+        default: "20"
       seed:
         description: Corpus seed, to repeat a campaign (when empty, a new one, or the published one if only some checkers run)
         default: ""
@@ -290,8 +293,35 @@ jobs:
           name: scaling
           path: results/scaling
 
+  # Hours of runs, so in shards, and never more than six jobs at once.
+  repeatability:
+    needs: [plan, fuzztla, scaling]
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        checker: ${{ fromJSON(needs.plan.outputs.parallel) }}
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          checker: ${{ matrix.checker }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: fuzztla
+      - run: tar --zstd -xf fuzztla.tar.zst
+      - run: make repeatability CHECKER=${{ matrix.checker }} SHARD=${{ matrix.shard }} SHARDS=10 REPEATS=${{ inputs.repeats || '20' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repeatability-${{ matrix.checker }}-${{ matrix.shard }}
+          path: results/repeatability
+
   publish:
-    needs: [plan, fuzztla, conformance, gbt, mt, coverage, examples, multiworker, timing, scaling]
+    needs: [plan, fuzztla, conformance, gbt, mt, coverage, examples, multiworker, timing, scaling, repeatability]
     if: always() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -307,6 +337,20 @@ jobs:
           # The timed tracks are one machine's run over one set of checkers: replace them whole.
           if [ "${{ needs.timing.result }}" = success ]; then rm -rf results/timing; fi
           if [ "${{ needs.scaling.result }}" = success ]; then rm -rf results/scaling; fi
+      # A checker's repeatability shards are one run's: they replace its published ones, and
+      # a checker whose shards all failed keeps those.
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: repeatability-*
+          path: .obj/repeatability
+          merge-multiple: true
+      - name: Replace repeated checkers
+        run: |
+          for new in .obj/repeatability/*/; do
+            [ -d "$new" ] || continue
+            rm -rf "results/repeatability/$(basename "$new")"
+            mkdir -p results/repeatability && mv "$new" results/repeatability/
+          done
       - uses: actions/download-artifact@v4
         with:
           pattern: conformance-*

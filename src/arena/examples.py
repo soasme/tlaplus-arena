@@ -79,6 +79,7 @@ class Run:
     output: str  # the last TAIL lines, kept only when the outcome is not "agree"
     generated: int | None = None
     depth: int | None = None
+    got: str = ""  # the verdict
 
 
 def parse_metrics(output: str) -> tuple[int | None, int | None, int | None]:
@@ -210,6 +211,7 @@ def check(
         "" if outcome == "agree" else "\n".join(output.splitlines()[-TAIL:]),
         generated=generated,
         depth=depth,
+        got=got,
     )
 
 
