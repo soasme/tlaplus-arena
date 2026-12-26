@@ -1,0 +1,51 @@
+# Cloud storage and databases: logs on object storage, lakehouse table formats, MongoDB's transactions.
+# Expected results are one TLC run of each model as published (rev cc8aa01, 1 worker,
+# -fp 0 -seed 0) on 2026-12-26; depth is of that run. A model TLC did not finish
+# within 120 s there, or could not check, is excluded.
+
+[[source]]
+repo = "https://github.com/Vanlightly/s3-wal-collection"
+commit = "d7a27fd742550cb3164fb844b3a561bdde8c7441"
+license = "MIT"
+excluded = [
+  { config = "chroma/Wal3.cfg", reason = "Its .cfg assigns no value to a constant the module declares, so TLC cannot check it." },
+  { config = "conflux/ConfluxCheck.cfg", reason = "TLC cannot parse it." },
+  { config = "cursor/Continuity.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "opendata/Buffer.cfg", reason = "Its .cfg assigns no value to a constant the module declares, so TLC cannot check it." },
+  { config = "opendata/BufferAsWAL.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "oswald/Oswald.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "s2c/S2CFencing.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "slatedb/SlateDBWAL.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "slatedb/SlateDBWAL_CAS.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "slatedb/SlateDBWAL_TLAPSBENCHBUG.cfg", reason = "TLC does not finish it within 120 s." },
+]
+models = [
+  { config = "jay-jamieson-objwal/ObjWAL.cfg", module = "jay-jamieson-objwal/ObjWAL.tla", runtime = "00:00:16", status = 0, states = 75793, depth = 44 },
+  { config = "s2c/S2C.cfg", module = "s2c/S2C.tla", runtime = "00:01:59", status = 0, states = 684441, depth = 82 },
+  { config = "walgit/Walgit.cfg", module = "walgit/Walgit.tla", runtime = "00:00:04", status = 12 },
+]
+
+[[source]]
+repo = "https://github.com/Vanlightly/table-formats-tlaplus"
+commit = "6ba20c1291b6868bb3145c9ba7ce33340eea9128"
+license = "MIT"
+models = [
+  { config = "delta-lake/basic_cow/delta_lake.cfg", module = "delta-lake/basic_cow/delta_lake.tla", runtime = "00:00:12", status = 11, depth = 10, note = "deadlock (as configured)" },
+  { config = "hudi/v5_spec/basic_cow/hudi.cfg", module = "hudi/v5_spec/basic_cow/hudi.tla", runtime = "00:00:12", status = 11, depth = 14, note = "deadlock (as configured)" },
+]
+
+[[source]]
+repo = "https://github.com/muratdem/MDBTLA"
+commit = "39ba8ba327c57366e82f7aee970f2c1e366e94b7"
+license = "MIT"
+excluded = [
+  { config = "MultiShardTxn/MultiShardTxn.cfg", reason = "Its .cfg assigns no value to a constant the module declares, so TLC cannot check it." },
+  { config = "SingleLog/MCMDBProps.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "SingleShardTxn/ShardTxn.cfg", reason = "TLC does not finish it within 120 s." },
+]
+models = [
+  { config = "MultiShardTxn/ClientCentricTests.cfg", module = "MultiShardTxn/ClientCentricTests.tla", runtime = "00:00:11", status = 0, states = 801, depth = 1 },
+  { config = "MultiShardTxn/MCMultiShardTxn.cfg", module = "MultiShardTxn/MCMultiShardTxn.tla", runtime = "00:00:10", status = 11, depth = 10, note = "deadlock (as configured)" },
+  { config = "MultiShardTxn/Storage.cfg", module = "MultiShardTxn/Storage.tla", runtime = "00:00:11", status = 11, depth = 9, note = "deadlock (as configured)" },
+  { config = "SingleLog/MDBLinearizability.cfg", module = "SingleLog/MDBLinearizability.tla", runtime = "00:00:31", status = 0, states = 2247, depth = 9 },
+]

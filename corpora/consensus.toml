@@ -1,0 +1,44 @@
+# Consensus protocols other than Raft: Ceph's Paxos, and PaxosStore.
+# Expected results are one TLC run of each model as published (rev cc8aa01, 1 worker,
+# -fp 0 -seed 0) on 2026-12-26; depth is of that run. A model TLC did not finish
+# within 120 s there, or could not check, is excluded.
+
+[[source]]
+repo = "https://github.com/afonsonf/ceph-consensus-spec"
+commit = "9000a6dea1e14b6ef48550e97bdfa0beb6ec2741"
+license = "MIT"
+excluded = [
+  { config = "apalache-version/ceph.cfg", reason = "Its .cfg assigns no value to a constant the module declares, so TLC cannot check it." },
+  { config = "results/old_versions/version-0/paxos.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "results/old_versions/version-1/paxos.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "results/old_versions/version-2/paxos.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "results/old_versions/version-3/paxos.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "results/old_versions/version-6/ceph.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "src/ceph.cfg", reason = "TLC does not finish it within 120 s." },
+]
+models = [
+  { config = "results/old_versions/version-4/paxos.cfg", module = "results/old_versions/version-4/paxos.tla", runtime = "00:01:19", status = 0, states = 1452593, depth = 53 },
+  { config = "results/old_versions/version-5/ceph.cfg", module = "results/old_versions/version-5/ceph.tla", runtime = "00:00:36", status = 0, states = 618152, depth = 53 },
+  { config = "src/ceph.toolbox/test-model/MC.cfg", module = "src/ceph.toolbox/test-model/MC.tla", runtime = "00:00:05", status = 11, depth = 13, note = "deadlock (as configured)" },
+]
+
+[[source]]
+repo = "https://github.com/Starydark/PaxosStore-tla"
+commit = "e17d08df9291f6e60d159c9e8c1d701d64f4d5ab"
+license = "MIT"
+excluded = [
+  { config = "specification/deprecated/OneVaulePerBallotPaxosStore.toolbox/Consistency-3P3B3V/MC.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "specification/deprecated/OneVotePaxosStore.toolbox/Consistency-3P3B3V/MC.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "specification/deprecated/OneVotePaxosStore.toolbox/Consistency-3P3B3V/TE.cfg", reason = "It is the Toolbox's trace explorer, not a model." },
+  { config = "specification/deprecated/PaxosStore.toolbox/Consistency-3P3B3V/MC.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "specification/deprecated/UniversalPaxosStore.toolbox/Consistency-3P3B3V/MC.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-3P3B3V/MC.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/TypeOKV-3P3B3V/MC.cfg", reason = "TLC does not finish it within 120 s." },
+]
+models = [
+  { config = "specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC.cfg", module = "specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC.tla", runtime = "00:00:05", status = 11, depth = 7, note = "deadlock (as configured)" },
+  { config = "specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC.cfg", module = "specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC.tla", runtime = "00:00:09", status = 11, depth = 7, note = "deadlock (as configured)" },
+  { config = "specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC.cfg", module = "specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC.tla", runtime = "00:00:04", status = 13, depth = 5 },
+  { config = "specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC.cfg", module = "specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC.tla", runtime = "00:00:34", status = 0, states = 26221, depth = 27 },
+  { config = "specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC.cfg", module = "specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC.tla", runtime = "00:00:54", status = 0, states = 26221, depth = 27 },
+]
