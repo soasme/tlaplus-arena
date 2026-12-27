@@ -511,6 +511,12 @@ def test_timing_rounds_give_medians_spread_and_shared_places(tmp_path, monkeypat
     assert "for 3 rounds" in html and "#1= · " in html
     home = (out / "index.html").read_text()
     assert "#1=" in home and f"{shared:.1f} to {2.0 * shared:.1f}" in home
+    assert "Being re-run" not in html
+    # A checker held at its published results while the timed run has a newer revision of it.
+    manyan = json.loads((root / "timing" / "manyan.json").read_text())
+    (root / "timing" / "manyan.json").write_text(json.dumps({**manyan, "revision": "new"}))
+    site.build(root, out, load())
+    assert "Being re-run: Manyan." in (out / "performance" / "index.html").read_text()
 
 
 def test_overlapping_ranges_never_get_different_places():

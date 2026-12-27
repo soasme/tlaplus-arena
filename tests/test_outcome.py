@@ -86,10 +86,19 @@ def test_75_and_255_are_one_kind_and_150_and_151_only_for_one_error():
     assert not same_error(message, "parse error")
 
 
-def test_a_declined_spec_is_unsupported_by_its_message_not_its_status():
-    declined = "warpspec: interpreter declined: ENABLED outside a state"
+@pytest.mark.parametrize(
+    "declined",
+    [
+        "warpspec: interpreter declined: ENABLED outside a state",
+        # As WarpSpec fef03c7 words it, alone and in a campaign's detail.
+        "unsupported: unresolved reference to CalculateHash in Nano",
+        "WarpSpec exited with status 1\nunsupported: liveness: PROPERTY Prop: a temporal formula outside the fragment",
+    ],
+)
+def test_a_declined_spec_is_unsupported_by_its_message_not_its_status(declined):
     assert verdict_of_status(1, output=declined) == "unsupported"
     assert verdict_of_status(1) == "error"
+    assert verdict_of_status(1, output="Error: the operator is unsupported: Foo") == "error"
 
 
 @pytest.mark.parametrize(
