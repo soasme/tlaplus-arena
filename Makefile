@@ -6,8 +6,12 @@ FUZZTLA_URL = $(shell git config -f .gitmodules --get submodule.fuzztla.url)
 FUZZTLA_REV = $(shell git submodule status -- fuzztla | awk '{ if (substr($$1, 1, 1) == "U") exit 1; sub(/^[-+]/, "", $$1); print $$1 }')
 EXAMPLES_REV = $(shell python3 -c "import tomllib; print(tomllib.load(open('corpora/examples.toml', 'rb'))['source'][0]['commit'])")
 TLAPM_REV = c8ddc44a80b621989f96a9ee2c371301c52b109f
-# TLC is FuzzTLA's tla2tools snapshot, the TLC its campaigns run. Its
-# command line also needs the one library its POM declares.
+# TLC is one tla2tools snapshot, in place of the newest one FuzzTLA's POM would
+# resolve. This one is TLC cc8aa01, and Central keeps it until 2027-03-24.
+# tlc-pin.yml opens an issue when there is a newer one.
+TLA2TOOLS_VERSION = 1.8.0-20261224.202613-149
+TLA2TOOLS_SHA256 = a98382595d9ed128e6e49e43fa9ec2165f961636409e4e0a4e242e991ab50edd
+# TLC's command line also needs the one library its POM declares.
 MAILAPI_URL = https://repo1.maven.org/maven2/com/sun/mail/mailapi/1.6.8/mailapi-1.6.8.jar
 MAILAPI_SHA256 = 7e48062979926440efc304514035bff83199d9fbb34470fbc6355f0827755914
 COMMUNITY_REV = 202611060952
@@ -54,7 +58,8 @@ typecheck:
 fuzztla: $(FUZZTLA)/target/fuzztla.jar
 
 $(FUZZTLA)/target/fuzztla.jar: | $(FUZZTLA)
-	$(MAKE) -C $(FUZZTLA) package MVN="mvn -B -DskipTests"
+	$(MAKE) -C $(FUZZTLA) package MVN="mvn -B -DskipTests -Dtla2tools.version=$(TLA2TOOLS_VERSION)"
+	echo "$(TLA2TOOLS_SHA256)  $(FUZZTLA)/target/tla2tools.jar" | shasum -a 256 -c - || { rm $@; exit 1; }
 
 $(FUZZTLA):
 	@test -n "$(FUZZTLA_URL)" && test -n "$(FUZZTLA_REV)"

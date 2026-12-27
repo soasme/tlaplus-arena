@@ -35,10 +35,14 @@ yet, and a third-party reproduction is wanted (see
 The arena pins one commit of
 [FuzzTLA](https://github.com/tlaplus/fuzztla) as the `fuzztla`
 git submodule. That commit pins
-TLC and the revision of every checker, and builds each one. To move a
+the revision of every checker, and builds each one. To move a
 checker to a new revision, move its pin in FuzzTLA, then move FuzzTLA's pin
-here. Both tracks run the same TLC: FuzzTLA's. tlaplus/Examples, its TLAPS
-modules, and the CommunityModules release are pinned in the `Makefile`.
+here. Every track runs the same TLC. FuzzTLA's build asks for the newest
+`tla2tools` snapshot, so the `Makefile` pins one, with its SHA-256, and each
+result file names the TLC commit it was made with, in `tlc`; results made
+before this pin do not all name one, and their builds differ. `tlc-pin.yml`
+opens an issue each week that there is a newer snapshot. tlaplus/Examples, its
+TLAPS modules, and the CommunityModules release are pinned in the `Makefile`.
 
 ## Checkers
 

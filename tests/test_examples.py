@@ -119,6 +119,7 @@ def test_parse_metrics_reads_summary_and_progress_lines():
 def test_timing_takes_turns_and_keeps_every_round(tmp_path, monkeypatch):
     monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
     monkeypatch.setattr(Checker, "revision", lambda self: "r1")
+    monkeypatch.setattr(timing, "tlc_revision", lambda: "t1")
     root = examples(tmp_path, monkeypatch)
     log = tmp_path / "log"
     checkers = []
@@ -132,16 +133,23 @@ def test_timing_takes_turns_and_keeps_every_round(tmp_path, monkeypatch):
     )
     assert log.read_text().split() == ["a", "b", "b", "a", "a", "b"]
     data = json.loads((directory / "b.json").read_text())
-    assert data["rounds"] == 3 and [(r["round"], r["outcome"]) for r in data["runs"]] == [
-        (0, "agree"),
-        (1, "agree"),
-        (2, "agree"),
-    ]
+    assert (
+        data["rounds"] == 3
+        and data["tlc"] == "t1"
+        and [(r["round"], r["outcome"]) for r in data["runs"]]
+        == [
+            (0, "agree"),
+            (1, "agree"),
+            (2, "agree"),
+        ]
+    )
 
 
 def test_a_tier_fetches_each_source_at_its_commit(tmp_path, monkeypatch):
     monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
     monkeypatch.setattr(Checker, "revision", lambda self: "r1")
+    monkeypatch.setattr("arena.examples.tlc_revision", lambda: "t1")
+    monkeypatch.setattr(timing, "tlc_revision", lambda: "t1")
     spec = tmp_path / "upstream"
     spec.mkdir()
     (spec / "Clock.tla").write_text("---- MODULE Clock ----\n====\n")

@@ -25,7 +25,7 @@ from pathlib import Path
 from . import corpus
 from .corpus import Model
 from .outcome import classify, verdict_of_status
-from .registry import RESULTS, Checker, ci_run
+from .registry import RESULTS, Checker, ci_run, tlc_revision
 
 COUNTS = re.compile(r"([\d,]+) states? generated(?:\s*\([^)]*\))?,\s*([\d,]+) distinct states? found")
 DEPTH = re.compile(r"The depth of the complete state graph search is ([\d,]+)\.")
@@ -243,7 +243,12 @@ def run(
     """Check every model of the examples tier with the checker."""
     chosen = named(models(max_runtime, only), examples)
     data = run_models(checker, chosen, libraries, tools, workers=workers, timeout=timeout, memory_mb=memory_mb)
-    head = {"checker": checker.id, "revision": checker.revision(), "examples": examples.name.rsplit("-", 1)[-1][:12]}
+    head = {
+        "checker": checker.id,
+        "revision": checker.revision(),
+        "tlc": tlc_revision(),
+        "examples": examples.name.rsplit("-", 1)[-1][:12],
+    }
     return write(out or RESULTS / "examples" / f"{checker.id}.json", head | data | {"max_runtime": max_runtime})
 
 
@@ -263,5 +268,5 @@ def run_tier(
     data = run_models(checker, chosen, libraries, tools, workers=1, timeout=timeout, memory_mb=memory_mb)
     data["limits"] = {name: m.timeout or timeout for m, _, name in chosen}
     data["notes"] = {name: m.note for m, _, name in chosen if m.note}
-    head = {"checker": checker.id, "revision": checker.revision(), "tier": tier, "sources": pinned}
+    head = {"checker": checker.id, "revision": checker.revision(), "tlc": tlc_revision(), "tier": tier, "sources": pinned}
     return write(out / "corpus" / tier / f"{checker.id}.json", head | data)
