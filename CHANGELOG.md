@@ -7,6 +7,7 @@
 
 ## 2026-12-26
 
+- Add `python -m arena.discover`, which lists repositories that could join a corpus tier (#29).
 - Time the corpus tiers with every checker taking turns on one runner, and show the times on the Corpus page (#29).
 - Measure the corpus tiers in CI and show them on a Corpus page, each model with its own time limit (#29).
 - Add two corpus tiers, `replication` and `transactions`, and `make corpus` to check one (#29). None of their results is published yet.

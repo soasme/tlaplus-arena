@@ -339,6 +339,12 @@ what TLC took on a hosted runner
 ([run 52068260140](https://github.com/soasme/tlaplus-arena/actions/runs/52068260140))
 where that is longer.
 
+`python -m arena.discover` lists public repositories that may join: the most
+starred of the TLA language on GitHub that have a license file, a `.cfg`
+beside its module, and no manifest yet. It only proposes. A license GitHub
+cannot name (`NOASSERTION`) has to be read, and a model joins only with its TLC
+run.
+
 ## Repeatability
 
 A search with several workers can lose states, or a violation, in one run and
