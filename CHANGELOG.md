@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- Add a `tracks` input to the workflow, to run repeatability or the corpus on their own.
 - Pin TLC to one `tla2tools` snapshot (`cc8aa01`) and name it in every result file; each build had taken the newest.
 - Count a spec that WarpSpec `fef03c7` declines, worded `unsupported:`, as unsupported, not as an error. The conformance, GBT, MT, real-specs and multiworker tracks had counted it as a dispute.
 - Say on the performance page which checkers were timed at another revision than their other results.
