@@ -107,3 +107,78 @@ language = "TypeScript"
 name = "tlc-rs"
 repo = "https://github.com/samuraisatoshi/tlc-rs"
 language = "Rust"
+
+[aemiformal]
+name = "AemiFormal"
+repo = "https://github.com/g-cqd/AemiFormal"
+language = "Swift"
+
+[bbcvc-tla-rs]
+name = "tla-rs (bbcvc)"
+repo = "https://github.com/bbcvc/tla-rs"
+language = "Rust"
+
+[diodor]
+name = "diodor"
+repo = "https://github.com/enode/diodor"
+language = "Rust"
+
+[dive]
+name = "dive"
+repo = "https://github.com/jeffreykentjr/dive"
+language = "Rust"
+
+[fasttlc]
+name = "fasttlc"
+repo = "https://github.com/danialhasan/fasttlc"
+language = "Rust"
+
+[moon-tla]
+name = "moon-tla"
+repo = "https://github.com/Sam-Hui-dot/moon-tla"
+language = "MoonBit"
+
+[statehound]
+name = "Statehound"
+repo = "https://github.com/allthingssecurity/statehound"
+language = "Rust"
+
+[stla]
+name = "sTLA+"
+repo = "https://github.com/vjeux/stlaplus"
+language = "Java"
+
+[taehoon-tla-rs]
+name = "tlc-rs (taehoon1lee/tla-rs)"
+repo = "https://github.com/taehoon1lee/tla-rs"
+language = "Rust"
+
+[tla-lean]
+name = "tla-lean"
+repo = "https://github.com/alok/tla-lean"
+language = "Lean"
+
+[tla-mc]
+name = "tla-mc"
+repo = "https://github.com/ddalton/tla-mc"
+language = "Rust"
+
+[tlac]
+name = "tlac"
+repo = "https://github.com/sedited/tlac"
+language = "TLA"
+
+[tlago]
+name = "tlago"
+repo = "https://github.com/glycerine/tlago"
+language = "Go"
+
+[tlaplusplus]
+name = "TLA++"
+repo = "https://github.com/zoratu/tlaplusplus"
+language = "Rust"
+
+[tlc-static]
+name = "tlc-static"
+repo = "https://github.com/yashikota/tlc-static"
+language = "Python"

@@ -47,6 +47,10 @@ TLAPS modules, and the CommunityModules release are pinned in the `Makefile`.
 ## Checkers
 
 The arena measures the checkers of `checkers.toml` that have a command line.
+Each checker has a page, measured or not. Its per-model distinct states per
+second are the distinct states over the wall-clock seconds, for models that pass
+only: a search that stops at a counterexample covers a share of the states that
+depends on its order.
 
 ## No oracle
 
