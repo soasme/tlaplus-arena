@@ -189,7 +189,8 @@ def run_models(
     """
     runs = []
     for i, (model, root, name) in enumerate(chosen, 1):
-        result = replace(check(checker, model, root, libraries, tools, workers, timeout, memory_mb), model=name)
+        limit = model.timeout or timeout
+        result = replace(check(checker, model, root, libraries, tools, workers, limit, memory_mb), model=name)
         runs.append(result)
         print(f"[{i}/{len(chosen)}] {name}: {result.outcome} in {result.seconds:.2f} s", flush=True)
     return {
@@ -249,6 +250,8 @@ def run_tier(
         repo = source.repo.rstrip("/").rsplit("/", 1)[-1]
         chosen += [(m, root, f"{repo}/{m.path.removesuffix('.cfg')}") for m in source.models]
     data = run_models(checker, chosen, libraries, tools, workers=1, timeout=timeout, memory_mb=memory_mb)
+    data["limits"] = {name: m.timeout or timeout for m, _, name in chosen}
+    data["notes"] = {name: m.note for m, _, name in chosen if m.note}
     pinned = [{"repo": s.repo, "commit": s.commit, "license": s.license} for s in listed]
     head = {"checker": checker.id, "revision": checker.revision(), "tier": tier, "sources": pinned}
     return write(out / "corpus" / tier / f"{checker.id}.json", head | data)

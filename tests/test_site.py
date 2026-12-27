@@ -571,3 +571,27 @@ def test_an_unstable_checker_is_marked_beside_its_name():
     checkers = load()
     assert "unstable, see #21" in site.name_cell(checkers["warpspec"])
     assert "unstable" not in site.name_cell(checkers["manyan"])
+
+
+def test_the_corpus_page_lists_each_model_and_marks_a_configured_deadlock(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    root = results(tmp_path)
+    tier = root / "corpus" / "raft"
+    tier.mkdir(parents=True)
+    for checker, seconds in (("tlc", 3.0), ("manyan", 1.0)):
+        (tier / f"{checker}.json").write_text(
+            json.dumps(
+                {
+                    "date": "2026-12-27",
+                    "sources": [{"repo": "https://github.com/a/raft", "commit": "c" * 40, "license": "MIT"}],
+                    "expected": {"raft/Raft": ["violation", None]},
+                    "notes": {"raft/Raft": "deadlock (as configured)"},
+                    "limits": {"raft/Raft": 90},
+                    "runs": [run("raft/Raft", "agree", seconds)],
+                }
+            )
+        )
+    out = tmp_path / "site"
+    site.build(root, out, load())
+    html = (out / "corpus" / "index.html").read_text()
+    assert "deadlock (as configured)" in html and "1/1" in html and "90 s" in html and "ccccccc" in html

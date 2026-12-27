@@ -318,8 +318,10 @@ concurrency defects.
 Public specs beyond tlaplus/Examples are listed in tiers, one manifest each in
 `corpora/`: every source with its commit and license, and the models to check.
 The runner fetches each source at that commit when it runs (`make corpus
-TIER=replication`); the arena keeps no spec text, and a repository with no
-license is left out. No result of these tiers is published yet.
+CHECKER=manyan TIERS=replication`); the arena keeps no spec text, and a
+repository with no license is left out. The Corpus page shows, per model, each
+checker's verdict and states. It shows no times: each checker runs on its own
+runner.
 
 - `replication`: Jack Vanlightly's Raft variants and BookKeeper protocol.
 - `transactions`: PingCAP's specs for TiDB, and Lorin Hochstein's snapshot
@@ -328,9 +330,13 @@ license is left out. No result of these tiers is published yet.
 A model's expected result is one TLC run of it as published, with one worker,
 made when it joined: the verdict and, for a pass, the distinct states. Where a
 spec leaves deadlock checking on and TLC reports a deadlock, that is its
-result. TLC is the reference here, not an oracle: a difference is a dispute
-until a finding settles it. A model TLC did not finish within 120 s, or could
-not check, is excluded, and the manifest says why.
+result, marked "deadlock (as configured)". TLC is the reference here, not an
+oracle: a difference is a dispute until a finding settles it. A model TLC did
+not finish within 120 s, or could not check, is excluded, and the manifest
+says why. Every checker has the same time limit on a model: 300 s, or ten times
+what TLC took on a hosted runner
+([run 52068260140](https://github.com/soasme/tlaplus-arena/actions/runs/52068260140))
+where that is longer.
 
 ## Repeatability
 

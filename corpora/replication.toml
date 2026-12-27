@@ -1,7 +1,9 @@
 # Raft variants and BookKeeper's replication protocol, written by Jack Vanlightly.
 # Expected results are one TLC run of each model as published (rev cc8aa01, 1 worker,
-# -fp 0 -seed 0) on 2026-12-26; runtime and depth are of that run, on a busy box.
+# -fp 0 -seed 0) on 2026-12-26; depth is of that run.
 # A model TLC did not finish within 120 s there, or could not check, is excluded.
+# runtime is TLC's on a hosted runner (run 52068260140, rev 52a6ba2). A model's
+# timeout is ten times it, where that is more than the default 300 s.
 
 [[source]]
 repo = "https://github.com/Vanlightly/raft-tlaplus"
@@ -14,11 +16,11 @@ excluded = [
   { config = "specifications/standard-raft/RaftWithReconfigAddRemove.cfg", reason = "Its .cfg assigns no value to a constant the module declares, so TLC cannot check it." },
 ]
 models = [
-  { config = "specifications/pull-raft/PullRaft.cfg", module = "specifications/pull-raft/PullRaft.tla", runtime = "00:00:25", status = 11, depth = 20 },
-  { config = "specifications/pull-raft/PullRaftVariant2.cfg", module = "specifications/pull-raft/PullRaftVariant2.tla", runtime = "00:00:30", status = 11, depth = 21 },
-  { config = "specifications/raft-and-fsync/RaftFsync.cfg", module = "specifications/raft-and-fsync/RaftFsync.tla", runtime = "00:00:32", status = 11, depth = 20 },
-  { config = "specifications/standard-raft/Raft.cfg", module = "specifications/standard-raft/Raft.tla", runtime = "00:00:22", status = 11, depth = 19 },
-  { config = "specifications/standard-raft/RaftWithReconfigJointConsensus.cfg", module = "specifications/standard-raft/RaftWithReconfigJointConsensus.tla", runtime = "00:00:42", status = 11, depth = 12 },
+  { config = "specifications/pull-raft/PullRaft.cfg", module = "specifications/pull-raft/PullRaft.tla", runtime = "00:00:10", status = 11, depth = 20, note = "deadlock (as configured)" },
+  { config = "specifications/pull-raft/PullRaftVariant2.cfg", module = "specifications/pull-raft/PullRaftVariant2.tla", runtime = "00:00:12", status = 11, depth = 21, note = "deadlock (as configured)" },
+  { config = "specifications/raft-and-fsync/RaftFsync.cfg", module = "specifications/raft-and-fsync/RaftFsync.tla", runtime = "00:00:13", status = 11, depth = 20, note = "deadlock (as configured)" },
+  { config = "specifications/standard-raft/Raft.cfg", module = "specifications/standard-raft/Raft.tla", runtime = "00:00:08", status = 11, depth = 19, note = "deadlock (as configured)" },
+  { config = "specifications/standard-raft/RaftWithReconfigJointConsensus.cfg", module = "specifications/standard-raft/RaftWithReconfigJointConsensus.tla", runtime = "00:00:18", status = 11, depth = 12, note = "deadlock (as configured)" },
 ]
 
 [[source]]
@@ -29,7 +31,7 @@ excluded = [
   { config = "BookKeeperProtocolWithLimbo.cfg", reason = "TLC cannot parse it." },
 ]
 models = [
-  { config = "BookKeeperProtocol.cfg", module = "BookKeeperProtocol.tla", runtime = "00:00:08", status = 11, depth = 4 },
-  { config = "BookKeeperProtocol_v4_13.cfg", module = "BookKeeperProtocol_v4_13.tla", runtime = "00:00:08", status = 11, depth = 4 },
-  { config = "LedgerChaining.cfg", module = "LedgerChaining.tla", runtime = "00:00:59", status = 0, states = 375963, depth = 40 },
+  { config = "BookKeeperProtocol.cfg", module = "BookKeeperProtocol.tla", runtime = "00:00:01", status = 11, depth = 4, note = "deadlock (as configured)" },
+  { config = "BookKeeperProtocol_v4_13.cfg", module = "BookKeeperProtocol_v4_13.tla", runtime = "00:00:01", status = 11, depth = 4, note = "deadlock (as configured)" },
+  { config = "LedgerChaining.cfg", module = "LedgerChaining.tla", runtime = "00:00:12", status = 0, states = 375963, depth = 40 },
 ]

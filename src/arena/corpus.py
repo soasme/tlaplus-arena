@@ -35,6 +35,8 @@ class Model:
     expected: str
     states: int | None
     status: int | None = None  # the exit status of the expected result
+    timeout: float | None = None  # seconds each check of it may take, where its tier sets one
+    note: str = ""  # what a reader should know about the expected result
 
 
 @dataclass(frozen=True)
@@ -50,7 +52,16 @@ def load(path: Path) -> list[Source]:
     sources = []
     for source in tomllib.loads(path.read_text())["source"]:
         models = tuple(
-            Model(m["config"], m["module"], m["runtime"], verdict_of_status(m["status"]), m.get("states"), m["status"])
+            Model(
+                m["config"],
+                m["module"],
+                m["runtime"],
+                verdict_of_status(m["status"]),
+                m.get("states"),
+                m["status"],
+                m.get("timeout"),
+                m.get("note", ""),
+            )
             for m in source["models"]
         )
         excluded = {x["config"]: x["reason"] for x in source.get("excluded", [])}
