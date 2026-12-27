@@ -36,6 +36,24 @@ def main() -> None:
     p.add_argument("--only", default="", help="models whose path contains this")
     p.add_argument("--out", type=Path, default=None, help="output JSON path (default: results/examples/<checker>.json)")
 
+    p = commands.add_parser("corpus", help="check the models of one corpus tier with CHECKER")
+    p.add_argument("checker")
+    p.add_argument("tier", help="corpora/TIER.toml")
+    p.add_argument("--sources", type=Path, required=True, help="where each source is fetched to")
+    p.add_argument("--tool", action="append", default=[], help="NAME=PATH, for {NAME} in checkers.toml's commands")
+    p.add_argument("--library", type=Path, action="append", default=[], help="modules to stage beside each spec")
+    p.add_argument("--timeout", type=float, default=300, help="seconds per check")
+    p.add_argument("--memory", type=float, default=8192, help="MB of resident memory per check (Linux only)")
+
+    p = commands.add_parser("corpus-timing", help="time the checkers that a tier's results let us time, taking turns")
+    p.add_argument("tier", help="corpora/TIER.toml")
+    p.add_argument("--sources", type=Path, required=True, help="where each source is fetched to")
+    p.add_argument("--tool", action="append", default=[], help="NAME=PATH, for {NAME} in checkers.toml's commands")
+    p.add_argument("--library", type=Path, action="append", default=[], help="modules to stage beside each spec")
+    p.add_argument("--timeout", type=float, default=300, help="seconds per check")
+    p.add_argument("--memory", type=float, default=8192, help="MB of resident memory per check (Linux only)")
+    p.add_argument("--rounds", type=int, default=timing.ROUNDS, help="times each check runs")
+
     suite = argparse.ArgumentParser(add_help=False)
     suite.add_argument("--examples", type=Path, required=True, help="a tlaplus/Examples checkout")
     suite.add_argument("--tool", action="append", default=[], help="NAME=PATH, for {NAME} in checkers.toml's commands")
@@ -99,6 +117,33 @@ def main() -> None:
                 out=args.out,
             )
         )
+    elif args.command == "corpus":
+        tools = {name: str(Path(path).resolve()) for name, path in (tool.split("=", 1) for tool in args.tool)}
+        print(
+            examples.run_tier(
+                checkers[args.checker],
+                args.tier,
+                args.sources.resolve(),
+                [library.resolve() for library in args.library],
+                tools,
+                timeout=args.timeout,
+                memory_mb=args.memory,
+            )
+        )
+    elif args.command == "corpus-timing":
+        tools = {name: str(Path(path).resolve()) for name, path in (tool.split("=", 1) for tool in args.tool)}
+        print(
+            timing.tier(
+                args.tier,
+                checkers,
+                args.sources.resolve(),
+                [library.resolve() for library in args.library],
+                tools,
+                timeout=args.timeout,
+                memory_mb=args.memory,
+                rounds=args.rounds,
+            )
+        )
     elif args.command in ("timing", "scaling"):
         tools = {name: str(Path(path).resolve()) for name, path in (tool.split("=", 1) for tool in args.tool)}
         if args.command == "timing":
@@ -106,15 +151,16 @@ def main() -> None:
             workers = (1,)
         else:
             ids, names, workers = args.checker, set[str](timing.SCALING_MODELS), timing.WORKERS
+        examples_dir = args.examples.resolve()
         print(
             timing.run(
                 args.command,
                 [checkers[id] for id in ids],
-                names,
+                timing.examples_models(examples_dir, names),
                 workers,
-                args.examples.resolve(),
                 [library.resolve() for library in args.library],
                 tools,
+                about={"examples": examples_dir.name.rsplit("-", 1)[-1][:12]},
                 timeout=args.timeout,
                 memory_mb=args.memory,
                 rounds=args.rounds,

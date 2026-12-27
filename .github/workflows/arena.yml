@@ -322,8 +322,63 @@ jobs:
           name: repeatability-${{ matrix.checker }}-${{ matrix.shard }}
           path: results/repeatability
 
+  corpus:
+    needs: [plan, fuzztla, repeatability]
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        checker: ${{ fromJSON(needs.plan.outputs.measured) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          checker: ${{ matrix.checker }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: fuzztla
+      - run: tar --zstd -xf fuzztla.tar.zst
+      - run: make corpus CHECKER=${{ matrix.checker }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corpus-${{ matrix.checker }}
+          path: results/corpus
+
+  # One machine times every checker, so that the corpus's times compare.
+  corpus-timing:
+    needs: [plan, fuzztla, corpus]
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.checkers == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          checker: all
+      - uses: actions/download-artifact@v4
+        with:
+          name: fuzztla
+      - run: tar --zstd -xf fuzztla.tar.zst
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: corpus-*
+          path: results/corpus
+          merge-multiple: true
+      - name: Build every checker
+        env:
+          CHECKERS: ${{ join(fromJSON(needs.plan.outputs.measured), ' ') }}
+        run: for c in $CHECKERS; do make checker CHECKER=$c; done
+      - run: make corpus-timing
+      - uses: actions/upload-artifact@v4
+        with:
+          name: timing-corpus
+          path: results/corpus-timing
+
   publish:
-    needs: [plan, fuzztla, conformance, gbt, mt, coverage, examples, multiworker, timing, scaling, repeatability]
+    needs: [plan, fuzztla, conformance, gbt, mt, coverage, examples, multiworker, timing, scaling, repeatability, corpus, corpus-timing]
     if: always() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -339,6 +394,7 @@ jobs:
           # The timed tracks are one machine's run over one set of checkers: replace them whole.
           if [ "${{ needs.timing.result }}" = success ]; then rm -rf results/timing; fi
           if [ "${{ needs.scaling.result }}" = success ]; then rm -rf results/scaling; fi
+          if [ "${{ needs.corpus-timing.result }}" = success ]; then rm -rf results/corpus-timing; fi
       # A checker's repeatability shards are one run's: they replace its published ones, and
       # a checker whose shards all failed keeps those.
       - uses: actions/download-artifact@v4
@@ -380,6 +436,16 @@ jobs:
           merge-multiple: true
       - uses: actions/download-artifact@v4
         with:
+          pattern: corpus-*
+          path: results/corpus
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: timing-corpus
+          path: results/corpus-timing
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
           pattern: multiworker-*
           path: results/multiworker
           merge-multiple: true
@@ -399,7 +465,10 @@ jobs:
           python3 - <<'EOF'
           import pathlib, shutil, tomllib
           listed = tomllib.load(open("checkers.toml", "rb"))
-          for p in pathlib.Path("results").glob("*/*"):
+          results = pathlib.Path("results")
+          # A corpus result is under its tier's directory; every other one is under its track's.
+          tiered = list(results.glob("corpus*/*/*"))
+          for p in [p for p in results.glob("*/*") if not p.parent.name.startswith("corpus")] + tiered:
               if p.stem not in listed:
                   shutil.rmtree(p) if p.is_dir() else p.unlink()
           EOF

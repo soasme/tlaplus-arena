@@ -11,7 +11,10 @@ checkout, to write corpora/examples.toml again when its pin moves.
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
 import sys
+import time
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
@@ -32,6 +35,8 @@ class Model:
     expected: str
     states: int | None
     status: int | None = None  # the exit status of the expected result
+    timeout: float | None = None  # seconds each check of it may take, where its tier sets one
+    note: str = ""  # what a reader should know about the expected result
 
 
 @dataclass(frozen=True)
@@ -47,12 +52,46 @@ def load(path: Path) -> list[Source]:
     sources = []
     for source in tomllib.loads(path.read_text())["source"]:
         models = tuple(
-            Model(m["config"], m["module"], m["runtime"], verdict_of_status(m["status"]), m.get("states"), m["status"])
+            Model(
+                m["config"],
+                m["module"],
+                m["runtime"],
+                verdict_of_status(m["status"]),
+                m.get("states"),
+                m["status"],
+                m.get("timeout"),
+                m.get("note", ""),
+            )
             for m in source["models"]
         )
         excluded = {x["config"]: x["reason"] for x in source.get("excluded", [])}
         sources.append(Source(source["repo"], source["commit"], source["license"], models, excluded))
     return sources
+
+
+def git(directory: Path, *arguments: str, waits: tuple[int, ...] = ()) -> None:
+    """Run git in `directory`, again after each of `waits` seconds while it fails."""
+    command = ["git", "-C", str(directory), *arguments]
+    for wait in waits:
+        if subprocess.run(command).returncode == 0:
+            return
+        time.sleep(wait)
+    subprocess.run(command, check=True)
+
+
+def fetch(source: Source, directory: Path) -> Path:
+    """The source's checkout under `directory`, fetching its pinned commit alone when not there."""
+    checkout = directory / f"{'-'.join(source.repo.rstrip('/').split('/')[-2:])}-{source.commit}"
+    if not checkout.exists():
+        partial = checkout.with_name(checkout.name + ".tmp")
+        shutil.rmtree(partial, ignore_errors=True)
+        partial.mkdir(parents=True)
+        git(partial, "init", "-q")
+        # GitHub now and then answers 403 to a fetch it serves a minute later.
+        git(partial, "fetch", "-q", "--depth", "1", source.repo, source.commit, waits=(30, 120))
+        git(partial, "checkout", "-q", "FETCH_HEAD")
+        partial.rename(checkout)
+    return checkout
 
 
 def from_examples(checkout: Path, excluded: dict[str, str]) -> list[str]:

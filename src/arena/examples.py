@@ -19,7 +19,7 @@ import subprocess
 import tempfile
 import threading
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
 from . import corpus
@@ -173,6 +173,60 @@ def check(
     )
 
 
+def named(found: list[Model], examples: Path) -> list[tuple[Model, Path, str]]:
+    """Examples' models, each with its checkout and the name its results go by."""
+    return [(m, examples, m.path.removeprefix("specifications/").removesuffix(".cfg")) for m in found]
+
+
+def tier_models(tier: str, sources: Path) -> tuple[list[dict], list[tuple[Model, Path, str]]]:
+    """The sources of corpora/<tier>.toml as its results name them, and its models, fetching each source into `sources`."""
+    pinned, chosen = [], []
+    for source in corpus.load(corpus.EXAMPLES.parent / f"{tier}.toml"):
+        root = corpus.fetch(source, sources)
+        repo = source.repo.rstrip("/").rsplit("/", 1)[-1]
+        chosen += [(m, root, f"{repo}/{m.path.removesuffix('.cfg')}") for m in source.models]
+        pinned.append({"repo": source.repo, "commit": source.commit, "license": source.license})
+    return pinned, chosen
+
+
+def run_models(
+    checker: Checker,
+    chosen: list[tuple[Model, Path, str]],
+    libraries: list[Path],
+    tools: dict[str, str],
+    *,
+    workers: int,
+    timeout: float,
+    memory_mb: float,
+) -> dict:
+    """Check each model, given with its checkout and the name its result goes by, timing each run.
+
+    Returns what every result file of such runs holds.
+    """
+    runs = []
+    for i, (model, root, name) in enumerate(chosen, 1):
+        limit = model.timeout or timeout
+        result = replace(check(checker, model, root, libraries, tools, workers, limit, memory_mb), model=name)
+        runs.append(result)
+        print(f"[{i}/{len(chosen)}] {name}: {result.outcome} in {result.seconds:.2f} s", flush=True)
+    return {
+        "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs",
+        "date": time.strftime("%Y-%m-%d"),
+        "run": ci_run(),
+        "workers": workers,
+        "timeout": timeout,
+        "memory_mb": memory_mb,
+        "expected": {name: [m.expected, m.states] for m, _, name in chosen},
+        "runs": [asdict(r) for r in runs],
+    }
+
+
+def write(path: Path, data: dict) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=1) + "\n")
+    return path
+
+
 def run(
     checker: Checker,
     examples: Path,
@@ -186,34 +240,28 @@ def run(
     only: str = "",
     out: Path | None = None,
 ) -> Path:
-    """Check every model with the checker, timing each run."""
-    chosen = models(max_runtime, only)
-    runs = []
-    for i, model in enumerate(chosen, 1):
-        result = check(checker, model, examples, libraries, tools, workers, timeout, memory_mb)
-        runs.append(result)
-        print(f"[{i}/{len(chosen)}] {result.model}: {result.outcome} in {result.seconds:.2f} s", flush=True)
-    path = out or RESULTS / "examples" / f"{checker.id}.json"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(
-            {
-                "checker": checker.id,
-                "revision": checker.revision(),
-                "tlc": tlc_revision(),
-                "examples": examples.name.rsplit("-", 1)[-1][:12],
-                "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs",
-                "date": time.strftime("%Y-%m-%d"),
-                "run": ci_run(),
-                "workers": workers,
-                "timeout": timeout,
-                "memory_mb": memory_mb,
-                "max_runtime": max_runtime,
-                "expected": {m.path.removeprefix("specifications/").removesuffix(".cfg"): [m.expected, m.states] for m in chosen},
-                "runs": [asdict(r) for r in runs],
-            },
-            indent=1,
-        )
-        + "\n"
-    )
-    return path
+    """Check every model of the examples tier with the checker."""
+    chosen = named(models(max_runtime, only), examples)
+    data = run_models(checker, chosen, libraries, tools, workers=workers, timeout=timeout, memory_mb=memory_mb)
+    head = {"checker": checker.id, "revision": checker.revision(), "tlc": tlc_revision(), "examples": examples.name.rsplit("-", 1)[-1][:12]}
+    return write(out or RESULTS / "examples" / f"{checker.id}.json", head | data | {"max_runtime": max_runtime})
+
+
+def run_tier(
+    checker: Checker,
+    tier: str,
+    sources: Path,
+    libraries: list[Path],
+    tools: dict[str, str],
+    *,
+    timeout: float,
+    memory_mb: float,
+    out: Path = RESULTS,
+) -> Path:
+    """Check every model of corpora/<tier>.toml with the checker, fetching its sources into `sources`."""
+    pinned, chosen = tier_models(tier, sources)
+    data = run_models(checker, chosen, libraries, tools, workers=1, timeout=timeout, memory_mb=memory_mb)
+    data["limits"] = {name: m.timeout or timeout for m, _, name in chosen}
+    data["notes"] = {name: m.note for m, _, name in chosen if m.note}
+    head = {"checker": checker.id, "revision": checker.revision(), "tlc": tlc_revision(), "tier": tier, "sources": pinned}
+    return write(out / "corpus" / tier / f"{checker.id}.json", head | data)

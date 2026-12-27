@@ -317,6 +317,41 @@ the same suite with 4 workers (`make multiworker`), and the real-specs page
 checks verdict and distinct-state parity against its single-worker run to catch
 concurrency defects.
 
+## Corpus tiers
+
+Public specs beyond tlaplus/Examples are listed in tiers, one manifest each in
+`corpora/`: every source with its commit and license, and the models to check.
+The runner fetches each source at that commit when it runs (`make corpus
+CHECKER=manyan TIERS=replication`); the arena keeps no spec text, and a
+repository with no license is left out. The Corpus page shows, per model, each
+checker's verdict and states. Its times come from one job on one runner, where
+the checkers take turns on each model, as the timing track does, for the models
+every timed checker gets right.
+
+- `replication`: Jack Vanlightly's Raft variants and BookKeeper protocol.
+- `transactions`: PingCAP's specs for TiDB, and Lorin Hochstein's snapshot
+  isolation.
+- `consensus`: Ceph's Paxos, and PaxosStore.
+- `cloud`: logs on object storage, lakehouse table formats, and MongoDB's
+  transactions.
+
+A model's expected result is one TLC run of it as published, with one worker,
+made when it joined: the verdict and, for a pass, the distinct states. Where a
+spec leaves deadlock checking on and TLC reports a deadlock, that is its
+result, marked "deadlock (as configured)". TLC is the reference here, not an
+oracle: a difference is a dispute until a finding settles it. A model TLC did
+not finish within 120 s, or could not check, is excluded, and the manifest
+says why. Every checker has the same time limit on a model: 300 s, or ten times
+what TLC took on a hosted runner
+([run 52068260140](https://github.com/soasme/tlaplus-arena/actions/runs/52068260140))
+where that is longer.
+
+`python -m arena.discover` lists public repositories that may join: the most
+starred of the TLA language on GitHub that have a license file, a `.cfg`
+beside its module, and no manifest yet. It only proposes. A license GitHub
+cannot name (`NOASSERTION`) has to be read, and a model joins only with its TLC
+run.
+
 ## Repeatability
 
 A search with several workers can lose states, or a violation, in one run and

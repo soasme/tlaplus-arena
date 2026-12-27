@@ -1,5 +1,6 @@
 import json
 import stat
+import subprocess
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -7,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from arena import corpus, timing
-from arena.examples import check, measure, models, parse_metrics
+from arena.examples import check, measure, models, parse_metrics, run_tier
 from arena.registry import Checker
 
 
@@ -126,8 +127,9 @@ def test_timing_takes_turns_and_keeps_every_round(tmp_path, monkeypatch):
         (tmp_path / id).mkdir()
         script = f'echo {id} >> {log}\necho "20 states generated, 12 distinct states found"\n'
         checkers.append(Checker(id=id, name=id, repo="", language="sh", run=fake(tmp_path / id, script).run))
+    chosen = timing.examples_models(root, {"Clock/Clock"})
     directory = timing.run(
-        "timing", checkers, {"Clock/Clock"}, (1,), root, [], {}, timeout=10, memory_mb=8192, rounds=3, out=tmp_path / "results"
+        "timing", checkers, chosen, (1,), [], {}, about={}, timeout=10, memory_mb=8192, rounds=3, out=tmp_path / "results"
     )
     assert log.read_text().split() == ["a", "b", "b", "a", "a", "b"]
     data = json.loads((directory / "b.json").read_text())
@@ -136,3 +138,62 @@ def test_timing_takes_turns_and_keeps_every_round(tmp_path, monkeypatch):
         (1, "agree"),
         (2, "agree"),
     ]
+
+
+def test_a_tier_fetches_each_source_at_its_commit(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    monkeypatch.setattr(Checker, "revision", lambda self: "r1")
+    monkeypatch.setattr("arena.examples.tlc_revision", lambda: "t1")
+    monkeypatch.setattr(timing, "tlc_revision", lambda: "t1")
+    spec = tmp_path / "upstream"
+    spec.mkdir()
+    (spec / "Clock.tla").write_text("---- MODULE Clock ----\n====\n")
+    (spec / "Clock.cfg").write_text("INIT Init\n")
+    git = ["git", "-C", str(spec), "-c", "user.name=t", "-c", "user.email=t@example.com"]
+    for arguments in (["init", "-q"], ["add", "."], ["commit", "-q", "-m", "spec"]):
+        subprocess.run([*git, *arguments], check=True)
+    commit = subprocess.run([*git, "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    (tmp_path / "examples.toml").write_text("")
+    (tmp_path / "clocks.toml").write_text(
+        f'[[source]]\nrepo = "{spec}"\ncommit = "{commit}"\nlicense = "MIT"\n'
+        'models = [{ config = "Clock.cfg", module = "Clock.tla", runtime = "00:00:01", status = 0, states = 12 }]\n'
+    )
+    monkeypatch.setattr(corpus, "EXAMPLES", tmp_path / "examples.toml")
+    checker = fake(tmp_path, 'echo "20 states generated, 12 distinct states found"\n')
+    path = run_tier(checker, "clocks", tmp_path / "sources", [], {}, timeout=10, memory_mb=8192, out=tmp_path / "results")
+    data = json.loads(path.read_text())
+    assert path == tmp_path / "results" / "corpus" / "clocks" / "fake.json"
+    assert [(r["model"], r["outcome"]) for r in data["runs"]] == [("upstream/Clock", "agree")]
+    assert data["sources"] == [{"repo": str(spec), "commit": commit, "license": "MIT"}]
+    times = timing.tier(
+        "clocks",
+        {"fake": checker},
+        tmp_path / "sources",
+        [],
+        {},
+        timeout=10,
+        memory_mb=8192,
+        rounds=2,
+        results=tmp_path / "results",
+    )
+    assert times == tmp_path / "results" / "corpus-timing" / "clocks"
+    timed = json.loads((times / "fake.json").read_text())
+    assert [(r["model"], r["round"], r["outcome"]) for r in timed["runs"]] == [("upstream/Clock", n, "agree") for n in (0, 1)]
+
+
+def test_a_tier_gives_a_model_ten_times_tlcs_runtime_where_that_passes_the_default():
+    for path in corpus.EXAMPLES.parent.glob("*.toml"):
+        if path == corpus.EXAMPLES:
+            continue
+        for model in (m for source in corpus.load(path) for m in source.models):
+            hours, minutes, seconds = map(int, model.runtime.split(":"))
+            limit = 10 * (3600 * hours + 60 * minutes + seconds)
+            assert model.timeout == (limit if limit > 300 else None), (path.name, model.config)
+
+
+def test_a_refused_fetch_is_tried_again(tmp_path, monkeypatch):
+    statuses, waits = [128, 0], []
+    monkeypatch.setattr(corpus.subprocess, "run", lambda command, **_: subprocess.CompletedProcess(command, statuses.pop(0)))
+    monkeypatch.setattr(corpus.time, "sleep", waits.append)
+    corpus.git(tmp_path, "fetch", waits=(30, 120))
+    assert statuses == [] and waits == [30]

@@ -17,6 +17,16 @@ def load(results: Path) -> dict:
         for track in ("conformance", "gbt", "mt", "coverage", "examples", "multiworker", "scaling", "timing")
     }
     tracks["repeatability"] = {p.name: shards(p) for p in sorted((results / "repeatability").glob("*")) if p.is_dir()}
+    tracks["corpus"] = {
+        p.name: {r.stem: json.loads(r.read_text()) for r in sorted(p.glob("*.json"))}
+        for p in sorted((results / "corpus").glob("*"))
+        if p.is_dir()
+    }
+    tracks["corpus_timing"] = {
+        p.name: {r.stem: json.loads(r.read_text()) for r in sorted(p.glob("*.json"))}
+        for p in sorted((results / "corpus-timing").glob("*"))
+        if p.is_dir()
+    }
     tracks["timing"] = timings(tracks["examples"], tracks["timing"])
     findings = results / "findings.json"
     tracks["findings"] = json.loads(findings.read_text()) if findings.exists() else {"fuzztla": "", "findings": []}

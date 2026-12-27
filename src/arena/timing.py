@@ -1,7 +1,8 @@
 """The timed runs: every checker on one machine, taking turns, several rounds.
 
 `timing` times the tlaplus/Examples models every timed checker solves, for the
-performance page. `scaling` times fixed models at several worker counts.
+performance page, and `corpus-timing` those of a corpus tier. `scaling` times
+fixed models at several worker counts.
 """
 
 from __future__ import annotations
@@ -10,10 +11,11 @@ import json
 import os
 import platform
 import time
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 from . import examples, report
+from .corpus import Model
 from .registry import RESULTS, Checker, ci_run, tlc_revision
 
 ROUNDS = 3
@@ -32,31 +34,31 @@ SCALING_MODELS = (
 def run(
     track: str,
     checkers: list[Checker],
-    names: set[str],
+    chosen: list[tuple[Model, Path, str]],
     workers: tuple[int, ...],
-    examples_dir: Path,
     libraries: list[Path],
     tools: dict[str, str],
     *,
+    about: dict,
     timeout: float,
     memory_mb: float,
     rounds: int = ROUNDS,
     out: Path = RESULTS,
 ) -> Path:
-    """Check the named models with each checker, `rounds` times; one result file per checker.
+    """Check each model, given as examples.run_models takes it, with each checker, `rounds` times.
 
-    The checkers take turns on each model, so that a slow spell of the machine
-    falls on all of them, and each round starts with the next checker, so that
-    none always runs first.
+    One result file per checker, holding `about` what was timed. The checkers take
+    turns on each model, so that a slow spell of the machine falls on all of them,
+    and each round starts with the next checker, so that none always runs first.
     """
-    chosen = [m for m in examples.models("99:99:99") if m.path.removeprefix("specifications/").removesuffix(".cfg") in names]
     runs: dict[str, list[dict]] = {c.id: [] for c in checkers}
     for round in range(rounds):
-        for i, model in enumerate(chosen):
+        for i, (model, root, name) in enumerate(chosen):
             first = (round + i) % len(checkers)
             for n in workers:
                 for c in checkers[first:] + checkers[:first]:
-                    result = examples.check(c, model, examples_dir, libraries, tools, n, timeout, memory_mb)
+                    result = examples.check(c, model, root, libraries, tools, n, model.timeout or timeout, memory_mb)
+                    result = replace(result, model=name)
                     runs[c.id].append({**asdict(result), "workers": n, "round": round})
                     print(f"[{track} {round + 1}/{rounds}] {result.model} {c.id} x{n}: {result.seconds:.2f} s", flush=True)
     directory = out / track
@@ -68,7 +70,7 @@ def run(
                     "checker": c.id,
                     "revision": c.revision(),
                     "tlc": tlc_revision(),
-                    "examples": examples_dir.name.rsplit("-", 1)[-1][:12],
+                    **about,
                     "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs",
                     "date": time.strftime("%Y-%m-%d"),
                     "run": ci_run(),
@@ -81,6 +83,43 @@ def run(
             + "\n"
         )
     return directory
+
+
+def examples_models(examples_dir: Path, names: set[str]) -> list[tuple[Model, Path, str]]:
+    """The named real-specs models, whatever their runtime."""
+    return [m for m in examples.named(examples.models("99:99:99"), examples_dir) if m[2] in names]
+
+
+def tier(
+    name: str,
+    checkers: dict[str, Checker],
+    sources: Path,
+    libraries: list[Path],
+    tools: dict[str, str],
+    *,
+    timeout: float,
+    memory_mb: float,
+    rounds: int = ROUNDS,
+    results: Path = RESULTS,
+) -> Path | None:
+    """Time the models of a corpus tier that its results let us time, or nothing when they let none."""
+    solved, names = report.shared(report.load(results)["corpus"].get(name, {}))
+    if not names:
+        return None
+    pinned, chosen = examples.tier_models(name, sources)
+    return run(
+        f"corpus-timing/{name}",
+        [checkers[id] for id in solved],
+        [m for m in chosen if m[2] in names],
+        (1,),
+        libraries,
+        tools,
+        about={"tier": name, "sources": pinned},
+        timeout=timeout,
+        memory_mb=memory_mb,
+        rounds=rounds,
+        out=results,
+    )
 
 
 def timed_models(results: Path) -> tuple[list[str], set[str]]:
