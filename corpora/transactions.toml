@@ -1,7 +1,9 @@
 # Database transactions: TiDB's specs from PingCAP, and Lorin Hochstein's snapshot isolation.
 # Expected results are one TLC run of each model as published (rev cc8aa01, 1 worker,
-# -fp 0 -seed 0) on 2026-12-26; runtime and depth are of that run, on a busy box.
+# -fp 0 -seed 0) on 2026-12-26; depth is of that run.
 # A model TLC did not finish within 120 s there, or could not check, is excluded.
+# runtime is TLC's on a hosted runner (run 52068260140, rev 52a6ba2). A model's
+# timeout is ten times it, where that is more than the default 300 s.
 
 [[source]]
 repo = "https://github.com/pingcap/tla-plus"
@@ -18,18 +20,18 @@ excluded = [
   { config = "OptimizedCommitTS/Test1.cfg", reason = "TLC does not finish it within 120 s." },
 ]
 models = [
-  { config = "CollapseRollbacks/Test2.cfg", module = "CollapseRollbacks/Test2.tla", runtime = "00:00:06", status = 11, depth = 14, note = "deadlock (as configured)" },
-  { config = "ConcurrentPercolator/Test2.cfg", module = "ConcurrentPercolator/Test2.tla", runtime = "00:00:06", status = 11, depth = 14, note = "deadlock (as configured)" },
-  { config = "DDL/FastAddIndexMergeHistory.cfg", module = "DDL/FastAddIndexMergeHistory.tla", runtime = "00:00:04", status = 11, depth = 2, note = "deadlock (as configured)" },
-  { config = "DDL/FastAddIndexOwnerHistoryTest.cfg", module = "DDL/FastAddIndexOwnerHistoryTest.tla", runtime = "00:00:05", status = 0, states = 23, depth = 23 },
-  { config = "DDL/FastAddIndexRollback.cfg", module = "DDL/FastAddIndexRollback.tla", runtime = "00:00:04", status = 11, depth = 15, note = "deadlock (as configured)" },
-  { config = "DDL/FastAddIndexSQLLookupTest.cfg", module = "DDL/FastAddIndexSQLLookupTest.tla", runtime = "00:00:04", status = 0, states = 2, depth = 2 },
-  { config = "DDL/FastAddIndexSentinel.cfg", module = "DDL/FastAddIndexSentinel.tla", runtime = "00:00:06", status = 0, states = 2831, depth = 48 },
-  { config = "DistributedTransaction/Test3.cfg", module = "DistributedTransaction/Test3.tla", runtime = "00:00:04", status = 0, states = 1722, depth = 22 },
-  { config = "OptimizedCommitTS/Test2.cfg", module = "OptimizedCommitTS/Test2.tla", runtime = "00:00:04", status = 0, states = 4546, depth = 17 },
-  { config = "Percolator/Test1.cfg", module = "Percolator/Test1.tla", runtime = "00:01:05", status = 11, depth = 27, note = "deadlock (as configured)" },
-  { config = "Percolator/Test2.cfg", module = "Percolator/Test2.tla", runtime = "00:00:04", status = 11, depth = 14, note = "deadlock (as configured)" },
-  { config = "ResolvedTS/MC.cfg", module = "ResolvedTS/MC.tla", runtime = "00:01:06", status = 0, states = 481533, depth = 23 },
+  { config = "CollapseRollbacks/Test2.cfg", module = "CollapseRollbacks/Test2.tla", runtime = "00:00:02", status = 11, depth = 14, note = "deadlock (as configured)" },
+  { config = "ConcurrentPercolator/Test2.cfg", module = "ConcurrentPercolator/Test2.tla", runtime = "00:00:02", status = 11, depth = 14, note = "deadlock (as configured)" },
+  { config = "DDL/FastAddIndexMergeHistory.cfg", module = "DDL/FastAddIndexMergeHistory.tla", runtime = "00:00:01", status = 11, depth = 2, note = "deadlock (as configured)" },
+  { config = "DDL/FastAddIndexOwnerHistoryTest.cfg", module = "DDL/FastAddIndexOwnerHistoryTest.tla", runtime = "00:00:01", status = 0, states = 23, depth = 23 },
+  { config = "DDL/FastAddIndexRollback.cfg", module = "DDL/FastAddIndexRollback.tla", runtime = "00:00:01", status = 11, depth = 15, note = "deadlock (as configured)" },
+  { config = "DDL/FastAddIndexSQLLookupTest.cfg", module = "DDL/FastAddIndexSQLLookupTest.tla", runtime = "00:00:01", status = 0, states = 2, depth = 2 },
+  { config = "DDL/FastAddIndexSentinel.cfg", module = "DDL/FastAddIndexSentinel.tla", runtime = "00:00:02", status = 0, states = 2831, depth = 48 },
+  { config = "DistributedTransaction/Test3.cfg", module = "DistributedTransaction/Test3.tla", runtime = "00:00:02", status = 0, states = 1722, depth = 22 },
+  { config = "OptimizedCommitTS/Test2.cfg", module = "OptimizedCommitTS/Test2.tla", runtime = "00:00:02", status = 0, states = 4546, depth = 17 },
+  { config = "Percolator/Test1.cfg", module = "Percolator/Test1.tla", runtime = "00:00:30", status = 11, depth = 27, note = "deadlock (as configured)" },
+  { config = "Percolator/Test2.cfg", module = "Percolator/Test2.tla", runtime = "00:00:02", status = 11, depth = 14, note = "deadlock (as configured)" },
+  { config = "ResolvedTS/MC.cfg", module = "ResolvedTS/MC.tla", runtime = "00:00:24", status = 0, states = 481533, depth = 23 },
 ]
 
 [[source]]
@@ -42,8 +44,8 @@ excluded = [
   { config = "MCSerializability.cfg", reason = "TLC does not finish it within 120 s." },
 ]
 models = [
-  { config = "MCMVCC.cfg", module = "MCMVCC.tla", runtime = "00:01:33", status = 0, states = 56585, depth = 14 },
-  { config = "MCSSI.cfg", module = "MCSSI.tla", runtime = "00:00:45", status = 12, depth = 9 },
-  { config = "MCSequential.cfg", module = "MCSequential.tla", runtime = "00:01:40", status = 0, states = 796184, depth = 7 },
-  { config = "SerializabilityDRefinement.cfg", module = "SerializabilityDRefinement.tla", runtime = "00:00:05", status = 0, states = 140, depth = 4 },
+  { config = "MCMVCC.cfg", module = "MCMVCC.tla", runtime = "00:00:22", status = 0, states = 56585, depth = 14 },
+  { config = "MCSSI.cfg", module = "MCSSI.tla", runtime = "00:00:12", status = 12, depth = 9 },
+  { config = "MCSequential.cfg", module = "MCSequential.tla", runtime = "00:00:51", timeout = 510, status = 0, states = 796184, depth = 7 },
+  { config = "SerializabilityDRefinement.cfg", module = "SerializabilityDRefinement.tla", runtime = "00:00:01", status = 0, states = 140, depth = 4 },
 ]
