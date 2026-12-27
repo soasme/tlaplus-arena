@@ -327,6 +327,9 @@ every timed checker gets right.
 - `replication`: Jack Vanlightly's Raft variants and BookKeeper protocol.
 - `transactions`: PingCAP's specs for TiDB, and Lorin Hochstein's snapshot
   isolation.
+- `consensus`: Ceph's Paxos, and PaxosStore.
+- `cloud`: logs on object storage, lakehouse table formats, and MongoDB's
+  transactions.
 
 A model's expected result is one TLC run of it as published, with one worker,
 made when it joined: the verdict and, for a pass, the distinct states. Where a
