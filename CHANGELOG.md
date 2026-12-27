@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- Deploy the site without waiting for a measurement run, which now renders with the latest `main` and cannot overwrite a newer publish.
 - Give each checker that mc-standalone builds a page with its performance, feature coverage, conformance with TLC and FuzzTLA report.
 - Add a `tracks` input to the workflow, to run repeatability or the corpus on their own.
 - Pin TLC to one `tla2tools` snapshot (`cc8aa01`) and name it in every result file; each build had taken the newest.

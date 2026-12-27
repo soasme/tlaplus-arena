@@ -5,7 +5,8 @@
 # from the results last published, with the findings counted again at the pinned
 # FuzzTLA, so a pin that moves shows in the Findings list at once. A checker
 # whose job fails keeps the results it last published, which carry their own
-# date and revision.
+# date and revision. The rebuild has its own concurrency group, so it does not
+# wait for a measurement run.
 name: arena
 
 on:
@@ -34,9 +35,10 @@ on:
 permissions:
   contents: write
 
+# A newer push replaces a site rebuild; a measurement run is never cancelled.
 concurrency:
-  group: arena
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'push' && 'pages' || 'arena' }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 # The account's runners are shared with other repositories, so a run holds at most
 # six: each matrix job waits for the one before it and runs six checkers at a time.
@@ -386,12 +388,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      # main as it is now: a run that measured for hours must not put an older site back.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: astral-sh/setup-uv@v6
       # Start from the results last published, then lay this run's over them.
       - name: Fetch published results
         run: |
           if git fetch -q --depth 1 origin gh-pages; then
+            echo "PUBLISHED=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
             git archive FETCH_HEAD results | tar -x 2>/dev/null || true
           fi
           # The timed tracks are one machine's run over one set of checkers: replace them whole.
@@ -477,14 +483,16 @@ jobs:
           EOF
       - name: Count findings
         run: make findings
-      - run: make site
+      - run: GITHUB_SHA=$(git rev-parse HEAD) make site
       - name: Push to gh-pages
         working-directory: .obj/site
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          sha=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)
           git init -q -b gh-pages
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -qm "Arena at $GITHUB_SHA (${{ github.event_name }})"
-          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" gh-pages
+            commit -qm "Arena at $sha (${{ github.event_name }})"
+          # Fails if another run published since this one fetched: run this job again.
+          git push -q --force-with-lease="gh-pages:$PUBLISHED" "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" gh-pages
