@@ -70,8 +70,12 @@ def unstable_note(c: Checker) -> str:
     return f' <span class="muted">(<a href="{e(c.unstable)}">unstable, see #{e(c.unstable.rsplit("/", 1)[1])}</a>)</span>'
 
 
+def checker_link(c: Checker) -> str:
+    return f'<a href="{{ROOT}}checkers/{c.id}/index.html">{e(c.name)}</a>'
+
+
 def name_cell(c: Checker) -> str:
-    return f'<td><a href="{{ROOT}}checkers/{c.id}/index.html">{e(c.name)}</a>{unstable_note(c)}</td>'
+    return f"<td>{checker_link(c)}{unstable_note(c)}</td>"
 
 
 def model_name(path: str) -> str:
@@ -403,7 +407,7 @@ def corpus_section(checkers: dict[str, Checker], conf: dict[str, dict]) -> str:
         '<h2 id="corpus">Corpus coverage</h2>'
         "<p>TLA⁺ constructs present in the generated corpus, and how many modules using each construct each "
         "checker reported as unsupported (parse error).</p>"
-        + table(["Construct", "Modules", *(e(checkers[id].name) for id in ids)], rows)
+        + table(["Construct", "Modules", *(checker_link(checkers[id]) for id in ids)], rows)
     )
 
 
@@ -647,7 +651,16 @@ def examples_matrix(checkers: dict[str, Checker], data: dict, cell) -> str:
             + td(f"{states:,}" if states else "—", states or "")
             + "".join(cell(id, results[id]) if id in results else td("—", "") for id in ids)
         )
-    return table(["Model", "Recorded", "States", *(e(checkers[id].name) for id in ids)], rows, text=2)
+    return table(["Model", "Recorded", "States", *(checker_link(checkers[id]) for id in ids)], rows, text=2)
+
+
+def feature_cell(r: dict | None) -> str:
+    """A targeted feature spec's outcome."""
+    if not r:
+        return td("—", "")
+    if r["outcome"] == "agree":
+        return td("agree")
+    return td(f'<span class="bad">{e(r["outcome"])}</span>' if r["outcome"] in GROUPS["disputed"] else e(r["outcome"]))
 
 
 def coverage_page(checkers: dict[str, Checker], data: dict) -> str:
@@ -690,23 +703,12 @@ def coverage_page(checkers: dict[str, Checker], data: dict) -> str:
                 by_feature.setdefault(r["feature"], {})[id] = r
         m_rows = []
         for fid, f in meta.items():
-            cells = []
-            for id in cov_ids:
-                r = by_feature.get(fid, {}).get(id)
-                if not r:
-                    cells.append(td("—", ""))
-                elif r["outcome"] == "agree":
-                    cells.append(td("agree"))
-                else:
-                    text = (
-                        f'<span class="bad">{e(r["outcome"])}</span>' if r["outcome"] in GROUPS["disputed"] else e(r["outcome"])
-                    )
-                    cells.append(td(text))
+            cells = [feature_cell(by_feature.get(fid, {}).get(id)) for id in cov_ids]
             m_rows.append(td(e(f["category"]), None, "") + td(e(f["name"]), None, "wrap") + "".join(cells))
         matrix_html = (
             '<h2 id="features">Feature coverage matrix</h2>'
             "<p>Targeted specs covering language constructs, standard modules, temporal properties, and configuration options.</p>"
-            + table(["Category", "Feature", *(e(checkers[id].name) for id in cov_ids)], m_rows, text=2)
+            + table(["Category", "Feature", *(checker_link(checkers[id]) for id in cov_ids)], m_rows, text=2)
         )
 
     chart_html = (
@@ -911,7 +913,7 @@ def corpus_tier(checkers: dict[str, Checker], tier: str, results: dict[str, dict
             else ["Checker", "Recorded results", "CPU time (s)", "Wall time (s)", "Memory (MB)"],
             sums,
         )
-        + table(["Model", "Recorded", "States", "Limit", *(e(checkers[id].name) for id in ids)], rows, text=2)
+        + table(["Model", "Recorded", "States", "Limit", *(checker_link(checkers[id]) for id in ids)], rows, text=2)
     )
 
 
@@ -1261,40 +1263,198 @@ def sample(c: Checker, s: dict) -> str:
     )
 
 
-def run_details(r: dict) -> str:
+def run_details(r: dict, anchor: str, about: str) -> str:
     status = "killed" if r["status"] is None else f"exit status {r['status']}"
     states = f", {r['states']:,} states" if r["states"] else ""
     output = r.get("output")  # older results kept none
     return (
-        f'<details id="run-{e(r["model"])}"><summary><code>{e(r["model"])}</code>: {e(r["outcome"])}, {status}{states}, '
-        f"{r['seconds']:.1f} s</summary><p>{model_name(r['model'])}</p>"
+        f'<details id="run-{e(anchor)}"><summary><code>{e(r["model"])}</code>: {e(r["outcome"])}, {status}{states}, '
+        f"{r['seconds']:.1f} s</summary><p>{about}</p>"
         + (f"<pre><code>{e(output)}</code></pre>" if output else '<p class="muted">No output kept.</p>')
         + "</details>"
     )
 
 
-def checker_page(c: Checker, data: dict) -> str:
-    out = [
-        f'<p class="lead"><a href="{e(c.repo)}">{e(c.repo.removeprefix("https://"))}</a>, in {e(c.language)}.{unstable_note(c)}</p>'
-    ]
-    conf, ex = data["conformance"].get(c.id), data["examples"].get(c.id)
-    if c.id == "manyan":
-        out.append('<p class="muted"><a href="#disclosure">Disclosure</a></p>')
-    tlc = report.tlc_conformance(data["conformance"])
-    if c.id == "tlc" and tlc:
-        out.append(
-            f'<h2 id="conformance">Conformance</h2><p>TLC is one side of every campaign. Of the {tlc["total"]:,} modules '
-            f"compared, {tlc['defects']} disputes were settled against TLC: {tlc['per_1k']:.2f} per 1,000.</p>"
+def model_table(c: Checker, checkers: dict[str, Checker], results: dict[str, dict], *, link: bool) -> str:
+    """A timed checker's time, rate and memory on each model, beside TLC's."""
+    sides = list(dict.fromkeys((c.id, "tlc")))
+    sides = [id for id in sides if id in results]
+    runs = {id: {r["model"]: r for r in results[id]["runs"]} for id in sides}
+    expected = results[c.id]["expected"]
+
+    def spread_of(r: dict, key: str) -> tuple[float, float] | None:
+        each = [one[key] for one in r.get("rounds", [])]
+        return (min(each), max(each)) if each else None
+
+    def cells(id: str, model: str) -> list[str]:
+        r = runs[id].get(model)
+        if r is None:
+            return [td("—", "")] * 4
+        if r["outcome"] != "agree":
+            text = f'<span class="muted">{e(r["outcome"])}</span>'
+            return [td(run_link(id, r, text) if link and id == c.id else text, "")] + [td("—", "")] * 3
+        # A search that stops at a counterexample covers a share of the states that depends on its order.
+        rate = None
+        if expected.get(model, [""])[0] == "pass" and r.get("states") is not None and r["seconds"] > 0:
+            rate = r["states"] / r["seconds"]
+        return [
+            ranged(r.get("cpu_seconds"), spread_of(r, "cpu_seconds"), ".1f"),
+            ranged(r["seconds"], spread_of(r, "seconds"), ".1f"),
+            td("—", "") if rate is None else td(compact(rate), rate),
+            ranged(r["rss_mb"], spread_of(r, "rss_mb"), ".0f"),
+        ]
+
+    rows = []
+    for model in sorted(runs[c.id]):
+        by_side = [cells(id, model) for id in sides]
+        rows.append(
+            td(e(model).replace("/", "/<wbr>"), None, "wrap") + "".join(x for xs in zip(*by_side, strict=True) for x in xs)
         )
-    if conf:
-        s = report.conformance(conf)
-        j = s["judgments"]
+    heads = [
+        checker_link(checkers[id]) + f": {what}"
+        for what in ("CPU time (s)", "wall time (s)", "distinct states / s", "memory (MB)")
+        for id in sides
+    ]
+    return table(["Model", *heads], rows)
+
+
+def performance_of(c: Checker, checkers: dict[str, Checker], data: dict) -> str:
+    """The performance track on tlaplus/Examples, and on each corpus tier's timed models."""
+    suites = [("tlaplus/Examples", data["timing"], True)]
+    for tier, results in data["corpus"].items():
+        # A corpus check's own run shares no machine with the others', so only the timing job's numbers count.
+        timed_runs = data["corpus_timing"].get(tier, {})
+        timed = report.timings(results, timed_runs)
+        suites.append((f"{tier.capitalize()} corpus", {id: d for id, d in timed.items() if id in timed_runs}, False))
+    out = []
+    for name, results, link in suites:
+        if c.id not in results:
+            continue
+        out.append(f"<h3>{e(name)}</h3>")
+        solved, models = report.shared(results)
+        if c.id not in solved:
+            d = results[c.id]
+            s = report.examples(d)
+            out.append(
+                "<p>Not timed: no timed run of it yet.</p>"
+                if report.timed(d)
+                else f"<p>Not timed: it reaches {s['solved']} of {s['total']} recorded results, fewer than "
+                f"{report.TIMED_SHARE:.0%}.</p>"
+            )
+            continue
+        _, perf = report.performance(results)
+        places = report.ranks(perf, "cpu_range")
         out.append(
-            f'<h2 id="conformance">Conformance</h2><p>Revision <code>{e(conf["revision"])}</code>, {s["compared"]:,} compared '
-            f"modules ({s['excluded']:,} excluded of {s['total']:,} generated) with TLC on {e(conf['date'])}{ci_link(conf)}: "
-            f"{pct(s['share']['agree'])} agree. Of the disputes, "
-            f"{j['checker defect']} were settled against {e(c.name)}, {j['TLC defect']} against TLC, "
-            f"{j['documented difference']} as documented differences, and {j['unresolved']} are unresolved.</p>"
+            f"<p>Totals over the {len(models)} models every timed checker solves, and the median peak memory. On a small model the time and the "
+            "rate mostly measure startup.</p>"
+            + table(
+                ["Checker", "CPU time (s)", "Wall time (s)", "Memory (MB)"],
+                [
+                    name_cell(checkers[id])
+                    + ranged(p["cpu_seconds"], p["cpu_range"], ".1f", place=places.get(id))
+                    + ranged(p["seconds"], p["seconds_range"], ".1f")
+                    + ranged(p["rss_mb"], p["rss_range"], ".0f")
+                    for id in dict.fromkeys((c.id, "tlc"))
+                    if id in solved and (p := perf[id])
+                ],
+            )
+            + "<h4>Every model</h4>"
+            + model_table(c, checkers, results, link=link)
+        )
+    if not out:
+        return "<p>No performance run yet.</p>"
+    return rerun_note({c.id: c}, data) + "".join(out)
+
+
+def coverage_of(c: Checker, data: dict) -> str:
+    d = data["coverage"].get(c.id)
+    if not d:
+        return "<p>No feature coverage run yet.</p>"
+    s = report.coverage(d)
+    runs = {r["feature"]: r for r in d["runs"]}
+    rows = [
+        td(e(f["category"]), None, "") + td(e(f["name"]), None, "wrap") + feature_cell(runs.get(f["id"])) for f in d["features"]
+    ]
+    return (
+        f"<p>Revision <code>{e(d['revision'])}</code> reaches the expected verdict and state count on {s['supported']} of "
+        f"{s['total']} targeted specs, on {e(d['date'])}{ci_link(d)}.</p>"
+        + table(["Category", "Feature", "Outcome"], rows, text=3)
+    )
+
+
+def conformance_of(c: Checker, data: dict) -> str:
+    """Verdicts on specs people write, against what TLC gives on them."""
+    out = [
+        "<p>A verdict is compared with TLC's: on tlaplus/Examples with the result its manifest records, on a corpus "
+        "model with one TLC run. A difference is a dispute, not yet a defect.</p><h3>tlaplus/Examples</h3>"
+    ]
+    if ex := data["examples"].get(c.id):
+        s = report.examples(ex)
+        differ = [r for r in ex["runs"] if r["outcome"] != "agree"]
+        out.append(
+            f"<p>{s['groups']['agree']} of {s['total']} models reach the recorded result, on {e(ex['date'])}{ci_link(ex)}.</p>"
+            + charts.segmented([(c.name, parts(s["groups"]))], GROUP_NAMES, "Outcomes")
+        )
+        if differ:
+            out.append(
+                "<p>Each model where it does not, with the end of its output.</p>"
+                + "".join(run_details(r, r["model"], model_name(r["model"])) for r in differ)
+            )
+    else:
+        out.append("<p>No real-specs run yet.</p>")
+    tiers = [(tier, results[c.id]) for tier, results in data["corpus"].items() if c.id in results]
+    for tier, d in tiers:
+        s = report.examples(d)
+        out.append(
+            f"<h3>{e(tier.capitalize())} corpus</h3><p>{s['groups']['agree']} of {s['total']} models reach the recorded "
+            f"result, on {e(d['date'])}{ci_link(d)}.</p>"
+            + "".join(
+                run_details(r, f"{tier}/{r['model']}", e(d["notes"].get(r["model"], d["expected"][r["model"]][0])))
+                for r in d["runs"]
+                if r["outcome"] != "agree"
+            )
+        )
+    if not tiers:
+        out.append("<h3>Corpus</h3><p>No corpus run yet.</p>")
+    return "".join(out)
+
+
+# Each campaign, and what a module's result is compared with in it.
+CAMPAIGNS = {
+    "conformance": ("Differential conformance (PBT)", "Compared with TLC on generated modules."),
+    "gbt": ("Graph-based testing (GBT)", "Compared with the outcomes computed from generated state graphs."),
+    "mt": (
+        "Metamorphic testing (MT)",
+        "The checker compared with itself on an equivalent rewrite, so one that is consistently wrong passes.",
+    ),
+}
+
+
+def fuzztla_of(c: Checker, data: dict) -> str:
+    """The campaigns on FuzzTLA's generated modules, and the findings it filed."""
+    out = []
+    tlc = report.tlc_conformance(data["conformance"]) if c.id == "tlc" else None
+    if tlc:
+        out.append(
+            f"<p>TLC is one side of every PBT campaign. Of the {tlc['total']:,} modules compared, {tlc['defects']} "
+            f"disputes were settled against TLC: {tlc['per_1k']:.2f} per 1,000.</p>"
+        )
+    campaigns = {track: d for track in CAMPAIGNS if (d := data[track].get(c.id))}
+    if not (campaigns or tlc):
+        out.append("<p>No FuzzTLA run yet.</p>")
+    for track, (title, against) in CAMPAIGNS.items() if campaigns else ():
+        d = campaigns.get(track)
+        if d is None:
+            # TLC is PBT's other side, so it has no PBT campaign of its own.
+            if not (track == "conformance" and tlc):
+                why = ": it exits 1 for every failure, which GBT cannot run" if track == "gbt" and c.nonzero else " yet"
+                out.append(f"<h3>{title}</h3><p>No run{why}.</p>")
+            continue
+        s = report.conformance(d)
+        out.append(
+            f"<h3>{title}</h3><p>{against} Revision <code>{e(d['revision'])}</code>, {s['compared']:,} compared modules "
+            f"({s['excluded']:,} excluded of {s['total']:,} generated) on {e(d['date'])}{ci_link(d)}: "
+            f"{pct(s['share']['agree'])} agree.</p>"
             + charts.legend(GROUP_NAMES)
             + charts.segmented([(c.name, parts(s["groups"]))], GROUP_NAMES, "Outcomes")
             + table(
@@ -1305,37 +1465,36 @@ def checker_page(c: Checker, data: dict) -> str:
                 ],
             )
         )
-        for outcome, samples in conf["samples"].items():
-            out.append(f"<h3>{e(outcome.capitalize())}</h3>" + "".join(sample(c, x) for x in samples))
-    if ex:
-        s = report.examples(ex)
-        differ = [r for r in ex["runs"] if r["outcome"] != "agree"]
-        shared, perf = report.performance(data["timing"])
-        p = perf[c.id]
-        if not report.timed(ex):
-            versus = f" That is fewer than {report.TIMED_SHARE:.0%}, so it is not timed."
-        elif p["cpu_seconds"] is None:
-            versus = ""
-        else:
-            versus = (
-                f" On the {shared} models every timed checker solves, {p['cpu_seconds']:.1f} s of CPU time in all, "
-                f"and a median of {p['rss_mb']:.0f} MB of peak memory."
-            )
-        out.append(
-            f'<h2 id="real-specs">Real specs</h2><p>{s["groups"]["agree"]} of {s["total"]} tlaplus/Examples models reach '
-            f"the recorded result.{versus}</p>" + charts.segmented([(c.name, parts(s["groups"]))], GROUP_NAMES, "Outcomes")
-        )
-        if differ:
+        if track == "conformance":
+            j = s["judgments"]
             out.append(
-                f"<p>Each model where it does not, with the end of its output, from {e(ex['date'])}{ci_link(ex)}.</p>"
-                + "".join(run_details(r) for r in differ)
+                f"<p>Of the disputes, {j['checker defect']} were settled against {e(c.name)}, {j['TLC defect']} against "
+                f"TLC, {j['documented difference']} as documented differences, and {j['unresolved']} are unresolved.</p>"
             )
-    if not (conf or ex or (c.id == "tlc" and tlc)):
-        out.append("<p>Not measured yet.</p>")
-    if c.findings:
-        found = by_state(report.findings(data["findings"], c.findings)["list"])
+            for outcome, samples in d["samples"].items():
+                out.append(f"<h4>{e(outcome.capitalize())}</h4>" + "".join(sample(c, x) for x in samples))
+    found = by_state(report.findings(data["findings"], c.findings)["list"])
+    if any(found.values()):
         panels = {state: findings_table(fs) if fs else "" for state, fs in found.items()}
-        out.append('<h2 id="findings">Findings</h2>' + tab_panels("findings", panels, {k: len(v) for k, v in found.items()}))
+        out.append('<h3 id="findings">Findings</h3>' + tab_panels("findings", panels, {k: len(v) for k, v in found.items()}))
+    else:
+        out.append('<h3 id="findings">Findings</h3><p>None filed.</p>')
+    return "".join(out)
+
+
+def checker_page(c: Checker, checkers: dict[str, Checker], data: dict) -> str:
+    out = [
+        f'<p class="lead"><a href="{e(c.repo)}">{e(c.repo.removeprefix("https://"))}</a>, in {e(c.language)}.{unstable_note(c)}</p>'
+    ]
+    if c.id == "manyan":
+        out.append('<p class="muted"><a href="#disclosure">Disclosure</a></p>')
+    for id, title, body in (
+        ("performance", "Performance", performance_of(c, checkers, data)),
+        ("coverage", "Feature coverage", coverage_of(c, data)),
+        ("conformance", "Conformance with TLC", conformance_of(c, data)),
+        ("fuzztla", "FuzzTLA report", fuzztla_of(c, data)),
+    ):
+        out.append(f'<h2 id="{id}">{title}</h2>{body}')
     if c.id == "manyan":
         out.append(f'<p id="disclosure"><b>Disclosure.</b> {e(DISCLOSURE)}</p>')
     return "".join(out)
@@ -1404,7 +1563,7 @@ def build(results: Path, out: Path, checkers: dict[str, Checker]) -> None:
         ),
         page("findings", "Findings", "Tracks", "Confirmed defects FuzzTLA filed, per checker.", findings_page(checkers, data)),
         *(
-            page(f"checkers/{c.id}", c.name, "Checkers", f"{c.name} in the TLA⁺ Arena.", checker_page(c, data))
+            page(f"checkers/{c.id}", c.name, "Checkers", f"{c.name} in the TLA⁺ Arena.", checker_page(c, checkers, data))
             for c in checkers.values()
         ),
         page(

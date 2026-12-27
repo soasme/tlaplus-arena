@@ -48,6 +48,8 @@ def timings(ex: dict[str, dict], timed_runs: dict[str, dict]) -> dict[str, dict]
     """
     out = dict(ex)
     for id, d in timed_runs.items():
+        if id not in ex:  # without its real-specs results there is nothing to judge the runs by
+            continue
         by_model: dict[str, list[dict]] = {}
         for r in d["runs"]:
             by_model.setdefault(r["model"], []).append(r)

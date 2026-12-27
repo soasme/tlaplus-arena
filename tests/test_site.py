@@ -604,3 +604,75 @@ def test_the_corpus_page_lists_each_model_and_marks_a_configured_deadlock(tmp_pa
     site.build(root, out, load())
     html = (out / "corpus" / "index.html").read_text()
     assert "1.2 s · 100 MB" in html and "1.0 to 1.5" in html and "#1" in html
+
+
+def test_a_checker_without_fuzztla_data_keeps_its_page_and_its_place(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    root = results(tmp_path)
+    conf = json.loads((root / "conformance" / "manyan.json").read_text())
+    for track in ("conformance", "gbt", "mt"):
+        (root / track).mkdir(exist_ok=True)
+        for id in ("manyan", "tlx"):
+            (root / track / f"{id}.json").write_text(json.dumps({**conf, "checker": id}))
+    (root / "examples" / "tlx.json").write_text((root / "examples" / "manyan.json").read_text())
+
+    def build(name):
+        out = tmp_path / name
+        site.build(root, out, load())
+        return {str(p.relative_to(out)): p.read_text() for p in out.rglob("*.html")}
+
+    full = build("full")
+    for track in ("conformance", "gbt", "mt"):
+        (root / track / "tlx.json").unlink()
+    without = build("without")
+
+    def sections(html):
+        return re.split(r'(?=<h2 id=")', html.split('<footer class="provenance">')[0])
+
+    before, after = (sections(pages["checkers/tlx/index.html"]) for pages in (full, without))
+    assert [a == b for a, b in zip(before, after, strict=True)] == [True, True, True, True, False]
+    assert after[-1].startswith('<h2 id="fuzztla">FuzzTLA report</h2><p>No FuzzTLA run yet.</p>')
+    # These add up every campaign, or list them; each other page is byte for byte the same.
+    aggregate = {"index.html", "conformance/index.html", "coverage/index.html", "checkers/tlc/index.html"}
+    assert full.keys() == without.keys()
+    assert {p for p in full if full[p] != without[p]} <= aggregate | {"checkers/tlx/index.html"}
+    for page in ("index.html", "coverage/index.html", "real-specs/index.html", "performance/index.html"):
+        assert "checkers/tlx/index.html" in without[page]
+
+
+@pytest.mark.parametrize("track", ["conformance", "examples", "coverage", "findings.json"])
+def test_each_section_says_when_its_data_is_missing(tmp_path, monkeypatch, track):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    root = results(tmp_path)
+    (root / "timing").mkdir()
+    runs = [{**run("A/A", "agree", 1.0), "round": 0}]
+    (root / "timing" / "manyan.json").write_text(json.dumps({"rounds": 1, "machine": "Linux", "date": "d", "runs": runs}))
+    path = root / track
+    for p in path.glob("*.json") if path.is_dir() else [path] if path.exists() else []:
+        p.unlink()
+    out = tmp_path / "site"
+    site.build(root, out, load())
+    page = (out / "checkers" / "manyan" / "index.html").read_text()
+    said = {
+        "conformance": "No FuzzTLA run yet.",
+        "examples": "No performance run yet.",
+        "coverage": "No feature coverage run yet.",
+        "findings.json": "None filed.",
+    }
+    assert said[track] in page
+    assert all(f'<h2 id="{id}">' in page for id in ("performance", "coverage", "conformance", "fuzztla"))
+
+
+def test_a_checker_page_times_each_model_beside_tlc(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    root = results(tmp_path)
+    (root / "timing").mkdir()
+    models = [r["model"] for r in json.loads((root / "examples" / "manyan.json").read_text())["runs"] if r["outcome"] == "agree"]
+    for id, seconds in (("manyan", 0.5), ("tlc", 2.0)):
+        runs = [{**run(m, "agree", seconds, states=100), "round": 0} for m in models]
+        (root / "timing" / f"{id}.json").write_text(json.dumps({"rounds": 1, "machine": "Linux", "date": "d", "runs": runs}))
+    out = tmp_path / "site"
+    site.build(root, out, load())
+    page = (out / "checkers" / "manyan" / "index.html").read_text()
+    perf = page.split('<h2 id="performance">')[1].split('<h2 id="coverage">')[0]
+    assert "distinct states / s" in perf and 'data-v="200.0"' in perf and 'data-v="50.0"' in perf  # 100 states in 0.5 s and 2 s
