@@ -79,10 +79,11 @@ a generic one mean something else:
    invariant that is constantly `FALSE`, which TLC calls a configuration error
    (151). The conformance page lists the status pairs that agree under these
    rules, for information.
-2. **A spec can be declined.** WarpSpec exits 1 with `interpreter
-   declined` for a spec it does not check. The arena needs both, on every track:
-   exit 1 alone is an error, and WarpSpec also prints the message where it goes
-   on to exit 255 with an error.
+2. **A spec can be declined.** WarpSpec exits 1 with a line that starts
+   `unsupported:` (`warpspec: interpreter declined` before `fef03c7`) for a spec
+   it does not check. The arena needs both, on every track: exit 1 alone is an
+   error, and WarpSpec also prints such a message where it goes on to exit 255
+   with an error.
 3. **Where TLC rejects the input, a checker that declines it agrees.** A
    decline has no kind to compare. A declined spec is `unsupported` only where
    TLC gives a verdict, a pass or a violation. A parse error is not a decline: a
