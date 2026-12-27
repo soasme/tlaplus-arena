@@ -436,7 +436,20 @@ def excluded_section(checkers: dict[str, Checker], conf: dict[str, dict]) -> str
     )
 
 
-def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label: str) -> str:
+def unrun_rows(checkers: dict[str, Checker], ran: dict[str, dict], columns: int, *, track: str) -> list[str]:
+    """A row for each checker without a campaign, saying why in its first cell."""
+
+    def why(c: Checker) -> str:
+        if track == "conformance" and c.id == "tlc":
+            return "TLC is the other side"
+        if track == "gbt" and c.nonzero:
+            return "Not run: exits 1 for every failure"
+        return "No FuzzTLA run yet"
+
+    return [name_cell(c) + td(why(c), "", "") + td("—", "") * (columns - 1) for id, c in checkers.items() if id not in ran]
+
+
+def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label: str, track: str) -> str:
     rows = []
     for id, c in conf.items():
         s = report.conformance(c)
@@ -460,7 +473,10 @@ def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label
             "Share of compared modules (including the checker's own failures and unsupported inputs); the number is the share that agree.",
             charts.legend(GROUP_NAMES),
         )
-        + table(["Checker", "Seed", "Total", "Excluded", "Compared", *(o.capitalize() for o in OUTCOMES)], rows)
+        + table(
+            ["Checker", "Seed", "Total", "Excluded", "Compared", *(o.capitalize() for o in OUTCOMES)],
+            rows + unrun_rows(checkers, conf, 4 + len(OUTCOMES), track=track),
+        )
         + kind_section(checkers, conf)
     )
 
@@ -544,7 +560,7 @@ def oracle_section(checkers: dict[str, Checker], conf: dict[str, dict], *, id: s
         f'<h2 id="{id}">{e(title)}</h2>'
         f"<p>{lead} Each campaign has {setup['entries']:,} modules, {seed_text(conf)}, "
         f"FuzzTLA <code>{e(setup['fuzztla'])}</code>{corpus_badge(conf)}; each check is killed after {setup['timeout']} s.</p>"
-        + campaign_block(checkers, conf, label=f"{title}: outcomes per checker")
+        + campaign_block(checkers, conf, label=f"{title}: outcomes per checker", track=id)
     )
 
 
@@ -569,7 +585,7 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
             f"<code>{e(setup['fuzztla'])}</code> and TLC <code>{e(setup['tlc'])}</code>{corpus_badge(conf)}; each check is killed after "
             f"{setup['timeout']} s. Modules where TLC crashes or times out, or that were not checked by both, "
             "are reported apart as excluded and left out of the agreement share.</p>"
-            + campaign_block(checkers, conf, label="PBT: outcomes per checker")
+            + campaign_block(checkers, conf, label="PBT: outcomes per checker", track="conformance")
             + '<h2 id="disputes">How disputes were settled</h2>'
             "<p>FuzzTLA's triager names, for each dispute, the document that explains it:</p><ul>"
             "<li><b>Checker defect</b>: a finding filed against the checker.</li>"
@@ -584,7 +600,10 @@ def conformance_page(checkers: dict[str, Checker], data: dict) -> str:
                 ),
                 key=charts.legend(JUDGMENT_NAMES),
             )
-            + table(["Checker", "Disputes", *(j.capitalize() for j in JUDGMENTS)], judged)
+            + table(
+                ["Checker", "Disputes", *(j.capitalize() for j in JUDGMENTS)],
+                judged + unrun_rows(checkers, conf, 1 + len(JUDGMENTS), track="conformance"),
+            )
             + excluded_section(checkers, conf)
             + corpus_section(checkers, conf)
         )

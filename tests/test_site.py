@@ -632,6 +632,10 @@ def test_a_checker_without_fuzztla_data_keeps_its_page_and_its_place(tmp_path, m
     before, after = (sections(pages["checkers/tlx/index.html"]) for pages in (full, without))
     assert [a == b for a, b in zip(before, after, strict=True)] == [True, True, True, True, False]
     assert after[-1].startswith('<h2 id="fuzztla">FuzzTLA report</h2><p>No FuzzTLA run yet.</p>')
+    # The Conformance page keeps it in all four tables: PBT, its disputes, GBT and MT.
+    conformance = without["conformance/index.html"]
+    rows = re.findall(r"<tr><td><a href=\"../checkers/tlx/index.html\">tlx</a></td>(.*?)</tr>", conformance)
+    assert len(rows) == 4 and all("No FuzzTLA run yet" in row for row in rows)
     # These add up every campaign, or list them; each other page is byte for byte the same.
     aggregate = {"index.html", "conformance/index.html", "coverage/index.html", "checkers/tlc/index.html"}
     assert full.keys() == without.keys()

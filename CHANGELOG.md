@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- List every checker in the Conformance tables, saying which have no FuzzTLA run yet.
 - Deploy the site without waiting for a measurement run, which now renders with the latest `main` and cannot overwrite a newer publish.
 - Give each checker that mc-standalone builds a page with its performance, feature coverage, conformance with TLC and FuzzTLA report.
 - Add a `tracks` input to the workflow, to run repeatability or the corpus on their own.
