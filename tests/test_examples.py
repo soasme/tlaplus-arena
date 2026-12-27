@@ -176,3 +176,21 @@ def test_a_tier_fetches_each_source_at_its_commit(tmp_path, monkeypatch):
     assert times == tmp_path / "results" / "corpus-timing" / "clocks"
     timed = json.loads((times / "fake.json").read_text())
     assert [(r["model"], r["round"], r["outcome"]) for r in timed["runs"]] == [("upstream/Clock", n, "agree") for n in (0, 1)]
+
+
+def test_a_tier_gives_a_model_ten_times_tlcs_runtime_where_that_passes_the_default():
+    for path in corpus.EXAMPLES.parent.glob("*.toml"):
+        if path == corpus.EXAMPLES:
+            continue
+        for model in (m for source in corpus.load(path) for m in source.models):
+            hours, minutes, seconds = map(int, model.runtime.split(":"))
+            limit = 10 * (3600 * hours + 60 * minutes + seconds)
+            assert model.timeout == (limit if limit > 300 else None), (path.name, model.config)
+
+
+def test_a_refused_fetch_is_tried_again(tmp_path, monkeypatch):
+    statuses, waits = [128, 0], []
+    monkeypatch.setattr(corpus.subprocess, "run", lambda command, **_: subprocess.CompletedProcess(command, statuses.pop(0)))
+    monkeypatch.setattr(corpus.time, "sleep", waits.append)
+    corpus.git(tmp_path, "fetch", waits=(30, 120))
+    assert statuses == [] and waits == [30]

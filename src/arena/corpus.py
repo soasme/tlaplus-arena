@@ -14,6 +14,7 @@ import json
 import shutil
 import subprocess
 import sys
+import time
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
@@ -68,6 +69,16 @@ def load(path: Path) -> list[Source]:
     return sources
 
 
+def git(directory: Path, *arguments: str, waits: tuple[int, ...] = ()) -> None:
+    """Run git in `directory`, again after each of `waits` seconds while it fails."""
+    command = ["git", "-C", str(directory), *arguments]
+    for wait in waits:
+        if subprocess.run(command).returncode == 0:
+            return
+        time.sleep(wait)
+    subprocess.run(command, check=True)
+
+
 def fetch(source: Source, directory: Path) -> Path:
     """The source's checkout under `directory`, fetching its pinned commit alone when not there."""
     checkout = directory / f"{'-'.join(source.repo.rstrip('/').split('/')[-2:])}-{source.commit}"
@@ -75,12 +86,10 @@ def fetch(source: Source, directory: Path) -> Path:
         partial = checkout.with_name(checkout.name + ".tmp")
         shutil.rmtree(partial, ignore_errors=True)
         partial.mkdir(parents=True)
-        for arguments in (
-            ["init", "-q"],
-            ["fetch", "-q", "--depth", "1", source.repo, source.commit],
-            ["checkout", "-q", "FETCH_HEAD"],
-        ):
-            subprocess.run(["git", "-C", str(partial), *arguments], check=True)
+        git(partial, "init", "-q")
+        # GitHub now and then answers 403 to a fetch it serves a minute later.
+        git(partial, "fetch", "-q", "--depth", "1", source.repo, source.commit, waits=(30, 120))
+        git(partial, "checkout", "-q", "FETCH_HEAD")
         partial.rename(checkout)
     return checkout
 
