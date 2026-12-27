@@ -133,11 +133,16 @@ def test_timing_takes_turns_and_keeps_every_round(tmp_path, monkeypatch):
     )
     assert log.read_text().split() == ["a", "b", "b", "a", "a", "b"]
     data = json.loads((directory / "b.json").read_text())
-    assert data["rounds"] == 3 and data["tlc"] == "t1" and [(r["round"], r["outcome"]) for r in data["runs"]] == [
-        (0, "agree"),
-        (1, "agree"),
-        (2, "agree"),
-    ]
+    assert (
+        data["rounds"] == 3
+        and data["tlc"] == "t1"
+        and [(r["round"], r["outcome"]) for r in data["runs"]]
+        == [
+            (0, "agree"),
+            (1, "agree"),
+            (2, "agree"),
+        ]
+    )
 
 
 def test_a_tier_fetches_each_source_at_its_commit(tmp_path, monkeypatch):

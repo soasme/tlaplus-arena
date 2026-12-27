@@ -243,7 +243,12 @@ def run(
     """Check every model of the examples tier with the checker."""
     chosen = named(models(max_runtime, only), examples)
     data = run_models(checker, chosen, libraries, tools, workers=workers, timeout=timeout, memory_mb=memory_mb)
-    head = {"checker": checker.id, "revision": checker.revision(), "tlc": tlc_revision(), "examples": examples.name.rsplit("-", 1)[-1][:12]}
+    head = {
+        "checker": checker.id,
+        "revision": checker.revision(),
+        "tlc": tlc_revision(),
+        "examples": examples.name.rsplit("-", 1)[-1][:12],
+    }
     return write(out or RESULTS / "examples" / f"{checker.id}.json", head | data | {"max_runtime": max_runtime})
 
 
