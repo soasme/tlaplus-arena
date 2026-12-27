@@ -161,3 +161,11 @@ def test_a_tier_fetches_each_source_at_its_commit(tmp_path, monkeypatch):
     assert path == tmp_path / "results" / "corpus" / "clocks" / "fake.json"
     assert [(r["model"], r["outcome"]) for r in data["runs"]] == [("upstream/Clock", "agree")]
     assert data["sources"] == [{"repo": str(spec), "commit": commit, "license": "MIT"}]
+
+
+def test_a_refused_fetch_is_tried_again(tmp_path, monkeypatch):
+    statuses, waits = [128, 0], []
+    monkeypatch.setattr(corpus.subprocess, "run", lambda command, **_: subprocess.CompletedProcess(command, statuses.pop(0)))
+    monkeypatch.setattr(corpus.time, "sleep", waits.append)
+    corpus.git(tmp_path, "fetch", waits=(30, 120))
+    assert statuses == [] and waits == [30]
