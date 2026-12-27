@@ -333,8 +333,10 @@ spec leaves deadlock checking on and TLC reports a deadlock, that is its
 result, marked "deadlock (as configured)". TLC is the reference here, not an
 oracle: a difference is a dispute until a finding settles it. A model TLC did
 not finish within 120 s, or could not check, is excluded, and the manifest
-says why. Every checker has the same time limit on a model, set from how long
-TLC took on a hosted runner.
+says why. Every checker has the same time limit on a model: 300 s, or ten times
+what TLC took on a hosted runner
+([run 52068260140](https://github.com/soasme/tlaplus-arena/actions/runs/52068260140))
+where that is longer.
 
 `python -m arena.discover` lists public repositories that may join: the most
 starred of the TLA language on GitHub that have a license file, a `.cfg`
