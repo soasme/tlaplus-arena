@@ -19,6 +19,9 @@ on:
       checkers:
         description: Checkers to measure, space-separated (all when empty)
         default: ""
+      tracks:
+        description: "`repeatability`, `corpus` or both, to run only those (every track when empty)"
+        default: ""
       repeats:
         description: Runs of each model at each worker count in the repeatability track
         default: "20"
@@ -93,7 +96,7 @@ jobs:
 
   conformance:
     needs: [plan, fuzztla]
-    if: needs.plan.outputs.fuzzed != '[]'
+    if: needs.plan.outputs.fuzzed != '[]' && inputs.tracks == ''
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -118,7 +121,7 @@ jobs:
 
   gbt:
     needs: [plan, fuzztla, conformance]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.graphed != '[]' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.graphed != '[]' && inputs.tracks == '' }}
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -143,7 +146,7 @@ jobs:
 
   mt:
     needs: [plan, fuzztla, gbt]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.tracks == '' }}
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -168,7 +171,7 @@ jobs:
 
   coverage:
     needs: [plan, fuzztla, mt]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.tracks == '' }}
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -193,7 +196,7 @@ jobs:
 
   examples:
     needs: [plan, fuzztla, coverage]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.tracks == '' }}
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -218,7 +221,7 @@ jobs:
 
   multiworker:
     needs: [plan, fuzztla, examples]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' && inputs.tracks == '' }}
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -243,7 +246,7 @@ jobs:
 
   timing:
     needs: [plan, fuzztla, examples, multiworker]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.checkers == '' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.checkers == '' && inputs.tracks == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -272,7 +275,7 @@ jobs:
 
   scaling:
     needs: [plan, fuzztla, timing]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' && inputs.checkers == '' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' && inputs.checkers == '' && inputs.tracks == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -298,7 +301,7 @@ jobs:
   # Hours of runs, so in shards, and never more than six jobs at once.
   repeatability:
     needs: [plan, fuzztla, scaling]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' && (inputs.tracks == '' || contains(inputs.tracks, 'repeatability')) }}
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -324,7 +327,7 @@ jobs:
 
   corpus:
     needs: [plan, fuzztla, repeatability]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && (inputs.tracks == '' || contains(inputs.tracks, 'corpus')) }}
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -350,7 +353,7 @@ jobs:
   # One machine times every checker, so that the corpus's times compare.
   corpus-timing:
     needs: [plan, fuzztla, corpus]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.checkers == '' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.checkers == '' && (inputs.tracks == '' || contains(inputs.tracks, 'corpus')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
