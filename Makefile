@@ -36,7 +36,7 @@ SEED ?=
 MAX_CPUS ?=
 CAMPAIGN = --corpora $(OBJ)/corpora --entries $(ENTRIES) $(if $(SEED),--seed $(SEED)) $(if $(MAX_CPUS),--max-cpus $(MAX_CPUS))
 
-.PHONY: check test lint typecheck fuzztla libraries checker conformance gbt mt coverage examples multiworker timing scaling repeatability findings site
+.PHONY: check test lint typecheck fuzztla libraries checker conformance gbt mt coverage examples multiworker timing scaling repeatability findings site corpus
 
 check: test lint typecheck
 
@@ -92,6 +92,12 @@ multiworker: checker libraries $(EXAMPLES) $(TLAPM)
 	$(ARENA) examples $(CHECKER) --examples $(EXAMPLES) --tool community=$(COMMUNITY) --tool mailapi=$(MAILAPI) \
 		--library $(COMMUNITY) --library $(TLAPM)/library --workers $(WORKERS) \
 		--max-runtime $(MAX_RUNTIME) --timeout $(TIMEOUT) --out results/multiworker/$(CHECKER).json
+
+# One tier of corpora/, fetching its sources at their pinned commits.
+TIER ?=
+corpus: checker libraries $(TLAPM)
+	$(ARENA) corpus $(CHECKER) $(TIER) --sources $(OBJ)/sources --tool community=$(COMMUNITY) --tool mailapi=$(MAILAPI) \
+		--library $(COMMUNITY) --library $(TLAPM)/library --timeout $(TIMEOUT)
 
 # The timed runs take turns between checkers, so build each one first (make checker CHECKER=...).
 # `timing` times those that results/examples lets it; `scaling` times CHECKERS.

@@ -7,6 +7,7 @@
 
 ## 2026-12-26
 
+- Add two corpus tiers, `replication` and `transactions`, and `make corpus` to check one (#29). None of their results is published yet.
 - List the real-specs models in `corpora/examples.toml`, with their commit, license and recorded results, as the first tier of a corpus (#29). The models and results are unchanged.
 - Pin FuzzTLA `8bac4e31` (tlaplus/fuzztla#723), for Manyan v0.36.1 and IronTLA v1.3.1.
 - Add a repeatability track: every real-spec model, and the two specs of tlaplus/tlaplus#1569 (also feature tests), 20 times at 1, 4 and 8 workers, with the share of runs that give the usual 1-worker result.

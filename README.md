@@ -60,7 +60,7 @@ Set `FUZZTLA=/path/to/fuzztla` to use an existing local FuzzTLA checkout instead
 | --- | --- |
 | [`checkers.toml`](checkers.toml) | Registry of checkers, commands, presets, and findings labels |
 | [`fuzztla`](.gitmodules) | Git submodule pinning `tlaplus/fuzztla` |
-| [`corpora/`](corpora/examples.toml) | Public specs pinned at commits: the models checked and the result each should give |
+| [`corpora/`](corpora/) | Public specs pinned at commits: the models checked and the result each should give |
 | [`features/`](features/manifest.toml) | Targeted TLA⁺ feature coverage specifications and manifest |
 | [`src/arena/`](src/arena/) | Runners (`fuzz.py`, `kinds.py`, `corpus.py`, `examples.py`, `coverage.py`, `timing.py`, `findings.py`), aggregation (`report.py`), and site generator (`site.py`) |
 | [`tests/`](tests/) | Unit tests for outcome classification, runners, aggregation, and site rendering |

@@ -1,0 +1,35 @@
+# Raft variants and BookKeeper's replication protocol, written by Jack Vanlightly.
+# Expected results are one TLC run of each model as published (rev cc8aa01, 1 worker,
+# -fp 0 -seed 0) on 2026-12-26; runtime and depth are of that run, on a busy box.
+# A model TLC did not finish within 120 s there, or could not check, is excluded.
+
+[[source]]
+repo = "https://github.com/Vanlightly/raft-tlaplus"
+commit = "69ad9d6092f1ff32536726e4dd945e306bc1b73d"
+license = "MIT"
+excluded = [
+  { config = "specifications/flexible-raft/FlexibleRaft.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "specifications/pull-raft/KRaft.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "specifications/pull-raft/KRaftWithReconfig.cfg", reason = "TLC does not finish it within 120 s." },
+  { config = "specifications/standard-raft/RaftWithReconfigAddRemove.cfg", reason = "Its .cfg assigns no value to a constant the module declares, so TLC cannot check it." },
+]
+models = [
+  { config = "specifications/pull-raft/PullRaft.cfg", module = "specifications/pull-raft/PullRaft.tla", runtime = "00:00:25", status = 11, depth = 20 },
+  { config = "specifications/pull-raft/PullRaftVariant2.cfg", module = "specifications/pull-raft/PullRaftVariant2.tla", runtime = "00:00:30", status = 11, depth = 21 },
+  { config = "specifications/raft-and-fsync/RaftFsync.cfg", module = "specifications/raft-and-fsync/RaftFsync.tla", runtime = "00:00:32", status = 11, depth = 20 },
+  { config = "specifications/standard-raft/Raft.cfg", module = "specifications/standard-raft/Raft.tla", runtime = "00:00:22", status = 11, depth = 19 },
+  { config = "specifications/standard-raft/RaftWithReconfigJointConsensus.cfg", module = "specifications/standard-raft/RaftWithReconfigJointConsensus.tla", runtime = "00:00:42", status = 11, depth = 12 },
+]
+
+[[source]]
+repo = "https://github.com/Vanlightly/bookkeeper-tlaplus"
+commit = "fe199dc717b5723f5308aca74eda6ab3b03917e5"
+license = "MIT"
+excluded = [
+  { config = "BookKeeperProtocolWithLimbo.cfg", reason = "TLC cannot parse it." },
+]
+models = [
+  { config = "BookKeeperProtocol.cfg", module = "BookKeeperProtocol.tla", runtime = "00:00:08", status = 11, depth = 4 },
+  { config = "BookKeeperProtocol_v4_13.cfg", module = "BookKeeperProtocol_v4_13.tla", runtime = "00:00:08", status = 11, depth = 4 },
+  { config = "LedgerChaining.cfg", module = "LedgerChaining.tla", runtime = "00:00:59", status = 0, states = 375963, depth = 40 },
+]

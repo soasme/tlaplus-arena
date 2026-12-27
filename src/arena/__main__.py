@@ -36,6 +36,15 @@ def main() -> None:
     p.add_argument("--only", default="", help="models whose path contains this")
     p.add_argument("--out", type=Path, default=None, help="output JSON path (default: results/examples/<checker>.json)")
 
+    p = commands.add_parser("corpus", help="check the models of one corpus tier with CHECKER")
+    p.add_argument("checker")
+    p.add_argument("tier", help="corpora/TIER.toml")
+    p.add_argument("--sources", type=Path, required=True, help="where each source is fetched to")
+    p.add_argument("--tool", action="append", default=[], help="NAME=PATH, for {NAME} in checkers.toml's commands")
+    p.add_argument("--library", type=Path, action="append", default=[], help="modules to stage beside each spec")
+    p.add_argument("--timeout", type=float, default=300, help="seconds per check")
+    p.add_argument("--memory", type=float, default=8192, help="MB of resident memory per check (Linux only)")
+
     suite = argparse.ArgumentParser(add_help=False)
     suite.add_argument("--examples", type=Path, required=True, help="a tlaplus/Examples checkout")
     suite.add_argument("--tool", action="append", default=[], help="NAME=PATH, for {NAME} in checkers.toml's commands")
@@ -97,6 +106,19 @@ def main() -> None:
                 max_runtime=args.max_runtime,
                 only=args.only,
                 out=args.out,
+            )
+        )
+    elif args.command == "corpus":
+        tools = {name: str(Path(path).resolve()) for name, path in (tool.split("=", 1) for tool in args.tool)}
+        print(
+            examples.run_tier(
+                checkers[args.checker],
+                args.tier,
+                args.sources.resolve(),
+                [library.resolve() for library in args.library],
+                tools,
+                timeout=args.timeout,
+                memory_mb=args.memory,
             )
         )
     elif args.command in ("timing", "scaling"):

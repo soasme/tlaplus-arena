@@ -1,5 +1,6 @@
 import json
 import stat
+import subprocess
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -7,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from arena import corpus, timing
-from arena.examples import check, measure, models, parse_metrics
+from arena.examples import check, measure, models, parse_metrics, run_tier
 from arena.registry import Checker
 
 
@@ -135,3 +136,36 @@ def test_timing_takes_turns_and_keeps_every_round(tmp_path, monkeypatch):
         (1, "agree"),
         (2, "agree"),
     ]
+
+
+def test_a_tier_fetches_each_source_at_its_commit(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    monkeypatch.setattr(Checker, "revision", lambda self: "r1")
+    spec = tmp_path / "upstream"
+    spec.mkdir()
+    (spec / "Clock.tla").write_text("---- MODULE Clock ----\n====\n")
+    (spec / "Clock.cfg").write_text("INIT Init\n")
+    git = ["git", "-C", str(spec), "-c", "user.name=t", "-c", "user.email=t@example.com"]
+    for arguments in (["init", "-q"], ["add", "."], ["commit", "-q", "-m", "spec"]):
+        subprocess.run([*git, *arguments], check=True)
+    commit = subprocess.run([*git, "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    (tmp_path / "examples.toml").write_text("")
+    (tmp_path / "clocks.toml").write_text(
+        f'[[source]]\nrepo = "{spec}"\ncommit = "{commit}"\nlicense = "MIT"\n'
+        'models = [{ config = "Clock.cfg", module = "Clock.tla", runtime = "00:00:01", status = 0, states = 12 }]\n'
+    )
+    monkeypatch.setattr(corpus, "EXAMPLES", tmp_path / "examples.toml")
+    checker = fake(tmp_path, 'echo "20 states generated, 12 distinct states found"\n')
+    path = run_tier(checker, "clocks", tmp_path / "sources", [], {}, timeout=10, memory_mb=8192, out=tmp_path / "results")
+    data = json.loads(path.read_text())
+    assert path == tmp_path / "results" / "corpus" / "clocks" / "fake.json"
+    assert [(r["model"], r["outcome"]) for r in data["runs"]] == [("upstream/Clock", "agree")]
+    assert data["sources"] == [{"repo": str(spec), "commit": commit, "license": "MIT"}]
+
+
+def test_a_refused_fetch_is_tried_again(tmp_path, monkeypatch):
+    statuses, waits = [128, 0], []
+    monkeypatch.setattr(corpus.subprocess, "run", lambda command, **_: subprocess.CompletedProcess(command, statuses.pop(0)))
+    monkeypatch.setattr(corpus.time, "sleep", waits.append)
+    corpus.git(tmp_path, "fetch", waits=(30, 120))
+    assert statuses == [] and waits == [30]

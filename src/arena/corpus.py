@@ -11,7 +11,10 @@ checkout, to write corpora/examples.toml again when its pin moves.
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
 import sys
+import time
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
@@ -53,6 +56,31 @@ def load(path: Path) -> list[Source]:
         excluded = {x["config"]: x["reason"] for x in source.get("excluded", [])}
         sources.append(Source(source["repo"], source["commit"], source["license"], models, excluded))
     return sources
+
+
+def git(directory: Path, *arguments: str, waits: tuple[int, ...] = ()) -> None:
+    """Run git in `directory`, again after each of `waits` seconds while it fails."""
+    command = ["git", "-C", str(directory), *arguments]
+    for wait in waits:
+        if subprocess.run(command).returncode == 0:
+            return
+        time.sleep(wait)
+    subprocess.run(command, check=True)
+
+
+def fetch(source: Source, directory: Path) -> Path:
+    """The source's checkout under `directory`, fetching its pinned commit alone when not there."""
+    checkout = directory / f"{'-'.join(source.repo.rstrip('/').split('/')[-2:])}-{source.commit}"
+    if not checkout.exists():
+        partial = checkout.with_name(checkout.name + ".tmp")
+        shutil.rmtree(partial, ignore_errors=True)
+        partial.mkdir(parents=True)
+        git(partial, "init", "-q")
+        # GitHub now and then answers 403 to a fetch it serves a minute later.
+        git(partial, "fetch", "-q", "--depth", "1", source.repo, source.commit, waits=(30, 120))
+        git(partial, "checkout", "-q", "FETCH_HEAD")
+        partial.rename(checkout)
+    return checkout
 
 
 def from_examples(checkout: Path, excluded: dict[str, str]) -> list[str]:
