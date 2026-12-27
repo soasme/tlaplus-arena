@@ -126,8 +126,9 @@ def test_timing_takes_turns_and_keeps_every_round(tmp_path, monkeypatch):
         (tmp_path / id).mkdir()
         script = f'echo {id} >> {log}\necho "20 states generated, 12 distinct states found"\n'
         checkers.append(Checker(id=id, name=id, repo="", language="sh", run=fake(tmp_path / id, script).run))
+    chosen = timing.examples_models(root, {"Clock/Clock"})
     directory = timing.run(
-        "timing", checkers, {"Clock/Clock"}, (1,), root, [], {}, timeout=10, memory_mb=8192, rounds=3, out=tmp_path / "results"
+        "timing", checkers, chosen, (1,), [], {}, about={}, timeout=10, memory_mb=8192, rounds=3, out=tmp_path / "results"
     )
     assert log.read_text().split() == ["a", "b", "b", "a", "a", "b"]
     data = json.loads((directory / "b.json").read_text())
@@ -161,6 +162,20 @@ def test_a_tier_fetches_each_source_at_its_commit(tmp_path, monkeypatch):
     assert path == tmp_path / "results" / "corpus" / "clocks" / "fake.json"
     assert [(r["model"], r["outcome"]) for r in data["runs"]] == [("upstream/Clock", "agree")]
     assert data["sources"] == [{"repo": str(spec), "commit": commit, "license": "MIT"}]
+    times = timing.tier(
+        "clocks",
+        {"fake": checker},
+        tmp_path / "sources",
+        [],
+        {},
+        timeout=10,
+        memory_mb=8192,
+        rounds=2,
+        results=tmp_path / "results",
+    )
+    assert times == tmp_path / "results" / "corpus-timing" / "clocks"
+    timed = json.loads((times / "fake.json").read_text())
+    assert [(r["model"], r["round"], r["outcome"]) for r in timed["runs"]] == [("upstream/Clock", n, "agree") for n in (0, 1)]
 
 
 def test_a_tier_gives_a_model_ten_times_tlcs_runtime_where_that_passes_the_default():

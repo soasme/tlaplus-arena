@@ -173,6 +173,22 @@ def check(
     )
 
 
+def named(found: list[Model], examples: Path) -> list[tuple[Model, Path, str]]:
+    """Examples' models, each with its checkout and the name its results go by."""
+    return [(m, examples, m.path.removeprefix("specifications/").removesuffix(".cfg")) for m in found]
+
+
+def tier_models(tier: str, sources: Path) -> tuple[list[dict], list[tuple[Model, Path, str]]]:
+    """The sources of corpora/<tier>.toml as its results name them, and its models, fetching each source into `sources`."""
+    pinned, chosen = [], []
+    for source in corpus.load(corpus.EXAMPLES.parent / f"{tier}.toml"):
+        root = corpus.fetch(source, sources)
+        repo = source.repo.rstrip("/").rsplit("/", 1)[-1]
+        chosen += [(m, root, f"{repo}/{m.path.removesuffix('.cfg')}") for m in source.models]
+        pinned.append({"repo": source.repo, "commit": source.commit, "license": source.license})
+    return pinned, chosen
+
+
 def run_models(
     checker: Checker,
     chosen: list[tuple[Model, Path, str]],
@@ -225,7 +241,7 @@ def run(
     out: Path | None = None,
 ) -> Path:
     """Check every model of the examples tier with the checker."""
-    chosen = [(m, examples, m.path.removeprefix("specifications/").removesuffix(".cfg")) for m in models(max_runtime, only)]
+    chosen = named(models(max_runtime, only), examples)
     data = run_models(checker, chosen, libraries, tools, workers=workers, timeout=timeout, memory_mb=memory_mb)
     head = {"checker": checker.id, "revision": checker.revision(), "examples": examples.name.rsplit("-", 1)[-1][:12]}
     return write(out or RESULTS / "examples" / f"{checker.id}.json", head | data | {"max_runtime": max_runtime})
@@ -243,15 +259,9 @@ def run_tier(
     out: Path = RESULTS,
 ) -> Path:
     """Check every model of corpora/<tier>.toml with the checker, fetching its sources into `sources`."""
-    listed = corpus.load(corpus.EXAMPLES.parent / f"{tier}.toml")
-    chosen = []
-    for source in listed:
-        root = corpus.fetch(source, sources)
-        repo = source.repo.rstrip("/").rsplit("/", 1)[-1]
-        chosen += [(m, root, f"{repo}/{m.path.removesuffix('.cfg')}") for m in source.models]
+    pinned, chosen = tier_models(tier, sources)
     data = run_models(checker, chosen, libraries, tools, workers=1, timeout=timeout, memory_mb=memory_mb)
     data["limits"] = {name: m.timeout or timeout for m, _, name in chosen}
     data["notes"] = {name: m.note for m, _, name in chosen if m.note}
-    pinned = [{"repo": s.repo, "commit": s.commit, "license": s.license} for s in listed]
     head = {"checker": checker.id, "revision": checker.revision(), "tier": tier, "sources": pinned}
     return write(out / "corpus" / tier / f"{checker.id}.json", head | data)

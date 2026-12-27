@@ -850,21 +850,31 @@ def repeatability_section(checkers: dict[str, Checker], rep: dict[str, dict]) ->
     )
 
 
-def corpus_tier(checkers: dict[str, Checker], tier: str, results: dict[str, dict]) -> str:
-    """One row per model with each checker's verdict and states, and how many each gets right."""
+def corpus_tier(checkers: dict[str, Checker], tier: str, results: dict[str, dict], timed_runs: dict[str, dict]) -> str:
+    """One row per model with each checker's verdict, states, time and memory, and each checker's sums.
+
+    Times come from the timing job alone, which runs every timed checker on one machine.
+    """
     ids = [id for id in checkers if id in results]
     runs = {id: {r["model"]: r for r in results[id]["runs"]} for id in ids}
     first = results[ids[0]]
     models = list(first["expected"])
+    timed = report.timings(results, timed_runs)
+    shared, perf = report.performance(timed)
+    places = report.ranks(perf, "cpu_range")
+    times = {id: {r["model"]: r for r in timed[id]["runs"] if "rounds" in r and r["outcome"] == "agree"} for id in ids}
 
-    def cell(r: dict | None) -> str:
+    def cell(id: str, model: str) -> str:
+        r = runs[id].get(model)
         if r is None:
             return td("—", "")
         outcome = e(r["outcome"])
         if r["outcome"] in GROUPS["disputed"]:
             outcome = f'<span class="bad">{outcome}</span>'
-        states = f'<br><span class="muted">{compact(r["states"])} dist</span>' if r.get("states") is not None else ""
-        return td(f"{outcome}{states}", r["outcome"])
+        below = [f"{compact(r['states'])} dist"] if r.get("states") is not None else []
+        if t := times[id].get(model):
+            below.append(f"{t['cpu_seconds']:.1f} s · {t['rss_mb']:.0f} MB")
+        return td(outcome + (f'<br><span class="muted">{" · ".join(below)}</span>' if below else ""), r["outcome"])
 
     rows = []
     for model in models:
@@ -874,12 +884,19 @@ def corpus_tier(checkers: dict[str, Checker], tier: str, results: dict[str, dict
             + td(e(first["notes"].get(model, want)), None, "")
             + td(f"{states:,}" if states else "—", states or "")
             + td(f"{first['limits'][model]:.0f} s", first["limits"][model])
-            + "".join(cell(runs[id].get(model)) for id in ids)
+            + "".join(cell(id, model) for id in ids)
         )
     sums = []
     for id in ids:
         solved = sum(r["outcome"] == "agree" for r in runs[id].values())
-        sums.append(name_cell(checkers[id]) + td(f"{solved}/{len(models)}", solved))
+        p = perf[id]
+        sums.append(
+            name_cell(checkers[id])
+            + td(f"{solved}/{len(models)}", solved)
+            + ranged(p["cpu_seconds"], p["cpu_range"], ".1f", place=places.get(id))
+            + ranged(p["seconds"], p["seconds_range"], ".1f")
+            + ranged(p["rss_mb"], p["rss_range"], ".0f")
+        )
     sources = ", ".join(
         f'<a href="{e(s["repo"])}/tree/{e(s["commit"])}">{e(s["repo"].removeprefix("https://github.com/"))}</a> '
         f"(<code>{e(s['commit'][:7])}</code>, {e(s['license'])})"
@@ -888,7 +905,12 @@ def corpus_tier(checkers: dict[str, Checker], tier: str, results: dict[str, dict
     dates = sorted({results[id]["date"] for id in ids})
     return (
         f'<h2 id="{e(tier)}">{e(tier.capitalize())}</h2><p>{sources}. Measured {e(" to ".join(sorted({dates[0], dates[-1]})))}.</p>'
-        + table(["Checker", "Recorded results"], sums)
+        + table(
+            ["Checker", "Recorded results", f"CPU time (s), {shared} models", "Wall time (s)", "Memory (MB)"]
+            if shared
+            else ["Checker", "Recorded results", "CPU time (s)", "Wall time (s)", "Memory (MB)"],
+            sums,
+        )
         + table(["Model", "Recorded", "States", "Limit", *(e(checkers[id].name) for id in ids)], rows, text=2)
     )
 
@@ -898,10 +920,17 @@ def corpus_page(checkers: dict[str, Checker], data: dict) -> str:
         '<p class="lead">Public specs beyond tlaplus/Examples, pinned at commits, in tiers.</p>'
         "<p>The recorded result is one TLC run of the model as its repository publishes it, so a difference is a "
         "dispute, not a verdict on either side. Where a model leaves deadlock checking on and TLC reports a deadlock, "
-        "it reads <b>deadlock (as configured)</b>: that is the spec's configuration, not a checker's defect. No "
-        "times are shown: each checker runs on its own hosted runner here, so their times would not compare.</p>"
+        "it reads <b>deadlock (as configured)</b>: that is the spec's configuration, not a checker's defect.</p>"
+        "<p>Times come from one job on one hosted runner, where the checkers take turns on each model for several "
+        f"rounds. A time is the median of the rounds, with the least and most below it. A checker that gets fewer than "
+        f"{report.TIMED_SHARE:.0%} of a tier's models right is not timed there, and only models every timed checker "
+        "gets right are timed and summed.</p>"
     )
-    tiers = "".join(corpus_tier(checkers, tier, results) for tier, results in data["corpus"].items() if results)
+    tiers = "".join(
+        corpus_tier(checkers, tier, results, data["corpus_timing"].get(tier, {}))
+        for tier, results in data["corpus"].items()
+        if results
+    )
     return lead + (tiers or "<p>No run yet.</p>")
 
 

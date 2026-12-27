@@ -22,6 +22,11 @@ def load(results: Path) -> dict:
         for p in sorted((results / "corpus").glob("*"))
         if p.is_dir()
     }
+    tracks["corpus_timing"] = {
+        p.name: {r.stem: json.loads(r.read_text()) for r in sorted(p.glob("*.json"))}
+        for p in sorted((results / "corpus-timing").glob("*"))
+        if p.is_dir()
+    }
     tracks["timing"] = timings(tracks["examples"], tracks["timing"])
     findings = results / "findings.json"
     tracks["findings"] = json.loads(findings.read_text()) if findings.exists() else {"fuzztla": "", "findings": []}

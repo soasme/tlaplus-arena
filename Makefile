@@ -36,7 +36,7 @@ SEED ?=
 MAX_CPUS ?=
 CAMPAIGN = --corpora $(OBJ)/corpora --entries $(ENTRIES) $(if $(SEED),--seed $(SEED)) $(if $(MAX_CPUS),--max-cpus $(MAX_CPUS))
 
-.PHONY: check test lint typecheck fuzztla libraries checker conformance gbt mt coverage examples multiworker timing scaling repeatability findings site corpus
+.PHONY: check test lint typecheck fuzztla libraries checker conformance gbt mt coverage examples multiworker timing scaling repeatability findings site corpus corpus-timing
 
 check: test lint typecheck
 
@@ -97,6 +97,11 @@ multiworker: checker libraries $(EXAMPLES) $(TLAPM)
 TIERS ?= $(filter-out examples,$(basename $(notdir $(wildcard corpora/*.toml))))
 corpus: checker libraries $(TLAPM)
 	for tier in $(TIERS); do $(ARENA) corpus $(CHECKER) $$tier --sources $(OBJ)/sources --tool community=$(COMMUNITY) \
+		--tool mailapi=$(MAILAPI) --library $(COMMUNITY) --library $(TLAPM)/library --timeout $(TIMEOUT) || exit; done
+
+# Like `timing`, so build each checker first. It times what results/corpus lets it.
+corpus-timing: libraries $(TLAPM)
+	for tier in $(TIERS); do $(ARENA) corpus-timing $$tier --sources $(OBJ)/sources --tool community=$(COMMUNITY) \
 		--tool mailapi=$(MAILAPI) --library $(COMMUNITY) --library $(TLAPM)/library --timeout $(TIMEOUT) || exit; done
 
 # The timed runs take turns between checkers, so build each one first (make checker CHECKER=...).
