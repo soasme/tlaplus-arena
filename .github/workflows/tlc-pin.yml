@@ -1,0 +1,46 @@
+# The Makefile pins one TLC snapshot, TLA2TOOLS_VERSION, with its SHA-256. Every Sunday,
+# if Central has a newer one, this opens an issue with the two lines that move the pin,
+# or comments on the open one. It never edits the pin.
+name: tlc-pin
+
+on:
+  schedule:
+    - cron: "17 5 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare the pin with Central
+        run: |
+          central=https://central.sonatype.com/repository/maven-snapshots/org/lamport/tla2tools/1.8.0-SNAPSHOT
+          pinned=$(sed -n 's/^TLA2TOOLS_VERSION = //p' Makefile)
+          newest=$(curl -fsSL --retry 5 --retry-all-errors "$central/maven-metadata.xml" |
+            tr -d '\n ' | sed -n 's|.*<extension>jar</extension><value>\([^<]*\)</value>.*|\1|p')
+          [ -n "$pinned" ] && [ -n "$newest" ] || { echo "No pinned or newest snapshot."; exit 1; }
+          [ "$pinned" != "$newest" ] || { echo "The pin is the newest snapshot."; exit 0; }
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/tla2tools.jar" "$central/tla2tools-$newest.jar"
+          sha=$(sha256sum "$RUNNER_TEMP/tla2tools.jar" | cut -d' ' -f1)
+          rev=$(unzip -p "$RUNNER_TEMP/tla2tools.jar" META-INF/MANIFEST.MF | sed -n 's/^X-Git-ShortRevision: *//p' | tr -d '\r')
+          body="Central has TLC \`$rev\`, newer than the pinned \`$pinned\`. To move the pin, open a pull request that replaces these lines of the Makefile, and the commit and expiry date above them (90 days from the snapshot's date):
+
+          \`\`\`make
+          TLA2TOOLS_VERSION = $newest
+          TLA2TOOLS_SHA256 = $sha
+          \`\`\`"
+          number=$(gh issue list --label tlc-pin --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -z "$number" ]; then
+            gh label create tlc-pin --description "A newer TLC snapshot" --color fbca04 2>/dev/null || true
+            gh issue create --label tlc-pin --title "A newer TLC snapshot" --body "$body"
+          else
+            gh issue comment "$number" --body "$body"
+          fi

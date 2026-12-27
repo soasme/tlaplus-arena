@@ -14,7 +14,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from . import examples, report
-from .registry import RESULTS, Checker, ci_run
+from .registry import RESULTS, Checker, ci_run, tlc_revision
 
 ROUNDS = 3
 WORKERS = (1, 2, 4)  # a hosted runner has four CPUs
@@ -67,6 +67,7 @@ def run(
                 {
                     "checker": c.id,
                     "revision": c.revision(),
+                    "tlc": tlc_revision(),
                     "examples": examples_dir.name.rsplit("-", 1)[-1][:12],
                     "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs",
                     "date": time.strftime("%Y-%m-%d"),

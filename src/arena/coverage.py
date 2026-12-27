@@ -11,7 +11,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from . import examples
-from .registry import RESULTS, ROOT, Checker, ci_run
+from .registry import RESULTS, ROOT, Checker, ci_run, tlc_revision
 
 FEATURES_DIR = ROOT / "features"
 
@@ -57,6 +57,7 @@ def run(
             {
                 "checker": checker.id,
                 "revision": checker.revision(),
+                "tlc": tlc_revision(),
                 "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs",
                 "date": time.strftime("%Y-%m-%d"),
                 "run": ci_run(),

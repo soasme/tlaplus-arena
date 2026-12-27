@@ -25,7 +25,7 @@ from pathlib import Path
 from . import corpus
 from .corpus import Model
 from .outcome import classify, verdict_of_status
-from .registry import RESULTS, Checker, ci_run
+from .registry import RESULTS, Checker, ci_run, tlc_revision
 
 COUNTS = re.compile(r"([\d,]+) states? generated(?:\s*\([^)]*\))?,\s*([\d,]+) distinct states? found")
 DEPTH = re.compile(r"The depth of the complete state graph search is ([\d,]+)\.")
@@ -200,6 +200,7 @@ def run(
             {
                 "checker": checker.id,
                 "revision": checker.revision(),
+                "tlc": tlc_revision(),
                 "examples": examples.name.rsplit("-", 1)[-1][:12],
                 "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs",
                 "date": time.strftime("%Y-%m-%d"),

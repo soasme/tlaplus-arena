@@ -33,6 +33,7 @@ def test_shares_compare_every_run_with_the_usual_one_worker_result():
 
 
 def test_run_counts_results_by_worker_count_and_skips_what_one_worker_cannot_finish(tmp_path, monkeypatch):
+    monkeypatch.setattr(repeat, "tlc_revision", lambda: "t1")
     models = [(Model(f"{name}.cfg", f"{name}.tla", "00:00:01", "pass", None), tmp_path) for name in ("Flaky", "Slow")]
     monkeypatch.setattr(repeat, "models", lambda *_: models)
 
