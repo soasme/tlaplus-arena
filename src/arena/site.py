@@ -997,6 +997,23 @@ def scaling_section(checkers: dict[str, Checker], scaling: dict[str, dict]) -> s
     )
 
 
+def rerun_note(checkers: dict[str, Checker], data: dict) -> str:
+    """Names the checkers timed at another revision than their other results, until they are measured again."""
+    ex = data["examples"]
+    names = [
+        e(c.name)
+        for id, c in checkers.items()
+        if id in ex
+        and any((d := data.get(t, {}).get(id)) and d.get("revision") != ex[id].get("revision") for t in ("timing", "scaling"))
+    ]
+    if not names:
+        return ""
+    return (
+        f"<p><b>Being re-run: {', '.join(names)}.</b> The times here and the results on the other pages come from "
+        "different revisions, so read neither as final.</p>"
+    )
+
+
 def performance_page(checkers: dict[str, Checker], data: dict) -> str:
     ex = data["timing"]
     if not ex:
@@ -1085,7 +1102,7 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
         if shared_viol
         else ""
     )
-    return (
+    return rerun_note(checkers, data) + (
         '<p class="lead">Each checker\'s time, memory, and state-exploration throughput on tlaplus/Examples.</p>'
         + (
             f"<p>One job on one GitHub-hosted runner ({e(', '.join(machines))}) times every timed checker, with one "

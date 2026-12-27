@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27
+
+- Count a spec that WarpSpec `fef03c7` declines, worded `unsupported:`, as unsupported, not as an error. The conformance, GBT, MT, real-specs and multiworker tracks had counted it as a dispute.
+- Say on the performance page which checkers were timed at another revision than their other results.
+
 ## 2026-12-26
 
 - Measure the corpus tiers in CI and show them on a Corpus page, each model with its own time limit (#29).
