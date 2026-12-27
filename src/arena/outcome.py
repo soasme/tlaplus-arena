@@ -36,8 +36,10 @@ PARSE_STATUSES = (150, 151)
 EVALUATION_STATUSES = (75, 255)
 # What TLC says, with 151, of an invariant that is constantly FALSE.
 CONSTANT_FALSE = re.compile(r"The invariant of (\w+) is equal to FALSE")
-# What WarpSpec says, with exit status 1, of a spec it does not check.
-DECLINED = "warpspec: interpreter declined"
+# How a line begins that says, with exit status 1, that a checker does not check a spec:
+# WarpSpec's `warpspec: interpreter declined` up to 67b6b00, `unsupported:` since. Only the
+# stable start of the line is matched, so that a reworded reason still counts.
+DECLINED = re.compile(r"^(?:warpspec: \w+ declined|unsupported\b)", re.MULTILINE | re.IGNORECASE)
 
 
 def same_error(output: str, other: str) -> bool:
@@ -61,7 +63,7 @@ def verdict_of_status(status: int, *, nonzero: bool = False, output: str = "") -
         return "pass"
     if status < 0 or 128 < status < 150:
         return "crash"
-    if status == 1 and DECLINED in output:
+    if status == 1 and DECLINED.search(output):
         return "unsupported"
     if nonzero:
         return "error"
