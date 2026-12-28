@@ -1171,8 +1171,9 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
     return rerun_note(checkers, data) + (
         '<p class="lead">Each checker\'s time, memory, and state-exploration throughput on tlaplus/Examples.</p>'
         + (
-            f"<p>One job on one GitHub-hosted runner ({e(', '.join(machines))}) times every timed checker, with one "
-            f"worker. They take turns on each model, for {rounds} rounds, each round starting with the next checker. "
+            f"<p>Every timed checker takes turns on each model on one GitHub-hosted runner ({e(', '.join(machines))}), "
+            f"with one worker, for {rounds} rounds, each round starting with the next checker. Each job times some "
+            "of the models, and the times are summed over all of them. "
             "A number is the median of the rounds, with the least and most below it. Checkers whose CPU time ranges "
             "overlap share a place (2=). The range shows the noise of one machine on one day, not how another "
             "machine would rank the checkers.</p>"

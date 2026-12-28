@@ -63,7 +63,9 @@ def main() -> None:
     suite.add_argument("--memory", type=float, default=8192, help="MB of resident memory per check (Linux only)")
     timed = argparse.ArgumentParser(add_help=False, parents=[suite])
     timed.add_argument("--rounds", type=int, default=timing.ROUNDS, help="times each check runs")
-    commands.add_parser("timing", parents=[timed], help="time the checkers that results/examples lets us time, taking turns")
+    p = commands.add_parser("timing", parents=[timed], help="time the checkers that results/examples lets us time, taking turns")
+    p.add_argument("--shard", type=int, default=0, help="which shard of the models to time, from 0")
+    p.add_argument("--shards", type=int, default=1)
     p = commands.add_parser("scaling", parents=[timed], help="time fixed models at 1, 2, and 4 workers, taking turns")
     p.add_argument("checker", nargs="+")
     p.add_argument("--shard", type=int, default=0, help="which shard of the models to time, from 0")
@@ -72,7 +74,8 @@ def main() -> None:
     p.add_argument("checker")
 
     commands.add_parser("untimed", help="print the checkers timed beside TLC only, as JSON")
-    p = commands.add_parser("merge-scaling", help="join the scaling jobs' results into results/scaling")
+    p = commands.add_parser("merge-shards", help="join the results of the jobs of TRACK into results/TRACK")
+    p.add_argument("track", choices=("timing", "scaling"))
     p.add_argument("shards", type=Path)
 
     p = commands.add_parser("repeatability", parents=[suite], help="repeat every model at 1, 4, and 8 workers")
@@ -158,12 +161,13 @@ def main() -> None:
         )
     elif args.command == "untimed":
         print(json.dumps(timing.untimed(RESULTS, checkers)))
-    elif args.command == "merge-scaling":
-        timing.merge_scaling(args.shards, RESULTS / "scaling")
+    elif args.command == "merge-shards":
+        timing.merge_shards(args.shards, RESULTS / args.track)
     elif args.command in ("timing", "scaling", "timing-own"):
         tools = {name: str(Path(path).resolve()) for name, path in (tool.split("=", 1) for tool in args.tool)}
         if args.command == "timing":
             ids, names = timing.timed_models(RESULTS)
+            names = timing.shard(names, args.shard, args.shards)
             workers = (1,)
         elif args.command == "timing-own":
             ids, workers = [args.checker, "tlc"], (1,)

@@ -21,7 +21,7 @@ on:
         description: Checkers to measure, space-separated (all when empty)
         default: ""
       tracks:
-        description: "`measure` (conformance to multiworker), `timing` (with scaling), `own` (timing beside TLC the checkers `timing` leaves out), `repeatability` and `corpus`, to run only those (every track when empty)"
+        description: "`measure` (conformance to multiworker), `timing`, `scaling`, `own` (timing beside TLC the checkers `timing` leaves out), `repeatability` and `corpus`, to run only those (every track when empty)"
         default: ""
       repeats:
         description: Runs of each model at each worker count in the repeatability track
@@ -250,9 +250,16 @@ jobs:
           name: multiworker-${{ matrix.checker }}
           path: results/multiworker/${{ matrix.checker }}.json
 
+  # Three rounds of every model do not fit one job: a job for each third of the models.
+  # Every checker takes turns on a model on one runner. Three at once, beside `scaling`.
   timing:
     needs: [plan, fuzztla, examples, multiworker]
     if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.checkers == '' && (inputs.tracks == '' || contains(inputs.tracks, 'timing')) }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0, 1, 2]
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -275,20 +282,20 @@ jobs:
         env:
           CHECKERS: ${{ join(fromJSON(needs.plan.outputs.measured), ' ') }}
         run: for c in $CHECKERS; do make checker CHECKER=$c; done
-      - run: make timing
+      - run: make timing SHARD=${{ matrix.shard }} SHARDS=3
       - uses: actions/upload-artifact@v4
         with:
-          name: timing
+          name: timing-shard-${{ matrix.shard }}
           path: results/timing
 
   # A job for each of the six models, so that three rounds of each fit a job. Every checker
-  # takes turns on a model on one runner. Five at once, beside `timing`.
+  # takes turns on a model on one runner. Three at once, beside `timing`.
   scaling:
     needs: [plan, fuzztla, examples, multiworker]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' && inputs.checkers == '' && (inputs.tracks == '' || contains(inputs.tracks, 'timing')) }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' && inputs.checkers == '' && (inputs.tracks == '' || contains(inputs.tracks, 'scaling')) }}
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 3
       matrix:
         shard: [0, 1, 2, 3, 4, 5]
     runs-on: ubuntu-latest
@@ -472,8 +479,7 @@ jobs:
             echo "PUBLISHED=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
             git archive FETCH_HEAD results | tar -x 2>/dev/null || true
           fi
-          # The timed tracks are one machine's run over one set of checkers: replace them whole.
-          if [ "${{ needs.timing.result }}" = success ]; then rm -rf results/timing; fi
+          # The timed tracks are one run over one set of checkers: replace them whole.
           if [ "${{ needs.corpus-timing.result }}" = success ]; then rm -rf results/corpus-timing; fi
       # A checker's repeatability shards are one run's: they replace its published ones, and
       # a checker whose shards all failed keeps those.
@@ -529,17 +535,20 @@ jobs:
           pattern: multiworker-*
           path: results/multiworker
           merge-multiple: true
+      # Each timing and scaling job timed some of the models: replace the published results with
+      # their join, when every job of the track succeeded.
       - uses: actions/download-artifact@v4
         with:
-          pattern: timing
-          path: results/timing
-          merge-multiple: true
-      # Each scaling job timed some of the models: replace the published results with their join.
+          pattern: timing-shard-*
+          path: .obj/timing
+      - if: needs.timing.result == 'success'
+        run: rm -rf results/timing && uv run --quiet arena merge-shards timing .obj/timing
       - uses: actions/download-artifact@v4
         with:
           pattern: scaling-*
           path: .obj/scaling
-      - run: if [ -d .obj/scaling ]; then rm -rf results/scaling && uv run --quiet arena merge-scaling .obj/scaling; fi
+      - if: needs.scaling.result == 'success'
+        run: rm -rf results/scaling && uv run --quiet arena merge-shards scaling .obj/scaling
       # A checker's own timing is one job's: its files are under its name.
       - uses: actions/download-artifact@v4
         with:
