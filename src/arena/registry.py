@@ -2,14 +2,20 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
+import shutil
+import tarfile
+import time
 import tomllib
+import urllib.request
 import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
+RELEASES = ROOT / ".obj" / "releases"  # where the checkers that come as release archives unpack
 
 
 def ci_run() -> str:
@@ -42,17 +48,25 @@ class Checker:
     run: tuple[str, ...] = ()
     errors: str = "exact"
     findings: tuple[str, ...] = field(default_factory=tuple)
+    # A release archive holding the checker, in place of a build by FuzzTLA: its address and
+    # digest, the commit it was built from, and the executable's path below its top directory.
+    url: str = ""
+    sha256: str = ""
+    commit: str = ""
+    exe: str = ""
     # The open issue saying its results vary between runs of the same inputs.
     unstable: str = ""
+    note: str = ""
 
     @property
     def nonzero(self) -> bool:
         return self.errors == "nonzero"
 
     def executable(self) -> Path | None:
-        """The executable the preset names, built by `make <build>` in FuzzTLA."""
+        """The executable the preset names, built by `make <build>` in FuzzTLA or fetched there;
+        without a preset, the one of the release archive."""
         if not self.preset:
-            return None
+            return RELEASES / self.id / self.exe if self.url else None
         path = fuzztla() / self.preset
         exe = tomllib.loads(path.read_text())["generic"]["executable"]
         return (path.parent / exe).resolve()
@@ -62,6 +76,8 @@ class Checker:
         exe = self.executable()
         if exe is None:
             return tlc_revision() if self.id == "tlc" else ""
+        if self.commit and not self.preset:
+            return self.commit[:12]
         version = exe.parent / "VERSION"
         if version.exists():
             for line in version.read_text().splitlines():
@@ -69,6 +85,39 @@ class Checker:
                     return line.split(None, 1)[1].strip()[:12]
         name = exe.parent.name if exe.parent != fuzztla() / "target" / "checkers" else exe.name
         return name.rsplit("-", 1)[-1]
+
+    def fetch(self) -> None:
+        """Unpack the release archive, and put its executable where a preset expects a build."""
+        if not self.url:
+            return
+        RELEASES.mkdir(parents=True, exist_ok=True)
+        archive = RELEASES / f"{self.id}.tar.gz"
+        for attempt in range(3):
+            try:
+                urllib.request.urlretrieve(self.url, archive)
+                break
+            except OSError:
+                if attempt == 2:
+                    raise
+                time.sleep(30 * (attempt + 1))
+        with archive.open("rb") as file:
+            digest = hashlib.file_digest(file, "sha256").hexdigest()
+        if digest != self.sha256:
+            raise ValueError(f"{self.url} has sha256 {digest}, not {self.sha256}")
+        unpacked = RELEASES / f"{self.id}.tmp"
+        shutil.rmtree(unpacked, ignore_errors=True)
+        with tarfile.open(archive) as tar:
+            tar.extractall(unpacked, filter="data")
+        (top,) = unpacked.iterdir()
+        directory = RELEASES / self.id
+        shutil.rmtree(directory, ignore_errors=True)
+        top.rename(directory)
+        unpacked.rmdir()
+        archive.unlink()
+        if target := self.executable() if self.preset else None:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(directory / self.exe, target)
+            (target.parent / "VERSION").write_text(f"commit {self.commit}\n")
 
     def command(self, **values: str) -> list[str]:
         exe = self.executable()

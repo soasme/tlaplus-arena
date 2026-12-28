@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-28
+
+- Measure 18 more checkers, from tlaplus-mc-standalone 20261227.1's builds, on the real specs, feature coverage and timing.
+- Measure Manyan v0.37.0, from its release.
+- Count a spec that dive, diodor, Apalache or tlac says it does not check as unsupported, not as an error.
+- Stop the timing and scaling runs after the last round that fits in five hours.
+- Say on a checker's page why it has no results, or what its numbers do not show.
+- Give a checker that is not timed each model's one run on its page.
+- Add `measure` to the workflow's `tracks` input, to run every track but repeatability and the corpus.
+
 ## 2026-12-27
 
 - List every checker in the Conformance tables, saying which have no FuzzTLA run yet.

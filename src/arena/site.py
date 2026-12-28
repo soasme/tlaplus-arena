@@ -443,8 +443,8 @@ def unrun_rows(checkers: dict[str, Checker], ran: dict[str, dict], columns: int,
         if track == "conformance" and c.id == "tlc":
             return "TLC is the other side"
         if track == "gbt" and c.nonzero:
-            return "Not run: exits 1 for every failure"
-        return "No FuzzTLA run yet"
+            return "Not run: its exit statuses are not TLC's"
+        return "No FuzzTLA run yet" if c.preset or c.id == "tlc" else "No FuzzTLA preset"
 
     return [name_cell(c) + td(why(c), "", "") + td("—", "") * (columns - 1) for id, c in checkers.items() if id not in ran]
 
@@ -1360,6 +1360,12 @@ def performance_of(c: Checker, checkers: dict[str, Checker], data: dict) -> str:
                 else f"<p>Not timed: it reaches {s['solved']} of {s['total']} recorded results, fewer than "
                 f"{report.TIMED_SHARE:.0%}.</p>"
             )
+            if link:
+                out.append(
+                    "<p>Each model's one run, on a hosted runner of its own, beside TLC's: times from different "
+                    "machines compare only roughly, and a model it does not solve shows its outcome.</p>"
+                    + model_table(c, checkers, data["examples"], link=link)
+                )
             continue
         _, perf = report.performance(results)
         places = report.ranks(perf, "cpu_range")
@@ -1460,7 +1466,11 @@ def fuzztla_of(c: Checker, data: dict) -> str:
         )
     campaigns = {track: d for track in CAMPAIGNS if (d := data[track].get(c.id))}
     if not (campaigns or tlc):
-        out.append("<p>No FuzzTLA run yet.</p>")
+        out.append(
+            "<p>No FuzzTLA run yet.</p>"
+            if c.preset or c.id == "tlc"
+            else "<p>No FuzzTLA results: FuzzTLA has no preset for it, so no campaign runs it.</p>"
+        )
     for track, (title, against) in CAMPAIGNS.items() if campaigns else ():
         d = campaigns.get(track)
         if d is None:
@@ -1505,6 +1515,8 @@ def checker_page(c: Checker, checkers: dict[str, Checker], data: dict) -> str:
     out = [
         f'<p class="lead"><a href="{e(c.repo)}">{e(c.repo.removeprefix("https://"))}</a>, in {e(c.language)}.{unstable_note(c)}</p>'
     ]
+    if c.note:
+        out.append(f"<p>{markdown.markdown(c.note).removeprefix('<p>').removesuffix('</p>')}</p>")
     if c.id == "manyan":
         out.append('<p class="muted"><a href="#disclosure">Disclosure</a></p>')
     for id, title, body in (

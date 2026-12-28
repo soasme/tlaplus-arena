@@ -7,7 +7,7 @@ import os
 import secrets
 from pathlib import Path
 
-from . import coverage, examples, findings, fuzz, repeat, site, timing
+from . import coverage, examples, findings, fuzz, repeat, report, site, timing
 from .registry import RESULTS, load
 
 
@@ -83,6 +83,9 @@ def main() -> None:
 
     commands.add_parser("findings", help="count FuzzTLA's findings per checker")
 
+    p = commands.add_parser("fetch", help="unpack CHECKER's release archive, if it comes as one")
+    p.add_argument("checker")
+
     p = commands.add_parser("site", help="build the site from the results")
     p.add_argument("out", type=Path)
     p.add_argument("--results", type=Path, default=RESULTS)
@@ -150,7 +153,10 @@ def main() -> None:
             ids, names = timing.timed_models(RESULTS)
             workers = (1,)
         else:
-            ids, names, workers = args.checker, set[str](timing.SCALING_MODELS), timing.WORKERS
+            # As in `timing`, a checker that solves too few of the real specs is not timed.
+            solved = report.load(RESULTS)["examples"]
+            ids = [id for id in args.checker if id not in solved or report.timed(solved[id])]
+            names, workers = set[str](timing.SCALING_MODELS), timing.WORKERS
         examples_dir = args.examples.resolve()
         print(
             timing.run(
@@ -194,6 +200,8 @@ def main() -> None:
                 memory_mb=args.memory,
             )
         )
+    elif args.command == "fetch":
+        checkers[args.checker].fetch()
     elif args.command == "findings":
         print(findings.run())
     else:

@@ -19,6 +19,7 @@ from .corpus import Model
 from .registry import RESULTS, Checker, ci_run, tlc_revision
 
 ROUNDS = 3
+BUDGET = 5 * 3600  # seconds after which no further round starts: a hosted job ends at six hours
 WORKERS = (1, 2, 4)  # a hosted runner has four CPUs
 # Models of tlaplus/Examples with state spaces large enough to keep several workers busy.
 SCALING_MODELS = (
@@ -43,16 +44,22 @@ def run(
     timeout: float,
     memory_mb: float,
     rounds: int = ROUNDS,
+    budget: float = BUDGET,
     out: Path = RESULTS,
 ) -> Path:
-    """Check each model, given as examples.run_models takes it, with each checker, `rounds` times.
+    """Check each model, given as examples.run_models takes it, with each checker, `rounds` times,
+    or fewer when another round as long as the ones before would end past `budget` seconds.
 
     One result file per checker, holding `about` what was timed. The checkers take
     turns on each model, so that a slow spell of the machine falls on all of them,
     and each round starts with the next checker, so that none always runs first.
     """
     runs: dict[str, list[dict]] = {c.id: [] for c in checkers}
+    start, done = time.monotonic(), 0
     for round in range(rounds):
+        if round and (time.monotonic() - start) * (round + 1) / round > budget:
+            break
+        done += 1
         for i, (model, root, name) in enumerate(chosen):
             first = (round + i) % len(checkers)
             for n in workers:
@@ -75,7 +82,7 @@ def run(
                     "date": time.strftime("%Y-%m-%d"),
                     "run": ci_run(),
                     "timeout": timeout,
-                    "rounds": rounds,
+                    "rounds": done,
                     "runs": runs[c.id],
                 },
                 indent=1,

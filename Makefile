@@ -75,6 +75,7 @@ libraries: $(MAILAPI) $(COMMUNITY)
 # CHECKER built at FuzzTLA's pin.
 checker: fuzztla
 	$(if $(filter-out package,$(BUILD)),$(MAKE) -C $(FUZZTLA) $(BUILD))
+	$(ARENA) fetch $(CHECKER)
 
 conformance: checker
 	$(ARENA) conformance $(CHECKER) --how $(HOW) $(CAMPAIGN)

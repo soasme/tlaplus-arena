@@ -44,9 +44,20 @@ before this pin do not all name one, and their builds differ. `tlc-pin.yml`
 opens an issue each week that there is a newer snapshot. tlaplus/Examples, its
 TLAPS modules, and the CommunityModules release are pinned in the `Makefile`.
 
+FuzzTLA does not build every checker the arena measures. Where a checker's table
+in `checkers.toml` has a `url`, the arena fetches that release archive instead,
+checks it against the table's SHA-256, and names the table's commit as the
+revision: [tlaplus-mc-standalone](https://github.com/soasme/tlaplus-mc-standalone)'s
+`linux-x86_64` builds for the checkers FuzzTLA does not pin, and Manyan's own
+release for Manyan. These are release builds, made by their publishers with
+their own compiler settings, while FuzzTLA builds the others from source, so
+part of a difference in speed can be the build.
+
 ## Checkers
 
 The arena measures the checkers of `checkers.toml` that have a command line.
+The FuzzTLA campaigns (PBT, GBT, MT) run a checker by its FuzzTLA preset, so a
+checker without one has no FuzzTLA results.
 Each checker has a page, measured or not. Its per-model distinct states per
 second are the distinct states over the wall-clock seconds, for models that pass
 only: a search that stops at a counterexample covers a share of the states that
@@ -92,6 +103,11 @@ a generic one mean something else:
    it does not check. The arena needs both, on every track: exit 1 alone is an
    error, and WarpSpec also prints such a message where it goes on to exit 255
    with an error.
+   Others say so in their own words, each with its own status, and are
+   unsupported only with that status: AemiFormal's `lex error` or `parse error`
+   (1), tla-mc's `is not supported` (2), a line starting `unsupported:` from dive
+   and diodor (3), tlac's `refused` (4), and Apalache's `type input error:` for a
+   spec without type annotations (255).
 3. **Where TLC rejects the input, a checker that declines it agrees.** A
    decline has no kind to compare. A declined spec is `unsupported` only where
    TLC gives a verdict, a pass or a violation. A parse error is not a decline: a
@@ -103,7 +119,8 @@ TLC's status for a general error, as a crash; the arena reads the crash report
 and counts it as an error. A stack overflow stays a crash. The expected status of a
 real spec is 12 for a recorded safety failure and 13 for a liveness failure, and
 `features/manifest.toml` records each feature's. A checker with
-`errors = "nonzero"` exits 1 for every failure, so its kinds are not compared.
+`errors = "nonzero"` has exit statuses that are not TLC's, so its kinds are not
+compared.
 
 FuzzTLA records that a checker finds a violation, not which, and one code for
 every evaluation error. So in PBT, GBT and MT, wherever TLC and the checker both
@@ -399,12 +416,17 @@ checker solves. A model one timed checker fails is left out for all, so a
 failure neither adds time nor saves it. A checker that solves models the others
 do not gets no credit for them here; the real-specs track counts them. A checker
 that solves fewer is not timed at all, so that one weak checker does not narrow
-the models every other checker is timed on.
+the models every other checker is timed on. Its page gives the one run of each
+model instead, each checker on a hosted runner of its own, so those times
+compare only roughly, and the scaling runs leave it out. The page of a checker
+with no timed run yet does the same.
 
 One job on one GitHub-hosted runner times every timed checker (`make timing`),
 with one worker. The checkers take turns on each model, so that a slow spell of
 the machine falls on all of them, and each of the three rounds starts with the
-next checker, so that none always runs first. A model counts for a checker only
+next checker, so that none always runs first. No round starts that would end
+past five hours, since a hosted job ends at six, and a result file says how many
+rounds it has. A model counts for a checker only
 if it reaches the recorded result in every round.
 
 - *CPU time* is the user and system time of the checker's process, every

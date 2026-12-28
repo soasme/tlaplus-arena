@@ -3,12 +3,16 @@
 # - `preset`: the checker's generic-checker preset in FuzzTLA
 #   (tlaplus/fuzztla). It pins the checker's revision, and
 #   `make <build>` in FuzzTLA builds that revision. The conformance track runs it.
+# - `url`, `sha256`, `commit`, `exe`: a release archive the arena fetches the checker from,
+#   in place of a build by FuzzTLA: most are tlaplus-mc-standalone's, Manyan's is its own.
+#   `exe` is the executable's path below the archive's top directory.
 # - `run`: the command line that checks a TLA+ spec, for the real-specs track.
-#   {exe} is the preset's executable, {fuzztla} the FuzzTLA checkout, and
+#   {exe} is the preset's or the archive's executable, {fuzztla} the FuzzTLA checkout, and
 #   {community} and {mailapi} the jars of the Makefile's pins; {dir} the spec's directory, {module} and
 #   {config} its files, and {workers} the worker count.
-# - `errors = "nonzero"`: the checker exits 0 or 1, so an error and a violation
-#   look the same.
+# - `errors = "nonzero"`: the checker's exit statuses are not TLC's, so which kind
+#   of failure one names is not compared.
+# - `note`: what its page says about it first.
 # - `findings`: the labels of its findings in FuzzTLA's findings/.
 #
 # A table with no `run` is a known checker the arena does not measure yet.
@@ -27,12 +31,22 @@ name = "Apalache"
 repo = "https://github.com/apalache-mc/apalache"
 language = "Scala"
 findings = ["apalache"]
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/apalache-0.63.0-linux-x86_64.tar.gz"
+sha256 = "9939642c286ccbd84806ccdf6e04cb734fff035b5f0c313587eb39dc6ed747e6"
+commit = "67b8ec69d8b3d702ed9afcf6a4a086fe0ab3cb5f"
+exe = "bin/apalache"
+run = ["{exe}", "check", "--config={config}", "--length=10", "{module}"]
+note = "Apalache is a bounded symbolic checker: it runs with `--length=10`, so a pass says nothing past ten steps, it counts no states, and it needs type annotations, which most specs do not have."
 
 [manyan]
 name = "Manyan"
 repo = "https://github.com/soasme/manyan"
 language = "C"
-build = "manyan-build"
+url = "https://github.com/soasme/manyan/releases/download/v0.37.0/manyan-0.37.0-linux-x86_64.tar.gz"
+sha256 = "2282dceff78c7927e10e0df07a0c9363c419bacec8b9f7ac7a9f3490c73e2c4a"
+commit = "3cb90addb074e0c13d8a7abf469d38498de681e4"
+exe = "manyan"
+note = "This is Manyan's own release binary, built with profile-guided optimisation trained on its tests. Most others are built without it, and Manyan's results before v0.37.0 were too, so part of a difference in speed is the build."
 preset = "generic/manyan.toml"
 # -allow-io: IOUtils reads the environment, which TLC allows by default.
 run = ["{exe}", "-allow-io", "-workers", "{workers}", "-config", "{config}", "{module}"]
@@ -97,88 +111,178 @@ findings = ["irontla"]
 name = "bboxy450-tlc"
 repo = "https://github.com/bboxy450/bboxy450-tlc"
 language = "Rust"
+note = "Not measured: it is a Rust library with no command that reads a TLA+ spec."
 
 [tla-ts]
 name = "tla-ts"
 repo = "https://github.com/aidenybai/tla-ts"
 language = "TypeScript"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/tla-ts-0.0.29-linux-x86_64.tar.gz"
+sha256 = "f862c00d9f24ff9e73e3324de905a549a14180ecd84896ec15cd6c6ae1691ae1"
+commit = "9ad2e8c4fbec0586988cd65d9afaf4b561556b54"
+exe = "bin/tla-ts"
+run = ["{exe}", "tlc2.TLC", "-fp", "0", "-seed", "0", "-workers", "{workers}", "-config", "{config}", "{module}"]
 
 [tlc-rs]
 name = "tlc-rs"
 repo = "https://github.com/samuraisatoshi/tlc-rs"
 language = "Rust"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/tlc-rs-0.8.1-linux-x86_64.tar.gz"
+sha256 = "2390b20a5d32da7a11a505281c9c7de968e696f49bd14a95c69ed58364afc9de"
+commit = "42d00405deeaf714138bcf246b2bda164999e833"
+exe = "bin/tlc-rs"
+run = ["{exe}", "-workers", "{workers}", "-config", "{config}", "{module}"]
 
 [aemiformal]
 name = "AemiFormal"
 repo = "https://github.com/g-cqd/AemiFormal"
 language = "Swift"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/aemiformal-1.1.20-linux-x86_64.tar.gz"
+sha256 = "6832e614d46dd5c1dba51906ba60b235bcea389ba23f504be854b0c8ee5f7e18"
+commit = "305edcd80f1b82528af6d5912157eabe9552e1b2"
+exe = "bin/aemiformal"
+run = ["{exe}", "tlc", "{module}", "{config}", "--workers", "{workers}"]
+errors = "nonzero"
 
 [bbcvc-tla-rs]
 name = "tla-rs (bbcvc)"
 repo = "https://github.com/bbcvc/tla-rs"
 language = "Rust"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/bbcvc-tla-rs-0.3.0-linux-x86_64.tar.gz"
+sha256 = "8da0c9125e7ea8c7eda7b7e115ecc9fd65ba35cdd9760aa0b69b15b3093b635d"
+commit = "eeb29b6e7cf195013e6b4ef19a3a083e58daac65"
+exe = "bin/bbcvc-tla-rs"
+run = ["{exe}", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
 
 [diodor]
 name = "diodor"
 repo = "https://github.com/enode/diodor"
 language = "Rust"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/diodor-0.1.0-linux-x86_64.tar.gz"
+sha256 = "8b6dbdd4ca018c552732c7b7deef4fb8733451a1d0947fae3d230140787f6ed7"
+commit = "a6c84cf5c8e61f26ed93a54fdc0cc56da981d01b"
+exe = "bin/diodor"
+run = ["{exe}", "check", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
 
 [dive]
 name = "dive"
 repo = "https://github.com/jeffreykentjr/dive"
 language = "Rust"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/dive-0.2.1-linux-x86_64.tar.gz"
+sha256 = "99987fd0920dfcc3ce7f0377ea2d0f49da46b91695861e86a5193c2d428d792c"
+commit = "7cf66ed850ed232f4a463154eb576db7186a2326"
+exe = "bin/dive"
+run = ["{exe}", "check", "{module}", "--config", "{config}", "--workers", "{workers}"]
 
 [fasttlc]
 name = "fasttlc"
 repo = "https://github.com/danialhasan/fasttlc"
 language = "Rust"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/fasttlc-0.7.0-linux-x86_64.tar.gz"
+sha256 = "16f346fb1d70bed7a6f5b6c63eb12bd950daa2c7508c084eb2e595295eef20c1"
+commit = "cf4fed28ab6d737cb3133576352219f4a1b85a98"
+exe = "bin/fasttlc"
+run = ["{exe}", "-workers", "{workers}", "-config", "{config}", "{module}"]
 
 [moon-tla]
 name = "moon-tla"
 repo = "https://github.com/Sam-Hui-dot/moon-tla"
 language = "MoonBit"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/moon-tla-20261226-g37a6032-linux-x86_64.tar.gz"
+sha256 = "0b24235d5825376674614e9f64aed49a4841e218bf4b638841c8ca63c42430df"
+commit = "37a60328feda12200b2194901df01898b35d7df6"
+exe = "bin/moon-tla"
+run = ["{exe}", "check", "{module}", "--cfg", "{config}"]
+errors = "nonzero"
 
 [statehound]
 name = "Statehound"
 repo = "https://github.com/allthingssecurity/statehound"
 language = "Rust"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/statehound-0.4.2-linux-x86_64.tar.gz"
+sha256 = "145623b99bd3a0eb7655a6af35cb49eb6a9a1ea93218b542f89e2ab8ae406095"
+commit = "ace09df51c9ea572ecae7872123df71475c44ef4"
+exe = "bin/statehound"
+run = ["{exe}", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
 
 [stla]
 name = "sTLA+"
 repo = "https://github.com/vjeux/stlaplus"
 language = "Java"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/stla-1.0.0-linux-x86_64.tar.gz"
+sha256 = "beffe14176b41e3773f3445b600b4f14caff7f5215fb82bf23f67f687252edbf"
+commit = "3ae7e1c50946b59ae9f8a166ae4dd7d6ba21f8bb"
+exe = "bin/stla"
+run = ["{exe}", "tlc", "-fp", "0", "-seed", "0", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
 
 [taehoon-tla-rs]
 name = "tlc-rs (taehoon1lee/tla-rs)"
 repo = "https://github.com/taehoon1lee/tla-rs"
 language = "Rust"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/taehoon-tla-rs-0.0.2-linux-x86_64.tar.gz"
+sha256 = "def0828852a50c3325384cf1017771e5ef9d9b5aca2edf4417235eb3ab30f343"
+commit = "5c63f22276672d87decebd23770592e9306fad9f"
+exe = "bin/taehoon-tla-rs"
+run = ["{exe}", "tlc", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
 
 [tla-lean]
 name = "tla-lean"
 repo = "https://github.com/alok/tla-lean"
 language = "Lean"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/tla-lean-0.1.0-linux-x86_64.tar.gz"
+sha256 = "e93fafb969e1cb05575e4349ebf27f95e0ab97cffe63455efbcc3e836497665c"
+commit = "8500497f764b05c36fa4624c634e671b7adcd7e9"
+exe = "bin/tla-lean"
+run = ["{exe}", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
 
 [tla-mc]
 name = "tla-mc"
 repo = "https://github.com/ddalton/tla-mc"
 language = "Rust"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/tla-mc-0.4.3-linux-x86_64.tar.gz"
+sha256 = "85c2cd865cf6670220b7e933c63a0805bfc196f7e96bd2c20d50ebb792ff2476"
+commit = "9ae9caf5b9bbe9b37318ced0f54dad42888aee2f"
+exe = "bin/tla-mc"
+run = ["{exe}", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
 
 [tlac]
 name = "tlac"
 repo = "https://github.com/sedited/tlac"
 language = "TLA"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/tlac-20261226-g02fb550-linux-x86_64.tar.gz"
+sha256 = "cb69c6898a76a7763395c5ed4ae27a8e3f8ccd87c137631c5b3629d6afbeaa2a"
+commit = "02fb55033222a847127824bcda031525997bf7c5"
+exe = "bin/tlac"
+run = ["{exe}", "{dir}", "{module}", "{config}"]
 
 [tlago]
 name = "tlago"
 repo = "https://github.com/glycerine/tlago"
 language = "Go"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/tlago-0.2.2-linux-x86_64.tar.gz"
+sha256 = "22cdb37f29d8bbff80610147665dcfafd52ae1dc51ce1585b0b93430ccc49e56"
+commit = "f33ad325af23b3f54335536e35bb7c41dfe4f2ae"
+exe = "bin/tlago"
+run = ["{exe}", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
 
 [tlaplusplus]
 name = "TLA++"
 repo = "https://github.com/zoratu/tlaplusplus"
 language = "Rust"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/tlaplusplus-1.2.34-linux-x86_64.tar.gz"
+sha256 = "30fadcdca0aab4a2fab8756e509b72772018d4830045b763c057146a4491d8e3"
+commit = "ff7ce8f247a6a660fe746108c84b45b673fad3fd"
+exe = "bin/tlaplusplus"
+run = ["{exe}", "run-tla", "--module", "{module}", "--config", "{config}", "--work-dir", "{dir}/.states", "--auto-tune", "false", "--workers", "{workers}"]
+errors = "nonzero"
 
 [tlc-static]
 name = "tlc-static"
 repo = "https://github.com/yashikota/tlc-static"
 language = "Python"
+url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/tlc-static-2026.12.24.195643-linux-x86_64.tar.gz"
+sha256 = "a28e64634411c1908e01bc689d076c0ef2831dfb2e8ea07295c72dfdf44dc006"
+commit = "64195d291497e81aec7b6d53f7dd34946e78a2b3"
+exe = "bin/tlc-static"
+run = ["{exe}", "-fp", "0", "-seed", "0", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
+note = "TLC compiled to native code: it cannot load Java module overrides, such as CommunityModules."
