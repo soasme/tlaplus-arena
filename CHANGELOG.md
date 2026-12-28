@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- Keep what a slow checker's real-specs run finished when its time runs out, and say how far it got.
 - Measure 18 more checkers, from tlaplus-mc-standalone 20261227.1's builds, on the real specs, feature coverage and timing.
 - Measure Manyan v0.37.0, from its release.
 - Count a spec that dive, diodor, Apalache or tlac says it does not check as unsupported, not as an error.

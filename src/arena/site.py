@@ -748,6 +748,13 @@ def coverage_page(checkers: dict[str, Checker], data: dict) -> str:
     )
 
 
+def cut_short(s: dict) -> str:
+    """Says how far a run got whose job's time ran out, or nothing for a whole one."""
+    if not s["unrun"]:
+        return ""
+    return f" Timed out at {s['total']} of {s['total'] + s['unrun']} models: the rest were not run and are not counted."
+
+
 def real_specs_page(checkers: dict[str, Checker], data: dict) -> str:
     ex = data["examples"]
     first = next(iter(ex.values()), None)
@@ -811,6 +818,11 @@ def real_specs_page(checkers: dict[str, Checker], data: dict) -> str:
             charts.legend(GROUP_NAMES),
         )
         + table(["Checker", "Models", *(o.capitalize() for o in OUTCOMES)], rows)
+        + "".join(
+            f"<p>{e(checkers[id].name)}{':' if note else ''}{note}</p>"
+            for id, d in ex.items()
+            if (note := cut_short(report.examples(d)))
+        )
         + skipped_note(data)
         + mw_html
         + repeatability_section(checkers, data["repeatability"])
@@ -1357,6 +1369,8 @@ def performance_of(c: Checker, checkers: dict[str, Checker], data: dict) -> str:
             out.append(
                 "<p>Not timed: no timed run of it yet.</p>"
                 if report.timed(d)
+                else f"<p>Not timed.{cut_short(s)}</p>"
+                if s["unrun"]
                 else f"<p>Not timed: it reaches {s['solved']} of {s['total']} recorded results, fewer than "
                 f"{report.TIMED_SHARE:.0%}.</p>"
             )
@@ -1417,8 +1431,8 @@ def conformance_of(c: Checker, data: dict) -> str:
         s = report.examples(ex)
         differ = [r for r in ex["runs"] if r["outcome"] != "agree"]
         out.append(
-            f"<p>{s['groups']['agree']} of {s['total']} models reach the recorded result, on {e(ex['date'])}{ci_link(ex)}.</p>"
-            + charts.segmented([(c.name, parts(s["groups"]))], GROUP_NAMES, "Outcomes")
+            f"<p>{s['groups']['agree']} of {s['total']} models reach the recorded result, on {e(ex['date'])}{ci_link(ex)}."
+            f"{cut_short(s)}</p>" + charts.segmented([(c.name, parts(s["groups"]))], GROUP_NAMES, "Outcomes")
         )
         if differ:
             out.append(

@@ -7,8 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from arena import corpus, timing
-from arena.examples import check, measure, models, parse_metrics, run_tier
+from arena import corpus, report, timing
+from arena.corpus import Model
+from arena.examples import check, measure, models, parse_metrics, run_models, run_tier
 from arena.registry import Checker
 
 
@@ -202,3 +203,10 @@ def test_a_refused_fetch_is_tried_again(tmp_path, monkeypatch):
     monkeypatch.setattr(corpus.time, "sleep", waits.append)
     corpus.git(tmp_path, "fetch", waits=(30, 120))
     assert statuses == [] and waits == [30]
+
+
+def test_a_run_stops_before_a_model_that_could_end_past_its_budget():
+    chosen = [(Model("M.cfg", "M.tla", "00:00:01", "pass", None), Path("."), "M")]
+    data = run_models(None, chosen, [], {}, workers=1, timeout=300, memory_mb=1, budget=299)  # type: ignore[arg-type]
+    assert data["runs"] == [] and data["unrun"] == ["M"]
+    assert report.timed(data) is False
