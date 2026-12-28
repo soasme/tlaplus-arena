@@ -120,7 +120,11 @@ timing: libraries $(EXAMPLES) $(TLAPM)
 	$(ARENA) timing $(TIMED)
 
 scaling: libraries $(EXAMPLES) $(TLAPM)
-	$(ARENA) scaling $(CHECKERS) $(TIMED)
+	$(ARENA) scaling $(CHECKERS) --shard $(SHARD) --shards $(SHARDS) $(TIMED)
+
+# CHECKER beside TLC on the models it solves, for one too few to be timed with the others.
+timing-own: checker libraries $(EXAMPLES) $(TLAPM)
+	$(ARENA) timing-own $(CHECKER) $(TIMED)
 
 # Every model REPEATS times at 1, 4 and 8 workers: hours of runs, for CI only. SHARD of SHARDS splits them.
 REPEATS ?= 20

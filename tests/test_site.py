@@ -644,7 +644,7 @@ def test_a_checker_without_fuzztla_data_keeps_its_page_and_its_place(tmp_path, m
     rows = re.findall(r"<tr><td><a href=\"../checkers/tlx/index.html\">tlx</a></td>(.*?)</tr>", conformance)
     assert len(rows) == 4 and all("No FuzzTLA run yet" in row for row in rows)
     # These add up every campaign, or list them; each other page is byte for byte the same.
-    aggregate = {"index.html", "conformance/index.html", "coverage/index.html", "checkers/tlc/index.html"}
+    aggregate = {"index.html", "conformance/index.html", "coverage/index.html", "checkers/tlc/index.html", "report/index.html"}
     assert full.keys() == without.keys()
     assert {p for p in full if full[p] != without[p]} <= aggregate | {"checkers/tlx/index.html"}
     for page in ("index.html", "coverage/index.html", "real-specs/index.html", "performance/index.html"):

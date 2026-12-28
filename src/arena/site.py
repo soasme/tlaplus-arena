@@ -1229,6 +1229,128 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
     )
 
 
+SKIPPED = "skipped (fuzztla)"
+
+
+def report_counts(d: dict) -> dict[str, int]:
+    """A checker's real-specs outcomes as the report's columns. Disputed includes the missed and false violations."""
+    s = report.examples(d)
+    return {
+        "agree": s["groups"]["agree"],
+        "missed": s["counts"]["missed violation"],
+        "false": s["counts"]["false violation"],
+        "unsupported": s["groups"]["unsupported"],
+        "failed": s["groups"]["failed"],
+        "disputed": s["groups"]["disputed"],
+        "total": s["total"],
+    }
+
+
+def report_timing(c: Checker, data: dict, perf: dict, places: dict, shared: int) -> str:
+    """A checker's CPU time: ranked, beside TLC on its own models, or why there is none."""
+    if not c.run:
+        return td("no command line", "", "wrap")
+    if c.id not in data["examples"]:
+        return td("not run yet", "")
+    d = data["examples"][c.id]
+    s = report.examples(d)
+    if not s["solved"]:
+        return td("solves 0 of the real specs", "", "wrap")
+    if (p := perf.get(c.id)) and p.get("cpu_seconds") is not None:
+        return td(f"{p['cpu_seconds']:.1f} s on {shared} models, place {places.get(c.id, '—')}", p["cpu_seconds"], "wrap")
+    if own := data["timing_own"].get(c.id):
+        both = report.timings({id: data["examples"][id] for id in own}, own)
+        n, mine = report.performance(both)
+        if (p := mine.get(c.id)) and p.get("cpu_seconds") is not None and (t := mine.get("tlc")):
+            rounds = own[c.id].get("rounds", 1)
+            return td(
+                f"not ranked: {p['cpu_seconds']:.1f} s, TLC {t['cpu_seconds']:.1f} s, on {n} models, {rounds} rounds",
+                "",
+                "wrap",
+            )
+    solved = [r for r in d["runs"] if r["outcome"] == "agree"]
+    total = sum(r.get("cpu_seconds") or r["seconds"] for r in solved)
+    return td(f"not ranked: {total:.1f} s on the {len(solved)} models it solves, one run", "", "wrap")
+
+
+def report_scaling(c: Checker, data: dict) -> str:
+    if not c.run:
+        return td("no command line", "", "wrap")
+    if not any("{workers}" in a for a in c.run):
+        return td("no worker option", "", "wrap")
+    if c.id in data["examples"] and not report.examples(data["examples"][c.id])["solved"]:
+        return td("solves 0 of the real specs", "", "wrap")
+    if c.id not in data["scaling"]:
+        return td("not run yet", "")
+    s = report.scaling(data["scaling"][c.id])
+    if not s["models"]:
+        return td(f"solves none of the {s['total']} scaling models in every run", "", "wrap")
+    times = " / ".join(f"{s['seconds'][n][0]:.1f}" for n in sorted(s["seconds"]))
+    return td(f"{times} s on {s['models']}/{s['total']}", "", "wrap")
+
+
+def report_page(checkers: dict[str, Checker], data: dict) -> str:
+    """Every checker's coverage and performance in one table."""
+    counts = {id: report_counts(d) for id, d in data["examples"].items() if id in checkers}
+    shared, perf = report.performance(data["timing"])
+    places = report.ranks(perf, "cpu_range")
+
+    def order(c: Checker) -> tuple:
+        k = counts.get(c.id)
+        if not k:
+            return (c.id != "tlc", True, 0, 0, 0, 0, c.name.lower())
+        wrong = k["missed"] + k["false"]
+        unchecked = (k["unsupported"] + k["failed"]) / k["total"]
+        return (c.id != "tlc", False, wrong, unchecked, -k["agree"] / k["total"], k["disputed"], c.name.lower())
+
+    columns = ("agree", "missed", "false", "unsupported", "failed", "disputed")
+    rows = []
+    for c in sorted(checkers.values(), key=order):
+        if k := counts.get(c.id):
+            cells = "".join(td(f"{k[n]}/{k['total']}" if n == "agree" else k[n], k[n]) for n in columns)
+        else:
+            why = "no command line" if not c.run else "not run yet"
+            cells = td(why, "", "wrap") + td("—", "") * (len(columns) - 1)
+        if not (c.preset or c.id == "tlc"):
+            pbt = td(SKIPPED, "", "wrap")
+        elif c.id == "tlc":
+            pbt = td("the reference", "", "wrap")
+        elif conf := data["conformance"].get(c.id):
+            s = report.conformance(conf)
+            pbt = td(f"{pct(s['share']['agree'])} agree, {s['groups']['disputed']:,} disputed", s["share"]["agree"], "wrap")
+        else:
+            pbt = td("not run yet", "")
+        rows.append(name_cell(c) + cells + pbt + report_timing(c, data, perf, places, shared) + report_scaling(c, data))
+    covered = sum(1 for id in checkers if id in counts)
+    return (
+        f"<p>Coverage and performance of every checker. {covered} of {len(checkers)} have coverage.</p>"
+        "<p>The six counts are of the models of tlaplus/Examples, against the result Examples records, so they are "
+        "taken the same way for every checker. <b>Missed</b> and <b>false</b> violations are among the <b>disputed</b>. "
+        "Rows are ordered by fewer missed and false violations, then fewer unsupported and failed, then more agreement, "
+        "then fewer disputed; TLC first. FuzzTLA's generated-module tracks need a FuzzTLA preset: the checkers without "
+        f"one read {SKIPPED}. The overview's rank is taken on those tracks, not on this table.</p>"
+        f"<p><b>CPU time</b> is ranked only for checkers that solve at least {report.TIMED_SHARE:.0%} of the models. "
+        "The others are timed beside TLC on the models they solve, so their times compare with TLC's in the same cell "
+        "and with no other row. <b>Scaling</b> is wall-clock seconds at 1 / 2 / 4 workers, summed over the fixed models "
+        "the checker solves, so rows with different counts did not run the same work.</p>"
+        + table(
+            [
+                "Checker",
+                "Agree",
+                "Missed",
+                "False",
+                "Unsupported",
+                "Failed",
+                "Disputed",
+                "FuzzTLA PBT",
+                "CPU time (timing)",
+                "1 / 2 / 4 workers (scaling)",
+            ],
+            rows,
+        )
+    )
+
+
 def findings_page(checkers: dict[str, Checker], data: dict) -> str:
     rows, bars = [], []
     for c in checkers.values():
@@ -1608,6 +1730,13 @@ def build(results: Path, out: Path, checkers: dict[str, Checker]) -> None:
             "Tracks",
             "Each checker on public specs beyond tlaplus/Examples, pinned at commits.",
             corpus_page(checkers, data),
+        ),
+        page(
+            "report",
+            "Report",
+            "Tracks",
+            "Every checker's coverage and performance.",
+            report_page(checkers, data),
         ),
         page("findings", "Findings", "Tracks", "Confirmed defects FuzzTLA filed, per checker.", findings_page(checkers, data)),
         *(

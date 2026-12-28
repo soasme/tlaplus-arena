@@ -16,6 +16,11 @@ def load(results: Path) -> dict:
         track: {p.stem: json.loads(p.read_text()) for p in sorted((results / track).glob("*.json"))}
         for track in ("conformance", "gbt", "mt", "coverage", "examples", "multiworker", "scaling", "timing")
     }
+    tracks["timing_own"] = {
+        p.name: {r.stem: json.loads(r.read_text()) for r in sorted(p.glob("*.json"))}
+        for p in sorted((results / "timing-own").glob("*"))
+        if p.is_dir()
+    }
     tracks["repeatability"] = {p.name: shards(p) for p in sorted((results / "repeatability").glob("*")) if p.is_dir()}
     tracks["corpus"] = {
         p.name: {r.stem: json.loads(r.read_text()) for r in sorted(p.glob("*.json"))}
@@ -183,7 +188,8 @@ def scaling(data: dict) -> dict:
         for r in runs:
             rounds = totals.setdefault(r["workers"], {})
             rounds[r.get("round", 0)] = rounds.get(r.get("round", 0), 0) + r["seconds"]
-    return {"models": len(kept), "total": len(by_model), "seconds": {n: spread(list(v.values())) for n, v in totals.items()}}
+    total = data.get("fixed_models", len(by_model))  # a model the checker does not solve has no run
+    return {"models": len(kept), "total": total, "seconds": {n: spread(list(v.values())) for n, v in totals.items()}}
 
 
 def multiworker_parity(single: dict | None, multi: dict) -> dict:

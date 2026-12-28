@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import secrets
 from pathlib import Path
 
-from . import coverage, examples, findings, fuzz, repeat, report, site, timing
+from . import coverage, examples, findings, fuzz, repeat, site, timing
 from .registry import RESULTS, load
 
 
@@ -65,6 +66,14 @@ def main() -> None:
     commands.add_parser("timing", parents=[timed], help="time the checkers that results/examples lets us time, taking turns")
     p = commands.add_parser("scaling", parents=[timed], help="time fixed models at 1, 2, and 4 workers, taking turns")
     p.add_argument("checker", nargs="+")
+    p.add_argument("--shard", type=int, default=0, help="which shard of the models to time, from 0")
+    p.add_argument("--shards", type=int, default=1)
+    p = commands.add_parser("timing-own", parents=[timed], help="time CHECKER beside TLC on the models it solves")
+    p.add_argument("checker")
+
+    commands.add_parser("untimed", help="print the checkers timed beside TLC only, as JSON")
+    p = commands.add_parser("merge-scaling", help="join the scaling jobs' results into results/scaling")
+    p.add_argument("shards", type=Path)
 
     p = commands.add_parser("repeatability", parents=[suite], help="repeat every model at 1, 4, and 8 workers")
     p.add_argument("checker")
@@ -147,26 +156,36 @@ def main() -> None:
                 rounds=args.rounds,
             )
         )
-    elif args.command in ("timing", "scaling"):
+    elif args.command == "untimed":
+        print(json.dumps(timing.untimed(RESULTS, checkers)))
+    elif args.command == "merge-scaling":
+        timing.merge_scaling(args.shards, RESULTS / "scaling")
+    elif args.command in ("timing", "scaling", "timing-own"):
         tools = {name: str(Path(path).resolve()) for name, path in (tool.split("=", 1) for tool in args.tool)}
         if args.command == "timing":
             ids, names = timing.timed_models(RESULTS)
             workers = (1,)
+        elif args.command == "timing-own":
+            ids, workers = [args.checker, "tlc"], (1,)
+            names = timing.solves(RESULTS)[args.checker]
         else:
-            # As in `timing`, a checker that solves too few of the real specs is not timed.
-            solved = report.load(RESULTS)["examples"]
-            ids = [id for id in args.checker if id not in solved or report.timed(solved[id])]
-            names, workers = set[str](timing.SCALING_MODELS), timing.WORKERS
+            # Every checker given, on the models it solves; each job may time only some of the models.
+            ids, workers = args.checker, timing.WORKERS
+            names = set[str](timing.SCALING_MODELS[args.shard :: args.shards])
         examples_dir = args.examples.resolve()
         print(
             timing.run(
-                args.command,
+                f"timing-own/{args.checker}" if args.command == "timing-own" else args.command,
                 [checkers[id] for id in ids],
                 timing.examples_models(examples_dir, names),
                 workers,
                 [library.resolve() for library in args.library],
                 tools,
-                about={"examples": examples_dir.name.rsplit("-", 1)[-1][:12]},
+                about={
+                    "examples": examples_dir.name.rsplit("-", 1)[-1][:12],
+                    **({"fixed_models": len(names)} if args.command == "scaling" else {}),
+                },
+                solves=timing.solves(RESULTS) if args.command == "scaling" else None,
                 timeout=args.timeout,
                 memory_mb=args.memory,
                 rounds=args.rounds,

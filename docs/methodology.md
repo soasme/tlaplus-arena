@@ -428,11 +428,14 @@ number is taken over the same models for every timed checker: those every timed
 checker solves. A model one timed checker fails is left out for all, so a
 failure neither adds time nor saves it. A checker that solves models the others
 do not gets no credit for them here; the real-specs track counts them. A checker
-that solves fewer is not timed at all, so that one weak checker does not narrow
-the models every other checker is timed on. Its page gives the one run of each
-model instead, each checker on a hosted runner of its own, so those times
-compare only roughly, and the scaling runs leave it out. The page of a checker
-with no timed run yet does the same.
+that solves fewer is not timed with the others, so that one weak checker does not
+narrow the models every other checker is timed on. It is timed beside TLC instead,
+on the models it solves, the same number of rounds on one runner, and is not
+ranked (`make timing-own`): its time compares with that TLC time and no other.
+
+The scaling runs take every checker with a worker option, on the models of the
+six that it solves, one job for each model. The Report page gives every checker's
+counts and times in one table, and says why where there are none.
 
 One job on one GitHub-hosted runner times every timed checker (`make timing`),
 with one worker. The checkers take turns on each model, so that a slow spell of
