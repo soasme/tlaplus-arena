@@ -10,8 +10,8 @@
 #   {exe} is the preset's or the archive's executable, {fuzztla} the FuzzTLA checkout, and
 #   {community} and {mailapi} the jars of the Makefile's pins; {dir} the spec's directory, {module} and
 #   {config} its files, and {workers} the worker count.
-# - `errors = "nonzero"`: the checker's exit status does not say what failed, so
-#   an error and a violation look the same.
+# - `errors = "nonzero"`: the checker's exit statuses are not TLC's, so which kind
+#   of failure one names is not compared.
 # - `note`: what its page says about it first.
 # - `findings`: the labels of its findings in FuzzTLA's findings/.
 #
@@ -46,6 +46,7 @@ url = "https://github.com/soasme/manyan/releases/download/v0.37.0/manyan-0.37.0-
 sha256 = "2282dceff78c7927e10e0df07a0c9363c419bacec8b9f7ac7a9f3490c73e2c4a"
 commit = "3cb90addb074e0c13d8a7abf469d38498de681e4"
 exe = "manyan"
+note = "This is Manyan's own release binary, built with profile-guided optimisation trained on its tests. Most others are built without it, and Manyan's results before v0.37.0 were too, so part of a difference in speed is the build."
 preset = "generic/manyan.toml"
 # -allow-io: IOUtils reads the environment, which TLC allows by default.
 run = ["{exe}", "-allow-io", "-workers", "{workers}", "-config", "{config}", "{module}"]
@@ -120,7 +121,7 @@ url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/2026122
 sha256 = "f862c00d9f24ff9e73e3324de905a549a14180ecd84896ec15cd6c6ae1691ae1"
 commit = "9ad2e8c4fbec0586988cd65d9afaf4b561556b54"
 exe = "bin/tla-ts"
-run = ["{exe}", "tlc2.TLC", "-workers", "{workers}", "-config", "{config}", "{module}"]
+run = ["{exe}", "tlc2.TLC", "-fp", "0", "-seed", "0", "-workers", "{workers}", "-config", "{config}", "{module}"]
 
 [tlc-rs]
 name = "tlc-rs"
@@ -212,7 +213,7 @@ url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/2026122
 sha256 = "beffe14176b41e3773f3445b600b4f14caff7f5215fb82bf23f67f687252edbf"
 commit = "3ae7e1c50946b59ae9f8a166ae4dd7d6ba21f8bb"
 exe = "bin/stla"
-run = ["{exe}", "tlc", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
+run = ["{exe}", "tlc", "-fp", "0", "-seed", "0", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
 
 [taehoon-tla-rs]
 name = "tlc-rs (taehoon1lee/tla-rs)"
@@ -283,5 +284,5 @@ url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/2026122
 sha256 = "a28e64634411c1908e01bc689d076c0ef2831dfb2e8ea07295c72dfdf44dc006"
 commit = "64195d291497e81aec7b6d53f7dd34946e78a2b3"
 exe = "bin/tlc-static"
-run = ["{exe}", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
+run = ["{exe}", "-fp", "0", "-seed", "0", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
 note = "TLC compiled to native code: it cannot load Java module overrides, such as CommunityModules."

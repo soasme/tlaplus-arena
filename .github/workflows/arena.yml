@@ -21,7 +21,7 @@ on:
         description: Checkers to measure, space-separated (all when empty)
         default: ""
       tracks:
-        description: "`measure` (the tracks below up to scaling), `repeatability` and `corpus`, to run only those (every track when empty)"
+        description: "`measure` (conformance to multiworker), `timing` (with scaling), `repeatability` and `corpus`, to run only those (every track when empty)"
         default: ""
       repeats:
         description: Runs of each model at each worker count in the repeatability track
@@ -252,7 +252,7 @@ jobs:
 
   timing:
     needs: [plan, fuzztla, examples, multiworker]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.checkers == '' && (inputs.tracks == '' || contains(inputs.tracks, 'measure')) }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.checkers == '' && (inputs.tracks == '' || contains(inputs.tracks, 'timing')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -264,6 +264,8 @@ jobs:
         with:
           name: fuzztla
       - run: tar --zstd -xf fuzztla.tar.zst
+      # Who is timed follows the real-specs results: the published ones, under this run's.
+      - run: git fetch -q --depth 1 origin gh-pages && git archive FETCH_HEAD results/examples | tar -x
       - uses: actions/download-artifact@v4
         with:
           pattern: examples-*
@@ -281,7 +283,7 @@ jobs:
 
   scaling:
     needs: [plan, fuzztla, timing]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' && inputs.checkers == '' && (inputs.tracks == '' || contains(inputs.tracks, 'measure')) }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' && inputs.checkers == '' && (inputs.tracks == '' || contains(inputs.tracks, 'timing')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -293,6 +295,8 @@ jobs:
         with:
           name: fuzztla
       - run: tar --zstd -xf fuzztla.tar.zst
+      # Who is timed follows the real-specs results: the published ones, under this run's.
+      - run: git fetch -q --depth 1 origin gh-pages && git archive FETCH_HEAD results/examples | tar -x
       - uses: actions/download-artifact@v4
         with:
           pattern: examples-*

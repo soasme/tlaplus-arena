@@ -36,13 +36,21 @@ PARSE_STATUSES = (150, 151)
 EVALUATION_STATUSES = (75, 255)
 # What TLC says, with 151, of an invariant that is constantly FALSE.
 CONSTANT_FALSE = re.compile(r"The invariant of (\w+) is equal to FALSE")
-# How a line begins that says, with exit status 1, that a checker does not check a spec:
-# WarpSpec's `warpspec: interpreter declined` up to 67b6b00, `unsupported:` since. Only the
-# stable start of the line is matched, so that a reworded reason still counts.
-DECLINED = re.compile(r"^(?:warpspec: \w+ declined|unsupported\b)", re.MULTILINE | re.IGNORECASE)
-# How other checkers say, in their own words, that they do not check a spec, whatever they exit:
-# dive and diodor `unsupported:`, Apalache a missing type annotation, tlac `refused`.
-REFUSED = re.compile(r"^(?:Error: )?unsupported:|type input error:|\| refused \|", re.MULTILINE)
+# What a checker's output says, by the exit status it says it with, where it does not check a spec.
+# Only the stable start of a line is matched, so that a reworded reason still counts, and only
+# with that status: WarpSpec prints `unsupported:` too where it goes on to exit 255 with an error.
+DECLINED = {
+    status: re.compile(pattern, re.MULTILINE | re.IGNORECASE)
+    for status, pattern in {
+        # WarpSpec's `warpspec: interpreter declined` up to 67b6b00, `unsupported:` since;
+        # AemiFormal where it cannot read the syntax.
+        1: r"^(?:warpspec: \w+ declined|unsupported\b|aformal: (?:lex|parse) error)",
+        2: r"^.*\bis not supported$",  # tla-mc
+        3: r"^(?:Error: )?unsupported:",  # dive and diodor
+        4: r"\| refused \|",  # tlac
+        255: r"type input error:",  # Apalache, on a spec without type annotations
+    }.items()
+}
 
 
 def same_error(output: str, other: str) -> bool:
@@ -66,7 +74,7 @@ def verdict_of_status(status: int, *, nonzero: bool = False, output: str = "") -
         return "pass"
     if status < 0 or 128 < status < 150:
         return "crash"
-    if status == 1 and DECLINED.search(output) or status not in VIOLATION_STATUSES and REFUSED.search(output):
+    if status in DECLINED and DECLINED[status].search(output):
         return "unsupported"
     if nonzero:
         return "error"
@@ -91,14 +99,15 @@ def classify(
     """The outcome of a checker that gave `got` where the other side gave `other`.
 
     The other side is TLC in a campaign, or the result a spec records. Where it rejects the
-    input, a checker that declines it (unsupported with status 1) agrees: a decline has no kind.
+    input, a checker that declines it (unsupported with a status of DECLINED) agrees: a decline has
+    no kind.
     Otherwise a crash, a timeout, running out of memory and an unsupported spec are the checker's
     own, and every other difference is a dispute. Two violations, or two rejections, agree only
     on the same kind: the verdict's name and, where both exit statuses are known, statuses that
     one_kind takes as one. With `nonzero`, the checker's statuses say nothing about the kind,
     and its violations are errors, so an error against a violation is unconfirmed.
     """
-    if got == "unsupported" and got_status == 1:
+    if got == "unsupported" and got_status in DECLINED:
         return "agree" if other in REJECTS else got
     if got in ("crash", "timeout", "out of memory", "unsupported") and got != other:
         return got

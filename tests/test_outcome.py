@@ -134,3 +134,10 @@ def test_a_decline_agrees_where_tlc_rejects(tlc, got, statuses, outcome):
 )
 def test_a_spec_a_checker_says_it_does_not_check_is_unsupported(status, output):
     assert verdict_of_status(status, output=output) == "unsupported"
+
+
+def test_a_decline_counts_only_with_its_own_status():
+    assert verdict_of_status(255, output="unsupported: then an error") == "error"
+    assert verdict_of_status(3, output="type input error:") == "error"
+    assert classify("error", "unsupported", got_status=3) == "agree"
+    assert classify("pass", "unsupported", got_status=3) == "unsupported"

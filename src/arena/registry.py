@@ -6,6 +6,7 @@ import hashlib
 import os
 import shutil
 import tarfile
+import time
 import tomllib
 import urllib.request
 import zipfile
@@ -98,6 +99,7 @@ class Checker:
             except OSError:
                 if attempt == 2:
                     raise
+                time.sleep(30 * (attempt + 1))
         with archive.open("rb") as file:
             digest = hashlib.file_digest(file, "sha256").hexdigest()
         if digest != self.sha256:

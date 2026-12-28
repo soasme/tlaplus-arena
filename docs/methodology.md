@@ -103,10 +103,11 @@ a generic one mean something else:
    it does not check. The arena needs both, on every track: exit 1 alone is an
    error, and WarpSpec also prints such a message where it goes on to exit 255
    with an error.
-   Some other checkers say so in their own words, and are unsupported whatever
-   status outside a violation's they exit with: a line starting `unsupported:`
-   (dive, diodor), Apalache's `type input error:` for a spec without type
-   annotations, and tlac's `refused`.
+   Others say so in their own words, each with its own status, and are
+   unsupported only with that status: AemiFormal's `lex error` or `parse error`
+   (1), tla-mc's `is not supported` (2), a line starting `unsupported:` from dive
+   and diodor (3), tlac's `refused` (4), and Apalache's `type input error:` for a
+   spec without type annotations (255).
 3. **Where TLC rejects the input, a checker that declines it agrees.** A
    decline has no kind to compare. A declined spec is `unsupported` only where
    TLC gives a verdict, a pass or a violation. A parse error is not a decline: a
@@ -118,8 +119,8 @@ TLC's status for a general error, as a crash; the arena reads the crash report
 and counts it as an error. A stack overflow stays a crash. The expected status of a
 real spec is 12 for a recorded safety failure and 13 for a liveness failure, and
 `features/manifest.toml` records each feature's. A checker with
-`errors = "nonzero"` has exit statuses that do not say what failed, so its kinds
-are not compared.
+`errors = "nonzero"` has exit statuses that are not TLC's, so its kinds are not
+compared.
 
 FuzzTLA records that a checker finds a violation, not which, and one code for
 every evaluation error. So in PBT, GBT and MT, wherever TLC and the checker both
@@ -417,7 +418,8 @@ do not gets no credit for them here; the real-specs track counts them. A checker
 that solves fewer is not timed at all, so that one weak checker does not narrow
 the models every other checker is timed on. Its page gives the one run of each
 model instead, each checker on a hosted runner of its own, so those times
-compare only roughly, and the scaling runs leave it out.
+compare only roughly, and the scaling runs leave it out. The page of a checker
+with no timed run yet does the same.
 
 One job on one GitHub-hosted runner times every timed checker (`make timing`),
 with one worker. The checkers take turns on each model, so that a slow spell of

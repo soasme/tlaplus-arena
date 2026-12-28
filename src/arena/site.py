@@ -443,8 +443,8 @@ def unrun_rows(checkers: dict[str, Checker], ran: dict[str, dict], columns: int,
         if track == "conformance" and c.id == "tlc":
             return "TLC is the other side"
         if track == "gbt" and c.nonzero:
-            return "Not run: its exit status does not say what failed"
-        return "No FuzzTLA run yet"
+            return "Not run: its exit statuses are not TLC's"
+        return "No FuzzTLA run yet" if c.preset or c.id == "tlc" else "No FuzzTLA preset"
 
     return [name_cell(c) + td(why(c), "", "") + td("—", "") * (columns - 1) for id, c in checkers.items() if id not in ran]
 
@@ -1360,11 +1360,11 @@ def performance_of(c: Checker, checkers: dict[str, Checker], data: dict) -> str:
                 else f"<p>Not timed: it reaches {s['solved']} of {s['total']} recorded results, fewer than "
                 f"{report.TIMED_SHARE:.0%}.</p>"
             )
-            if link and not report.timed(d):
+            if link:
                 out.append(
                     "<p>Each model's one run, on a hosted runner of its own, beside TLC's: times from different "
                     "machines compare only roughly, and a model it does not solve shows its outcome.</p>"
-                    + model_table(c, checkers, results, link=link)
+                    + model_table(c, checkers, data["examples"], link=link)
                 )
             continue
         _, perf = report.performance(results)
