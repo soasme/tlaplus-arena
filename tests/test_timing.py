@@ -1,6 +1,6 @@
 import json
 
-from arena import timing
+from arena import report, site, timing
 from arena.registry import load
 
 
@@ -8,11 +8,21 @@ def test_merge_scaling_joins_the_jobs_and_keeps_the_fewest_rounds(tmp_path):
     for shard, (model, rounds) in enumerate((("a", 3), ("b", 2))):
         directory = tmp_path / "shards" / f"scaling-{shard}"
         directory.mkdir(parents=True)
-        result = {"checker": "c", "fixed_models": 6, "rounds": rounds, "runs": [{"model": model}]}
+        result = {
+            "checker": "c",
+            "fixed_models": 6,
+            "rounds": rounds,
+            "runs": [{"model": model, "round": i} for i in range(rounds)],
+        }
         (directory / "c.json").write_text(json.dumps(result))
     timing.merge_scaling(tmp_path / "shards", tmp_path / "out")
     merged = json.loads((tmp_path / "out" / "c.json").read_text())
-    assert merged["rounds"] == 2 and [r["model"] for r in merged["runs"]] == ["a", "b"]
+    assert merged["rounds"] == 2 and [(r["model"], r["round"]) for r in merged["runs"]] == [
+        ("a", 0),
+        ("a", 1),
+        ("b", 0),
+        ("b", 1),
+    ]
 
 
 def test_untimed_names_the_checkers_that_solve_too_few_but_some(tmp_path):
@@ -23,3 +33,33 @@ def test_untimed_names_the_checkers_that_solve_too_few_but_some(tmp_path):
         (tmp_path / "examples" / f"{id}.json").write_text(json.dumps(data))
     assert timing.untimed(tmp_path, load()) == ["tlac"]
     assert timing.solves(tmp_path)["tlac"] == {str(i) for i in range(8)}
+
+
+def test_the_report_shows_a_checker_under_90_percent_beside_tlc(tmp_path):
+    models = [str(i) for i in range(10)]
+    (tmp_path / "examples").mkdir()
+    for id, solved in (("tlc", 10), ("tlac", 5)):
+        runs = [
+            {
+                "model": m,
+                "outcome": "agree" if int(m) < solved else "unsupported",
+                "seconds": 9.0,
+                "cpu_seconds": 9.0,
+                "rss_mb": 1,
+            }
+            for m in models
+        ]
+        data = {"runs": runs, "expected": {m: ["pass"] for m in models}}
+        (tmp_path / "examples" / f"{id}.json").write_text(json.dumps(data))
+    own = tmp_path / "timing-own" / "tlac"
+    own.mkdir(parents=True)
+    for id, cpu in (("tlc", 2.0), ("tlac", 1.0)):
+        runs = [
+            {"model": m, "outcome": "agree", "seconds": cpu, "cpu_seconds": cpu, "rss_mb": 1, "round": n}
+            for m in models[:5]
+            for n in range(3)
+        ]
+        (own / f"{id}.json").write_text(json.dumps({"runs": runs, "rounds": 3}))
+    data = report.load(tmp_path)
+    cell = site.report_timing(load()["tlac"], data, {}, {}, 0)
+    assert "not ranked: 5.0 s, TLC 10.0 s, on 5 models, 3 rounds" in cell

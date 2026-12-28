@@ -183,7 +183,7 @@ def main() -> None:
                 tools,
                 about={
                     "examples": examples_dir.name.rsplit("-", 1)[-1][:12],
-                    **({"fixed_models": len(names)} if args.command == "scaling" else {}),
+                    **({"fixed_models": len(timing.SCALING_MODELS)} if args.command == "scaling" else {}),
                 },
                 solves=timing.solves(RESULTS) if args.command == "scaling" else None,
                 timeout=args.timeout,

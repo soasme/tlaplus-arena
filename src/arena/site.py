@@ -321,7 +321,7 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         "added checkers.</li>"
         "<li><b>Real specs</b>: tlaplus/Examples models on which it reaches the result Examples records.</li>"
         "<li><b>CPU time</b> and <b>Memory</b>: total CPU time and median peak memory on the Examples models every timed "
-        f"checker solves (a checker solving fewer than {report.TIMED_SHARE:.0%} is not timed). Under a CPU time are the "
+        f"checker solves (a checker solving fewer than {report.TIMED_SHARE:.0%} is not timed with the others: see the Report page). Under a CPU time are the "
         "checker's place and the range over the timing rounds; checkers whose ranges overlap share a place (2=). "
         "Fast time on Examples "
         "does not imply robustness on random inputs.</li></ul>"
@@ -1045,7 +1045,8 @@ def scaling_section(checkers: dict[str, Checker], scaling: dict[str, dict]) -> s
     ]
     machines = sorted({d["machine"] for d in scaling.values()})
     method = (
-        f"One job runs every checker in turn on one runner, {rounds} times. A cell is the median of the rounds, with "
+        f"A job for each model runs every checker in turn on one runner, {rounds} times, so a sum spans several runners. "
+        "A cell is the median of the rounds, with "
         "the least and most below it; (tie) marks a time whose range overlaps the same checker's one-worker range."
         if rounds > 1
         else "These results hold one run of each, so they show no spread: small differences are noise."
@@ -1182,9 +1183,9 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
         + "<p>On small models the times mostly measure startup, which for TLC includes starting the JVM.</p>"
         f"<p>Every number below is taken over the same {shared} models ({shared_pass} exhaustive, {shared_viol} "
         f"counterexample): those every timed checker solves. A checker that solves fewer than {report.TIMED_SHARE:.0%} "
-        "of the models is not timed"
-        + (f"; {e(', '.join(untimed))} {'is' if len(untimed) == 1 else 'are'} not timed" if untimed else "")
-        + ".</p>"
+        "of the models is not timed with them"
+        + (f"; that leaves out {e(', '.join(untimed))}" if untimed else "")
+        + '. The <a href="{ROOT}report/index.html">Report</a> page times those beside TLC.</p>'
         + (
             f"<p>{e(', '.join(unexposed))} {'does' if len(unexposed) == 1 else 'do'} not expose these metrics "
             "(depth, states generated, distinct states).</p>"
@@ -1496,8 +1497,8 @@ def performance_of(c: Checker, checkers: dict[str, Checker], data: dict) -> str:
                 if report.timed(d)
                 else f"<p>Not timed.{cut_short(s)}</p>"
                 if s["unrun"]
-                else f"<p>Not timed: it reaches {s['solved']} of {s['total']} recorded results, fewer than "
-                f"{report.TIMED_SHARE:.0%}.</p>"
+                else f"<p>Not timed with the others: it reaches {s['solved']} of {s['total']} recorded results, fewer than "
+                f'{report.TIMED_SHARE:.0%}. The <a href="{{ROOT}}report/index.html">Report</a> page times it beside TLC.</p>'
             )
             if link:
                 out.append(

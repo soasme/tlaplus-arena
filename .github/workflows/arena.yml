@@ -21,7 +21,7 @@ on:
         description: Checkers to measure, space-separated (all when empty)
         default: ""
       tracks:
-        description: "`measure` (conformance to multiworker), `timing` (with scaling), `repeatability` and `corpus`, to run only those (every track when empty)"
+        description: "`measure` (conformance to multiworker), `timing` (with scaling), `own` (timing beside TLC the checkers `timing` leaves out), `repeatability` and `corpus`, to run only those (every track when empty)"
         default: ""
       repeats:
         description: Runs of each model at each worker count in the repeatability track
@@ -323,7 +323,7 @@ jobs:
   # The checkers that solve too few real specs to be timed with the others.
   untimed:
     needs: [plan, examples, multiworker]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && inputs.checkers == '' && (inputs.tracks == '' || contains(inputs.tracks, 'timing')) }}
+    if: ${{ !cancelled() && needs.plan.result == 'success' && inputs.checkers == '' && (inputs.tracks == '' || contains(inputs.tracks, 'own')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:

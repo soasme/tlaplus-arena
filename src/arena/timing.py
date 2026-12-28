@@ -151,7 +151,10 @@ def merge_scaling(shards: Path, out: Path) -> None:
         parts.setdefault(path.name, []).append(json.loads(path.read_text()))
     out.mkdir(parents=True, exist_ok=True)
     for name, files in parts.items():
-        merged = {**files[0], "rounds": min(f["rounds"] for f in files), "runs": [r for f in files for r in f["runs"]]}
+        rounds = min(f["rounds"] for f in files)
+        # A round only some jobs finished would sum to less than the others.
+        runs = [r for f in files for r in f["runs"] if r["round"] < rounds]
+        merged = {**files[0], "rounds": rounds, "runs": runs}
         (out / name).write_text(json.dumps(merged, indent=1) + "\n")
 
 
