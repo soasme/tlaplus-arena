@@ -51,6 +51,10 @@ by the task and do not require repeated confirmation.
   `Excluded` table columns only, never inside another checker's bar or share.
 * A checker's revision and build belong to FuzzTLA. Move them there, then move
   the `fuzztla` submodule here.
+  The exception, which the maintainer allowed on 2026-12-28: a checker whose
+  table in `checkers.toml` has a `url` comes as a release archive, pinned there
+  by digest and commit. These are the checkers FuzzTLA does not pin, from
+  tlaplus-mc-standalone, and Manyan, from its own releases.
 * Say what a number does not show on the page that shows it, such as the
   noise of hosted runners or a dispute not yet being a defect.
 * Pages show the analysis; the design principles behind it, such as no

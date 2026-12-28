@@ -40,6 +40,9 @@ CONSTANT_FALSE = re.compile(r"The invariant of (\w+) is equal to FALSE")
 # WarpSpec's `warpspec: interpreter declined` up to 67b6b00, `unsupported:` since. Only the
 # stable start of the line is matched, so that a reworded reason still counts.
 DECLINED = re.compile(r"^(?:warpspec: \w+ declined|unsupported\b)", re.MULTILINE | re.IGNORECASE)
+# How other checkers say, in their own words, that they do not check a spec, whatever they exit:
+# dive and diodor `unsupported:`, Apalache a missing type annotation, tlac `refused`.
+REFUSED = re.compile(r"^(?:Error: )?unsupported:|type input error:|\| refused \|", re.MULTILINE)
 
 
 def same_error(output: str, other: str) -> bool:
@@ -63,7 +66,7 @@ def verdict_of_status(status: int, *, nonzero: bool = False, output: str = "") -
         return "pass"
     if status < 0 or 128 < status < 150:
         return "crash"
-    if status == 1 and DECLINED.search(output):
+    if status == 1 and DECLINED.search(output) or status not in VIOLATION_STATUSES and REFUSED.search(output):
         return "unsupported"
     if nonzero:
         return "error"

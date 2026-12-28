@@ -21,7 +21,7 @@ on:
         description: Checkers to measure, space-separated (all when empty)
         default: ""
       tracks:
-        description: "`repeatability`, `corpus` or both, to run only those (every track when empty)"
+        description: "`measure` (the tracks below up to scaling), `repeatability` and `corpus`, to run only those (every track when empty)"
         default: ""
       repeats:
         description: Runs of each model at each worker count in the repeatability track
@@ -50,6 +50,7 @@ jobs:
       measured: ${{ steps.plan.outputs.measured }}
       fuzzed: ${{ steps.plan.outputs.fuzzed }}
       parallel: ${{ steps.plan.outputs.parallel }}
+      judged: ${{ steps.plan.outputs.judged }}
       graphed: ${{ steps.plan.outputs.graphed }}
       seed: ${{ steps.plan.outputs.seed }}
     steps:
@@ -72,8 +73,11 @@ jobs:
           measured = [id for id, c in checkers.items() if "run" in c and (not only or id in only)]
           print(f"seed={int(os.environ['SEED'])}")  # one corpus for every checker of this run
           print("measured=" + json.dumps(measured))
-          print("fuzzed=" + json.dumps([id for id in measured if "preset" in checkers[id]]))
-          print("graphed=" + json.dumps([id for id in measured if checkers[id].get("errors") != "nonzero"]))
+          fuzzed = [id for id in measured if "preset" in checkers[id]]  # FuzzTLA runs a checker by its preset
+          judged = [id for id in measured if id in fuzzed or id == "tlc"]
+          print("fuzzed=" + json.dumps(fuzzed))
+          print("judged=" + json.dumps(judged))
+          print("graphed=" + json.dumps([id for id in judged if checkers[id].get("errors") != "nonzero"]))
           print("parallel=" + json.dumps([id for id in measured if any("{workers}" in a for a in checkers[id]["run"])]))
           EOF
 
@@ -98,7 +102,7 @@ jobs:
 
   conformance:
     needs: [plan, fuzztla]
-    if: needs.plan.outputs.fuzzed != '[]' && inputs.tracks == ''
+    if: needs.plan.outputs.fuzzed != '[]' && (inputs.tracks == '' || contains(inputs.tracks, 'measure'))
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -123,7 +127,7 @@ jobs:
 
   gbt:
     needs: [plan, fuzztla, conformance]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.graphed != '[]' && inputs.tracks == '' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.graphed != '[]' && (inputs.tracks == '' || contains(inputs.tracks, 'measure')) }}
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -148,12 +152,12 @@ jobs:
 
   mt:
     needs: [plan, fuzztla, gbt]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.tracks == '' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && (inputs.tracks == '' || contains(inputs.tracks, 'measure')) }}
     strategy:
       fail-fast: false
       max-parallel: 6
       matrix:
-        checker: ${{ fromJSON(needs.plan.outputs.measured) }}
+        checker: ${{ fromJSON(needs.plan.outputs.judged) }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -173,14 +177,14 @@ jobs:
 
   coverage:
     needs: [plan, fuzztla, mt]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.tracks == '' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && (inputs.tracks == '' || contains(inputs.tracks, 'measure')) }}
     strategy:
       fail-fast: false
       max-parallel: 6
       matrix:
         checker: ${{ fromJSON(needs.plan.outputs.measured) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
@@ -198,14 +202,14 @@ jobs:
 
   examples:
     needs: [plan, fuzztla, coverage]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.tracks == '' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && (inputs.tracks == '' || contains(inputs.tracks, 'measure')) }}
     strategy:
       fail-fast: false
       max-parallel: 6
       matrix:
         checker: ${{ fromJSON(needs.plan.outputs.measured) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
@@ -223,14 +227,14 @@ jobs:
 
   multiworker:
     needs: [plan, fuzztla, examples]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' && inputs.tracks == '' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' && (inputs.tracks == '' || contains(inputs.tracks, 'measure')) }}
     strategy:
       fail-fast: false
       max-parallel: 6
       matrix:
         checker: ${{ fromJSON(needs.plan.outputs.parallel) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
@@ -248,7 +252,7 @@ jobs:
 
   timing:
     needs: [plan, fuzztla, examples, multiworker]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.checkers == '' && inputs.tracks == '' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.checkers == '' && (inputs.tracks == '' || contains(inputs.tracks, 'measure')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -277,7 +281,7 @@ jobs:
 
   scaling:
     needs: [plan, fuzztla, timing]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' && inputs.checkers == '' && inputs.tracks == '' }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' && inputs.checkers == '' && (inputs.tracks == '' || contains(inputs.tracks, 'measure')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -289,6 +293,11 @@ jobs:
         with:
           name: fuzztla
       - run: tar --zstd -xf fuzztla.tar.zst
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: examples-*
+          path: results/examples
+          merge-multiple: true
       - name: Build every checker, then time them
         env:
           CHECKERS: ${{ join(fromJSON(needs.plan.outputs.parallel), ' ') }}
