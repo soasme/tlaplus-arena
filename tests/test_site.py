@@ -9,6 +9,13 @@ from arena.outcome import OUTCOMES, VERDICTS
 from arena.registry import load
 
 
+def test_feature_cell_marks_agreement():
+    assert '<span class="agree">agree</span>' in site.feature_cell({"outcome": "agree"})
+    for outcome in ("error disputed", "unsupported", "timeout"):
+        assert f'<span class="non-agree">{outcome}</span>' in site.feature_cell({"outcome": outcome})
+    assert site.feature_cell(None) == site.td("—", "")
+
+
 def run(model, outcome, seconds, rss=100.0, *, generated=10, states=3, depth=4):
     return {
         "model": model,

@@ -139,6 +139,8 @@ th[data-sort]:hover { color: var(--accent); }
 th[data-sort][aria-sort="ascending"]::after { content: " ▲"; font-size: 9px; }
 th[data-sort][aria-sort="descending"]::after { content: " ▼"; font-size: 9px; }
 .muted { color: var(--muted); }
+.agree { color: color-mix(in srgb, var(--ok) 70%, var(--fg)); }
+.non-agree { color: color-mix(in srgb, var(--warn-red) 70%, var(--fg)); font-weight: 700; }
 .bad { color: var(--fg); font-weight: 700; }
 details { margin: 6px 0 12px; }
 .provenance { margin-top: 48px; padding-top: 10px; border-top: 1px solid var(--line-soft); font-size: 12.5px; color: var(--muted); }
