@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29
+
+- Measure Manyan v0.37.4, from its release.
+
 ## 2026-12-28
 
 - Break ties in the rank by PBT agreement, then by fewer PBT disputes.
