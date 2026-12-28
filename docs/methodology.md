@@ -437,8 +437,10 @@ The scaling runs take every checker with a worker option, on the models of the
 six that it solves, one job for each model. The Report page gives every checker's
 counts and times in one table, and says why where there are none.
 
-One job on one GitHub-hosted runner times every timed checker (`make timing`),
-with one worker. The checkers take turns on each model, so that a slow spell of
+Three jobs on GitHub-hosted runners each time a third of the models with every
+timed checker (`make timing`), with one worker, and the publish job joins them.
+So the checkers of one model share a machine, and every checker's sum is taken
+over the same models on the same machines. The checkers take turns on each model, so that a slow spell of
 the machine falls on all of them, and each of the three rounds starts with the
 next checker, so that none always runs first. No round starts that would end
 past five hours, since a hosted job ends at six, and a result file says how many
@@ -463,7 +465,7 @@ derive from the median wall time and show no range. Checkers are placed by CPU
 time. Checkers whose ranges overlap are tied, and so is a chain of them: a new
 place starts only where a range lies wholly above every range before it. A
 shared place is shown as "2=". The range covers one
-machine on one day. It says nothing about another machine, and three rounds are
+set of runners on one day. It says nothing about another machine, and three rounds are
 few. Small models mostly measure startup, which for TLC includes starting the
 JVM.
 

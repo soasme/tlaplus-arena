@@ -4,6 +4,7 @@
 
 - Add a Report page, and time every checker: those under 90% beside TLC, and scaling in one job per model.
 - Measure Manyan v0.37.5, from its release.
+- Split timing over three jobs by model, so that it gets three rounds again.
 
 ## 2026-12-28
 

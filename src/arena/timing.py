@@ -1,8 +1,9 @@
-"""The timed runs: every checker on one machine, taking turns, several rounds.
+"""The timed runs: the checkers on one machine, taking turns, several rounds.
 
 `timing` times the tlaplus/Examples models every timed checker solves, for the
 performance page, and `corpus-timing` those of a corpus tier. `scaling` times
-fixed models at several worker counts.
+fixed models at several worker counts. `timing` and `scaling` are split over jobs
+by model, so the checkers of one model always share a machine.
 """
 
 from __future__ import annotations
@@ -144,8 +145,13 @@ def untimed(results: Path, checkers: dict[str, Checker]) -> list[str]:
     return [id for id, d in ex.items() if id in checkers and not report.timed(d) and report.examples(d)["solved"]]
 
 
-def merge_scaling(shards: Path, out: Path) -> None:
-    """One result file per checker from those of the scaling jobs, which each time some of the models."""
+def shard(names: set[str], index: int, count: int) -> set[str]:
+    """The models job `index` of `count` times."""
+    return set(sorted(names)[index::count])
+
+
+def merge_shards(shards: Path, out: Path) -> None:
+    """One result file per checker from those of the jobs of a track, which each time some of the models."""
     parts: dict[str, list[dict]] = {}
     for path in sorted(shards.rglob("*.json")):
         parts.setdefault(path.name, []).append(json.loads(path.read_text()))

@@ -117,7 +117,7 @@ TIMED = --examples $(EXAMPLES) --tool community=$(COMMUNITY) --tool mailapi=$(MA
 CHECKERS ?= $(CHECKER)
 
 timing: libraries $(EXAMPLES) $(TLAPM)
-	$(ARENA) timing $(TIMED)
+	$(ARENA) timing --shard $(SHARD) --shards $(SHARDS) $(TIMED)
 
 scaling: libraries $(EXAMPLES) $(TLAPM)
 	$(ARENA) scaling $(CHECKERS) --shard $(SHARD) --shards $(SHARDS) $(TIMED)

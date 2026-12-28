@@ -4,7 +4,7 @@ from arena import report, site, timing
 from arena.registry import load
 
 
-def test_merge_scaling_joins_the_jobs_and_keeps_the_fewest_rounds(tmp_path):
+def test_merge_shards_joins_the_jobs_and_keeps_the_fewest_rounds(tmp_path):
     for shard, (model, rounds) in enumerate((("a", 3), ("b", 2))):
         directory = tmp_path / "shards" / f"scaling-{shard}"
         directory.mkdir(parents=True)
@@ -15,7 +15,7 @@ def test_merge_scaling_joins_the_jobs_and_keeps_the_fewest_rounds(tmp_path):
             "runs": [{"model": model, "round": i} for i in range(rounds)],
         }
         (directory / "c.json").write_text(json.dumps(result))
-    timing.merge_scaling(tmp_path / "shards", tmp_path / "out")
+    timing.merge_shards(tmp_path / "shards", tmp_path / "out")
     merged = json.loads((tmp_path / "out" / "c.json").read_text())
     assert merged["rounds"] == 2 and [(r["model"], r["round"]) for r in merged["runs"]] == [
         ("a", 0),
@@ -23,6 +23,12 @@ def test_merge_scaling_joins_the_jobs_and_keeps_the_fewest_rounds(tmp_path):
         ("b", 0),
         ("b", 1),
     ]
+
+
+def test_shards_cover_each_model_once():
+    names = {str(i) for i in range(10)}
+    parts = [timing.shard(names, i, 3) for i in range(3)]
+    assert set().union(*parts) == names and sum(map(len, parts)) == len(names)
 
 
 def test_untimed_names_the_checkers_that_solve_too_few_but_some(tmp_path):
