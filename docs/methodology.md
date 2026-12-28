@@ -8,7 +8,8 @@ checkers and who is right, which TLA⁺ does it support, and how fast is it? It 
 It is an arena, not a leaderboard: an in-depth analysis of each checker, not
 a contest. Its goal is a checker that is sound, and then fast. So conformance
 comes before performance. Checkers are ranked by their missed and false
-violations, then by the modules they cannot check, and a checker is timed only
+violations, then by the modules they cannot check, then by their agreement with
+TLC, and a checker is timed only
 on the models where it reaches the recorded result, and only once it reaches it
 on nearly all of them: a fast checker that misses states or verdicts is not fast
 at anything. Every number links to the
@@ -170,7 +171,8 @@ No checker is an oracle. The ranking uses disagreement with TLC as provisional
 evidence. A finding settles a dispute, and a settled finding where TLC is wrong
 removes the count from the checker.
 
-The overview ranks checkers on PBT and GBT, pooled, by two numbers:
+The overview ranks checkers by four numbers, each breaking the ties of those
+before it. The first two are pooled over PBT and GBT:
 
 1. **Missed and false violations**, as a count, shown as "disagrees with TLC:
    missed / false violation". A checker that passes where TLC finds a violation,
@@ -184,9 +186,16 @@ The overview ranks checkers on PBT and GBT, pooled, by two numbers:
 2. **The share of compared modules the checker cannot check**: `unsupported`,
    `crash`, `timeout`, `out of memory` and `unconfirmed`, to 0.01%.
 
-Checkers with equal numbers share a place (`2=`), and are listed by name. Other
-disputes, `error disputed`, `kind differs` and `state count`, are shown and do
-not move the rank. MT is left out: it compares a checker with itself. A checker
+3. **Agree (PBT)**: the share of compared PBT modules where the checker agrees
+   with TLC, to 0.1%. Higher ranks better.
+4. **Disputed (PBT)**: the compared PBT modules with `error disputed`, `kind
+   differs`, `state count` or a violation dispute, as a count. Fewer ranks
+   better.
+
+The last two are PBT alone, as the overview's columns of those names show them.
+A dispute a finding settles for the checker leaves the first key, and still
+counts in the last two. Checkers equal on all four share a place (`2=`), and are
+listed by name. MT is left out: it compares a checker with itself. A checker
 is not ranked if it lacks a result on PBT or GBT for the same corpus as most, so
 that every ranked number covers the same modules: a checker that exits 1 for
 every failure, which GBT cannot run, or one whose job failed.
