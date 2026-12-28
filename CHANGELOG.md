@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- Pin FuzzTLA `76d933b9` (tlaplus/fuzztla#725), for ttla v0.18.0.
 - Keep what a slow checker's real-specs run finished when its time runs out, and say how far it got.
 - Measure 18 more checkers, from tlaplus-mc-standalone 20261227.1's builds, on the real specs, feature coverage and timing.
 - Measure Manyan v0.37.0, from its release.
