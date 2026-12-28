@@ -673,13 +673,16 @@ def examples_matrix(checkers: dict[str, Checker], data: dict, cell) -> str:
     return table(["Model", "Recorded", "States", *(checker_link(checkers[id]) for id in ids)], rows, text=2)
 
 
+def outcome_label(outcome: str) -> str:
+    cls = "agree" if outcome == "agree" else "non-agree"
+    return f'<span class="{cls}">{e(outcome)}</span>'
+
+
 def feature_cell(r: dict | None) -> str:
     """A targeted feature spec's outcome."""
     if not r:
         return td("—", "")
-    if r["outcome"] == "agree":
-        return td("agree")
-    return td(f'<span class="bad">{e(r["outcome"])}</span>' if r["outcome"] in GROUPS["disputed"] else e(r["outcome"]))
+    return td(outcome_label(r["outcome"]))
 
 
 def coverage_page(checkers: dict[str, Checker], data: dict) -> str:
@@ -1299,7 +1302,7 @@ def run_details(r: dict, anchor: str, about: str) -> str:
     states = f", {r['states']:,} states" if r["states"] else ""
     output = r.get("output")  # older results kept none
     return (
-        f'<details id="run-{e(anchor)}"><summary><code>{e(r["model"])}</code>: {e(r["outcome"])}, {status}{states}, '
+        f'<details id="run-{e(anchor)}"><summary><code>{e(r["model"])}</code>: {outcome_label(r["outcome"])}, {status}{states}, '
         f"{r['seconds']:.1f} s</summary><p>{about}</p>"
         + (f"<pre><code>{e(output)}</code></pre>" if output else '<p class="muted">No output kept.</p>')
         + "</details>"
@@ -1322,7 +1325,7 @@ def model_table(c: Checker, checkers: dict[str, Checker], results: dict[str, dic
         if r is None:
             return [td("—", "")] * 4
         if r["outcome"] != "agree":
-            text = f'<span class="muted">{e(r["outcome"])}</span>'
+            text = outcome_label(r["outcome"])
             return [td(run_link(id, r, text) if link and id == c.id else text, "")] + [td("—", "")] * 3
         # A search that stops at a counterexample covers a share of the states that depends on its order.
         rate = None
