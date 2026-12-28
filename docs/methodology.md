@@ -409,6 +409,10 @@ runs can miss a result that comes up rarely.
 
 No number is a ratio to another checker.
 
+A real-specs run starts no model that could end past five and a half hours, so
+that a slow checker's job still ends in time to publish. Its pages say it timed
+out at N of M models, the rest are not counted, and it is not timed.
+
 A checker is timed when it solves at least 90% of the models of the real-specs
 track, that is, reaches the recorded result on them within the timeout. Every
 number is taken over the same models for every timed checker: those every timed

@@ -251,6 +251,7 @@ def examples(data: dict) -> dict:
         "counts": counts,
         "groups": groups(counts),
         "solved": counts["agree"],
+        "unrun": len(data.get("unrun", [])),
     }
 
 
@@ -261,7 +262,7 @@ TIMED_SHARE = 0.9
 
 def timed(data: dict) -> bool:
     s = examples(data)
-    return s["solved"] >= TIMED_SHARE * s["total"]
+    return not s["unrun"] and s["solved"] >= TIMED_SHARE * s["total"]
 
 
 def rate_per_min(count: int | None, seconds: float) -> float | None:

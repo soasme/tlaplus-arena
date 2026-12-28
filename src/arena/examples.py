@@ -31,6 +31,7 @@ COUNTS = re.compile(r"([\d,]+) states? generated(?:\s*\([^)]*\))?,\s*([\d,]+) di
 DEPTH = re.compile(r"The depth of the complete state graph search is ([\d,]+)\.")
 PROGRESS_DEPTH = re.compile(r"Progress\((\d+)\)")
 TAIL = 40  # lines of output kept from a run that does not agree
+BUDGET = 5.5 * 3600  # seconds within which every run of a job ends, so that it ends in time to write its results
 # Modules every checker provides, which a library must not shadow.
 STANDARD = {
     "Naturals",
@@ -198,14 +199,19 @@ def run_models(
     workers: int,
     timeout: float,
     memory_mb: float,
+    budget: float = float("inf"),
 ) -> dict:
     """Check each model, given with its checkout and the name its result goes by, timing each run.
 
+    It stops before a run that could end past `budget` seconds, and names the models not run.
     Returns what every result file of such runs holds.
     """
     runs = []
+    start = time.monotonic()
     for i, (model, root, name) in enumerate(chosen, 1):
         limit = model.timeout or timeout
+        if time.monotonic() - start + limit > budget:
+            break
         result = replace(check(checker, model, root, libraries, tools, workers, limit, memory_mb), model=name)
         runs.append(result)
         print(f"[{i}/{len(chosen)}] {name}: {result.outcome} in {result.seconds:.2f} s", flush=True)
@@ -218,6 +224,7 @@ def run_models(
         "memory_mb": memory_mb,
         "expected": {name: [m.expected, m.states] for m, _, name in chosen},
         "runs": [asdict(r) for r in runs],
+        "unrun": [name for _, _, name in chosen[len(runs) :]],
     }
 
 
@@ -242,7 +249,7 @@ def run(
 ) -> Path:
     """Check every model of the examples tier with the checker."""
     chosen = named(models(max_runtime, only), examples)
-    data = run_models(checker, chosen, libraries, tools, workers=workers, timeout=timeout, memory_mb=memory_mb)
+    data = run_models(checker, chosen, libraries, tools, workers=workers, timeout=timeout, memory_mb=memory_mb, budget=BUDGET)
     head = {
         "checker": checker.id,
         "revision": checker.revision(),
