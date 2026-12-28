@@ -321,7 +321,7 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         "added checkers.</li>"
         "<li><b>Real specs</b>: tlaplus/Examples models on which it reaches the result Examples records.</li>"
         "<li><b>CPU time</b> and <b>Memory</b>: total CPU time and median peak memory on the Examples models every timed "
-        f"checker solves (a checker solving fewer than {report.TIMED_SHARE:.0%} is not timed). Under a CPU time are the "
+        f"checker solves (a checker solving fewer than {report.TIMED_SHARE:.0%} is not timed with the others: see the Report page). Under a CPU time are the "
         "checker's place and the range over the timing rounds; checkers whose ranges overlap share a place (2=). "
         "Fast time on Examples "
         "does not imply robustness on random inputs.</li></ul>"
@@ -1045,7 +1045,8 @@ def scaling_section(checkers: dict[str, Checker], scaling: dict[str, dict]) -> s
     ]
     machines = sorted({d["machine"] for d in scaling.values()})
     method = (
-        f"One job runs every checker in turn on one runner, {rounds} times. A cell is the median of the rounds, with "
+        f"A job for each model runs every checker in turn on one runner, {rounds} times, so a sum spans several runners. "
+        "A cell is the median of the rounds, with "
         "the least and most below it; (tie) marks a time whose range overlaps the same checker's one-worker range."
         if rounds > 1
         else "These results hold one run of each, so they show no spread: small differences are noise."
@@ -1182,9 +1183,9 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
         + "<p>On small models the times mostly measure startup, which for TLC includes starting the JVM.</p>"
         f"<p>Every number below is taken over the same {shared} models ({shared_pass} exhaustive, {shared_viol} "
         f"counterexample): those every timed checker solves. A checker that solves fewer than {report.TIMED_SHARE:.0%} "
-        "of the models is not timed"
-        + (f"; {e(', '.join(untimed))} {'is' if len(untimed) == 1 else 'are'} not timed" if untimed else "")
-        + ".</p>"
+        "of the models is not timed with them"
+        + (f"; that leaves out {e(', '.join(untimed))}" if untimed else "")
+        + '. The <a href="{ROOT}report/index.html">Report</a> page times those beside TLC.</p>'
         + (
             f"<p>{e(', '.join(unexposed))} {'does' if len(unexposed) == 1 else 'do'} not expose these metrics "
             "(depth, states generated, distinct states).</p>"
@@ -1226,6 +1227,128 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
         + scaling_section(checkers, data.get("scaling", {}))
         + '<h2 id="models">Every model</h2><p>CPU time, peak memory, depth, state counts, and states per minute '
         "of each run that reaches the recorded result.</p>" + examples_matrix(checkers, {**data, "examples": ex}, cell)
+    )
+
+
+SKIPPED = "skipped (fuzztla)"
+
+
+def report_counts(d: dict) -> dict[str, int]:
+    """A checker's real-specs outcomes as the report's columns. Disputed includes the missed and false violations."""
+    s = report.examples(d)
+    return {
+        "agree": s["groups"]["agree"],
+        "missed": s["counts"]["missed violation"],
+        "false": s["counts"]["false violation"],
+        "unsupported": s["groups"]["unsupported"],
+        "failed": s["groups"]["failed"],
+        "disputed": s["groups"]["disputed"],
+        "total": s["total"],
+    }
+
+
+def report_timing(c: Checker, data: dict, perf: dict, places: dict, shared: int) -> str:
+    """A checker's CPU time: ranked, beside TLC on its own models, or why there is none."""
+    if not c.run:
+        return td("no command line", "", "wrap")
+    if c.id not in data["examples"]:
+        return td("not run yet", "")
+    d = data["examples"][c.id]
+    s = report.examples(d)
+    if not s["solved"]:
+        return td("solves 0 of the real specs", "", "wrap")
+    if (p := perf.get(c.id)) and p.get("cpu_seconds") is not None:
+        return td(f"{p['cpu_seconds']:.1f} s on {shared} models, place {places.get(c.id, '—')}", p["cpu_seconds"], "wrap")
+    if own := data["timing_own"].get(c.id):
+        both = report.timings({id: data["examples"][id] for id in own}, own)
+        n, mine = report.performance(both)
+        if (p := mine.get(c.id)) and p.get("cpu_seconds") is not None and (t := mine.get("tlc")):
+            rounds = own[c.id].get("rounds", 1)
+            return td(
+                f"not ranked: {p['cpu_seconds']:.1f} s, TLC {t['cpu_seconds']:.1f} s, on {n} models, {rounds} rounds",
+                "",
+                "wrap",
+            )
+    solved = [r for r in d["runs"] if r["outcome"] == "agree"]
+    total = sum(r.get("cpu_seconds") or r["seconds"] for r in solved)
+    return td(f"not ranked: {total:.1f} s on the {len(solved)} models it solves, one run", "", "wrap")
+
+
+def report_scaling(c: Checker, data: dict) -> str:
+    if not c.run:
+        return td("no command line", "", "wrap")
+    if not any("{workers}" in a for a in c.run):
+        return td("no worker option", "", "wrap")
+    if c.id in data["examples"] and not report.examples(data["examples"][c.id])["solved"]:
+        return td("solves 0 of the real specs", "", "wrap")
+    if c.id not in data["scaling"]:
+        return td("not run yet", "")
+    s = report.scaling(data["scaling"][c.id])
+    if not s["models"]:
+        return td(f"solves none of the {s['total']} scaling models in every run", "", "wrap")
+    times = " / ".join(f"{s['seconds'][n][0]:.1f}" for n in sorted(s["seconds"]))
+    return td(f"{times} s on {s['models']}/{s['total']}", "", "wrap")
+
+
+def report_page(checkers: dict[str, Checker], data: dict) -> str:
+    """Every checker's coverage and performance in one table."""
+    counts = {id: report_counts(d) for id, d in data["examples"].items() if id in checkers}
+    shared, perf = report.performance(data["timing"])
+    places = report.ranks(perf, "cpu_range")
+
+    def order(c: Checker) -> tuple:
+        k = counts.get(c.id)
+        if not k:
+            return (c.id != "tlc", True, 0, 0, 0, 0, c.name.lower())
+        wrong = k["missed"] + k["false"]
+        unchecked = (k["unsupported"] + k["failed"]) / k["total"]
+        return (c.id != "tlc", False, wrong, unchecked, -k["agree"] / k["total"], k["disputed"], c.name.lower())
+
+    columns = ("agree", "missed", "false", "unsupported", "failed", "disputed")
+    rows = []
+    for c in sorted(checkers.values(), key=order):
+        if k := counts.get(c.id):
+            cells = "".join(td(f"{k[n]}/{k['total']}" if n == "agree" else k[n], k[n]) for n in columns)
+        else:
+            why = "no command line" if not c.run else "not run yet"
+            cells = td(why, "", "wrap") + td("—", "") * (len(columns) - 1)
+        if not (c.preset or c.id == "tlc"):
+            pbt = td(SKIPPED, "", "wrap")
+        elif c.id == "tlc":
+            pbt = td("the reference", "", "wrap")
+        elif conf := data["conformance"].get(c.id):
+            s = report.conformance(conf)
+            pbt = td(f"{pct(s['share']['agree'])} agree, {s['groups']['disputed']:,} disputed", s["share"]["agree"], "wrap")
+        else:
+            pbt = td("not run yet", "")
+        rows.append(name_cell(c) + cells + pbt + report_timing(c, data, perf, places, shared) + report_scaling(c, data))
+    covered = sum(1 for id in checkers if id in counts)
+    return (
+        f"<p>Coverage and performance of every checker. {covered} of {len(checkers)} have coverage.</p>"
+        "<p>The six counts are of the models of tlaplus/Examples, against the result Examples records, so they are "
+        "taken the same way for every checker. <b>Missed</b> and <b>false</b> violations are among the <b>disputed</b>. "
+        "Rows are ordered by fewer missed and false violations, then fewer unsupported and failed, then more agreement, "
+        "then fewer disputed; TLC first. FuzzTLA's generated-module tracks need a FuzzTLA preset: the checkers without "
+        f"one read {SKIPPED}. The overview's rank is taken on those tracks, not on this table.</p>"
+        f"<p><b>CPU time</b> is ranked only for checkers that solve at least {report.TIMED_SHARE:.0%} of the models. "
+        "The others are timed beside TLC on the models they solve, so their times compare with TLC's in the same cell "
+        "and with no other row. <b>Scaling</b> is wall-clock seconds at 1 / 2 / 4 workers, summed over the fixed models "
+        "the checker solves, so rows with different counts did not run the same work.</p>"
+        + table(
+            [
+                "Checker",
+                "Agree",
+                "Missed",
+                "False",
+                "Unsupported",
+                "Failed",
+                "Disputed",
+                "FuzzTLA PBT",
+                "CPU time (timing)",
+                "1 / 2 / 4 workers (scaling)",
+            ],
+            rows,
+        )
     )
 
 
@@ -1374,8 +1497,8 @@ def performance_of(c: Checker, checkers: dict[str, Checker], data: dict) -> str:
                 if report.timed(d)
                 else f"<p>Not timed.{cut_short(s)}</p>"
                 if s["unrun"]
-                else f"<p>Not timed: it reaches {s['solved']} of {s['total']} recorded results, fewer than "
-                f"{report.TIMED_SHARE:.0%}.</p>"
+                else f"<p>Not timed with the others: it reaches {s['solved']} of {s['total']} recorded results, fewer than "
+                f'{report.TIMED_SHARE:.0%}. The <a href="{{ROOT}}report/index.html">Report</a> page times it beside TLC.</p>'
             )
             if link:
                 out.append(
@@ -1608,6 +1731,13 @@ def build(results: Path, out: Path, checkers: dict[str, Checker]) -> None:
             "Tracks",
             "Each checker on public specs beyond tlaplus/Examples, pinned at commits.",
             corpus_page(checkers, data),
+        ),
+        page(
+            "report",
+            "Report",
+            "Tracks",
+            "Every checker's coverage and performance.",
+            report_page(checkers, data),
         ),
         page("findings", "Findings", "Tracks", "Confirmed defects FuzzTLA filed, per checker.", findings_page(checkers, data)),
         *(
