@@ -3,7 +3,7 @@
 ## 2026-12-29
 
 - Add a Report page, and time every checker: those under 90% beside TLC, and scaling in one job per model.
-- Measure Manyan v0.37.4, from its release.
+- Measure Manyan v0.37.5, from its release.
 
 ## 2026-12-28
 
