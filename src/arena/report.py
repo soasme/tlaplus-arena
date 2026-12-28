@@ -107,10 +107,12 @@ RANKED = ("conformance", "gbt")
 
 
 def ranking(data: dict) -> dict[str, dict]:
-    """Each checker's place, on its missed and false violations, then its share of unsupported and failed modules.
+    """Each checker's place, on four keys in order.
 
-    Both are pooled over the ranked tracks. A violation dispute that a judgment
-    settled for the checker is left out. `place` is None for a checker without a
+    Fewer missed and false violations, then a smaller share of unsupported and
+    failed modules, both pooled over the ranked tracks. Then more PBT agreement,
+    then fewer PBT disputes. A violation dispute that a judgment settled for the
+    checker is left out of the first key. `place` is None for a checker without a
     result on every ranked track for the same corpus as most: its numbers cover
     other modules. TLC, the reference, is not ranked. Equal numbers share a
     place, shown as "2=".
@@ -130,8 +132,17 @@ def ranking(data: dict) -> dict[str, dict]:
             "failed_share": failed / compared if compared else 0,
             "complete": len(mine) == len(tracks) and all(c.get("corpus_id") == corpus for c, corpus in mine),
         }
-    # The share to the 0.01% the site shows, so that equal figures tie.
-    keys = {id: (r["violations"], round(r["failed_share"], 4)) for id, r in out.items() if r["complete"]}
+    # PBT's counts alone: each checker's share that agrees, and its disputes.
+    pbt = {}
+    for id, c in data.get("conformance", {}).items():
+        g = groups(c["counts"])
+        pbt[id] = (g["agree"] / (sum(g.values()) or 1), g["disputed"])
+    # Each share to the precision the site shows (0.01% and 0.1%), so that equal figures tie.
+    keys = {
+        id: (r["violations"], round(r["failed_share"], 4), -round(pbt.get(id, (0, 0))[0], 3), pbt.get(id, (0, 0))[1])
+        for id, r in out.items()
+        if r["complete"]
+    }
     for id, r in out.items():
         r["place"] = None
         if id in keys:
