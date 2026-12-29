@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30
+
+- Measure Manyan v0.38.1, from its release; the results with v0.38.0 stay at tag [results-manyan-0.38.0](https://github.com/soasme/tlaplus-arena/tree/results-manyan-0.38.0).
+
 ## 2026-12-29
 
 - Measure Manyan v0.38.0, from its release; the results with v0.37.5 stay at tag [results-manyan-0.37.5](https://github.com/soasme/tlaplus-arena/tree/results-manyan-0.37.5).
