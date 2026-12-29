@@ -1,0 +1,2686 @@
+{
+ "checker": "tlac",
+ "revision": "02fb55033222",
+ "tlc": "cc8aa01",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-28",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52204041932",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "Bakery-Boulangerie/MCBakery": [
+   "pass",
+   655200
+  ],
+  "Bakery-Boulangerie/MCBoulanger": [
+   "pass",
+   null
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC": [
+   "pass",
+   0
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC": [
+   "pass",
+   0
+  ],
+  "Chameneos/Chameneos": [
+   "pass",
+   34534
+  ],
+  "CheckpointCoordination/MCCheckpointCoordination": [
+   "pass",
+   null
+  ],
+  "CheckpointCoordination/MCCheckpointCoordinationFailure": [
+   "violation",
+   null
+  ],
+  "CigaretteSmokers/CigaretteSmokers": [
+   "pass",
+   6
+  ],
+  "CoffeeCan/CoffeeCan1000Beans": [
+   "pass",
+   501500
+  ],
+  "CoffeeCan/CoffeeCan100Beans": [
+   "pass",
+   5150
+  ],
+  "DieHard/DieHard": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHarder": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHardest": [
+   "violation",
+   null
+  ],
+  "DiningPhilosophers/DiningPhilosophers": [
+   "pass",
+   58
+  ],
+  "DiningPhilosophers/DiningPhilosophersPCal": [
+   "pass",
+   67
+  ],
+  "DiningPhilosophers/DiningPhilosophers_anim": [
+   "pass",
+   58
+  ],
+  "Disruptor/MCDisruptor_MPMC": [
+   "pass",
+   112929
+  ],
+  "Disruptor/MCDisruptor_MPMC_liveliness": [
+   "pass",
+   14365
+  ],
+  "Disruptor/MCDisruptor_SPMC": [
+   "pass",
+   8496
+  ],
+  "FiniteMonotonic/MCDistributedReplicatedLog": [
+   "violation",
+   null
+  ],
+  "FlashProtocol/MCFlashWithMutex": [
+   "pass",
+   2024
+  ],
+  "FlashProtocol/MCFlashWithMutexLive": [
+   "pass",
+   8096
+  ],
+  "GameOfLife/GameOfLife": [
+   "pass",
+   65536
+  ],
+  "GermanProtocol/MCGermanCMPWithMutex": [
+   "pass",
+   1107
+  ],
+  "GermanProtocol/MCGermanControl": [
+   "pass",
+   735
+  ],
+  "GermanProtocol/MCGermanData": [
+   "pass",
+   852
+  ],
+  "Huang/Huang": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVSSafetySmall": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVsnap": [
+   "pass",
+   null
+  ],
+  "LearnProofs/MCFindHighest": [
+   "pass",
+   742
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringMedium": [
+   "pass",
+   null
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringSmall": [
+   "pass",
+   8554
+  ],
+  "LoopInvariance/MCBinarySearch": [
+   "pass",
+   27953
+  ],
+  "LoopInvariance/MCQuicksort": [
+   "pass",
+   4548
+  ],
+  "Majority/MCMajority": [
+   "pass",
+   2733
+  ],
+  "MisraReachability/MCParReach": [
+   "pass",
+   393
+  ],
+  "MisraReachability/MCReachabilityTestAllGraphs": [
+   "pass",
+   0
+  ],
+  "MisraReachability/MCReachabilityTestRandomGraphs": [
+   "pass",
+   0
+  ],
+  "MissionariesAndCannibals/MissionariesAndCannibals": [
+   "violation",
+   null
+  ],
+  "Moving_Cat_Puzzle/CatEvenBoxes": [
+   "pass",
+   48
+  ],
+  "Moving_Cat_Puzzle/CatOddBoxes": [
+   "pass",
+   30
+  ],
+  "MultiCarElevator/ElevatorLivenessMedium": [
+   "pass",
+   4122
+  ],
+  "MultiCarElevator/ElevatorSafetySmall": [
+   "pass",
+   4122
+  ],
+  "MultiPaxos-SMR/MultiPaxos_MC_small": [
+   "pass",
+   343796
+  ],
+  "N-Queens/Queens.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "N-Queens/QueensPluscal.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "NanoBlockchain/MCNanoMedium": [
+   "pass",
+   530587
+  ],
+  "NanoBlockchain/MCNanoSmall": [
+   "pass",
+   3003
+  ],
+  "Paxos/MCConsensus": [
+   "pass",
+   4
+  ],
+  "Paxos/MCPaxos": [
+   "pass",
+   25
+  ],
+  "Paxos/MCVoting": [
+   "pass",
+   77
+  ],
+  "PaxosHowToWinATuringAward/MCConsensus": [
+   "pass",
+   4
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosSmall": [
+   "pass",
+   null
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosTiny": [
+   "pass",
+   3921
+  ],
+  "PaxosHowToWinATuringAward/MCVoting": [
+   "pass",
+   6752
+  ],
+  "Prisoners/Prisoners": [
+   "pass",
+   214
+  ],
+  "Prisoners_Single_Switch/Prisoner": [
+   "pass",
+   16
+  ],
+  "Prisoners_Single_Switch/PrisonerLightUnknown": [
+   "pass",
+   62
+  ],
+  "Prisoners_Single_Switch/PrisonerSolo": [
+   "pass",
+   2
+  ],
+  "Prisoners_Single_Switch/PrisonerSoloLightUnknown": [
+   "pass",
+   4
+  ],
+  "ReadersWriters/MC": [
+   "pass",
+   21527
+  ],
+  "SDP_Verification/SDP_Attack_New_Solution_Spec/MC": [
+   "pass",
+   2881
+  ],
+  "SDP_Verification/SDP_Attack_Spec/MC": [
+   "violation",
+   null
+  ],
+  "SimplifiedFastPaxos/FastPaxos": [
+   "pass",
+   25617
+  ],
+  "SimplifiedFastPaxos/Paxos": [
+   "pass",
+   1207
+  ],
+  "SingleLaneBridge/MC": [
+   "pass",
+   3605
+  ],
+  "SlidingPuzzles/SlidingPuzzles": [
+   "violation",
+   null
+  ],
+  "SlidingPuzzles/SlidingPuzzles_anim": [
+   "violation",
+   null
+  ],
+  "SlushProtocol/SlushMedium": [
+   "pass",
+   null
+  ],
+  "SlushProtocol/SlushSmall": [
+   "pass",
+   274678
+  ],
+  "SpanningTree/SpanTree": [
+   "pass",
+   1236
+  ],
+  "SpanningTree/SpanTreeRandom": [
+   "pass",
+   null
+  ],
+  "SpanningTree/SpanTreeTest4Nodes": [
+   "pass",
+   3984
+  ],
+  "SpecificationRefinement/abstract": [
+   "pass",
+   4
+  ],
+  "SpecificationRefinement/bad": [
+   "violation",
+   null
+  ],
+  "SpecificationRefinement/good": [
+   "pass",
+   9
+  ],
+  "SpecifyingSystems/AdvancedExamples/MCInnerSequential": [
+   "pass",
+   3528
+  ],
+  "SpecifyingSystems/AsynchronousInterface/AsynchInterface": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/Channel": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/PrintValues": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/CachingMemory/MCInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/CachingMemory/MCWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/FIFO/MCInnerFIFO": [
+   "pass",
+   3864
+  ],
+  "SpecifyingSystems/HourClock/HourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/HourClock/HourClock2": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/LiveHourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/MCLiveInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/Liveness/MCLiveWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/RealTime/MCRealTimeHourClock": [
+   "violation",
+   null
+  ],
+  "SpecifyingSystems/SimpleMath/SimpleMath": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/TLC/ABCorrectness": [
+   "pass",
+   20
+  ],
+  "SpecifyingSystems/TLC/MCAlternatingBit": [
+   "pass",
+   240
+  ],
+  "StaleViewShrink/StaleShrink": [
+   "pass",
+   16848
+  ],
+  "StaleViewShrink/StaleShrinkV6Wait2x": [
+   "pass",
+   43348
+  ],
+  "StaleViewShrink/StaleShrinkV3Cascade": [
+   "violation",
+   null
+  ],
+  "StaleViewShrink/StaleShrinkV6TooShort": [
+   "violation",
+   null
+  ],
+  "Stones/Stones": [
+   "pass",
+   0
+  ],
+  "TLC/TestGraphs": [
+   "pass",
+   2590
+  ],
+  "TeachingConcurrency/Simple": [
+   "pass",
+   723
+  ],
+  "TeachingConcurrency/SimpleRegular": [
+   "pass",
+   277726
+  ],
+  "TransitiveClosure/TransitiveClosure": [
+   "pass",
+   0
+  ],
+  "TwoPhase/MCTwoPhase": [
+   "pass",
+   4
+  ],
+  "YoYo/MCYoYoNoPruning": [
+   "pass",
+   60
+  ],
+  "YoYo/MCYoYoPruning": [
+   "pass",
+   102
+  ],
+  "YoYo/YoYoAllGraphs": [
+   "pass",
+   26731
+  ],
+  "acp/ACP_NB_TLC": [
+   "pass",
+   4284
+  ],
+  "acp/ACP_NB_WRONG_TLC": [
+   "violation",
+   null
+  ],
+  "acp/ACP_SB_TLC": [
+   "pass",
+   54944
+  ],
+  "allocator/AllocatorImplementation": [
+   "pass",
+   17701
+  ],
+  "allocator/AllocatorRefinement": [
+   "pass",
+   1690
+  ],
+  "allocator/SchedulingAllocator": [
+   "pass",
+   1690
+  ],
+  "allocator/SimpleAllocator": [
+   "pass",
+   400
+  ],
+  "barriers/Barrier": [
+   "pass",
+   64
+  ],
+  "barriers/Barriers": [
+   "pass",
+   29279
+  ],
+  "bcastByz/bcastByz": [
+   "pass",
+   14424
+  ],
+  "bcastByz/bcastByzNoBcast": [
+   "pass",
+   45
+  ],
+  "braf/BufferedRandomAccessFile": [
+   "pass",
+   3316
+  ],
+  "btree/MCbtree": [
+   "pass",
+   374727
+  ],
+  "btree/kvstore": [
+   "pass",
+   2641
+  ],
+  "byihive/VoucherCancel": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherIssue": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherLifeCycle": [
+   "pass",
+   64
+  ],
+  "byihive/VoucherRedeem": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherTransfer": [
+   "pass",
+   4197
+  ],
+  "byzpaxos/Consensus": [
+   "pass",
+   4
+  ],
+  "byzpaxos/VoteProof": [
+   "pass",
+   6962
+  ],
+  "cf1s-folklore/cf1s_folklore": [
+   "pass",
+   null
+  ],
+  "chang_roberts/MCChangRoberts": [
+   "pass",
+   137
+  ],
+  "dag-consensus/BlockDagTest": [
+   "pass",
+   null
+  ],
+  "dag-consensus/TLCSailfish1": [
+   "pass",
+   109604
+  ],
+  "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC": [
+   "pass",
+   null
+  ],
+  "echo/MCEcho": [
+   "pass",
+   75
+  ],
+  "ewd426/TokenRing": [
+   "pass",
+   46656
+  ],
+  "ewd687a/MCEWD687a": [
+   "pass",
+   null
+  ],
+  "ewd840/EWD840": [
+   "pass",
+   302
+  ],
+  "ewd840/SyncTerminationDetection": [
+   "pass",
+   129
+  ],
+  "ewd998/AsyncTerminationDetection": [
+   "pass",
+   4097
+  ],
+  "ewd998/EWD998ChanID": [
+   "pass",
+   14
+  ],
+  "ewd998/EWD998PCal": [
+   "pass",
+   321370
+  ],
+  "glowingRaccoon/clean": [
+   "pass",
+   63
+  ],
+  "glowingRaccoon/product": [
+   "pass",
+   305
+  ],
+  "glowingRaccoon/stages": [
+   "pass",
+   83
+  ],
+  "lamport_mutex/MCLamportMutex": [
+   "pass",
+   724274
+  ],
+  "locks_auxiliary_vars/Lock": [
+   "pass",
+   12
+  ],
+  "locks_auxiliary_vars/LockHS": [
+   "pass",
+   28
+  ],
+  "locks_auxiliary_vars/Peterson": [
+   "pass",
+   42
+  ],
+  "nbacc_ray97/nbacc_ray97": [
+   "pass",
+   3016
+  ],
+  "nbacg_guer01/nbacg_guer01": [
+   "pass",
+   24922
+  ],
+  "spanning/MC_spanning": [
+   "violation",
+   null
+  ],
+  "sums_even/MC_sums_even": [
+   "pass",
+   0
+  ],
+  "tcp/MCtcp": [
+   "pass",
+   1182
+  ],
+  "tower_of_hanoi/Hanoi.toolbox/Model_1/MC": [
+   "violation",
+   null
+  ],
+  "tower_of_hanoi/Hanoi_anim": [
+   "violation",
+   null
+  ],
+  "transaction_commit/2PCwithBTM": [
+   "pass",
+   1245
+  ],
+  "transaction_commit/PaxosCommit": [
+   "pass",
+   1321761
+  ],
+  "transaction_commit/TCommit": [
+   "pass",
+   34
+  ],
+  "transaction_commit/TwoPhase": [
+   "pass",
+   288
+  ]
+ },
+ "runs": [
+  {
+   "model": "Bakery-Boulangerie/MCBakery",
+   "status": 0,
+   "seconds": 8.859,
+   "cpu_seconds": 26.364,
+   "rss_mb": 219.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Bakery-Boulangerie/MCBoulanger",
+   "status": 0,
+   "seconds": 4.516,
+   "cpu_seconds": 14.19,
+   "rss_mb": 185.3,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC",
+   "status": 0,
+   "seconds": 0.594,
+   "cpu_seconds": 0.874,
+   "rss_mb": 68.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC",
+   "status": 0,
+   "seconds": 1.157,
+   "cpu_seconds": 2.232,
+   "rss_mb": 223.3,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Chameneos/Chameneos",
+   "status": 0,
+   "seconds": 10.261,
+   "cpu_seconds": 10.652,
+   "rss_mb": 183.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordination",
+   "status": 0,
+   "seconds": 6.666,
+   "cpu_seconds": 16.584,
+   "rss_mb": 96.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordinationFailure",
+   "status": 6,
+   "seconds": 64.16,
+   "cpu_seconds": 188.946,
+   "rss_mb": 4188.2,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "MCCheckpointCoordinationFailure | front end crash | exit 6: tlac: front end crash: java.lang.OutOfMemoryError: Java heap space | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "CigaretteSmokers/CigaretteSmokers",
+   "status": 0,
+   "seconds": 0.78,
+   "cpu_seconds": 1.182,
+   "rss_mb": 72.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan1000Beans",
+   "status": 0,
+   "seconds": 3.235,
+   "cpu_seconds": 3.932,
+   "rss_mb": 80.3,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan100Beans",
+   "status": 0,
+   "seconds": 0.847,
+   "cpu_seconds": 1.235,
+   "rss_mb": 70.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "DieHard/DieHard",
+   "status": 12,
+   "seconds": 0.645,
+   "cpu_seconds": 0.903,
+   "rss_mb": 66.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "DieHard/MCDieHarder",
+   "status": 12,
+   "seconds": 0.77,
+   "cpu_seconds": 1.107,
+   "rss_mb": 69.7,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "DieHard/MCDieHardest",
+   "status": 4,
+   "seconds": 0.49,
+   "cpu_seconds": 1.066,
+   "rss_mb": 75.2,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "MCDieHardest | refused | refused: assumption with non-constant operator at line 59, col 8 to line 60, col 37 of module DieHardest | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers",
+   "status": 0,
+   "seconds": 1.376,
+   "cpu_seconds": 1.965,
+   "rss_mb": 74.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophersPCal",
+   "status": 0,
+   "seconds": 1.467,
+   "cpu_seconds": 2.205,
+   "rss_mb": 85.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers_anim",
+   "status": 4,
+   "seconds": 0.226,
+   "cpu_seconds": 0.322,
+   "rss_mb": 47.2,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "DiningPhilosophers_anim | refused | failed: tlc2.tool.ConfigFileException: TLC found an error in the configuration file at line 5 | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC",
+   "status": 0,
+   "seconds": 1.343,
+   "cpu_seconds": 2.264,
+   "rss_mb": 78.7,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC_liveliness",
+   "status": 0,
+   "seconds": 1.744,
+   "cpu_seconds": 2.763,
+   "rss_mb": 87.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_SPMC",
+   "status": 0,
+   "seconds": 1.699,
+   "cpu_seconds": 2.609,
+   "rss_mb": 94.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "FiniteMonotonic/MCDistributedReplicatedLog",
+   "status": 4,
+   "seconds": 0.471,
+   "cpu_seconds": 1.113,
+   "rss_mb": 81.1,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "MCDistributedReplicatedLog | refused | refused: VIEW with temporal properties | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutex",
+   "status": 0,
+   "seconds": 1.816,
+   "cpu_seconds": 4.019,
+   "rss_mb": 96.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutexLive",
+   "status": 0,
+   "seconds": 2.677,
+   "cpu_seconds": 7.061,
+   "rss_mb": 96.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "GameOfLife/GameOfLife",
+   "status": 0,
+   "seconds": 1.457,
+   "cpu_seconds": 3.402,
+   "rss_mb": 71.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "GermanProtocol/MCGermanCMPWithMutex",
+   "status": 0,
+   "seconds": 1.08,
+   "cpu_seconds": 1.624,
+   "rss_mb": 74.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "GermanProtocol/MCGermanControl",
+   "status": 0,
+   "seconds": 1.601,
+   "cpu_seconds": 2.466,
+   "rss_mb": 84.7,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "GermanProtocol/MCGermanData",
+   "status": 0,
+   "seconds": 2.646,
+   "cpu_seconds": 6.721,
+   "rss_mb": 91.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Huang/Huang",
+   "status": 4,
+   "seconds": 0.472,
+   "cpu_seconds": 1.153,
+   "rss_mb": 80.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "Huang | refused | failed: util.Assert$TLCRuntimeException: The constraint ALIAS specified in the configuration file | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "KeyValueStore/MCKVSSafetySmall",
+   "status": 0,
+   "seconds": 2.435,
+   "cpu_seconds": 7.389,
+   "rss_mb": 73.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "KeyValueStore/MCKVsnap",
+   "status": 4,
+   "seconds": 0.489,
+   "cpu_seconds": 1.154,
+   "rss_mb": 79.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "MCKVsnap | refused | refused: SYMMETRY with temporal properties | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "LearnProofs/MCFindHighest",
+   "status": 0,
+   "seconds": 0.892,
+   "cpu_seconds": 1.456,
+   "rss_mb": 74.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringMedium",
+   "status": 0,
+   "seconds": 1.532,
+   "cpu_seconds": 2.802,
+   "rss_mb": 78.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringSmall",
+   "status": 0,
+   "seconds": 1.37,
+   "cpu_seconds": 2.17,
+   "rss_mb": 80.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "LoopInvariance/MCBinarySearch",
+   "status": 0,
+   "seconds": 1.556,
+   "cpu_seconds": 2.605,
+   "rss_mb": 145.7,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "LoopInvariance/MCQuicksort",
+   "status": 0,
+   "seconds": 13.303,
+   "cpu_seconds": 21.876,
+   "rss_mb": 129.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Majority/MCMajority",
+   "status": 0,
+   "seconds": 0.773,
+   "cpu_seconds": 1.168,
+   "rss_mb": 70.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MisraReachability/MCParReach",
+   "status": 0,
+   "seconds": 4.249,
+   "cpu_seconds": 6.127,
+   "rss_mb": 426.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestAllGraphs",
+   "status": 0,
+   "seconds": 2.92,
+   "cpu_seconds": 4.819,
+   "rss_mb": 292.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestRandomGraphs",
+   "status": 4,
+   "seconds": 0.973,
+   "cpu_seconds": 2.314,
+   "rss_mb": 238.5,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "MCReachabilityTestRandomGraphs | refused | refused: assumption with non-constant operator at line 8, col 8 to line 8, col 37 of module MCReachabilityTest | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MissionariesAndCannibals/MissionariesAndCannibals",
+   "status": 12,
+   "seconds": 0.804,
+   "cpu_seconds": 1.221,
+   "rss_mb": 70.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatEvenBoxes",
+   "status": 0,
+   "seconds": 0.869,
+   "cpu_seconds": 1.292,
+   "rss_mb": 70.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatOddBoxes",
+   "status": 0,
+   "seconds": 0.823,
+   "cpu_seconds": 1.222,
+   "rss_mb": 71.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MultiCarElevator/ElevatorLivenessMedium",
+   "status": 0,
+   "seconds": 2.537,
+   "cpu_seconds": 6.251,
+   "rss_mb": 122.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MultiCarElevator/ElevatorSafetySmall",
+   "status": 0,
+   "seconds": 1.999,
+   "cpu_seconds": 2.963,
+   "rss_mb": 98.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MultiPaxos-SMR/MultiPaxos_MC_small",
+   "status": 0,
+   "seconds": 2.121,
+   "cpu_seconds": 4.157,
+   "rss_mb": 93.7,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "N-Queens/Queens.toolbox/FourQueens/MC",
+   "status": 12,
+   "seconds": 0.978,
+   "cpu_seconds": 1.529,
+   "rss_mb": 78.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "N-Queens/QueensPluscal.toolbox/FourQueens/MC",
+   "status": 12,
+   "seconds": 1.262,
+   "cpu_seconds": 1.934,
+   "rss_mb": 81.3,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "NanoBlockchain/MCNanoMedium",
+   "status": 0,
+   "seconds": 3.434,
+   "cpu_seconds": 8.936,
+   "rss_mb": 98.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "NanoBlockchain/MCNanoSmall",
+   "status": 0,
+   "seconds": 1.959,
+   "cpu_seconds": 3.123,
+   "rss_mb": 96.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Paxos/MCConsensus",
+   "status": 0,
+   "seconds": 0.779,
+   "cpu_seconds": 1.479,
+   "rss_mb": 85.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Paxos/MCPaxos",
+   "status": 0,
+   "seconds": 2.24,
+   "cpu_seconds": 3.571,
+   "rss_mb": 132.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Paxos/MCVoting",
+   "status": 0,
+   "seconds": 1.283,
+   "cpu_seconds": 2.224,
+   "rss_mb": 98.3,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCConsensus",
+   "status": 0,
+   "seconds": 0.781,
+   "cpu_seconds": 1.527,
+   "rss_mb": 82.7,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosSmall",
+   "status": 0,
+   "seconds": 6.527,
+   "cpu_seconds": 19.793,
+   "rss_mb": 107.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosTiny",
+   "status": 0,
+   "seconds": 2.53,
+   "cpu_seconds": 4.138,
+   "rss_mb": 108.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCVoting",
+   "status": 0,
+   "seconds": 1.456,
+   "cpu_seconds": 2.615,
+   "rss_mb": 103.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners/Prisoners",
+   "status": 0,
+   "seconds": 1.024,
+   "cpu_seconds": 1.565,
+   "rss_mb": 72.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/Prisoner",
+   "status": 0,
+   "seconds": 0.964,
+   "cpu_seconds": 1.441,
+   "rss_mb": 72.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerLightUnknown",
+   "status": 0,
+   "seconds": 0.996,
+   "cpu_seconds": 1.507,
+   "rss_mb": 73.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSolo",
+   "status": 0,
+   "seconds": 0.844,
+   "cpu_seconds": 1.286,
+   "rss_mb": 72.7,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSoloLightUnknown",
+   "status": 0,
+   "seconds": 0.867,
+   "cpu_seconds": 1.313,
+   "rss_mb": 72.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ReadersWriters/MC",
+   "status": 0,
+   "seconds": 1.317,
+   "cpu_seconds": 1.96,
+   "rss_mb": 74.7,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_New_Solution_Spec/MC",
+   "status": 0,
+   "seconds": 3.171,
+   "cpu_seconds": 8.817,
+   "rss_mb": 155.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_Spec/MC",
+   "status": 12,
+   "seconds": 3.188,
+   "cpu_seconds": 8.491,
+   "rss_mb": 122.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "SimplifiedFastPaxos/FastPaxos",
+   "status": 0,
+   "seconds": 1.882,
+   "cpu_seconds": 4.005,
+   "rss_mb": 85.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SimplifiedFastPaxos/Paxos",
+   "status": 0,
+   "seconds": 1.232,
+   "cpu_seconds": 1.919,
+   "rss_mb": 81.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SingleLaneBridge/MC",
+   "status": 0,
+   "seconds": 1.662,
+   "cpu_seconds": 2.514,
+   "rss_mb": 84.7,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles",
+   "status": 6,
+   "seconds": 1.082,
+   "cpu_seconds": 1.595,
+   "rss_mb": 69.2,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "SlidingPuzzles | exit 6 | Error: internal error: C errored where TLC did not | ? | trace 0 states | build 0.8s search ?s",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles_anim",
+   "status": 4,
+   "seconds": 0.463,
+   "cpu_seconds": 1.097,
+   "rss_mb": 79.9,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "SlidingPuzzles_anim | refused | failed: util.Assert$TLCRuntimeException: The invariant ALIAS specified in the configuration file | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SlushProtocol/SlushMedium",
+   "status": 0,
+   "seconds": 12.659,
+   "cpu_seconds": 46.338,
+   "rss_mb": 322.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SlushProtocol/SlushSmall",
+   "status": 0,
+   "seconds": 1.862,
+   "cpu_seconds": 3.464,
+   "rss_mb": 84.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpanningTree/SpanTree",
+   "status": 0,
+   "seconds": 1.147,
+   "cpu_seconds": 1.748,
+   "rss_mb": 71.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpanningTree/SpanTreeRandom",
+   "status": 4,
+   "seconds": 0.441,
+   "cpu_seconds": 0.912,
+   "rss_mb": 77.9,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "SpanTreeRandom | refused | refused: standard operator RandomElement at line 15, col 27 to line 15, col 59 of module SpanTreeRandom | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpanningTree/SpanTreeTest4Nodes",
+   "status": 0,
+   "seconds": 1.21,
+   "cpu_seconds": 1.818,
+   "rss_mb": 73.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecificationRefinement/abstract",
+   "status": 0,
+   "seconds": 0.673,
+   "cpu_seconds": 0.962,
+   "rss_mb": 68.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecificationRefinement/bad",
+   "status": 13,
+   "seconds": 1.061,
+   "cpu_seconds": 1.44,
+   "rss_mb": 70.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "SpecificationRefinement/good",
+   "status": 0,
+   "seconds": 1.209,
+   "cpu_seconds": 1.652,
+   "rss_mb": 71.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AdvancedExamples/MCInnerSequential",
+   "status": 0,
+   "seconds": 1.554,
+   "cpu_seconds": 2.136,
+   "rss_mb": 74.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/AsynchInterface",
+   "status": 0,
+   "seconds": 0.696,
+   "cpu_seconds": 1.021,
+   "rss_mb": 68.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/Channel",
+   "status": 0,
+   "seconds": 0.714,
+   "cpu_seconds": 1.041,
+   "rss_mb": 69.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/PrintValues",
+   "status": 0,
+   "seconds": 0.6,
+   "cpu_seconds": 0.856,
+   "rss_mb": 67.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCInternalMemory",
+   "status": 0,
+   "seconds": 0.827,
+   "cpu_seconds": 1.193,
+   "rss_mb": 69.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCWriteThroughCache",
+   "status": 0,
+   "seconds": 1.636,
+   "cpu_seconds": 2.491,
+   "rss_mb": 86.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/FIFO/MCInnerFIFO",
+   "status": 0,
+   "seconds": 0.872,
+   "cpu_seconds": 1.24,
+   "rss_mb": 70.7,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock",
+   "status": 0,
+   "seconds": 0.625,
+   "cpu_seconds": 0.884,
+   "rss_mb": 67.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock2",
+   "status": 0,
+   "seconds": 0.621,
+   "cpu_seconds": 0.861,
+   "rss_mb": 64.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/LiveHourClock",
+   "status": 0,
+   "seconds": 0.831,
+   "cpu_seconds": 1.19,
+   "rss_mb": 68.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveInternalMemory",
+   "status": 0,
+   "seconds": 1.148,
+   "cpu_seconds": 1.584,
+   "rss_mb": 71.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveWriteThroughCache",
+   "status": 0,
+   "seconds": 1.872,
+   "cpu_seconds": 3.837,
+   "rss_mb": 92.3,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/RealTime/MCRealTimeHourClock",
+   "status": 13,
+   "seconds": 0.714,
+   "cpu_seconds": 1.011,
+   "rss_mb": 68.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "SpecifyingSystems/SimpleMath/SimpleMath",
+   "status": 0,
+   "seconds": 0.458,
+   "cpu_seconds": 0.661,
+   "rss_mb": 66.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/TLC/ABCorrectness",
+   "status": 0,
+   "seconds": 0.742,
+   "cpu_seconds": 1.064,
+   "rss_mb": 69.7,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/TLC/MCAlternatingBit",
+   "status": 0,
+   "seconds": 1.343,
+   "cpu_seconds": 1.859,
+   "rss_mb": 73.3,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrink",
+   "status": 0,
+   "seconds": 0.976,
+   "cpu_seconds": 1.575,
+   "rss_mb": 70.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6Wait2x",
+   "status": 0,
+   "seconds": 0.966,
+   "cpu_seconds": 1.583,
+   "rss_mb": 71.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV3Cascade",
+   "status": 12,
+   "seconds": 0.949,
+   "cpu_seconds": 1.547,
+   "rss_mb": 70.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6TooShort",
+   "status": 12,
+   "seconds": 0.963,
+   "cpu_seconds": 1.56,
+   "rss_mb": 71.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "Stones/Stones",
+   "status": 0,
+   "seconds": 0.831,
+   "cpu_seconds": 1.592,
+   "rss_mb": 94.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "TLC/TestGraphs",
+   "status": 4,
+   "seconds": 0.577,
+   "cpu_seconds": 1.554,
+   "rss_mb": 118.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "TestGraphs | refused | refused: temporal formula TLC cannot check: Attempted to enumerate a set of the form [D -> R],but the domain D: | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "TeachingConcurrency/Simple",
+   "status": 0,
+   "seconds": 0.862,
+   "cpu_seconds": 1.401,
+   "rss_mb": 71.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "TeachingConcurrency/SimpleRegular",
+   "status": 0,
+   "seconds": 1.019,
+   "cpu_seconds": 1.834,
+   "rss_mb": 73.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "TransitiveClosure/TransitiveClosure",
+   "status": 0,
+   "seconds": 1.215,
+   "cpu_seconds": 2.817,
+   "rss_mb": 235.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "TwoPhase/MCTwoPhase",
+   "status": 0,
+   "seconds": 0.658,
+   "cpu_seconds": 1.024,
+   "rss_mb": 69.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "YoYo/MCYoYoNoPruning",
+   "status": 0,
+   "seconds": 3.398,
+   "cpu_seconds": 9.47,
+   "rss_mb": 112.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "YoYo/MCYoYoPruning",
+   "status": 0,
+   "seconds": 5.406,
+   "cpu_seconds": 16.164,
+   "rss_mb": 191.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "YoYo/YoYoAllGraphs",
+   "status": 75,
+   "seconds": 2.869,
+   "cpu_seconds": 6.985,
+   "rss_mb": 105.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "YoYoAllGraphs | exit 75 | Error: TLC encountered a non-enumerable quantifier bound | 0 distinct states found | trace 0 states | build 2.4s search ?s",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "acp/ACP_NB_TLC",
+   "status": 0,
+   "seconds": 1.62,
+   "cpu_seconds": 2.528,
+   "rss_mb": 88.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "acp/ACP_NB_WRONG_TLC",
+   "status": 12,
+   "seconds": 1.081,
+   "cpu_seconds": 1.673,
+   "rss_mb": 73.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "acp/ACP_SB_TLC",
+   "status": 0,
+   "seconds": 0.981,
+   "cpu_seconds": 1.722,
+   "rss_mb": 79.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/AllocatorImplementation",
+   "status": 0,
+   "seconds": 4.013,
+   "cpu_seconds": 10.625,
+   "rss_mb": 105.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/AllocatorRefinement",
+   "status": 0,
+   "seconds": 1.737,
+   "cpu_seconds": 2.542,
+   "rss_mb": 82.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/SchedulingAllocator",
+   "status": 0,
+   "seconds": 1.776,
+   "cpu_seconds": 2.507,
+   "rss_mb": 80.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/SimpleAllocator",
+   "status": 0,
+   "seconds": 1.126,
+   "cpu_seconds": 1.709,
+   "rss_mb": 81.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "barriers/Barrier",
+   "status": 0,
+   "seconds": 0.735,
+   "cpu_seconds": 1.065,
+   "rss_mb": 69.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "barriers/Barriers",
+   "status": 0,
+   "seconds": 1.954,
+   "cpu_seconds": 3.798,
+   "rss_mb": 154.7,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "bcastByz/bcastByz",
+   "status": 0,
+   "seconds": 1.729,
+   "cpu_seconds": 3.982,
+   "rss_mb": 149.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "bcastByz/bcastByzNoBcast",
+   "status": 0,
+   "seconds": 1.287,
+   "cpu_seconds": 2.88,
+   "rss_mb": 187.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "braf/BufferedRandomAccessFile",
+   "status": 4,
+   "seconds": 0.208,
+   "cpu_seconds": 0.296,
+   "rss_mb": 47.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "BufferedRandomAccessFile | refused | failed: tlc2.tool.ConfigFileException: TLC found an error in the configuration file at line 8 | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "btree/MCbtree",
+   "status": 0,
+   "seconds": 2.304,
+   "cpu_seconds": 4.838,
+   "rss_mb": 98.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "btree/kvstore",
+   "status": 0,
+   "seconds": 0.879,
+   "cpu_seconds": 1.28,
+   "rss_mb": 70.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherCancel",
+   "status": 0,
+   "seconds": 1.096,
+   "cpu_seconds": 1.609,
+   "rss_mb": 71.7,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherIssue",
+   "status": 0,
+   "seconds": 1.318,
+   "cpu_seconds": 1.94,
+   "rss_mb": 73.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherLifeCycle",
+   "status": 0,
+   "seconds": 0.742,
+   "cpu_seconds": 1.046,
+   "rss_mb": 68.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherRedeem",
+   "status": 0,
+   "seconds": 1.156,
+   "cpu_seconds": 1.734,
+   "rss_mb": 81.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherTransfer",
+   "status": 0,
+   "seconds": 0.921,
+   "cpu_seconds": 1.369,
+   "rss_mb": 70.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byzpaxos/Consensus",
+   "status": 0,
+   "seconds": 0.891,
+   "cpu_seconds": 1.659,
+   "rss_mb": 87.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byzpaxos/VoteProof",
+   "status": 0,
+   "seconds": 1.633,
+   "cpu_seconds": 3.292,
+   "rss_mb": 157.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "cf1s-folklore/cf1s_folklore",
+   "status": 0,
+   "seconds": 3.726,
+   "cpu_seconds": 11.662,
+   "rss_mb": 202.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "chang_roberts/MCChangRoberts",
+   "status": 0,
+   "seconds": 1.467,
+   "cpu_seconds": 1.949,
+   "rss_mb": 72.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "dag-consensus/BlockDagTest",
+   "status": 0,
+   "seconds": 0.578,
+   "cpu_seconds": 0.966,
+   "rss_mb": 75.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "dag-consensus/TLCSailfish1",
+   "status": 0,
+   "seconds": 5.512,
+   "cpu_seconds": 17.441,
+   "rss_mb": 87.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC",
+   "status": 0,
+   "seconds": 1.687,
+   "cpu_seconds": 2.975,
+   "rss_mb": 85.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "echo/MCEcho",
+   "status": 0,
+   "seconds": 2.099,
+   "cpu_seconds": 3.272,
+   "rss_mb": 97.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ewd426/TokenRing",
+   "status": 4,
+   "seconds": 0.325,
+   "cpu_seconds": 0.556,
+   "rss_mb": 66.0,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "TokenRing | refused | failed: util.Assert$TLCRuntimeException: The property ALIAS specified in the configuration file | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "ewd687a/MCEWD687a",
+   "status": 75,
+   "seconds": 2.452,
+   "cpu_seconds": 4.858,
+   "rss_mb": 150.4,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "MCEWD687a | exit 75 | Error: Attempted to enumerate { x \\in S : p(x) } when S: | 1 distinct states found | trace 0 states | build 1.9s search ?s",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "ewd840/EWD840",
+   "status": 0,
+   "seconds": 1.215,
+   "cpu_seconds": 1.94,
+   "rss_mb": 82.3,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ewd840/SyncTerminationDetection",
+   "status": 0,
+   "seconds": 0.762,
+   "cpu_seconds": 1.129,
+   "rss_mb": 70.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ewd998/AsyncTerminationDetection",
+   "status": 0,
+   "seconds": 0.839,
+   "cpu_seconds": 1.221,
+   "rss_mb": 70.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ewd998/EWD998ChanID",
+   "status": 4,
+   "seconds": 0.613,
+   "cpu_seconds": 1.729,
+   "rss_mb": 129.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "EWD998ChanID | refused | refused: VIEW with temporal properties | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "ewd998/EWD998PCal",
+   "status": 4,
+   "seconds": 0.431,
+   "cpu_seconds": 1.036,
+   "rss_mb": 79.8,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "EWD998PCal | refused | failed: util.Assert$TLCRuntimeException: The property ALIAS specified in the configuration file | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "glowingRaccoon/clean",
+   "status": 0,
+   "seconds": 0.672,
+   "cpu_seconds": 0.945,
+   "rss_mb": 68.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "glowingRaccoon/product",
+   "status": 0,
+   "seconds": 1.538,
+   "cpu_seconds": 2.133,
+   "rss_mb": 76.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "glowingRaccoon/stages",
+   "status": 0,
+   "seconds": 0.931,
+   "cpu_seconds": 1.337,
+   "rss_mb": 71.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "lamport_mutex/MCLamportMutex",
+   "status": 0,
+   "seconds": 1.295,
+   "cpu_seconds": 2.546,
+   "rss_mb": 71.3,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "locks_auxiliary_vars/Lock",
+   "status": 0,
+   "seconds": 0.838,
+   "cpu_seconds": 1.377,
+   "rss_mb": 73.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "locks_auxiliary_vars/LockHS",
+   "status": 0,
+   "seconds": 2.375,
+   "cpu_seconds": 4.541,
+   "rss_mb": 99.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "locks_auxiliary_vars/Peterson",
+   "status": 0,
+   "seconds": 1.662,
+   "cpu_seconds": 2.449,
+   "rss_mb": 83.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "nbacc_ray97/nbacc_ray97",
+   "status": 0,
+   "seconds": 0.923,
+   "cpu_seconds": 1.447,
+   "rss_mb": 72.3,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "nbacg_guer01/nbacg_guer01",
+   "status": 0,
+   "seconds": 1.311,
+   "cpu_seconds": 2.12,
+   "rss_mb": 78.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "spanning/MC_spanning",
+   "status": 12,
+   "seconds": 0.868,
+   "cpu_seconds": 1.234,
+   "rss_mb": 71.3,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "sums_even/MC_sums_even",
+   "status": 0,
+   "seconds": 0.731,
+   "cpu_seconds": 1.094,
+   "rss_mb": 211.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tcp/MCtcp",
+   "status": 0,
+   "seconds": 1.645,
+   "cpu_seconds": 3.011,
+   "rss_mb": 93.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi.toolbox/Model_1/MC",
+   "status": 12,
+   "seconds": 0.921,
+   "cpu_seconds": 1.418,
+   "rss_mb": 74.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi_anim",
+   "status": 4,
+   "seconds": 0.215,
+   "cpu_seconds": 0.312,
+   "rss_mb": 47.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "Hanoi_anim | refused | failed: tlc2.tool.ConfigFileException: TLC found an error in the configuration file at line 15 | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "transaction_commit/2PCwithBTM",
+   "status": 0,
+   "seconds": 1.026,
+   "cpu_seconds": 1.642,
+   "rss_mb": 81.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "transaction_commit/PaxosCommit",
+   "status": 0,
+   "seconds": 4.27,
+   "cpu_seconds": 13.62,
+   "rss_mb": 114.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "transaction_commit/TCommit",
+   "status": 0,
+   "seconds": 0.777,
+   "cpu_seconds": 1.076,
+   "rss_mb": 68.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "transaction_commit/TwoPhase",
+   "status": 0,
+   "seconds": 0.83,
+   "cpu_seconds": 1.193,
+   "rss_mb": 70.3,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  }
+ ],
+ "max_runtime": "00:01:00"
+}

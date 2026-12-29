@@ -1,0 +1,2685 @@
+{
+ "checker": "tla-rs",
+ "revision": "527d76447852",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-27",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/51990359618",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "max_runtime": "00:01:00",
+ "expected": {
+  "Bakery-Boulangerie/MCBakery": [
+   "pass",
+   655200
+  ],
+  "Bakery-Boulangerie/MCBoulanger": [
+   "pass",
+   null
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC": [
+   "pass",
+   0
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC": [
+   "pass",
+   0
+  ],
+  "Chameneos/Chameneos": [
+   "pass",
+   34534
+  ],
+  "CheckpointCoordination/MCCheckpointCoordination": [
+   "pass",
+   null
+  ],
+  "CheckpointCoordination/MCCheckpointCoordinationFailure": [
+   "violation",
+   null
+  ],
+  "CigaretteSmokers/CigaretteSmokers": [
+   "pass",
+   6
+  ],
+  "CoffeeCan/CoffeeCan1000Beans": [
+   "pass",
+   501500
+  ],
+  "CoffeeCan/CoffeeCan100Beans": [
+   "pass",
+   5150
+  ],
+  "DieHard/DieHard": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHarder": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHardest": [
+   "violation",
+   null
+  ],
+  "DiningPhilosophers/DiningPhilosophers": [
+   "pass",
+   58
+  ],
+  "DiningPhilosophers/DiningPhilosophersPCal": [
+   "pass",
+   67
+  ],
+  "DiningPhilosophers/DiningPhilosophers_anim": [
+   "pass",
+   58
+  ],
+  "Disruptor/MCDisruptor_MPMC": [
+   "pass",
+   112929
+  ],
+  "Disruptor/MCDisruptor_MPMC_liveliness": [
+   "pass",
+   14365
+  ],
+  "Disruptor/MCDisruptor_SPMC": [
+   "pass",
+   8496
+  ],
+  "FiniteMonotonic/MCDistributedReplicatedLog": [
+   "violation",
+   null
+  ],
+  "FlashProtocol/MCFlashWithMutex": [
+   "pass",
+   2024
+  ],
+  "FlashProtocol/MCFlashWithMutexLive": [
+   "pass",
+   8096
+  ],
+  "GameOfLife/GameOfLife": [
+   "pass",
+   65536
+  ],
+  "GermanProtocol/MCGermanCMPWithMutex": [
+   "pass",
+   1107
+  ],
+  "GermanProtocol/MCGermanControl": [
+   "pass",
+   735
+  ],
+  "GermanProtocol/MCGermanData": [
+   "pass",
+   852
+  ],
+  "Huang/Huang": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVSSafetySmall": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVsnap": [
+   "pass",
+   null
+  ],
+  "LearnProofs/MCFindHighest": [
+   "pass",
+   742
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringMedium": [
+   "pass",
+   null
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringSmall": [
+   "pass",
+   8554
+  ],
+  "LoopInvariance/MCBinarySearch": [
+   "pass",
+   27953
+  ],
+  "LoopInvariance/MCQuicksort": [
+   "pass",
+   4548
+  ],
+  "Majority/MCMajority": [
+   "pass",
+   2733
+  ],
+  "MisraReachability/MCParReach": [
+   "pass",
+   393
+  ],
+  "MisraReachability/MCReachabilityTestAllGraphs": [
+   "pass",
+   0
+  ],
+  "MisraReachability/MCReachabilityTestRandomGraphs": [
+   "pass",
+   0
+  ],
+  "MissionariesAndCannibals/MissionariesAndCannibals": [
+   "violation",
+   null
+  ],
+  "Moving_Cat_Puzzle/CatEvenBoxes": [
+   "pass",
+   48
+  ],
+  "Moving_Cat_Puzzle/CatOddBoxes": [
+   "pass",
+   30
+  ],
+  "MultiCarElevator/ElevatorLivenessMedium": [
+   "pass",
+   4122
+  ],
+  "MultiCarElevator/ElevatorSafetySmall": [
+   "pass",
+   4122
+  ],
+  "MultiPaxos-SMR/MultiPaxos_MC_small": [
+   "pass",
+   343796
+  ],
+  "N-Queens/Queens.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "N-Queens/QueensPluscal.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "NanoBlockchain/MCNanoMedium": [
+   "pass",
+   530587
+  ],
+  "NanoBlockchain/MCNanoSmall": [
+   "pass",
+   3003
+  ],
+  "Paxos/MCConsensus": [
+   "pass",
+   4
+  ],
+  "Paxos/MCPaxos": [
+   "pass",
+   25
+  ],
+  "Paxos/MCVoting": [
+   "pass",
+   77
+  ],
+  "PaxosHowToWinATuringAward/MCConsensus": [
+   "pass",
+   4
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosSmall": [
+   "pass",
+   null
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosTiny": [
+   "pass",
+   3921
+  ],
+  "PaxosHowToWinATuringAward/MCVoting": [
+   "pass",
+   6752
+  ],
+  "Prisoners/Prisoners": [
+   "pass",
+   214
+  ],
+  "Prisoners_Single_Switch/Prisoner": [
+   "pass",
+   16
+  ],
+  "Prisoners_Single_Switch/PrisonerLightUnknown": [
+   "pass",
+   62
+  ],
+  "Prisoners_Single_Switch/PrisonerSolo": [
+   "pass",
+   2
+  ],
+  "Prisoners_Single_Switch/PrisonerSoloLightUnknown": [
+   "pass",
+   4
+  ],
+  "ReadersWriters/MC": [
+   "pass",
+   21527
+  ],
+  "SDP_Verification/SDP_Attack_New_Solution_Spec/MC": [
+   "pass",
+   2881
+  ],
+  "SDP_Verification/SDP_Attack_Spec/MC": [
+   "violation",
+   null
+  ],
+  "SimplifiedFastPaxos/FastPaxos": [
+   "pass",
+   25617
+  ],
+  "SimplifiedFastPaxos/Paxos": [
+   "pass",
+   1207
+  ],
+  "SingleLaneBridge/MC": [
+   "pass",
+   3605
+  ],
+  "SlidingPuzzles/SlidingPuzzles": [
+   "violation",
+   null
+  ],
+  "SlidingPuzzles/SlidingPuzzles_anim": [
+   "violation",
+   null
+  ],
+  "SlushProtocol/SlushMedium": [
+   "pass",
+   null
+  ],
+  "SlushProtocol/SlushSmall": [
+   "pass",
+   274678
+  ],
+  "SpanningTree/SpanTree": [
+   "pass",
+   1236
+  ],
+  "SpanningTree/SpanTreeRandom": [
+   "pass",
+   null
+  ],
+  "SpanningTree/SpanTreeTest4Nodes": [
+   "pass",
+   3984
+  ],
+  "SpecificationRefinement/abstract": [
+   "pass",
+   4
+  ],
+  "SpecificationRefinement/bad": [
+   "violation",
+   null
+  ],
+  "SpecificationRefinement/good": [
+   "pass",
+   9
+  ],
+  "SpecifyingSystems/AdvancedExamples/MCInnerSequential": [
+   "pass",
+   3528
+  ],
+  "SpecifyingSystems/AsynchronousInterface/AsynchInterface": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/Channel": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/PrintValues": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/CachingMemory/MCInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/CachingMemory/MCWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/FIFO/MCInnerFIFO": [
+   "pass",
+   3864
+  ],
+  "SpecifyingSystems/HourClock/HourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/HourClock/HourClock2": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/LiveHourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/MCLiveInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/Liveness/MCLiveWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/RealTime/MCRealTimeHourClock": [
+   "violation",
+   null
+  ],
+  "SpecifyingSystems/SimpleMath/SimpleMath": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/TLC/ABCorrectness": [
+   "pass",
+   20
+  ],
+  "SpecifyingSystems/TLC/MCAlternatingBit": [
+   "pass",
+   240
+  ],
+  "StaleViewShrink/StaleShrink": [
+   "pass",
+   16848
+  ],
+  "StaleViewShrink/StaleShrinkV6Wait2x": [
+   "pass",
+   43348
+  ],
+  "StaleViewShrink/StaleShrinkV3Cascade": [
+   "violation",
+   null
+  ],
+  "StaleViewShrink/StaleShrinkV6TooShort": [
+   "violation",
+   null
+  ],
+  "Stones/Stones": [
+   "pass",
+   0
+  ],
+  "TLC/TestGraphs": [
+   "pass",
+   2590
+  ],
+  "TeachingConcurrency/Simple": [
+   "pass",
+   723
+  ],
+  "TeachingConcurrency/SimpleRegular": [
+   "pass",
+   277726
+  ],
+  "TransitiveClosure/TransitiveClosure": [
+   "pass",
+   0
+  ],
+  "TwoPhase/MCTwoPhase": [
+   "pass",
+   4
+  ],
+  "YoYo/MCYoYoNoPruning": [
+   "pass",
+   60
+  ],
+  "YoYo/MCYoYoPruning": [
+   "pass",
+   102
+  ],
+  "YoYo/YoYoAllGraphs": [
+   "pass",
+   26731
+  ],
+  "acp/ACP_NB_TLC": [
+   "pass",
+   4284
+  ],
+  "acp/ACP_NB_WRONG_TLC": [
+   "violation",
+   null
+  ],
+  "acp/ACP_SB_TLC": [
+   "pass",
+   54944
+  ],
+  "allocator/AllocatorImplementation": [
+   "pass",
+   17701
+  ],
+  "allocator/AllocatorRefinement": [
+   "pass",
+   1690
+  ],
+  "allocator/SchedulingAllocator": [
+   "pass",
+   1690
+  ],
+  "allocator/SimpleAllocator": [
+   "pass",
+   400
+  ],
+  "barriers/Barrier": [
+   "pass",
+   64
+  ],
+  "barriers/Barriers": [
+   "pass",
+   29279
+  ],
+  "bcastByz/bcastByz": [
+   "pass",
+   14424
+  ],
+  "bcastByz/bcastByzNoBcast": [
+   "pass",
+   45
+  ],
+  "braf/BufferedRandomAccessFile": [
+   "pass",
+   3316
+  ],
+  "btree/MCbtree": [
+   "pass",
+   374727
+  ],
+  "btree/kvstore": [
+   "pass",
+   2641
+  ],
+  "byihive/VoucherCancel": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherIssue": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherLifeCycle": [
+   "pass",
+   64
+  ],
+  "byihive/VoucherRedeem": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherTransfer": [
+   "pass",
+   4197
+  ],
+  "byzpaxos/Consensus": [
+   "pass",
+   4
+  ],
+  "byzpaxos/VoteProof": [
+   "pass",
+   6962
+  ],
+  "cf1s-folklore/cf1s_folklore": [
+   "pass",
+   null
+  ],
+  "chang_roberts/MCChangRoberts": [
+   "pass",
+   137
+  ],
+  "dag-consensus/BlockDagTest": [
+   "pass",
+   null
+  ],
+  "dag-consensus/TLCSailfish1": [
+   "pass",
+   109604
+  ],
+  "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC": [
+   "pass",
+   null
+  ],
+  "echo/MCEcho": [
+   "pass",
+   75
+  ],
+  "ewd426/TokenRing": [
+   "pass",
+   46656
+  ],
+  "ewd687a/MCEWD687a": [
+   "pass",
+   null
+  ],
+  "ewd840/EWD840": [
+   "pass",
+   302
+  ],
+  "ewd840/SyncTerminationDetection": [
+   "pass",
+   129
+  ],
+  "ewd998/AsyncTerminationDetection": [
+   "pass",
+   4097
+  ],
+  "ewd998/EWD998ChanID": [
+   "pass",
+   14
+  ],
+  "ewd998/EWD998PCal": [
+   "pass",
+   321370
+  ],
+  "glowingRaccoon/clean": [
+   "pass",
+   63
+  ],
+  "glowingRaccoon/product": [
+   "pass",
+   305
+  ],
+  "glowingRaccoon/stages": [
+   "pass",
+   83
+  ],
+  "lamport_mutex/MCLamportMutex": [
+   "pass",
+   724274
+  ],
+  "locks_auxiliary_vars/Lock": [
+   "pass",
+   12
+  ],
+  "locks_auxiliary_vars/LockHS": [
+   "pass",
+   28
+  ],
+  "locks_auxiliary_vars/Peterson": [
+   "pass",
+   42
+  ],
+  "nbacc_ray97/nbacc_ray97": [
+   "pass",
+   3016
+  ],
+  "nbacg_guer01/nbacg_guer01": [
+   "pass",
+   24922
+  ],
+  "spanning/MC_spanning": [
+   "violation",
+   null
+  ],
+  "sums_even/MC_sums_even": [
+   "pass",
+   0
+  ],
+  "tcp/MCtcp": [
+   "pass",
+   1182
+  ],
+  "tower_of_hanoi/Hanoi.toolbox/Model_1/MC": [
+   "violation",
+   null
+  ],
+  "tower_of_hanoi/Hanoi_anim": [
+   "violation",
+   null
+  ],
+  "transaction_commit/2PCwithBTM": [
+   "pass",
+   1245
+  ],
+  "transaction_commit/PaxosCommit": [
+   "pass",
+   1321761
+  ],
+  "transaction_commit/TCommit": [
+   "pass",
+   34
+  ],
+  "transaction_commit/TwoPhase": [
+   "pass",
+   288
+  ]
+ },
+ "runs": [
+  {
+   "model": "Bakery-Boulangerie/MCBakery",
+   "status": 0,
+   "seconds": 119.409,
+   "cpu_seconds": 119.399,
+   "rss_mb": 215.3,
+   "states": 655200,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3403584,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Bakery-Boulangerie/MCBoulanger",
+   "status": null,
+   "seconds": 300.118,
+   "cpu_seconds": 299.913,
+   "rss_mb": 758.1,
+   "states": null,
+   "outcome": "timeout",
+   "output": "  1008000 states explored | 3495/s | depth: 43 | queue: 151562\n  1009000 states explored | 3495/s | depth: 43 | queue: 151603\n  1010000 states explored | 3495/s | depth: 43 | queue: 151708\n  1011000 states explored | 3495/s | depth: 43 | queue: 151758\n  1012000 states explored | 3494/s | depth: 43 | queue: 152027\n  1013000 states explored | 3494/s | depth: 43 | queue: 152055\n  1014000 states explored | 3494/s | depth: 44 | queue: 151903\n  1015000 states explored | 3494/s | depth: 44 | queue: 151927\n  1016000 states explored | 3494/s | depth: 44 | queue: 151956\n  1017000 states explored | 3494/s | depth: 44 | queue: 151987\n  1018000 states explored | 3494/s | depth: 44 | queue: 151981\n  1019000 states explored | 3494/s | depth: 44 | queue: 152046\n  1020000 states explored | 3494/s | depth: 44 | queue: 152291\n  1021000 states explored | 3494/s | depth: 44 | queue: 152613\n  1022000 states explored | 3494/s | depth: 44 | queue: 152924\n  1023000 states explored | 3494/s | depth: 44 | queue: 153091\n  1024000 states explored | 3494/s | depth: 44 | queue: 153317\n  1025000 states explored | 3494/s | depth: 44 | queue: 153151\n  1026000 states explored | 3494/s | depth: 44 | queue: 153189\n  1027000 states explored | 3494/s | depth: 44 | queue: 153233\n  1028000 states explored | 3494/s | depth: 44 | queue: 153418\n  1029000 states explored | 3494/s | depth: 44 | queue: 153569\n  1030000 states explored | 3494/s | depth: 44 | queue: 153652\n  1031000 states explored | 3493/s | depth: 44 | queue: 153817\n  1032000 states explored | 3493/s | depth: 44 | queue: 154017\n  1033000 states explored | 3493/s | depth: 44 | queue: 154348\n  1034000 states explored | 3493/s | depth: 44 | queue: 154386\n  1035000 states explored | 3493/s | depth: 44 | queue: 154304\n  1036000 states explored | 3493/s | depth: 44 | queue: 154230\n  1037000 states explored | 3493/s | depth: 44 | queue: 154316\n  1038000 states explored | 3493/s | depth: 44 | queue: 154440\n  1039000 states explored | 3492/s | depth: 44 | queue: 154795\n  1040000 states explored | 3492/s | depth: 44 | queue: 155017\n  1041000 states explored | 3492/s | depth: 44 | queue: 155202\n  1042000 states explored | 3492/s | depth: 44 | queue: 155346\n  1043000 states explored | 3492/s | depth: 44 | queue: 155478\n  1044000 states explored | 3492/s | depth: 44 | queue: 155540\n  1045000 states explored | 3492/s | depth: 44 | queue: 155867\n  1046000 states explored | 3492/s | depth: 44 | queue: 155823\n  1047000 states explored | 3492/s | depth: 44 | queue: 156038",
+   "generated": null,
+   "depth": null,
+   "got": "timeout"
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC",
+   "status": 0,
+   "seconds": 0.251,
+   "cpu_seconds": 0.251,
+   "rss_mb": 33.2,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Chameneos/Chameneos",
+   "status": 0,
+   "seconds": 1.022,
+   "cpu_seconds": 1.022,
+   "rss_mb": 30.1,
+   "states": 34534,
+   "outcome": "agree",
+   "output": "",
+   "generated": 104697,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordination",
+   "status": null,
+   "seconds": 300.25,
+   "cpu_seconds": 299.119,
+   "rss_mb": 1507.9,
+   "states": null,
+   "outcome": "timeout",
+   "output": "  191000 states explored | 767/s | depth: 14 | queue: 89713\n  192000 states explored | 767/s | depth: 14 | queue: 89722\n  193000 states explored | 767/s | depth: 14 | queue: 89913\n  194000 states explored | 767/s | depth: 14 | queue: 90353\n  195000 states explored | 767/s | depth: 14 | queue: 90606\n  196000 states explored | 767/s | depth: 14 | queue: 90784\n  197000 states explored | 767/s | depth: 14 | queue: 91012\n  198000 states explored | 767/s | depth: 14 | queue: 91385\n  199000 states explored | 767/s | depth: 14 | queue: 91469\n  200000 states explored | 767/s | depth: 14 | queue: 91420\n  201000 states explored | 768/s | depth: 14 | queue: 91470\n  202000 states explored | 768/s | depth: 14 | queue: 91738\n  203000 states explored | 768/s | depth: 14 | queue: 92191\n  204000 states explored | 768/s | depth: 14 | queue: 92347\n  205000 states explored | 768/s | depth: 14 | queue: 92596\n  206000 states explored | 768/s | depth: 14 | queue: 92814\n  207000 states explored | 768/s | depth: 14 | queue: 93066\n  208000 states explored | 768/s | depth: 14 | queue: 93170\n  209000 states explored | 768/s | depth: 14 | queue: 93133\n  210000 states explored | 768/s | depth: 14 | queue: 93552\n  211000 states explored | 768/s | depth: 14 | queue: 93690\n  212000 states explored | 768/s | depth: 14 | queue: 93850\n  213000 states explored | 768/s | depth: 14 | queue: 94104\n  214000 states explored | 768/s | depth: 14 | queue: 94449\n  215000 states explored | 768/s | depth: 14 | queue: 94898\n  216000 states explored | 768/s | depth: 14 | queue: 95123\n  217000 states explored | 768/s | depth: 14 | queue: 95472\n  218000 states explored | 768/s | depth: 14 | queue: 95469\n  219000 states explored | 768/s | depth: 14 | queue: 95626\n  220000 states explored | 768/s | depth: 14 | queue: 95727\n  221000 states explored | 768/s | depth: 14 | queue: 96042\n  222000 states explored | 768/s | depth: 14 | queue: 96204\n  223000 states explored | 768/s | depth: 14 | queue: 96214\n  224000 states explored | 768/s | depth: 14 | queue: 96073\n  225000 states explored | 768/s | depth: 15 | queue: 95884\n  226000 states explored | 768/s | depth: 15 | queue: 96194\n  227000 states explored | 768/s | depth: 15 | queue: 96545\n  228000 states explored | 769/s | depth: 15 | queue: 96848\n  229000 states explored | 769/s | depth: 15 | queue: 97118\n  230000 states explored | 769/s | depth: 15 | queue: 97396",
+   "generated": null,
+   "depth": null,
+   "got": "timeout"
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordinationFailure",
+   "status": 12,
+   "seconds": 63.721,
+   "cpu_seconds": 63.675,
+   "rss_mb": 421.7,
+   "states": 89278,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1276434,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "CigaretteSmokers/CigaretteSmokers",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": 6,
+   "outcome": "agree",
+   "output": "",
+   "generated": 15,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan1000Beans",
+   "status": 0,
+   "seconds": 71.747,
+   "cpu_seconds": 71.74,
+   "rss_mb": 796.1,
+   "states": 501500,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2000002,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan100Beans",
+   "status": 0,
+   "seconds": 0.136,
+   "cpu_seconds": 0.136,
+   "rss_mb": 30.1,
+   "states": 5150,
+   "outcome": "agree",
+   "output": "",
+   "generated": 20002,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "DieHard/DieHard",
+   "status": 12,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": 14,
+   "outcome": "agree",
+   "output": "",
+   "generated": 73,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "DieHard/MCDieHarder",
+   "status": 12,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": 14,
+   "outcome": "agree",
+   "output": "",
+   "generated": 73,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "DieHard/MCDieHardest",
+   "status": 12,
+   "seconds": 1.042,
+   "cpu_seconds": 1.041,
+   "rss_mb": 30.1,
+   "states": 11566,
+   "outcome": "agree",
+   "output": "",
+   "generated": 140897,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers",
+   "status": 0,
+   "seconds": 0.01,
+   "cpu_seconds": 0.01,
+   "rss_mb": 30.1,
+   "states": 58,
+   "outcome": "agree",
+   "output": "",
+   "generated": 174,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophersPCal",
+   "status": 0,
+   "seconds": 0.017,
+   "cpu_seconds": 0.017,
+   "rss_mb": 30.1,
+   "states": 67,
+   "outcome": "agree",
+   "output": "",
+   "generated": 336,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers_anim",
+   "status": 0,
+   "seconds": 0.025,
+   "cpu_seconds": 0.025,
+   "rss_mb": 30.1,
+   "states": 58,
+   "outcome": "agree",
+   "output": "",
+   "generated": 174,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC",
+   "status": 0,
+   "seconds": 31.611,
+   "cpu_seconds": 31.596,
+   "rss_mb": 342.5,
+   "states": 112929,
+   "outcome": "agree",
+   "output": "",
+   "generated": 422781,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC_liveliness",
+   "status": 0,
+   "seconds": 9.021,
+   "cpu_seconds": 9.021,
+   "rss_mb": 74.9,
+   "states": 14365,
+   "outcome": "agree",
+   "output": "",
+   "generated": 44581,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_SPMC",
+   "status": 0,
+   "seconds": 2.696,
+   "cpu_seconds": 2.695,
+   "rss_mb": 42.4,
+   "states": 8496,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28049,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "FiniteMonotonic/MCDistributedReplicatedLog",
+   "status": 13,
+   "seconds": 0.016,
+   "cpu_seconds": 0.016,
+   "rss_mb": 30.1,
+   "states": 37,
+   "outcome": "agree",
+   "output": "",
+   "generated": 271,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutex",
+   "status": 0,
+   "seconds": 0.985,
+   "cpu_seconds": 0.985,
+   "rss_mb": 30.1,
+   "states": 2024,
+   "outcome": "agree",
+   "output": "",
+   "generated": 7432,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutexLive",
+   "status": 0,
+   "seconds": 6.631,
+   "cpu_seconds": 6.631,
+   "rss_mb": 47.9,
+   "states": 8096,
+   "outcome": "agree",
+   "output": "",
+   "generated": 29716,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "GameOfLife/GameOfLife",
+   "status": 0,
+   "seconds": 112.508,
+   "cpu_seconds": 112.501,
+   "rss_mb": 133.8,
+   "states": 65536,
+   "outcome": "agree",
+   "output": "",
+   "generated": 131072,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "GermanProtocol/MCGermanCMPWithMutex",
+   "status": 0,
+   "seconds": 0.094,
+   "cpu_seconds": 0.094,
+   "rss_mb": 30.1,
+   "states": 1107,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3281,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "GermanProtocol/MCGermanControl",
+   "status": 0,
+   "seconds": 0.086,
+   "cpu_seconds": 0.086,
+   "rss_mb": 30.1,
+   "states": 735,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1946,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "GermanProtocol/MCGermanData",
+   "status": 0,
+   "seconds": 0.175,
+   "cpu_seconds": 0.174,
+   "rss_mb": 30.1,
+   "states": 852,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2493,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Huang/Huang",
+   "status": 0,
+   "seconds": 71.732,
+   "cpu_seconds": 71.238,
+   "rss_mb": 1335.8,
+   "states": 81256,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1165101,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "KeyValueStore/MCKVSSafetySmall",
+   "status": null,
+   "seconds": 300.254,
+   "cpu_seconds": 294.703,
+   "rss_mb": 3345.7,
+   "states": null,
+   "outcome": "timeout",
+   "output": "  876000 states explored | 3059/s | depth: 15 | queue: 481450\n  877000 states explored | 3059/s | depth: 15 | queue: 481842\n  878000 states explored | 3059/s | depth: 15 | queue: 482221\n  879000 states explored | 3059/s | depth: 15 | queue: 482482\n  880000 states explored | 3059/s | depth: 15 | queue: 482884\n  881000 states explored | 3059/s | depth: 15 | queue: 482965\n  882000 states explored | 3058/s | depth: 15 | queue: 482615\n  883000 states explored | 3058/s | depth: 15 | queue: 482468\n  884000 states explored | 3058/s | depth: 15 | queue: 482677\n  885000 states explored | 3058/s | depth: 15 | queue: 482814\n  886000 states explored | 3057/s | depth: 15 | queue: 483334\n  887000 states explored | 3057/s | depth: 15 | queue: 483663\n  888000 states explored | 3057/s | depth: 15 | queue: 483970\n  889000 states explored | 3057/s | depth: 15 | queue: 484336\n  890000 states explored | 3057/s | depth: 15 | queue: 484756\n  891000 states explored | 3056/s | depth: 15 | queue: 485102\n  892000 states explored | 3056/s | depth: 15 | queue: 485449\n  893000 states explored | 3056/s | depth: 15 | queue: 485611\n  894000 states explored | 3056/s | depth: 15 | queue: 485734\n  895000 states explored | 3056/s | depth: 15 | queue: 486005\n  896000 states explored | 3056/s | depth: 15 | queue: 486399\n  897000 states explored | 3055/s | depth: 15 | queue: 486785\n  898000 states explored | 3055/s | depth: 15 | queue: 487051\n  899000 states explored | 3055/s | depth: 15 | queue: 487466\n  900000 states explored | 3055/s | depth: 15 | queue: 487490\n  901000 states explored | 3054/s | depth: 15 | queue: 487079\n  902000 states explored | 3054/s | depth: 15 | queue: 486819\n  903000 states explored | 3054/s | depth: 15 | queue: 486459\n  904000 states explored | 3053/s | depth: 15 | queue: 486072\n  905000 states explored | 3053/s | depth: 15 | queue: 485944\n  906000 states explored | 3053/s | depth: 15 | queue: 486535\n  907000 states explored | 3053/s | depth: 15 | queue: 487011\n  908000 states explored | 3053/s | depth: 15 | queue: 487302\n  909000 states explored | 3052/s | depth: 15 | queue: 487575\n  910000 states explored | 3052/s | depth: 15 | queue: 488033\n  911000 states explored | 3052/s | depth: 15 | queue: 488181\n  912000 states explored | 3051/s | depth: 15 | queue: 488512\n  913000 states explored | 3051/s | depth: 15 | queue: 488626\n  914000 states explored | 3051/s | depth: 15 | queue: 488373\n  915000 states explored | 3050/s | depth: 15 | queue: 488884",
+   "generated": null,
+   "depth": null,
+   "got": "timeout"
+  },
+  {
+   "model": "KeyValueStore/MCKVsnap",
+   "status": 0,
+   "seconds": 63.875,
+   "cpu_seconds": 63.671,
+   "rss_mb": 1925.2,
+   "states": 32293,
+   "outcome": "agree",
+   "output": "",
+   "generated": 63082,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "LearnProofs/MCFindHighest",
+   "status": 0,
+   "seconds": 0.527,
+   "cpu_seconds": 0.527,
+   "rss_mb": 30.1,
+   "states": 742,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1523,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringMedium",
+   "status": 0,
+   "seconds": 37.347,
+   "cpu_seconds": 37.243,
+   "rss_mb": 554.5,
+   "states": 1007232,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1017073,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringSmall",
+   "status": 0,
+   "seconds": 0.227,
+   "cpu_seconds": 0.227,
+   "rss_mb": 30.1,
+   "states": 8554,
+   "outcome": "agree",
+   "output": "",
+   "generated": 8681,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "LoopInvariance/MCBinarySearch",
+   "status": 0,
+   "seconds": 3.793,
+   "cpu_seconds": 3.792,
+   "rss_mb": 250.1,
+   "states": 27953,
+   "outcome": "agree",
+   "output": "",
+   "generated": 34383,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "LoopInvariance/MCQuicksort",
+   "status": 0,
+   "seconds": 4.791,
+   "cpu_seconds": 4.79,
+   "rss_mb": 30.1,
+   "states": 4548,
+   "outcome": "agree",
+   "output": "",
+   "generated": 11223,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Majority/MCMajority",
+   "status": 0,
+   "seconds": 0.633,
+   "cpu_seconds": 0.633,
+   "rss_mb": 30.1,
+   "states": 2733,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3459,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MisraReachability/MCParReach",
+   "status": 0,
+   "seconds": 0.09,
+   "cpu_seconds": 0.09,
+   "rss_mb": 47.0,
+   "states": 393,
+   "outcome": "agree",
+   "output": "",
+   "generated": 747,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestAllGraphs",
+   "status": 0,
+   "seconds": 39.551,
+   "cpu_seconds": 39.547,
+   "rss_mb": 30.1,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestRandomGraphs",
+   "status": 0,
+   "seconds": 16.381,
+   "cpu_seconds": 16.378,
+   "rss_mb": 30.1,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MissionariesAndCannibals/MissionariesAndCannibals",
+   "status": 12,
+   "seconds": 0.016,
+   "cpu_seconds": 0.015,
+   "rss_mb": 30.1,
+   "states": 61,
+   "outcome": "agree",
+   "output": "",
+   "generated": 210,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatEvenBoxes",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": 48,
+   "outcome": "agree",
+   "output": "",
+   "generated": 128,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatOddBoxes",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": 30,
+   "outcome": "agree",
+   "output": "",
+   "generated": 78,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MultiCarElevator/ElevatorLivenessMedium",
+   "status": 0,
+   "seconds": 4.025,
+   "cpu_seconds": 4.025,
+   "rss_mb": 30.1,
+   "states": 4122,
+   "outcome": "agree",
+   "output": "",
+   "generated": 14296,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MultiCarElevator/ElevatorSafetySmall",
+   "status": 0,
+   "seconds": 2.3,
+   "cpu_seconds": 2.3,
+   "rss_mb": 30.1,
+   "states": 4122,
+   "outcome": "agree",
+   "output": "",
+   "generated": 14296,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MultiPaxos-SMR/MultiPaxos_MC_small",
+   "status": 0,
+   "seconds": 217.12,
+   "cpu_seconds": 212.995,
+   "rss_mb": 3301.1,
+   "states": 343796,
+   "outcome": "agree",
+   "output": "",
+   "generated": 735918,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "N-Queens/Queens.toolbox/FourQueens/MC",
+   "status": 12,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.1,
+   "states": 34,
+   "outcome": "agree",
+   "output": "",
+   "generated": 51,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "N-Queens/QueensPluscal.toolbox/FourQueens/MC",
+   "status": 12,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.1,
+   "states": 34,
+   "outcome": "agree",
+   "output": "",
+   "generated": 51,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "NanoBlockchain/MCNanoMedium",
+   "status": 0,
+   "seconds": 153.503,
+   "cpu_seconds": 151.705,
+   "rss_mb": 2231.7,
+   "states": 530587,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1120079,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "NanoBlockchain/MCNanoSmall",
+   "status": 0,
+   "seconds": 0.701,
+   "cpu_seconds": 0.701,
+   "rss_mb": 30.1,
+   "states": 3003,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6083,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Paxos/MCConsensus",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.1,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 7,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Paxos/MCPaxos",
+   "status": 0,
+   "seconds": 0.067,
+   "cpu_seconds": 0.067,
+   "rss_mb": 30.1,
+   "states": 25,
+   "outcome": "agree",
+   "output": "",
+   "generated": 82,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Paxos/MCVoting",
+   "status": 0,
+   "seconds": 0.086,
+   "cpu_seconds": 0.086,
+   "rss_mb": 30.1,
+   "states": 77,
+   "outcome": "agree",
+   "output": "",
+   "generated": 280,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCConsensus",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.1,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 4,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosSmall",
+   "status": 0,
+   "seconds": 150.968,
+   "cpu_seconds": 150.873,
+   "rss_mb": 569.5,
+   "states": 185369,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1316584,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosTiny",
+   "status": 0,
+   "seconds": 1.927,
+   "cpu_seconds": 1.927,
+   "rss_mb": 30.1,
+   "states": 3921,
+   "outcome": "agree",
+   "output": "",
+   "generated": 22995,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCVoting",
+   "status": 0,
+   "seconds": 5.706,
+   "cpu_seconds": 5.705,
+   "rss_mb": 30.1,
+   "states": 6752,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26905,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners/Prisoners",
+   "status": 0,
+   "seconds": 0.009,
+   "cpu_seconds": 0.009,
+   "rss_mb": 30.1,
+   "states": 214,
+   "outcome": "agree",
+   "output": "",
+   "generated": 860,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/Prisoner",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.1,
+   "states": 16,
+   "outcome": "agree",
+   "output": "",
+   "generated": 49,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerLightUnknown",
+   "status": 0,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.1,
+   "states": 62,
+   "outcome": "agree",
+   "output": "",
+   "generated": 188,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSolo",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": 2,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSoloLightUnknown",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ReadersWriters/MC",
+   "status": 0,
+   "seconds": 2.304,
+   "cpu_seconds": 2.304,
+   "rss_mb": 45.0,
+   "states": 21527,
+   "outcome": "agree",
+   "output": "",
+   "generated": 59674,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_New_Solution_Spec/MC",
+   "status": 0,
+   "seconds": 1.464,
+   "cpu_seconds": 1.464,
+   "rss_mb": 30.1,
+   "states": 2881,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6826,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_Spec/MC",
+   "status": 12,
+   "seconds": 0.088,
+   "cpu_seconds": 0.087,
+   "rss_mb": 30.1,
+   "states": 526,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1103,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "SimplifiedFastPaxos/FastPaxos",
+   "status": 0,
+   "seconds": 21.227,
+   "cpu_seconds": 21.225,
+   "rss_mb": 161.5,
+   "states": 25617,
+   "outcome": "agree",
+   "output": "",
+   "generated": 320053,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SimplifiedFastPaxos/Paxos",
+   "status": 0,
+   "seconds": 0.776,
+   "cpu_seconds": 0.776,
+   "rss_mb": 30.1,
+   "states": 1207,
+   "outcome": "agree",
+   "output": "",
+   "generated": 13290,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SingleLaneBridge/MC",
+   "status": 0,
+   "seconds": 2.197,
+   "cpu_seconds": 2.196,
+   "rss_mb": 30.1,
+   "states": 3605,
+   "outcome": "agree",
+   "output": "",
+   "generated": 20181,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles",
+   "status": 12,
+   "seconds": 3.243,
+   "cpu_seconds": 3.242,
+   "rss_mb": 30.1,
+   "states": 24005,
+   "outcome": "agree",
+   "output": "",
+   "generated": 81561,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles_anim",
+   "status": 12,
+   "seconds": 3.785,
+   "cpu_seconds": 3.785,
+   "rss_mb": 31.1,
+   "states": 24005,
+   "outcome": "agree",
+   "output": "",
+   "generated": 81561,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "SlushProtocol/SlushMedium",
+   "status": null,
+   "seconds": 300.178,
+   "cpu_seconds": 297.614,
+   "rss_mb": 2304.1,
+   "states": null,
+   "outcome": "timeout",
+   "output": "  1135000 states explored | 3920/s | depth: 34 | queue: 151998\n  1136000 states explored | 3920/s | depth: 34 | queue: 152180\n  1137000 states explored | 3920/s | depth: 34 | queue: 152379\n  1138000 states explored | 3920/s | depth: 34 | queue: 152489\n  1139000 states explored | 3920/s | depth: 34 | queue: 152550\n  1140000 states explored | 3920/s | depth: 34 | queue: 152737\n  1141000 states explored | 3920/s | depth: 34 | queue: 152918\n  1142000 states explored | 3920/s | depth: 34 | queue: 152965\n  1143000 states explored | 3920/s | depth: 34 | queue: 153060\n  1144000 states explored | 3919/s | depth: 34 | queue: 153255\n  1145000 states explored | 3919/s | depth: 34 | queue: 153404\n  1146000 states explored | 3919/s | depth: 34 | queue: 153527\n  1147000 states explored | 3919/s | depth: 34 | queue: 153642\n  1148000 states explored | 3918/s | depth: 34 | queue: 153700\n  1149000 states explored | 3919/s | depth: 34 | queue: 153733\n  1150000 states explored | 3919/s | depth: 34 | queue: 153645\n  1151000 states explored | 3919/s | depth: 34 | queue: 153587\n  1152000 states explored | 3918/s | depth: 34 | queue: 153623\n  1153000 states explored | 3918/s | depth: 34 | queue: 153754\n  1154000 states explored | 3918/s | depth: 34 | queue: 153792\n  1155000 states explored | 3918/s | depth: 34 | queue: 153823\n  1156000 states explored | 3918/s | depth: 34 | queue: 154009\n  1157000 states explored | 3918/s | depth: 34 | queue: 154226\n  1158000 states explored | 3918/s | depth: 34 | queue: 154248\n  1159000 states explored | 3918/s | depth: 34 | queue: 154266\n  1160000 states explored | 3918/s | depth: 34 | queue: 154325\n  1161000 states explored | 3918/s | depth: 34 | queue: 154364\n  1162000 states explored | 3918/s | depth: 34 | queue: 154378\n  1163000 states explored | 3918/s | depth: 34 | queue: 154315\n  1164000 states explored | 3918/s | depth: 34 | queue: 154423\n  1165000 states explored | 3917/s | depth: 34 | queue: 154634\n  1166000 states explored | 3917/s | depth: 34 | queue: 154778\n  1167000 states explored | 3917/s | depth: 34 | queue: 154902\n  1168000 states explored | 3916/s | depth: 34 | queue: 154983\n  1169000 states explored | 3916/s | depth: 34 | queue: 155055\n  1170000 states explored | 3916/s | depth: 34 | queue: 155211\n  1171000 states explored | 3915/s | depth: 34 | queue: 155176\n  1172000 states explored | 3915/s | depth: 34 | queue: 155283\n  1173000 states explored | 3915/s | depth: 34 | queue: 155508\n  1174000 states explored | 3915/s | depth: 34 | queue: 155730",
+   "generated": null,
+   "depth": null,
+   "got": "timeout"
+  },
+  {
+   "model": "SlushProtocol/SlushSmall",
+   "status": 0,
+   "seconds": 66.88,
+   "cpu_seconds": 66.833,
+   "rss_mb": 405.7,
+   "states": 274678,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1621541,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpanningTree/SpanTree",
+   "status": 0,
+   "seconds": 0.101,
+   "cpu_seconds": 0.1,
+   "rss_mb": 30.1,
+   "states": 1236,
+   "outcome": "agree",
+   "output": "",
+   "generated": 10278,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpanningTree/SpanTreeRandom",
+   "status": 151,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "Checking spec: /tmp/tmpj0ack6x6/spec/SpanTreeRandom.tla\n  Extends: Integers, FiniteSets, TLC\n  Variables: mom, dist\n  Constants: Nodes, Root, MaxCardinality\n  Invariants: 2\n\n  Computing initial states...\n  Found 1 initial states\n  Starting exploration (no state limit)...\nerror: PROPERTY 'Liveness': TLCGet, RandomElement, the time built-ins and TLCExt's Trace and TLCGetOrDefault are not supported in a temporal formula: their value depends on the run, not on the state\n",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpanningTree/SpanTreeTest4Nodes",
+   "status": 0,
+   "seconds": 0.478,
+   "cpu_seconds": 0.478,
+   "rss_mb": 31.8,
+   "states": 3984,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21784,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecificationRefinement/abstract",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecificationRefinement/bad",
+   "status": 13,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 13,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "SpecificationRefinement/good",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.1,
+   "states": 9,
+   "outcome": "agree",
+   "output": "",
+   "generated": 9,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AdvancedExamples/MCInnerSequential",
+   "status": 0,
+   "seconds": 0.812,
+   "cpu_seconds": 0.812,
+   "rss_mb": 48.0,
+   "states": 3528,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24368,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/AsynchInterface",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 30,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/Channel",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.1,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 30,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/PrintValues",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.1,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCInternalMemory",
+   "status": 0,
+   "seconds": 0.171,
+   "cpu_seconds": 0.17,
+   "rss_mb": 30.1,
+   "states": 4408,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21400,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCWriteThroughCache",
+   "status": 0,
+   "seconds": 1.203,
+   "cpu_seconds": 1.202,
+   "rss_mb": 30.1,
+   "states": 5196,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28170,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/FIFO/MCInnerFIFO",
+   "status": 0,
+   "seconds": 0.066,
+   "cpu_seconds": 0.066,
+   "rss_mb": 30.1,
+   "states": 3864,
+   "outcome": "agree",
+   "output": "",
+   "generated": 9660,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.1,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock2",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.1,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/LiveHourClock",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveInternalMemory",
+   "status": 0,
+   "seconds": 0.519,
+   "cpu_seconds": 0.519,
+   "rss_mb": 30.1,
+   "states": 4408,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21400,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveWriteThroughCache",
+   "status": 0,
+   "seconds": 2.393,
+   "cpu_seconds": 2.393,
+   "rss_mb": 30.1,
+   "states": 5196,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28170,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/RealTime/MCRealTimeHourClock",
+   "status": 13,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.1,
+   "states": 216,
+   "outcome": "agree",
+   "output": "",
+   "generated": 696,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "SpecifyingSystems/SimpleMath/SimpleMath",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/TLC/ABCorrectness",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": 20,
+   "outcome": "agree",
+   "output": "",
+   "generated": 36,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/TLC/MCAlternatingBit",
+   "status": 0,
+   "seconds": 0.019,
+   "cpu_seconds": 0.019,
+   "rss_mb": 30.1,
+   "states": 240,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1392,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrink",
+   "status": 0,
+   "seconds": 1.615,
+   "cpu_seconds": 1.614,
+   "rss_mb": 30.1,
+   "states": 16848,
+   "outcome": "agree",
+   "output": "",
+   "generated": 33477,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6Wait2x",
+   "status": 0,
+   "seconds": 4.177,
+   "cpu_seconds": 4.177,
+   "rss_mb": 35.8,
+   "states": 43348,
+   "outcome": "agree",
+   "output": "",
+   "generated": 79074,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV3Cascade",
+   "status": 12,
+   "seconds": 2.616,
+   "cpu_seconds": 2.616,
+   "rss_mb": 30.1,
+   "states": 32551,
+   "outcome": "agree",
+   "output": "",
+   "generated": 57417,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6TooShort",
+   "status": 12,
+   "seconds": 0.176,
+   "cpu_seconds": 0.176,
+   "rss_mb": 30.1,
+   "states": 2132,
+   "outcome": "agree",
+   "output": "",
+   "generated": 4451,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "Stones/Stones",
+   "status": 0,
+   "seconds": 0.059,
+   "cpu_seconds": 0.058,
+   "rss_mb": 30.1,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "TLC/TestGraphs",
+   "status": 0,
+   "seconds": 2.427,
+   "cpu_seconds": 2.426,
+   "rss_mb": 30.1,
+   "states": 2590,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2790,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "TeachingConcurrency/Simple",
+   "status": 0,
+   "seconds": 0.038,
+   "cpu_seconds": 0.037,
+   "rss_mb": 30.1,
+   "states": 723,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1842,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "TeachingConcurrency/SimpleRegular",
+   "status": 0,
+   "seconds": 31.619,
+   "cpu_seconds": 31.581,
+   "rss_mb": 426.7,
+   "states": 277726,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1454776,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "TransitiveClosure/TransitiveClosure",
+   "status": 0,
+   "seconds": 3.204,
+   "cpu_seconds": 3.204,
+   "rss_mb": 30.1,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "TwoPhase/MCTwoPhase",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.1,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "YoYo/MCYoYoNoPruning",
+   "status": 0,
+   "seconds": 0.086,
+   "cpu_seconds": 0.086,
+   "rss_mb": 30.1,
+   "states": 60,
+   "outcome": "agree",
+   "output": "",
+   "generated": 110,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "YoYo/MCYoYoPruning",
+   "status": 0,
+   "seconds": 0.378,
+   "cpu_seconds": 0.378,
+   "rss_mb": 30.1,
+   "states": 102,
+   "outcome": "agree",
+   "output": "",
+   "generated": 157,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "YoYo/YoYoAllGraphs",
+   "status": 0,
+   "seconds": 61.033,
+   "cpu_seconds": 61.028,
+   "rss_mb": 101.6,
+   "states": 26731,
+   "outcome": "agree",
+   "output": "",
+   "generated": 48535,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "acp/ACP_NB_TLC",
+   "status": 0,
+   "seconds": 2.194,
+   "cpu_seconds": 2.194,
+   "rss_mb": 30.1,
+   "states": 4284,
+   "outcome": "agree",
+   "output": "",
+   "generated": 23972,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "acp/ACP_NB_WRONG_TLC",
+   "status": 12,
+   "seconds": 3.211,
+   "cpu_seconds": 3.21,
+   "rss_mb": 30.1,
+   "states": 12645,
+   "outcome": "agree",
+   "output": "",
+   "generated": 64262,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "acp/ACP_SB_TLC",
+   "status": 0,
+   "seconds": 6.276,
+   "cpu_seconds": 6.276,
+   "rss_mb": 57.5,
+   "states": 54944,
+   "outcome": "agree",
+   "output": "",
+   "generated": 218128,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/AllocatorImplementation",
+   "status": 0,
+   "seconds": 37.664,
+   "cpu_seconds": 37.657,
+   "rss_mb": 181.3,
+   "states": 17701,
+   "outcome": "agree",
+   "output": "",
+   "generated": 64414,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/AllocatorRefinement",
+   "status": 0,
+   "seconds": 1.119,
+   "cpu_seconds": 1.119,
+   "rss_mb": 30.1,
+   "states": 1690,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5854,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/SchedulingAllocator",
+   "status": 0,
+   "seconds": 0.786,
+   "cpu_seconds": 0.786,
+   "rss_mb": 30.1,
+   "states": 1690,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5854,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/SimpleAllocator",
+   "status": 0,
+   "seconds": 0.113,
+   "cpu_seconds": 0.112,
+   "rss_mb": 30.1,
+   "states": 400,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1633,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "barriers/Barrier",
+   "status": 0,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.1,
+   "states": 64,
+   "outcome": "agree",
+   "output": "",
+   "generated": 194,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "barriers/Barriers",
+   "status": 0,
+   "seconds": 14.465,
+   "cpu_seconds": 14.464,
+   "rss_mb": 30.1,
+   "states": 29279,
+   "outcome": "agree",
+   "output": "",
+   "generated": 104515,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "bcastByz/bcastByz",
+   "status": 0,
+   "seconds": 9.681,
+   "cpu_seconds": 9.68,
+   "rss_mb": 48.4,
+   "states": 14424,
+   "outcome": "agree",
+   "output": "",
+   "generated": 227344,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "bcastByz/bcastByzNoBcast",
+   "status": 0,
+   "seconds": 0.038,
+   "cpu_seconds": 0.038,
+   "rss_mb": 30.1,
+   "states": 45,
+   "outcome": "agree",
+   "output": "",
+   "generated": 90,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "braf/BufferedRandomAccessFile",
+   "status": 0,
+   "seconds": 73.106,
+   "cpu_seconds": 73.099,
+   "rss_mb": 30.1,
+   "states": 3316,
+   "outcome": "agree",
+   "output": "",
+   "generated": 128581,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "btree/MCbtree",
+   "status": null,
+   "seconds": 300.053,
+   "cpu_seconds": 300.013,
+   "rss_mb": 167.2,
+   "states": null,
+   "outcome": "timeout",
+   "output": "  111000 states explored | 495/s | depth: 21 | queue: 47933\n  112000 states explored | 496/s | depth: 21 | queue: 47229\n  113000 states explored | 496/s | depth: 21 | queue: 46533\n  114000 states explored | 496/s | depth: 21 | queue: 45837\n  115000 states explored | 496/s | depth: 21 | queue: 45135\n  116000 states explored | 496/s | depth: 21 | queue: 44440\n  117000 states explored | 496/s | depth: 21 | queue: 43935\n  118000 states explored | 496/s | depth: 21 | queue: 43360\n  119000 states explored | 497/s | depth: 21 | queue: 42852\n  120000 states explored | 497/s | depth: 21 | queue: 42249\n  121000 states explored | 497/s | depth: 21 | queue: 41693\n  122000 states explored | 497/s | depth: 21 | queue: 40985\n  123000 states explored | 497/s | depth: 21 | queue: 40285\n  124000 states explored | 497/s | depth: 21 | queue: 39585\n  125000 states explored | 497/s | depth: 21 | queue: 38887\n  126000 states explored | 497/s | depth: 21 | queue: 38187\n  127000 states explored | 498/s | depth: 21 | queue: 37496\n  128000 states explored | 498/s | depth: 21 | queue: 36842\n  129000 states explored | 498/s | depth: 21 | queue: 36150\n  130000 states explored | 498/s | depth: 21 | queue: 35445\n  131000 states explored | 498/s | depth: 21 | queue: 34747\n  132000 states explored | 499/s | depth: 21 | queue: 34139\n  133000 states explored | 499/s | depth: 21 | queue: 33567\n  134000 states explored | 499/s | depth: 21 | queue: 32959\n  135000 states explored | 499/s | depth: 21 | queue: 32305\n  136000 states explored | 499/s | depth: 21 | queue: 31691\n  137000 states explored | 500/s | depth: 21 | queue: 30997\n  138000 states explored | 500/s | depth: 21 | queue: 30337\n  139000 states explored | 500/s | depth: 21 | queue: 29635\n  140000 states explored | 500/s | depth: 21 | queue: 28925\n  141000 states explored | 500/s | depth: 21 | queue: 28211\n  142000 states explored | 500/s | depth: 21 | queue: 27561\n  143000 states explored | 500/s | depth: 21 | queue: 26884\n  144000 states explored | 500/s | depth: 21 | queue: 26176\n  145000 states explored | 500/s | depth: 21 | queue: 25469\n  146000 states explored | 501/s | depth: 21 | queue: 24833\n  147000 states explored | 501/s | depth: 21 | queue: 24285\n  148000 states explored | 501/s | depth: 21 | queue: 23678\n  149000 states explored | 501/s | depth: 21 | queue: 23007\n  150000 states explored | 501/s | depth: 21 | queue: 22411",
+   "generated": null,
+   "depth": null,
+   "got": "timeout"
+  },
+  {
+   "model": "btree/kvstore",
+   "status": 0,
+   "seconds": 0.22,
+   "cpu_seconds": 0.22,
+   "rss_mb": 30.1,
+   "states": 2641,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28585,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherCancel",
+   "status": 0,
+   "seconds": 1.774,
+   "cpu_seconds": 1.774,
+   "rss_mb": 30.1,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherIssue",
+   "status": 0,
+   "seconds": 1.77,
+   "cpu_seconds": 1.77,
+   "rss_mb": 30.1,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherLifeCycle",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.1,
+   "states": 64,
+   "outcome": "agree",
+   "output": "",
+   "generated": 193,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherRedeem",
+   "status": 0,
+   "seconds": 1.754,
+   "cpu_seconds": 1.754,
+   "rss_mb": 30.1,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherTransfer",
+   "status": 0,
+   "seconds": 1.709,
+   "cpu_seconds": 1.708,
+   "rss_mb": 30.1,
+   "states": 4197,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byzpaxos/Consensus",
+   "status": 0,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.1,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 4,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byzpaxos/VoteProof",
+   "status": 0,
+   "seconds": 6.926,
+   "cpu_seconds": 6.925,
+   "rss_mb": 30.1,
+   "states": 6962,
+   "outcome": "agree",
+   "output": "",
+   "generated": 27727,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "cf1s-folklore/cf1s_folklore",
+   "status": null,
+   "seconds": 300.172,
+   "cpu_seconds": 299.375,
+   "rss_mb": 1464.9,
+   "states": null,
+   "outcome": "timeout",
+   "output": "  1963000 states explored | 6750/s | depth: 20 | queue: 51172\n  1964000 states explored | 6747/s | depth: 20 | queue: 50966\n  1965000 states explored | 6745/s | depth: 20 | queue: 50594\n  1966000 states explored | 6743/s | depth: 20 | queue: 50206\n  1967000 states explored | 6742/s | depth: 20 | queue: 49737\n  1968000 states explored | 6740/s | depth: 20 | queue: 49132\n  1969000 states explored | 6739/s | depth: 20 | queue: 48811\n  1970000 states explored | 6738/s | depth: 20 | queue: 48344\n  1971000 states explored | 6736/s | depth: 20 | queue: 47872\n  1972000 states explored | 6734/s | depth: 20 | queue: 47182\n  1973000 states explored | 6731/s | depth: 20 | queue: 47025\n  1974000 states explored | 6730/s | depth: 20 | queue: 46844\n  1975000 states explored | 6729/s | depth: 20 | queue: 46463\n  1976000 states explored | 6727/s | depth: 20 | queue: 45855\n  1977000 states explored | 6726/s | depth: 20 | queue: 45163\n  1978000 states explored | 6724/s | depth: 20 | queue: 44938\n  1979000 states explored | 6723/s | depth: 20 | queue: 44752\n  1980000 states explored | 6721/s | depth: 20 | queue: 44324\n  1981000 states explored | 6720/s | depth: 20 | queue: 43724\n  1982000 states explored | 6719/s | depth: 20 | queue: 43212\n  1983000 states explored | 6718/s | depth: 21 | queue: 42787\n  1984000 states explored | 6717/s | depth: 21 | queue: 42525\n  1985000 states explored | 6716/s | depth: 21 | queue: 42210\n  1986000 states explored | 6714/s | depth: 21 | queue: 41635\n  1987000 states explored | 6714/s | depth: 21 | queue: 40949\n  1988000 states explored | 6712/s | depth: 21 | queue: 40683\n  1989000 states explored | 6710/s | depth: 21 | queue: 40286\n  1990000 states explored | 6709/s | depth: 21 | queue: 39738\n  1991000 states explored | 6706/s | depth: 21 | queue: 39025\n  1992000 states explored | 6703/s | depth: 21 | queue: 38509\n  1993000 states explored | 6700/s | depth: 21 | queue: 37948\n  1994000 states explored | 6696/s | depth: 21 | queue: 37438\n  1995000 states explored | 6694/s | depth: 21 | queue: 36973\n  1996000 states explored | 6689/s | depth: 21 | queue: 36425\n  1997000 states explored | 6688/s | depth: 21 | queue: 35807\n  1998000 states explored | 6684/s | depth: 21 | queue: 35405\n  1999000 states explored | 6682/s | depth: 21 | queue: 34740\n  2000000 states explored | 6681/s | depth: 21 | queue: 34195\n  2001000 states explored | 6679/s | depth: 21 | queue: 33650\n  2002000 states explored | 6677/s | depth: 21 | queue: 32999",
+   "generated": null,
+   "depth": null,
+   "got": "timeout"
+  },
+  {
+   "model": "chang_roberts/MCChangRoberts",
+   "status": 0,
+   "seconds": 0.015,
+   "cpu_seconds": 0.015,
+   "rss_mb": 30.1,
+   "states": 137,
+   "outcome": "agree",
+   "output": "",
+   "generated": 227,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "dag-consensus/BlockDagTest",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.1,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "dag-consensus/TLCSailfish1",
+   "status": 0,
+   "seconds": 98.265,
+   "cpu_seconds": 98.234,
+   "rss_mb": 409.6,
+   "states": 109604,
+   "outcome": "agree",
+   "output": "",
+   "generated": 300492,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC",
+   "status": 0,
+   "seconds": 17.053,
+   "cpu_seconds": 17.052,
+   "rss_mb": 238.4,
+   "states": 90882,
+   "outcome": "agree",
+   "output": "",
+   "generated": 282810,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "echo/MCEcho",
+   "status": 0,
+   "seconds": 0.015,
+   "cpu_seconds": 0.015,
+   "rss_mb": 30.1,
+   "states": 75,
+   "outcome": "agree",
+   "output": "",
+   "generated": 116,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ewd426/TokenRing",
+   "status": 0,
+   "seconds": 1.353,
+   "cpu_seconds": 1.353,
+   "rss_mb": 98.3,
+   "states": 46656,
+   "outcome": "agree",
+   "output": "",
+   "generated": 248832,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ewd687a/MCEWD687a",
+   "status": 0,
+   "seconds": 5.49,
+   "cpu_seconds": 5.49,
+   "rss_mb": 84.5,
+   "states": 18028,
+   "outcome": "agree",
+   "output": "",
+   "generated": 135863,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ewd840/EWD840",
+   "status": 0,
+   "seconds": 0.039,
+   "cpu_seconds": 0.039,
+   "rss_mb": 30.1,
+   "states": 302,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1817,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ewd840/SyncTerminationDetection",
+   "status": 0,
+   "seconds": 0.018,
+   "cpu_seconds": 0.018,
+   "rss_mb": 30.1,
+   "states": 129,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3722,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ewd998/AsyncTerminationDetection",
+   "status": 0,
+   "seconds": 0.375,
+   "cpu_seconds": 0.375,
+   "rss_mb": 30.1,
+   "states": 4097,
+   "outcome": "agree",
+   "output": "",
+   "generated": 53271,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ewd998/EWD998ChanID",
+   "status": 0,
+   "seconds": 1.09,
+   "cpu_seconds": 1.09,
+   "rss_mb": 46.8,
+   "states": 14,
+   "outcome": "agree",
+   "output": "",
+   "generated": 14,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ewd998/EWD998PCal",
+   "status": null,
+   "seconds": 300.083,
+   "cpu_seconds": 300.017,
+   "rss_mb": 477.8,
+   "states": null,
+   "outcome": "timeout",
+   "output": "  247000 states explored | 957/s | depth: 21 | queue: 13932\n  248000 states explored | 957/s | depth: 21 | queue: 13723\n  249000 states explored | 957/s | depth: 21 | queue: 13406\n  250000 states explored | 956/s | depth: 21 | queue: 13362\n  251000 states explored | 956/s | depth: 21 | queue: 13230\n  252000 states explored | 957/s | depth: 21 | queue: 13242\n  253000 states explored | 956/s | depth: 21 | queue: 13498\n  254000 states explored | 956/s | depth: 21 | queue: 13411\n  255000 states explored | 956/s | depth: 21 | queue: 13064\n  256000 states explored | 956/s | depth: 22 | queue: 12497\n  257000 states explored | 957/s | depth: 22 | queue: 12060\n  258000 states explored | 957/s | depth: 22 | queue: 11660\n  259000 states explored | 957/s | depth: 22 | queue: 11186\n  260000 states explored | 957/s | depth: 22 | queue: 10788\n  261000 states explored | 957/s | depth: 22 | queue: 10416\n  262000 states explored | 956/s | depth: 22 | queue: 10033\n  263000 states explored | 956/s | depth: 22 | queue: 10028\n  264000 states explored | 956/s | depth: 22 | queue: 9916\n  265000 states explored | 956/s | depth: 22 | queue: 9905\n  266000 states explored | 955/s | depth: 22 | queue: 10072\n  267000 states explored | 955/s | depth: 22 | queue: 10075\n  268000 states explored | 955/s | depth: 22 | queue: 9828\n  269000 states explored | 955/s | depth: 23 | queue: 9345\n  270000 states explored | 956/s | depth: 23 | queue: 8879\n  271000 states explored | 956/s | depth: 23 | queue: 8333\n  272000 states explored | 956/s | depth: 23 | queue: 7898\n  273000 states explored | 955/s | depth: 23 | queue: 7847\n  274000 states explored | 955/s | depth: 23 | queue: 7752\n  275000 states explored | 955/s | depth: 23 | queue: 7686\n  276000 states explored | 955/s | depth: 23 | queue: 7816\n  277000 states explored | 954/s | depth: 23 | queue: 7724\n  278000 states explored | 954/s | depth: 24 | queue: 7432\n  279000 states explored | 955/s | depth: 24 | queue: 6995\n  280000 states explored | 955/s | depth: 24 | queue: 6482\n  281000 states explored | 955/s | depth: 24 | queue: 6481\n  282000 states explored | 955/s | depth: 24 | queue: 6310\n  283000 states explored | 955/s | depth: 24 | queue: 6302\n  284000 states explored | 955/s | depth: 24 | queue: 6298\n  285000 states explored | 955/s | depth: 24 | queue: 6052\n  286000 states explored | 955/s | depth: 25 | queue: 5734",
+   "generated": null,
+   "depth": null,
+   "got": "timeout"
+  },
+  {
+   "model": "glowingRaccoon/clean",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": 63,
+   "outcome": "agree",
+   "output": "",
+   "generated": 99,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "glowingRaccoon/product",
+   "status": 0,
+   "seconds": 0.07,
+   "cpu_seconds": 0.07,
+   "rss_mb": 30.1,
+   "states": 305,
+   "outcome": "agree",
+   "output": "",
+   "generated": 376,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "glowingRaccoon/stages",
+   "status": 0,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.1,
+   "states": 83,
+   "outcome": "agree",
+   "output": "",
+   "generated": 93,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "lamport_mutex/MCLamportMutex",
+   "status": 0,
+   "seconds": 184.232,
+   "cpu_seconds": 183.993,
+   "rss_mb": 838.1,
+   "states": 724274,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2729079,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "locks_auxiliary_vars/Lock",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.1,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "locks_auxiliary_vars/LockHS",
+   "status": 0,
+   "seconds": 0.041,
+   "cpu_seconds": 0.041,
+   "rss_mb": 30.1,
+   "states": 28,
+   "outcome": "agree",
+   "output": "",
+   "generated": 41,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "locks_auxiliary_vars/Peterson",
+   "status": 0,
+   "seconds": 0.014,
+   "cpu_seconds": 0.014,
+   "rss_mb": 30.1,
+   "states": 42,
+   "outcome": "agree",
+   "output": "",
+   "generated": 77,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "nbacc_ray97/nbacc_ray97",
+   "status": 0,
+   "seconds": 0.416,
+   "cpu_seconds": 0.416,
+   "rss_mb": 30.1,
+   "states": 3016,
+   "outcome": "agree",
+   "output": "",
+   "generated": 49400,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "nbacg_guer01/nbacg_guer01",
+   "status": 0,
+   "seconds": 3.496,
+   "cpu_seconds": 3.495,
+   "rss_mb": 43.6,
+   "states": 24922,
+   "outcome": "agree",
+   "output": "",
+   "generated": 159538,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "spanning/MC_spanning",
+   "status": 12,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.1,
+   "states": 5,
+   "outcome": "agree",
+   "output": "",
+   "generated": 23,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "sums_even/MC_sums_even",
+   "status": 0,
+   "seconds": 0.317,
+   "cpu_seconds": 0.317,
+   "rss_mb": 54.6,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tcp/MCtcp",
+   "status": 0,
+   "seconds": 0.641,
+   "cpu_seconds": 0.64,
+   "rss_mb": 30.1,
+   "states": 1182,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6322,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi.toolbox/Model_1/MC",
+   "status": 12,
+   "seconds": 0.091,
+   "cpu_seconds": 0.091,
+   "rss_mb": 30.1,
+   "states": 233,
+   "outcome": "agree",
+   "output": "",
+   "generated": 617,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi_anim",
+   "status": 12,
+   "seconds": 0.03,
+   "cpu_seconds": 0.03,
+   "rss_mb": 30.1,
+   "states": 25,
+   "outcome": "agree",
+   "output": "",
+   "generated": 53,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "transaction_commit/2PCwithBTM",
+   "status": 0,
+   "seconds": 0.067,
+   "cpu_seconds": 0.067,
+   "rss_mb": 30.1,
+   "states": 1245,
+   "outcome": "agree",
+   "output": "",
+   "generated": 4851,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "transaction_commit/PaxosCommit",
+   "status": null,
+   "seconds": 300.277,
+   "cpu_seconds": 298.384,
+   "rss_mb": 2071.8,
+   "states": null,
+   "outcome": "timeout",
+   "output": "  515000 states explored | 1825/s | depth: 17 | queue: 171815\n  516000 states explored | 1826/s | depth: 17 | queue: 172006\n  517000 states explored | 1827/s | depth: 17 | queue: 172143\n  518000 states explored | 1828/s | depth: 17 | queue: 172394\n  519000 states explored | 1829/s | depth: 17 | queue: 172569\n  520000 states explored | 1829/s | depth: 17 | queue: 172686\n  521000 states explored | 1829/s | depth: 17 | queue: 172960\n  522000 states explored | 1830/s | depth: 17 | queue: 173116\n  523000 states explored | 1830/s | depth: 17 | queue: 173472\n  524000 states explored | 1831/s | depth: 17 | queue: 173513\n  525000 states explored | 1832/s | depth: 17 | queue: 173691\n  526000 states explored | 1832/s | depth: 17 | queue: 173942\n  527000 states explored | 1833/s | depth: 17 | queue: 174109\n  528000 states explored | 1834/s | depth: 17 | queue: 174369\n  529000 states explored | 1833/s | depth: 17 | queue: 174607\n  530000 states explored | 1833/s | depth: 17 | queue: 174784\n  531000 states explored | 1834/s | depth: 17 | queue: 175057\n  532000 states explored | 1835/s | depth: 17 | queue: 175308\n  533000 states explored | 1834/s | depth: 17 | queue: 175465\n  534000 states explored | 1834/s | depth: 17 | queue: 175719\n  535000 states explored | 1834/s | depth: 17 | queue: 176001\n  536000 states explored | 1834/s | depth: 17 | queue: 176269\n  537000 states explored | 1834/s | depth: 17 | queue: 176463\n  538000 states explored | 1833/s | depth: 17 | queue: 176711\n  539000 states explored | 1833/s | depth: 17 | queue: 176778\n  540000 states explored | 1833/s | depth: 17 | queue: 176493\n  541000 states explored | 1834/s | depth: 17 | queue: 176283\n  542000 states explored | 1835/s | depth: 17 | queue: 176321\n  543000 states explored | 1836/s | depth: 17 | queue: 176332\n  544000 states explored | 1838/s | depth: 17 | queue: 176361\n  545000 states explored | 1839/s | depth: 17 | queue: 176377\n  546000 states explored | 1839/s | depth: 17 | queue: 176542\n  547000 states explored | 1841/s | depth: 17 | queue: 176561\n  548000 states explored | 1842/s | depth: 17 | queue: 176695\n  549000 states explored | 1843/s | depth: 17 | queue: 176827\n  550000 states explored | 1843/s | depth: 17 | queue: 176889\n  551000 states explored | 1844/s | depth: 17 | queue: 176945\n  552000 states explored | 1845/s | depth: 17 | queue: 177091\n  553000 states explored | 1846/s | depth: 17 | queue: 177231\n  554000 states explored | 1846/s | depth: 17 | queue: 177407",
+   "generated": null,
+   "depth": null,
+   "got": "timeout"
+  },
+  {
+   "model": "transaction_commit/TCommit",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.1,
+   "states": 34,
+   "outcome": "agree",
+   "output": "",
+   "generated": 94,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "transaction_commit/TwoPhase",
+   "status": 0,
+   "seconds": 0.012,
+   "cpu_seconds": 0.012,
+   "rss_mb": 30.1,
+   "states": 288,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1146,
+   "depth": null,
+   "got": "pass"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "checker": "tlc",
+ "revision": "cc8aa01",
+ "tlc": "cc8aa01",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-28",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52352580292",
+ "timeout": 300.0,
+ "rounds": 3,
+ "runs": [
+  {
+   "model": "SpecificationRefinement/abstract",
+   "status": 0,
+   "seconds": 1.193,
+   "cpu_seconds": 1.581,
+   "rss_mb": 115.7,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5,
+   "depth": 3,
+   "got": "pass",
+   "workers": 1,
+   "round": 0
+  },
+  {
+   "model": "SpecificationRefinement/abstract",
+   "status": 0,
+   "seconds": 0.621,
+   "cpu_seconds": 1.544,
+   "rss_mb": 115.5,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5,
+   "depth": 3,
+   "got": "pass",
+   "workers": 1,
+   "round": 1
+  },
+  {
+   "model": "SpecificationRefinement/abstract",
+   "status": 0,
+   "seconds": 0.608,
+   "cpu_seconds": 1.503,
+   "rss_mb": 115.4,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5,
+   "depth": 3,
+   "got": "pass",
+   "workers": 1,
+   "round": 2
+  }
+ ]
+}
