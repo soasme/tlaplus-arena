@@ -401,7 +401,10 @@ with another checker's result, so a checker that is wrong in every run has a
 full share.
 
 A model is not repeated where the first 1-worker run times out or runs out of
-memory. The runs are split into ten shards per checker, and a shard starts no
+memory. A model whose spec allows one worker only counts with 1 worker only, for
+every checker, and the page names it with why (`ONE_WORKER` in
+`src/arena/report.py`). There is one, `DieHard/MCDieHardest`: its spec `ASSUME`s
+`TLCGet("config").worker = 1`, so TLC too exits 10 with more. The runs are split into ten shards per checker, and a shard starts no
 run after five hours; the page counts the models a checker was repeated on.
 
 Two specs come from #1569. Both bound the search with a `CONSTRAINT` on
