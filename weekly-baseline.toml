@@ -1,0 +1,36 @@
+# The pins when the weekly run began to take only what changed (src/arena/plan.py). Repeatability
+# and the corpus run for a checker whose revision is not this one, until it has a published result.
+
+[revisions]
+aemiformal = "305edcd80f1b"
+apalache = "67b8ec69d8b3"
+bbcvc-tla-rs = "eeb29b6e7cf1"
+diodor = "a6c84cf5c8e6"
+dive = "7cf66ed850ed"
+everystate = "2ac4793c49a5"
+fasttlc = "cf4fed28ab6d"
+irontla = "53fe8412fc72"
+manyan = "d812247dd5cb"
+moon-tla = "37a60328feda"
+statehound = "ace09df51c9e"
+stla = "3ae7e1c50946"
+taehoon-tla-rs = "5c63f2227667"
+tla-lean = "8500497f764b"
+tla-mc = "9ae9caf5b9bb"
+tla-rs = "527d76447852"
+tla-ts = "9ad2e8c4fbec"
+tlac = "02fb55033222"
+tlago = "f33ad325af23"
+tlaplusplus = "ff7ce8f247a6"
+tlc-rs = "42d00405deea"
+tlc-static = "64195d291497"
+tlc = "cc8aa01"
+tlx = "a435a8413f2d"
+ttla = "e7eeb183f7c8"
+warpspec = "fef03c780c09"
+
+[tiers]
+cloud = ["d7a27fd742550cb3164fb844b3a561bdde8c7441", "6ba20c1291b6868bb3145c9ba7ce33340eea9128", "39ba8ba327c57366e82f7aee970f2c1e366e94b7"]
+consensus = ["9000a6dea1e14b6ef48550e97bdfa0beb6ec2741", "e17d08df9291f6e60d159c9e8c1d701d64f4d5ab"]
+replication = ["69ad9d6092f1ff32536726e4dd945e306bc1b73d", "fe199dc717b5723f5308aca74eda6ab3b03917e5"]
+transactions = ["da5121c0e04e930360ca9a6efd4c84bc8ce2c0b9", "5a6cd3d3b72f063784f8847731e28f291208231e"]

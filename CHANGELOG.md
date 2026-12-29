@@ -5,6 +5,7 @@
 - Add a Report page, and time every checker: those under 90% beside TLC, and scaling in one job per model.
 - Measure Manyan v0.37.5, from its release.
 - Split timing over three jobs by model, so that it gets three rounds again.
+- Measure in the weekly run only what changed since the published results, and repeatability only for a checker whose revision did.
 - Say on the Report page why Apalache has no time, and that bboxy450-tlc is not runnable.
 
 ## 2026-12-28
