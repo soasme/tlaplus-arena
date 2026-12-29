@@ -478,8 +478,8 @@ depth, state counts, and states per minute for every timed checker.
 ### Time by worker count
 
 Each checker whose command supports workers also runs six fixed Examples models
-(`SCALING_MODELS` in `timing.py`) with 1, 2, and 4 workers (`make scaling`), in
-one job on one runner, taking turns for three rounds in the same way. The page
+(`SCALING_MODELS` in `timing.py`) with 1, 2, and 4 workers (`make scaling`), one
+job for each model, taking turns for three rounds in the same way. The page
 shows the summed wall-clock time at each worker count with its range, over the
 models the checker brings to the recorded result in every run, and marks a time
 that overlaps the checker's one-worker range as a tie.
