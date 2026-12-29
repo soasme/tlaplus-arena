@@ -488,6 +488,24 @@ It claims no speedup. The models take seconds or less, so for the faster
 checkers much of a time is startup, and a hosted runner has four CPUs. The
 roadmap plans dedicated hardware and larger models.
 
+## When it runs
+
+A manual run measures every checker it is given. The weekly run measures what
+has changed since the published results (`src/arena/plan.py`), and the rest
+keep their published numbers, with their date and run:
+
+- a checker's conformance, feature coverage, real specs and worker counts when
+  its revision, TLC or that track's specs changed, or it has no result yet;
+  conformance also when FuzzTLA's generator or the checker's preset did;
+- the timed tracks, which are one run over every checker, when any checker or
+  the specs did; timing beside TLC only for the checkers that changed;
+- repeatability only when a checker's revision changed, and only for it; the
+  corpus when its revision or a tier changed.
+
+Repeatability and the corpus compare with `weekly-baseline.toml` until a checker
+has a published result of them, so a new checker's first run of either is
+started by hand.
+
 ## Running it yourself
 
 You need JDK 25, Maven, Python with [uv](https://docs.astral.sh/uv/), and the
@@ -514,7 +532,7 @@ A checker joins the board in two steps:
 2. Add a table for it to `checkers.toml` here, with the `preset`, the `build`
    target, and the command line that checks a spec (`run`).
 
-The next scheduled run measures it. A checker should exit with TLC's
+The next weekly run measures it. A checker should exit with TLC's
 statuses and print TLC's statistics line. Without them, it can only agree on
 pass or fail.
 

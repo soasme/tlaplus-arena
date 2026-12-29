@@ -8,7 +8,7 @@ import os
 import secrets
 from pathlib import Path
 
-from . import coverage, examples, findings, fuzz, repeat, site, timing
+from . import coverage, examples, findings, fuzz, plan, repeat, site, timing
 from .registry import RESULTS, load
 
 
@@ -73,7 +73,10 @@ def main() -> None:
     p = commands.add_parser("timing-own", parents=[timed], help="time CHECKER beside TLC on the models it solves")
     p.add_argument("checker")
 
-    commands.add_parser("untimed", help="print the checkers timed beside TLC only, as JSON")
+    p = commands.add_parser("untimed", help="print the checkers timed beside TLC only, as JSON")
+    p.add_argument("--among", type=json.loads, help="a JSON list: print only those of them")
+    p = commands.add_parser("plan", help="print the workflow's outputs: each track's checkers, and the seed")
+    p.add_argument("--fuzztla", type=Path, required=True, help="a FuzzTLA clone holding its history")
     p = commands.add_parser("merge-shards", help="join the results of the jobs of TRACK into results/TRACK")
     p.add_argument("track", choices=("timing", "scaling"))
     p.add_argument("shards", type=Path)
@@ -160,7 +163,21 @@ def main() -> None:
             )
         )
     elif args.command == "untimed":
-        print(json.dumps(timing.untimed(RESULTS, checkers)))
+        print(json.dumps([id for id in timing.untimed(RESULTS, checkers) if args.among is None or id in args.among]))
+    elif args.command == "plan":
+        env = os.environ
+        outputs = plan.plan(
+            checkers,
+            RESULTS,
+            repo=args.fuzztla,
+            only=env.get("ONLY", "").split(),
+            tracks=env.get("TRACKS", ""),
+            weekly=env.get("EVENT") == "schedule",
+            seed=int(env["SEED"]) if env.get("SEED") else None,
+            run_id=int(env.get("GITHUB_RUN_ID", "0")),
+        )
+        for name, value in outputs.items():
+            print(f"{name}={json.dumps(value)}")
     elif args.command == "merge-shards":
         timing.merge_shards(args.shards, RESULTS / args.track)
     elif args.command in ("timing", "scaling", "timing-own"):

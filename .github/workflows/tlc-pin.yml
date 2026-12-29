@@ -31,7 +31,7 @@ jobs:
           curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/tla2tools.jar" "$central/tla2tools-$newest.jar"
           sha=$(sha256sum "$RUNNER_TEMP/tla2tools.jar" | cut -d' ' -f1)
           rev=$(unzip -p "$RUNNER_TEMP/tla2tools.jar" META-INF/MANIFEST.MF | sed -n 's/^X-Git-ShortRevision: *//p' | tr -d '\r')
-          body="Central has TLC \`$rev\`, newer than the pinned \`$pinned\`. To move the pin, open a pull request that replaces these lines of the Makefile, and the commit and expiry date above them (90 days from the snapshot's date):
+          body="Central has TLC \`$rev\`, newer than the pinned \`$pinned\`. To move the pin, open a pull request that replaces these lines of the Makefile and \`TLC_REV\`, and the commit and expiry date above them (90 days from the snapshot's date):
 
           \`\`\`make
           TLA2TOOLS_VERSION = $newest

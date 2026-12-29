@@ -1,7 +1,10 @@
 # Measures every checker of checkers.toml and publishes the site, with its raw
 # results, to the gh-pages branch, which GitHub Pages serves.
 #
-# The schedule and a manual run measure; a push to main only rebuilds the site
+# A manual run measures every checker it is given. The weekly run measures only what
+# changed since the published results (src/arena/plan.py): the joint timed tracks when
+# any checker or the specs did, and repeatability only for a checker whose revision did.
+# A push to main only rebuilds the site
 # from the results last published, with the findings counted again at the pinned
 # FuzzTLA, so a pin that moves shows in the Findings list at once. A checker
 # whose job fails keeps the results it last published, which carry their own
@@ -21,7 +24,7 @@ on:
         description: Checkers to measure, space-separated (all when empty)
         default: ""
       tracks:
-        description: "`measure` (conformance to multiworker), `timing`, `scaling`, `own` (timing beside TLC the checkers `timing` leaves out), `repeatability` and `corpus`, to run only those (every track when empty)"
+        description: "`measure` (conformance to multiworker), `timing`, `scaling`, `own` (timing beside TLC the checkers `timing` leaves out), `repeatability` and `corpus`, to run only those (every track when empty), or `changed` for what the weekly run would take"
         default: ""
       repeats:
         description: Runs of each model at each worker count in the repeatability track
@@ -48,44 +51,43 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       measured: ${{ steps.plan.outputs.measured }}
-      fuzzed: ${{ steps.plan.outputs.fuzzed }}
       parallel: ${{ steps.plan.outputs.parallel }}
-      judged: ${{ steps.plan.outputs.judged }}
-      graphed: ${{ steps.plan.outputs.graphed }}
+      conformance: ${{ steps.plan.outputs.conformance }}
+      gbt: ${{ steps.plan.outputs.gbt }}
+      mt: ${{ steps.plan.outputs.mt }}
+      coverage: ${{ steps.plan.outputs.coverage }}
+      examples: ${{ steps.plan.outputs.examples }}
+      multiworker: ${{ steps.plan.outputs.multiworker }}
+      repeatability: ${{ steps.plan.outputs.repeatability }}
+      corpus: ${{ steps.plan.outputs.corpus }}
+      own: ${{ steps.plan.outputs.own }}
+      timing: ${{ steps.plan.outputs.timing }}
+      scaling: ${{ steps.plan.outputs.scaling }}
+      corpus_timing: ${{ steps.plan.outputs.corpus_timing }}
+      anything: ${{ steps.plan.outputs.anything }}
       seed: ${{ steps.plan.outputs.seed }}
     steps:
       - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      # Which checkers each track takes: src/arena/plan.py.
       - id: plan
         env:
           ONLY: ${{ inputs.checkers }}
+          TRACKS: ${{ inputs.tracks }}
           SEED: ${{ inputs.seed }}
+          EVENT: ${{ github.event_name }}
         run: |
-          # A run of only some checkers must see the corpus the others were measured on.
-          if [ -z "$SEED" ] && [ -n "$ONLY" ] && git fetch -q --depth 1 origin gh-pages; then
-            published=$(git ls-tree --name-only FETCH_HEAD results/conformance/ | head -n 1)
-            SEED=$(git show "FETCH_HEAD:$published" | python3 -c 'import json, sys; print(json.load(sys.stdin)["seed"])')
-          fi
-          export SEED=${SEED:-$GITHUB_RUN_ID}
-          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
-          import json, os, tomllib
-          checkers = tomllib.load(open("checkers.toml", "rb"))
-          only = os.environ["ONLY"].split()
-          measured = [id for id, c in checkers.items() if "run" in c and (not only or id in only)]
-          print(f"seed={int(os.environ['SEED'])}")  # one corpus for every checker of this run
-          print("measured=" + json.dumps(measured))
-          fuzzed = [id for id in measured if "preset" in checkers[id]]  # FuzzTLA runs a checker by its preset
-          judged = [id for id in measured if id in fuzzed or id == "tlc"]
-          print("fuzzed=" + json.dumps(fuzzed))
-          print("judged=" + json.dumps(judged))
-          print("graphed=" + json.dumps([id for id in judged if checkers[id].get("errors") != "nonzero"]))
-          print("parallel=" + json.dumps([id for id in measured if any("{workers}" in a for a in checkers[id]["run"])]))
-          EOF
+          if git fetch -q --depth 1 origin gh-pages; then git archive FETCH_HEAD results | tar -x; fi
+          git clone -q --bare --filter=blob:none "$(git config -f .gitmodules --get submodule.fuzztla.url)" .obj/fuzztla.git
+          git -C .obj/fuzztla.git fetch -q origin "$(git ls-tree HEAD fuzztla | awk '{print $3}')"
+          uv run --quiet arena plan --fuzztla .obj/fuzztla.git | tee -a "$GITHUB_OUTPUT"
 
   # FuzzTLA built once, and the libraries fetched once: every job below gets
   # them as an artifact, so that a dozen jobs do not each download TLC,
   # Apalache, their Maven dependencies and the libraries, and get turned away.
   fuzztla:
     needs: plan
+    if: needs.plan.outputs.anything == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -102,12 +104,12 @@ jobs:
 
   conformance:
     needs: [plan, fuzztla]
-    if: needs.plan.outputs.fuzzed != '[]' && (inputs.tracks == '' || contains(inputs.tracks, 'measure'))
+    if: needs.plan.outputs.conformance != '[]'
     strategy:
       fail-fast: false
       max-parallel: 6
       matrix:
-        checker: ${{ fromJSON(needs.plan.outputs.fuzzed) }}
+        checker: ${{ fromJSON(needs.plan.outputs.conformance) }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -127,12 +129,12 @@ jobs:
 
   gbt:
     needs: [plan, fuzztla, conformance]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.graphed != '[]' && (inputs.tracks == '' || contains(inputs.tracks, 'measure')) }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.gbt != '[]' }}
     strategy:
       fail-fast: false
       max-parallel: 6
       matrix:
-        checker: ${{ fromJSON(needs.plan.outputs.graphed) }}
+        checker: ${{ fromJSON(needs.plan.outputs.gbt) }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -152,12 +154,12 @@ jobs:
 
   mt:
     needs: [plan, fuzztla, gbt]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && (inputs.tracks == '' || contains(inputs.tracks, 'measure')) }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.mt != '[]' }}
     strategy:
       fail-fast: false
       max-parallel: 6
       matrix:
-        checker: ${{ fromJSON(needs.plan.outputs.judged) }}
+        checker: ${{ fromJSON(needs.plan.outputs.mt) }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -177,12 +179,12 @@ jobs:
 
   coverage:
     needs: [plan, fuzztla, mt]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && (inputs.tracks == '' || contains(inputs.tracks, 'measure')) }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.coverage != '[]' }}
     strategy:
       fail-fast: false
       max-parallel: 6
       matrix:
-        checker: ${{ fromJSON(needs.plan.outputs.measured) }}
+        checker: ${{ fromJSON(needs.plan.outputs.coverage) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -202,12 +204,12 @@ jobs:
 
   examples:
     needs: [plan, fuzztla, coverage]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && (inputs.tracks == '' || contains(inputs.tracks, 'measure')) }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.examples != '[]' }}
     strategy:
       fail-fast: false
       max-parallel: 6
       matrix:
-        checker: ${{ fromJSON(needs.plan.outputs.measured) }}
+        checker: ${{ fromJSON(needs.plan.outputs.examples) }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -227,12 +229,12 @@ jobs:
 
   multiworker:
     needs: [plan, fuzztla, examples]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' && (inputs.tracks == '' || contains(inputs.tracks, 'measure')) }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.multiworker != '[]' }}
     strategy:
       fail-fast: false
       max-parallel: 6
       matrix:
-        checker: ${{ fromJSON(needs.plan.outputs.parallel) }}
+        checker: ${{ fromJSON(needs.plan.outputs.multiworker) }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -254,7 +256,7 @@ jobs:
   # Every checker takes turns on a model on one runner. Three at once, beside `scaling`.
   timing:
     needs: [plan, fuzztla, examples, multiworker]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.checkers == '' && (inputs.tracks == '' || contains(inputs.tracks, 'timing')) }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.timing == 'true' }}
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -292,7 +294,7 @@ jobs:
   # takes turns on a model on one runner. Three at once, beside `timing`.
   scaling:
     needs: [plan, fuzztla, examples, multiworker]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' && inputs.checkers == '' && (inputs.tracks == '' || contains(inputs.tracks, 'scaling')) }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.scaling == 'true' }}
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -330,7 +332,7 @@ jobs:
   # The checkers that solve too few real specs to be timed with the others.
   untimed:
     needs: [plan, examples, multiworker]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && inputs.checkers == '' && (inputs.tracks == '' || contains(inputs.tracks, 'own')) }}
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.own != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
@@ -345,7 +347,9 @@ jobs:
           path: results/examples
           merge-multiple: true
       - id: list
-        run: echo "checkers=$(uv run --quiet arena untimed)" >> "$GITHUB_OUTPUT"
+        env:
+          OWN: ${{ needs.plan.outputs.own }}
+        run: echo "checkers=$(uv run --quiet arena untimed --among "$OWN")" >> "$GITHUB_OUTPUT"
 
   # Each beside TLC on one runner, on the models it solves. After the other timed jobs, for the six runners.
   timing-own:
@@ -382,12 +386,12 @@ jobs:
   # Hours of runs, so in shards, and never more than six jobs at once.
   repeatability:
     needs: [plan, fuzztla, timing-own]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.parallel != '[]' && (inputs.tracks == '' || contains(inputs.tracks, 'repeatability')) }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.repeatability != '[]' }}
     strategy:
       fail-fast: false
       max-parallel: 6
       matrix:
-        checker: ${{ fromJSON(needs.plan.outputs.parallel) }}
+        checker: ${{ fromJSON(needs.plan.outputs.repeatability) }}
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     runs-on: ubuntu-latest
     timeout-minutes: 350
@@ -408,12 +412,12 @@ jobs:
 
   corpus:
     needs: [plan, fuzztla, repeatability]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && (inputs.tracks == '' || contains(inputs.tracks, 'corpus')) }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.corpus != '[]' }}
     strategy:
       fail-fast: false
       max-parallel: 6
       matrix:
-        checker: ${{ fromJSON(needs.plan.outputs.measured) }}
+        checker: ${{ fromJSON(needs.plan.outputs.corpus) }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -434,7 +438,7 @@ jobs:
   # One machine times every checker, so that the corpus's times compare.
   corpus-timing:
     needs: [plan, fuzztla, corpus]
-    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && inputs.checkers == '' && (inputs.tracks == '' || contains(inputs.tracks, 'corpus')) }}
+    if: ${{ !cancelled() && needs.fuzztla.result == 'success' && needs.plan.outputs.corpus_timing == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -446,6 +450,8 @@ jobs:
         with:
           name: fuzztla
       - run: tar --zstd -xf fuzztla.tar.zst
+      # A run of what changed measured only some checkers: the others' published results are under its own.
+      - run: if git fetch -q --depth 1 origin gh-pages; then git archive FETCH_HEAD results | tar -x; fi
       - uses: actions/download-artifact@v4
         with:
           pattern: corpus-*

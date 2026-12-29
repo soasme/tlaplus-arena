@@ -11,6 +11,8 @@ TLAPM_REV = c8ddc44a80b621989f96a9ee2c371301c52b109f
 # tlc-pin.yml opens an issue when there is a newer one.
 TLA2TOOLS_VERSION = 1.8.0-20261224.202613-149
 TLA2TOOLS_SHA256 = a98382595d9ed128e6e49e43fa9ec2165f961636409e4e0a4e242e991ab50edd
+# The TLC commit that snapshot is built from, as results name it.
+TLC_REV = cc8aa01
 # TLC's command line also needs the one library its POM declares.
 MAILAPI_URL = https://repo1.maven.org/maven2/com/sun/mail/mailapi/1.6.8/mailapi-1.6.8.jar
 MAILAPI_SHA256 = 7e48062979926440efc304514035bff83199d9fbb34470fbc6355f0827755914
@@ -60,6 +62,7 @@ fuzztla: $(FUZZTLA)/target/fuzztla.jar
 $(FUZZTLA)/target/fuzztla.jar: | $(FUZZTLA)
 	$(MAKE) -C $(FUZZTLA) package MVN="mvn -B -DskipTests -Dtla2tools.version=$(TLA2TOOLS_VERSION)"
 	echo "$(TLA2TOOLS_SHA256)  $(FUZZTLA)/target/tla2tools.jar" | shasum -a 256 -c - || { rm $@; exit 1; }
+	unzip -p $(FUZZTLA)/target/tla2tools.jar META-INF/MANIFEST.MF | grep -q "^X-Git-ShortRevision: $(TLC_REV)" || { rm $@; exit 1; }
 
 $(FUZZTLA):
 	@test -n "$(FUZZTLA_URL)" && test -n "$(FUZZTLA_REV)"

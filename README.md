@@ -25,7 +25,7 @@ Detailed metric definitions, outcome classifications, and procedures for joining
 ## Reproducibility and Automation
 
 - **Pinned revisions**: [`checkers.toml`](checkers.toml) declares each checker's build target, FuzzTLA preset, command line, and findings labels. The `fuzztla` git submodule (tracked by Dependabot) pins FuzzTLA, which in turn pins every checker's revision and build recipe. `tlaplus/Examples` is pinned by commit in [`corpora/examples.toml`](corpora/examples.toml), and TLAPS standard modules and `CommunityModules` by commit or SHA-256 digest in [`Makefile`](Makefile).
-- **Published provenance**: All published numbers are produced by scheduled or manually dispatched GitHub Actions runs ([`.github/workflows/arena.yml`](.github/workflows/arena.yml)). The generated static site and raw JSON result files are published together to the `gh-pages` branch, with links from each page to its commit and workflow run.
+- **Published provenance**: All published numbers are produced by weekly or manually dispatched GitHub Actions runs ([`.github/workflows/arena.yml`](.github/workflows/arena.yml)); the weekly run measures only [what changed](docs/methodology.md#when-it-runs). The generated static site and raw JSON result files are published together to the `gh-pages` branch, with links from each page to its commit and workflow run.
 
 ## Local Execution
 
