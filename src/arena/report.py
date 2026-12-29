@@ -192,8 +192,14 @@ def scaling(data: dict) -> dict:
     return {"models": len(kept), "total": total, "seconds": {n: spread(list(v.values())) for n, v in totals.items()}}
 
 
-def multiworker_parity(single: dict | None, multi: dict) -> dict:
-    """Compare multi-worker runs with single-worker runs on the same models."""
+def multiworker_parity(single: dict | None, multi: dict, one_worker: dict[str, str] | None = None) -> dict:
+    """Compare multi-worker runs with single-worker runs on the same models, leaving out those of `one_worker`."""
+    left = set(one_worker or ())
+    multi = {
+        **multi,
+        "runs": [r for r in multi["runs"] if r["model"] not in left],
+        "unrun": [m for m in multi.get("unrun", []) if m not in left],
+    }
     s_multi = examples(multi)
     if not single:
         return {
@@ -233,18 +239,12 @@ def multiworker_parity(single: dict | None, multi: dict) -> dict:
     }
 
 
-# Models whose spec allows one worker only, each with why: their runs with more are not counted.
-ONE_WORKER = {
-    "DieHard/MCDieHardest": 'its spec ASSUMEs TLCGet("config").worker = 1, so TLC too exits 10 with more workers',
-}
-
-
-def repeatability(data: dict, *, nonzero: bool = False) -> dict:
+def repeatability(data: dict, *, nonzero: bool = False, one_worker: dict[str, str] | None = None) -> dict:
     """The share of runs, per worker count, that agree with a model's usual 1-worker result.
 
     Two results agree as outcome.classify says they do. A model the checker could not finish with one worker, or that no run reached, is
-    listed apart. `differed` holds every model where any run gave another result, and `single` the ONE_WORKER
-    models, of which only the 1-worker runs count.
+    listed apart. `differed` holds every model where any run gave another result, and `single` the models
+    of `one_worker` (examples.one_worker), of which only the 1-worker runs count.
     """
     shares = {n: [0, 0] for n in data["workers"]}
     differed, skipped, single = [], [], []
@@ -255,8 +255,8 @@ def repeatability(data: dict, *, nonzero: bool = False) -> dict:
         verdict, status, states = max(m["runs"]["1"], key=lambda r: r[-1])[:-1]
         differs = False
         runs = m["runs"]
-        if m["model"] in ONE_WORKER:
-            single.append((m["model"], ONE_WORKER[m["model"]]))
+        if one_worker and m["model"] in one_worker:
+            single.append((m["model"], one_worker[m["model"]]))
             runs = {"1": runs["1"]}
         for n, results in runs.items():
             for got, got_status, got_states, count in results:

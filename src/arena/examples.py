@@ -33,6 +33,12 @@ PROGRESS_DEPTH = re.compile(r"Progress\((\d+)\)")
 TAIL = 40  # lines of output kept from a run that does not agree
 BUDGET = 5.5 * 3600  # seconds within which every run of a job ends, so that it ends in time to write its results
 # Modules every checker provides, which a library must not shadow.
+# For assumes_workers: comments that do not nest, an assumption with its indented lines, and module references.
+BLOCK_COMMENT = re.compile(r"\(\*.*?\*\)", re.DOTALL)
+LINE_COMMENT = re.compile(r"\\\*.*")
+ASSUME = re.compile(r"^(?:ASSUME|ASSUMPTION|AXIOM)\b.*(?:\n(?:[ \t].*)?)*", re.MULTILINE)
+EXTENDS = re.compile(r"\bEXTENDS\s+(\w+(?:\s*,\s*\w+)*)")
+INSTANCE = re.compile(r"\bINSTANCE\s+(\w+)")
 STANDARD = {
     "Naturals",
     "Integers",
@@ -75,6 +81,33 @@ def parse_metrics(output: str) -> tuple[int | None, int | None, int | None]:
 def models(max_runtime: str, only: str = "") -> list[Model]:
     """The models of the examples tier that Examples records as running in `max_runtime` or less."""
     return [m for source in corpus.load(corpus.EXAMPLES) for m in source.models if m.runtime <= max_runtime and only in m.path]
+
+
+def assumes_workers(module: Path) -> bool:
+    """Whether the module, or one beside it that it extends or instantiates, ASSUMEs something of the worker count."""
+    seen, todo = set(), [module]
+    while todo:
+        path = todo.pop()
+        if path in seen or not path.is_file():
+            continue
+        seen.add(path)
+        text = BLOCK_COMMENT.sub("", path.read_text(errors="replace"))
+        text = LINE_COMMENT.sub("", text)
+        if any('TLCGet("config").worker' in assume for assume in ASSUME.findall(text)):
+            return True
+        names = INSTANCE.findall(text) + [n for found in EXTENDS.findall(text) for n in re.findall(r"\w+", found)]
+        todo += [path.with_name(f"{name}.tla") for name in names]
+    return False
+
+
+def one_worker(examples: Path) -> dict[str, str]:
+    """The models whose spec ASSUMEs the worker count, by result name, each with why its runs with more do not count."""
+    found = [m for source in corpus.load(corpus.EXAMPLES) for m in source.models]
+    return {
+        name: 'its spec ASSUMEs something of TLCGet("config").worker, so TLC too gives another result with more workers'
+        for m, root, name in named(found, examples)
+        if assumes_workers(root / m.module)
+    }
 
 
 def group_rss_mb(group: int) -> float:

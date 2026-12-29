@@ -141,8 +141,8 @@ repeatability: checker libraries $(EXAMPLES) $(TLAPM)
 findings: | $(FUZZTLA)
 	$(ARENA) findings
 
-site:
-	$(ARENA) site $(OBJ)/site
+site: $(EXAMPLES)
+	$(ARENA) site $(OBJ)/site --examples $(EXAMPLES)
 
 $(OBJ)/Examples-% $(OBJ)/tlapm-%:
 	rm -rf $@.tmp && git init -q $@.tmp

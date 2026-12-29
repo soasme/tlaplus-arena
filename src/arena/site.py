@@ -12,6 +12,7 @@ from pathlib import Path
 import markdown
 
 from . import charts, corpus, report, theme
+from .examples import one_worker as one_worker_models
 from .outcome import GROUPS, JUDGMENTS, OUTCOMES, VERDICTS
 from .registry import ROOT, Checker, ci_run
 
@@ -781,8 +782,10 @@ def real_specs_page(checkers: dict[str, Checker], data: dict) -> str:
     mw_html = ""
     if mw:
         mw_rows = []
+        ran = {r["model"] for d in mw.values() for r in d["runs"]}
+        left = {model: why for model, why in data["one_worker"].items() if model in ran}
         for id, d in mw.items():
-            p = report.multiworker_parity(ex.get(id), d)
+            p = report.multiworker_parity(ex.get(id), d, left)
             parity = td(f"{p['matched']}/{p['compared']}", p["matched"] / (p["compared"] or 1)) if p["compared"] else td("—", "")
             mw_rows.append(
                 name_cell(checkers[id])
@@ -802,6 +805,7 @@ def real_specs_page(checkers: dict[str, Checker], data: dict) -> str:
             '<h2 id="multiworker">Multi-worker correctness</h2>'
             f"<p>Each checker that supports multiple workers re-runs the same models with more than one worker, "
             f"checked against both the manifest and its own single-worker run.{note}</p>"
+            + one_worker_note(left)
             + table(["Checker", "Workers", "Recorded results", "1w parity", "Outcome diffs", "State diffs"], mw_rows)
         )
 
@@ -828,7 +832,7 @@ def real_specs_page(checkers: dict[str, Checker], data: dict) -> str:
         )
         + skipped_note(data)
         + mw_html
-        + repeatability_section(checkers, data["repeatability"])
+        + repeatability_section(checkers, data["repeatability"], data["one_worker"])
         + '<h2 id="models">Every model</h2>'
         + examples_matrix(checkers, data, cell)
         + outcome_definitions()
@@ -844,14 +848,18 @@ def results_cell(results: list[list]) -> str:
     return f"<td>{'<br>'.join(lines)}</td>"
 
 
-def repeatability_section(checkers: dict[str, Checker], rep: dict[str, dict]) -> str:
+def one_worker_note(models: dict[str, str]) -> str:
+    return "".join(f"<p>{e(model)} counts with 1 worker only: {e(why)}.</p>" for model, why in models.items())
+
+
+def repeatability_section(checkers: dict[str, Checker], rep: dict[str, dict], one_worker: dict[str, str]) -> str:
     if not rep:
         return ""
     first = next(iter(rep.values()))
     workers = first["workers"]
     rows, differed, skipped, single = [], [], [], {}
     for id, d in rep.items():
-        s = report.repeatability(d, nonzero=checkers[id].nonzero)
+        s = report.repeatability(d, nonzero=checkers[id].nonzero, one_worker=one_worker)
         cells = [
             td(f"{100 * same / n:.2f}% <small>{same}/{n}</small>", same / n) if n else td("—", "")
             for same, n in s["shares"].values()
@@ -877,7 +885,7 @@ def repeatability_section(checkers: dict[str, Checker], rep: dict[str, dict]) ->
         "go wrong in one run and not in the next. A share is the runs that give the verdict and, for a pass, the "
         "distinct states that the checker usually gives with one worker. It says nothing about whether that result "
         "is right, and a share of 100% does not show that no run can differ. A hosted runner has four CPUs.</p>"
-        + "".join(f"<p>{e(model)} counts with 1 worker only: {e(why)}.</p>" for model, why in single.items())
+        + one_worker_note(single)
         + table(["Checker", "Models", *heads, "Models that differed"], rows)
         + (
             "<h3>Every model that differed</h3>" + table(["Checker", "Model", *heads], differed, text=2 + len(workers))
@@ -1698,8 +1706,10 @@ def page(slug: str, title: str, section: str, description: str, body: str) -> di
     return {"slug": slug, "title": title, "section": section, "description": description, "body": body}
 
 
-def build(results: Path, out: Path, checkers: dict[str, Checker]) -> None:
+def build(results: Path, out: Path, checkers: dict[str, Checker], examples_dir: Path | None = None) -> None:
     data = report.load(results)
+    # Which models allow one worker only is read from their specs, so a site built without them has none.
+    data["one_worker"] = one_worker_models(examples_dir) if examples_dir else {}
     pages = [
         page("", "Overview", "Overview", theme.TAGLINE, overview(checkers, data)),
         page(

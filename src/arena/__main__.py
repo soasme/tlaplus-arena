@@ -104,6 +104,7 @@ def main() -> None:
     p = commands.add_parser("site", help="build the site from the results")
     p.add_argument("out", type=Path)
     p.add_argument("--results", type=Path, default=RESULTS)
+    p.add_argument("--examples", type=Path, help="a checkout of tlaplus/Examples, to find the one-worker models")
 
     args = parser.parse_args()
     checkers = load()
@@ -245,7 +246,7 @@ def main() -> None:
     elif args.command == "findings":
         print(findings.run())
     else:
-        site.build(args.results, args.out, checkers)
+        site.build(args.results, args.out, checkers, args.examples and args.examples.resolve())
 
 
 if __name__ == "__main__":
