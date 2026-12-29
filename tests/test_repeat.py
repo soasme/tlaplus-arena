@@ -1,4 +1,4 @@
-from arena import repeat, report
+from arena import examples, repeat, report
 from arena.examples import Model, Run
 from arena.registry import Checker
 
@@ -35,7 +35,7 @@ def test_shares_compare_every_run_with_the_usual_one_worker_result():
 def test_a_one_worker_model_counts_with_1_worker_only():
     runs = {"1": [["violation", 12, None, 2]], "4": [["violation", 10, None, 2]]}
     data = {"workers": [1, 4], "models": [{"model": "DieHard/MCDieHardest", "runs": runs, "skipped": ""}]}
-    s = report.repeatability(data)
+    s = report.repeatability(data, one_worker={"DieHard/MCDieHardest": "why"})
     assert s["shares"] == {1: [2, 2], 4: [0, 0]} and s["differed"] == []
     assert [model for model, _ in s["single"]] == ["DieHard/MCDieHardest"]
 
@@ -65,3 +65,13 @@ def test_run_counts_results_by_worker_count_and_skips_what_one_worker_cannot_fin
 
     repeat.run(checker, tmp_path, [], {}, **arguments | {"budget": 0})
     assert [m["skipped"] for m in report.load(tmp_path)["repeatability"]["fake"]["models"]] == ["the job ran out of time"] * 2
+
+
+def test_assumes_workers_follows_extends_and_reads_assumptions_only(tmp_path):
+    (tmp_path / "Base.tla").write_text('---- MODULE Base ----\nASSUME /\\ TRUE\n       /\\ TLCGet("config").worker = 1\n====\n')
+    (tmp_path / "MC.tla").write_text("---- MODULE MC ----\nEXTENDS Naturals, Base\n====\n")
+    (tmp_path / "Said.tla").write_text(
+        '---- MODULE Said ----\n(* ASSUME TLCGet("config").worker = 1 *)\nASSUME TRUE\n\nW == TLCGet("config").worker\n====\n'
+    )
+    assert examples.assumes_workers(tmp_path / "MC.tla")
+    assert not examples.assumes_workers(tmp_path / "Said.tla")
