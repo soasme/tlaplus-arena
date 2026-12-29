@@ -49,8 +49,8 @@ FuzzTLA does not build every checker the arena measures. Where a checker's table
 in `checkers.toml` has a `url`, the arena fetches that release archive instead,
 checks it against the table's SHA-256, and names the table's commit as the
 revision: [tlaplus-mc-standalone](https://github.com/soasme/tlaplus-mc-standalone)'s
-`linux-x86_64` builds for the checkers FuzzTLA does not pin, and Manyan's own
-release for Manyan. These are release builds, made by their publishers with
+`linux-x86_64` builds for the checkers FuzzTLA does not pin, and Manyan's and
+sTLA+'s own releases. These are release builds, made by their publishers with
 their own compiler settings, while FuzzTLA builds the others from source, so
 part of a difference in speed can be the build.
 
