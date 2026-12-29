@@ -1,0 +1,499 @@
+{
+ "checker": "manyan",
+ "revision": "753bdfa89329",
+ "tlc": "cc8aa01",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-29",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52537571700",
+ "workers": [
+  1,
+  4,
+  8
+ ],
+ "repeats": 20,
+ "timeout": 300.0,
+ "total": 159,
+ "models": [
+  {
+   "model": "CigaretteSmokers/CigaretteSmokers",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      6,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      6,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      6,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC_liveliness",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      14365,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      14365,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      14365,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "KeyValueStore/MCKVSSafetySmall",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      3409605,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      3409605,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      3409605,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestRandomGraphs",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "NanoBlockchain/MCNanoSmall",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      3003,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      3003,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      3003,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerLightUnknown",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      62,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      62,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      62,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles_anim",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/AsynchInterface",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveWriteThroughCache",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      5196,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      5196,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      5196,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "TLC/TestGraphs",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      2590,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      2590,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      2590,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "acp/ACP_SB_TLC",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      54944,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      54944,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      54944,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "btree/MCbtree",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      374727,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      374727,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      374727,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "chang_roberts/MCChangRoberts",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      137,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      137,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      137,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "ewd998/EWD998ChanID",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      14,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      14,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      14,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "nbacg_guer01/nbacg_guer01",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      24922,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      24922,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      24922,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Depth",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  }
+ ]
+}

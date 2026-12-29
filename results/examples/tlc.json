@@ -1,0 +1,2685 @@
+{
+ "checker": "tlc",
+ "revision": "cc8aa01",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-27",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/51990359618",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "max_runtime": "00:01:00",
+ "expected": {
+  "Bakery-Boulangerie/MCBakery": [
+   "pass",
+   655200
+  ],
+  "Bakery-Boulangerie/MCBoulanger": [
+   "pass",
+   null
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC": [
+   "pass",
+   0
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC": [
+   "pass",
+   0
+  ],
+  "Chameneos/Chameneos": [
+   "pass",
+   34534
+  ],
+  "CheckpointCoordination/MCCheckpointCoordination": [
+   "pass",
+   null
+  ],
+  "CheckpointCoordination/MCCheckpointCoordinationFailure": [
+   "violation",
+   null
+  ],
+  "CigaretteSmokers/CigaretteSmokers": [
+   "pass",
+   6
+  ],
+  "CoffeeCan/CoffeeCan1000Beans": [
+   "pass",
+   501500
+  ],
+  "CoffeeCan/CoffeeCan100Beans": [
+   "pass",
+   5150
+  ],
+  "DieHard/DieHard": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHarder": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHardest": [
+   "violation",
+   null
+  ],
+  "DiningPhilosophers/DiningPhilosophers": [
+   "pass",
+   58
+  ],
+  "DiningPhilosophers/DiningPhilosophersPCal": [
+   "pass",
+   67
+  ],
+  "DiningPhilosophers/DiningPhilosophers_anim": [
+   "pass",
+   58
+  ],
+  "Disruptor/MCDisruptor_MPMC": [
+   "pass",
+   112929
+  ],
+  "Disruptor/MCDisruptor_MPMC_liveliness": [
+   "pass",
+   14365
+  ],
+  "Disruptor/MCDisruptor_SPMC": [
+   "pass",
+   8496
+  ],
+  "FiniteMonotonic/MCDistributedReplicatedLog": [
+   "violation",
+   null
+  ],
+  "FlashProtocol/MCFlashWithMutex": [
+   "pass",
+   2024
+  ],
+  "FlashProtocol/MCFlashWithMutexLive": [
+   "pass",
+   8096
+  ],
+  "GameOfLife/GameOfLife": [
+   "pass",
+   65536
+  ],
+  "GermanProtocol/MCGermanCMPWithMutex": [
+   "pass",
+   1107
+  ],
+  "GermanProtocol/MCGermanControl": [
+   "pass",
+   735
+  ],
+  "GermanProtocol/MCGermanData": [
+   "pass",
+   852
+  ],
+  "Huang/Huang": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVSSafetySmall": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVsnap": [
+   "pass",
+   null
+  ],
+  "LearnProofs/MCFindHighest": [
+   "pass",
+   742
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringMedium": [
+   "pass",
+   null
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringSmall": [
+   "pass",
+   8554
+  ],
+  "LoopInvariance/MCBinarySearch": [
+   "pass",
+   27953
+  ],
+  "LoopInvariance/MCQuicksort": [
+   "pass",
+   4548
+  ],
+  "Majority/MCMajority": [
+   "pass",
+   2733
+  ],
+  "MisraReachability/MCParReach": [
+   "pass",
+   393
+  ],
+  "MisraReachability/MCReachabilityTestAllGraphs": [
+   "pass",
+   0
+  ],
+  "MisraReachability/MCReachabilityTestRandomGraphs": [
+   "pass",
+   0
+  ],
+  "MissionariesAndCannibals/MissionariesAndCannibals": [
+   "violation",
+   null
+  ],
+  "Moving_Cat_Puzzle/CatEvenBoxes": [
+   "pass",
+   48
+  ],
+  "Moving_Cat_Puzzle/CatOddBoxes": [
+   "pass",
+   30
+  ],
+  "MultiCarElevator/ElevatorLivenessMedium": [
+   "pass",
+   4122
+  ],
+  "MultiCarElevator/ElevatorSafetySmall": [
+   "pass",
+   4122
+  ],
+  "MultiPaxos-SMR/MultiPaxos_MC_small": [
+   "pass",
+   343796
+  ],
+  "N-Queens/Queens.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "N-Queens/QueensPluscal.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "NanoBlockchain/MCNanoMedium": [
+   "pass",
+   530587
+  ],
+  "NanoBlockchain/MCNanoSmall": [
+   "pass",
+   3003
+  ],
+  "Paxos/MCConsensus": [
+   "pass",
+   4
+  ],
+  "Paxos/MCPaxos": [
+   "pass",
+   25
+  ],
+  "Paxos/MCVoting": [
+   "pass",
+   77
+  ],
+  "PaxosHowToWinATuringAward/MCConsensus": [
+   "pass",
+   4
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosSmall": [
+   "pass",
+   null
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosTiny": [
+   "pass",
+   3921
+  ],
+  "PaxosHowToWinATuringAward/MCVoting": [
+   "pass",
+   6752
+  ],
+  "Prisoners/Prisoners": [
+   "pass",
+   214
+  ],
+  "Prisoners_Single_Switch/Prisoner": [
+   "pass",
+   16
+  ],
+  "Prisoners_Single_Switch/PrisonerLightUnknown": [
+   "pass",
+   62
+  ],
+  "Prisoners_Single_Switch/PrisonerSolo": [
+   "pass",
+   2
+  ],
+  "Prisoners_Single_Switch/PrisonerSoloLightUnknown": [
+   "pass",
+   4
+  ],
+  "ReadersWriters/MC": [
+   "pass",
+   21527
+  ],
+  "SDP_Verification/SDP_Attack_New_Solution_Spec/MC": [
+   "pass",
+   2881
+  ],
+  "SDP_Verification/SDP_Attack_Spec/MC": [
+   "violation",
+   null
+  ],
+  "SimplifiedFastPaxos/FastPaxos": [
+   "pass",
+   25617
+  ],
+  "SimplifiedFastPaxos/Paxos": [
+   "pass",
+   1207
+  ],
+  "SingleLaneBridge/MC": [
+   "pass",
+   3605
+  ],
+  "SlidingPuzzles/SlidingPuzzles": [
+   "violation",
+   null
+  ],
+  "SlidingPuzzles/SlidingPuzzles_anim": [
+   "violation",
+   null
+  ],
+  "SlushProtocol/SlushMedium": [
+   "pass",
+   null
+  ],
+  "SlushProtocol/SlushSmall": [
+   "pass",
+   274678
+  ],
+  "SpanningTree/SpanTree": [
+   "pass",
+   1236
+  ],
+  "SpanningTree/SpanTreeRandom": [
+   "pass",
+   null
+  ],
+  "SpanningTree/SpanTreeTest4Nodes": [
+   "pass",
+   3984
+  ],
+  "SpecificationRefinement/abstract": [
+   "pass",
+   4
+  ],
+  "SpecificationRefinement/bad": [
+   "violation",
+   null
+  ],
+  "SpecificationRefinement/good": [
+   "pass",
+   9
+  ],
+  "SpecifyingSystems/AdvancedExamples/MCInnerSequential": [
+   "pass",
+   3528
+  ],
+  "SpecifyingSystems/AsynchronousInterface/AsynchInterface": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/Channel": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/PrintValues": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/CachingMemory/MCInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/CachingMemory/MCWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/FIFO/MCInnerFIFO": [
+   "pass",
+   3864
+  ],
+  "SpecifyingSystems/HourClock/HourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/HourClock/HourClock2": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/LiveHourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/MCLiveInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/Liveness/MCLiveWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/RealTime/MCRealTimeHourClock": [
+   "violation",
+   null
+  ],
+  "SpecifyingSystems/SimpleMath/SimpleMath": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/TLC/ABCorrectness": [
+   "pass",
+   20
+  ],
+  "SpecifyingSystems/TLC/MCAlternatingBit": [
+   "pass",
+   240
+  ],
+  "StaleViewShrink/StaleShrink": [
+   "pass",
+   16848
+  ],
+  "StaleViewShrink/StaleShrinkV6Wait2x": [
+   "pass",
+   43348
+  ],
+  "StaleViewShrink/StaleShrinkV3Cascade": [
+   "violation",
+   null
+  ],
+  "StaleViewShrink/StaleShrinkV6TooShort": [
+   "violation",
+   null
+  ],
+  "Stones/Stones": [
+   "pass",
+   0
+  ],
+  "TLC/TestGraphs": [
+   "pass",
+   2590
+  ],
+  "TeachingConcurrency/Simple": [
+   "pass",
+   723
+  ],
+  "TeachingConcurrency/SimpleRegular": [
+   "pass",
+   277726
+  ],
+  "TransitiveClosure/TransitiveClosure": [
+   "pass",
+   0
+  ],
+  "TwoPhase/MCTwoPhase": [
+   "pass",
+   4
+  ],
+  "YoYo/MCYoYoNoPruning": [
+   "pass",
+   60
+  ],
+  "YoYo/MCYoYoPruning": [
+   "pass",
+   102
+  ],
+  "YoYo/YoYoAllGraphs": [
+   "pass",
+   26731
+  ],
+  "acp/ACP_NB_TLC": [
+   "pass",
+   4284
+  ],
+  "acp/ACP_NB_WRONG_TLC": [
+   "violation",
+   null
+  ],
+  "acp/ACP_SB_TLC": [
+   "pass",
+   54944
+  ],
+  "allocator/AllocatorImplementation": [
+   "pass",
+   17701
+  ],
+  "allocator/AllocatorRefinement": [
+   "pass",
+   1690
+  ],
+  "allocator/SchedulingAllocator": [
+   "pass",
+   1690
+  ],
+  "allocator/SimpleAllocator": [
+   "pass",
+   400
+  ],
+  "barriers/Barrier": [
+   "pass",
+   64
+  ],
+  "barriers/Barriers": [
+   "pass",
+   29279
+  ],
+  "bcastByz/bcastByz": [
+   "pass",
+   14424
+  ],
+  "bcastByz/bcastByzNoBcast": [
+   "pass",
+   45
+  ],
+  "braf/BufferedRandomAccessFile": [
+   "pass",
+   3316
+  ],
+  "btree/MCbtree": [
+   "pass",
+   374727
+  ],
+  "btree/kvstore": [
+   "pass",
+   2641
+  ],
+  "byihive/VoucherCancel": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherIssue": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherLifeCycle": [
+   "pass",
+   64
+  ],
+  "byihive/VoucherRedeem": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherTransfer": [
+   "pass",
+   4197
+  ],
+  "byzpaxos/Consensus": [
+   "pass",
+   4
+  ],
+  "byzpaxos/VoteProof": [
+   "pass",
+   6962
+  ],
+  "cf1s-folklore/cf1s_folklore": [
+   "pass",
+   null
+  ],
+  "chang_roberts/MCChangRoberts": [
+   "pass",
+   137
+  ],
+  "dag-consensus/BlockDagTest": [
+   "pass",
+   null
+  ],
+  "dag-consensus/TLCSailfish1": [
+   "pass",
+   109604
+  ],
+  "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC": [
+   "pass",
+   null
+  ],
+  "echo/MCEcho": [
+   "pass",
+   75
+  ],
+  "ewd426/TokenRing": [
+   "pass",
+   46656
+  ],
+  "ewd687a/MCEWD687a": [
+   "pass",
+   null
+  ],
+  "ewd840/EWD840": [
+   "pass",
+   302
+  ],
+  "ewd840/SyncTerminationDetection": [
+   "pass",
+   129
+  ],
+  "ewd998/AsyncTerminationDetection": [
+   "pass",
+   4097
+  ],
+  "ewd998/EWD998ChanID": [
+   "pass",
+   14
+  ],
+  "ewd998/EWD998PCal": [
+   "pass",
+   321370
+  ],
+  "glowingRaccoon/clean": [
+   "pass",
+   63
+  ],
+  "glowingRaccoon/product": [
+   "pass",
+   305
+  ],
+  "glowingRaccoon/stages": [
+   "pass",
+   83
+  ],
+  "lamport_mutex/MCLamportMutex": [
+   "pass",
+   724274
+  ],
+  "locks_auxiliary_vars/Lock": [
+   "pass",
+   12
+  ],
+  "locks_auxiliary_vars/LockHS": [
+   "pass",
+   28
+  ],
+  "locks_auxiliary_vars/Peterson": [
+   "pass",
+   42
+  ],
+  "nbacc_ray97/nbacc_ray97": [
+   "pass",
+   3016
+  ],
+  "nbacg_guer01/nbacg_guer01": [
+   "pass",
+   24922
+  ],
+  "spanning/MC_spanning": [
+   "violation",
+   null
+  ],
+  "sums_even/MC_sums_even": [
+   "pass",
+   0
+  ],
+  "tcp/MCtcp": [
+   "pass",
+   1182
+  ],
+  "tower_of_hanoi/Hanoi.toolbox/Model_1/MC": [
+   "violation",
+   null
+  ],
+  "tower_of_hanoi/Hanoi_anim": [
+   "violation",
+   null
+  ],
+  "transaction_commit/2PCwithBTM": [
+   "pass",
+   1245
+  ],
+  "transaction_commit/PaxosCommit": [
+   "pass",
+   1321761
+  ],
+  "transaction_commit/TCommit": [
+   "pass",
+   34
+  ],
+  "transaction_commit/TwoPhase": [
+   "pass",
+   288
+  ]
+ },
+ "runs": [
+  {
+   "model": "Bakery-Boulangerie/MCBakery",
+   "status": 0,
+   "seconds": 12.068,
+   "cpu_seconds": 17.718,
+   "rss_mb": 1518.0,
+   "states": 655200,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3403584,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "Bakery-Boulangerie/MCBoulanger",
+   "status": 0,
+   "seconds": 251.144,
+   "cpu_seconds": 276.327,
+   "rss_mb": 2207.3,
+   "states": 7866982,
+   "outcome": "agree",
+   "output": "",
+   "generated": 63482135,
+   "depth": 84,
+   "got": "pass"
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC",
+   "status": 0,
+   "seconds": 0.596,
+   "cpu_seconds": 1.492,
+   "rss_mb": 113.3,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC",
+   "status": 0,
+   "seconds": 1.291,
+   "cpu_seconds": 3.251,
+   "rss_mb": 285.2,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "Chameneos/Chameneos",
+   "status": 0,
+   "seconds": 1.739,
+   "cpu_seconds": 5.024,
+   "rss_mb": 275.0,
+   "states": 34534,
+   "outcome": "agree",
+   "output": "",
+   "generated": 104697,
+   "depth": 13,
+   "got": "pass"
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordination",
+   "status": 0,
+   "seconds": 249.435,
+   "cpu_seconds": 260.64,
+   "rss_mb": 1840.7,
+   "states": 901692,
+   "outcome": "agree",
+   "output": "",
+   "generated": 23112567,
+   "depth": 29,
+   "got": "pass"
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordinationFailure",
+   "status": 12,
+   "seconds": 18.556,
+   "cpu_seconds": 23.507,
+   "rss_mb": 1459.7,
+   "states": 88152,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1302999,
+   "depth": 12,
+   "got": "violation"
+  },
+  {
+   "model": "CigaretteSmokers/CigaretteSmokers",
+   "status": 0,
+   "seconds": 0.624,
+   "cpu_seconds": 1.581,
+   "rss_mb": 115.9,
+   "states": 6,
+   "outcome": "agree",
+   "output": "",
+   "generated": 15,
+   "depth": 2,
+   "got": "pass"
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan1000Beans",
+   "status": 0,
+   "seconds": 40.696,
+   "cpu_seconds": 48.28,
+   "rss_mb": 1658.6,
+   "states": 501500,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2000002,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan100Beans",
+   "status": 0,
+   "seconds": 1.718,
+   "cpu_seconds": 5.026,
+   "rss_mb": 220.7,
+   "states": 5150,
+   "outcome": "agree",
+   "output": "",
+   "generated": 20002,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "DieHard/DieHard",
+   "status": 12,
+   "seconds": 0.666,
+   "cpu_seconds": 1.617,
+   "rss_mb": 116.1,
+   "states": 14,
+   "outcome": "agree",
+   "output": "",
+   "generated": 73,
+   "depth": 7,
+   "got": "violation"
+  },
+  {
+   "model": "DieHard/MCDieHarder",
+   "status": 12,
+   "seconds": 0.68,
+   "cpu_seconds": 1.697,
+   "rss_mb": 120.0,
+   "states": 14,
+   "outcome": "agree",
+   "output": "",
+   "generated": 73,
+   "depth": 7,
+   "got": "violation"
+  },
+  {
+   "model": "DieHard/MCDieHardest",
+   "status": 12,
+   "seconds": 1.507,
+   "cpu_seconds": 4.025,
+   "rss_mb": 243.9,
+   "states": 11566,
+   "outcome": "agree",
+   "output": "",
+   "generated": 140897,
+   "depth": 12,
+   "got": "violation"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers",
+   "status": 0,
+   "seconds": 0.811,
+   "cpu_seconds": 2.234,
+   "rss_mb": 134.7,
+   "states": 58,
+   "outcome": "agree",
+   "output": "",
+   "generated": 174,
+   "depth": 6,
+   "got": "pass"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophersPCal",
+   "status": 0,
+   "seconds": 0.849,
+   "cpu_seconds": 2.254,
+   "rss_mb": 138.0,
+   "states": 67,
+   "outcome": "agree",
+   "output": "",
+   "generated": 336,
+   "depth": 29,
+   "got": "pass"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers_anim",
+   "status": 0,
+   "seconds": 0.919,
+   "cpu_seconds": 2.822,
+   "rss_mb": 166.5,
+   "states": 58,
+   "outcome": "agree",
+   "output": "",
+   "generated": 174,
+   "depth": 6,
+   "got": "pass"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC",
+   "status": 0,
+   "seconds": 4.605,
+   "cpu_seconds": 7.337,
+   "rss_mb": 1120.2,
+   "states": 112929,
+   "outcome": "agree",
+   "output": "",
+   "generated": 422781,
+   "depth": 81,
+   "got": "pass"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC_liveliness",
+   "status": 0,
+   "seconds": 3.803,
+   "cpu_seconds": 7.342,
+   "rss_mb": 1110.8,
+   "states": 14365,
+   "outcome": "agree",
+   "output": "",
+   "generated": 44581,
+   "depth": 61,
+   "got": "pass"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_SPMC",
+   "status": 0,
+   "seconds": 2.167,
+   "cpu_seconds": 6.019,
+   "rss_mb": 389.1,
+   "states": 8496,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28049,
+   "depth": 82,
+   "got": "pass"
+  },
+  {
+   "model": "FiniteMonotonic/MCDistributedReplicatedLog",
+   "status": 13,
+   "seconds": 1.332,
+   "cpu_seconds": 3.548,
+   "rss_mb": 208.3,
+   "states": 37,
+   "outcome": "agree",
+   "output": "",
+   "generated": 271,
+   "depth": 4,
+   "got": "violation"
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutex",
+   "status": 0,
+   "seconds": 1.305,
+   "cpu_seconds": 3.854,
+   "rss_mb": 199.8,
+   "states": 2024,
+   "outcome": "agree",
+   "output": "",
+   "generated": 7552,
+   "depth": 21,
+   "got": "pass"
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutexLive",
+   "status": 0,
+   "seconds": 14.256,
+   "cpu_seconds": 20.216,
+   "rss_mb": 1441.1,
+   "states": 8096,
+   "outcome": "agree",
+   "output": "",
+   "generated": 30196,
+   "depth": 21,
+   "got": "pass"
+  },
+  {
+   "model": "GameOfLife/GameOfLife",
+   "status": 0,
+   "seconds": 12.919,
+   "cpu_seconds": 16.128,
+   "rss_mb": 1420.3,
+   "states": 65536,
+   "outcome": "agree",
+   "output": "",
+   "generated": 131072,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "GermanProtocol/MCGermanCMPWithMutex",
+   "status": 0,
+   "seconds": 0.841,
+   "cpu_seconds": 2.304,
+   "rss_mb": 141.7,
+   "states": 1107,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3281,
+   "depth": 19,
+   "got": "pass"
+  },
+  {
+   "model": "GermanProtocol/MCGermanControl",
+   "status": 0,
+   "seconds": 0.906,
+   "cpu_seconds": 2.621,
+   "rss_mb": 168.2,
+   "states": 735,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1946,
+   "depth": 19,
+   "got": "pass"
+  },
+  {
+   "model": "GermanProtocol/MCGermanData",
+   "status": 0,
+   "seconds": 0.989,
+   "cpu_seconds": 2.825,
+   "rss_mb": 174.7,
+   "states": 852,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2493,
+   "depth": 19,
+   "got": "pass"
+  },
+  {
+   "model": "Huang/Huang",
+   "status": 0,
+   "seconds": 49.517,
+   "cpu_seconds": 56.178,
+   "rss_mb": 1442.0,
+   "states": 81256,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1165101,
+   "depth": 21,
+   "got": "pass"
+  },
+  {
+   "model": "KeyValueStore/MCKVSSafetySmall",
+   "status": 0,
+   "seconds": 157.903,
+   "cpu_seconds": 173.651,
+   "rss_mb": 1951.7,
+   "states": 3409605,
+   "outcome": "agree",
+   "output": "",
+   "generated": 56349379,
+   "depth": 23,
+   "got": "pass"
+  },
+  {
+   "model": "KeyValueStore/MCKVsnap",
+   "status": 0,
+   "seconds": 12.268,
+   "cpu_seconds": 17.948,
+   "rss_mb": 1465.5,
+   "states": 32293,
+   "outcome": "agree",
+   "output": "",
+   "generated": 63082,
+   "depth": 13,
+   "got": "pass"
+  },
+  {
+   "model": "LearnProofs/MCFindHighest",
+   "status": 0,
+   "seconds": 0.971,
+   "cpu_seconds": 2.532,
+   "rss_mb": 171.0,
+   "states": 742,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1523,
+   "depth": 5,
+   "got": "pass"
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringMedium",
+   "status": 0,
+   "seconds": 237.017,
+   "cpu_seconds": 247.706,
+   "rss_mb": 2303.8,
+   "states": 1007232,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1017073,
+   "depth": 131,
+   "got": "pass"
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringSmall",
+   "status": 0,
+   "seconds": 1.417,
+   "cpu_seconds": 4.073,
+   "rss_mb": 259.1,
+   "states": 8554,
+   "outcome": "agree",
+   "output": "",
+   "generated": 8681,
+   "depth": 95,
+   "got": "pass"
+  },
+  {
+   "model": "LoopInvariance/MCBinarySearch",
+   "status": 0,
+   "seconds": 3.549,
+   "cpu_seconds": 8.882,
+   "rss_mb": 636.8,
+   "states": 27953,
+   "outcome": "agree",
+   "output": "",
+   "generated": 34383,
+   "depth": 6,
+   "got": "pass"
+  },
+  {
+   "model": "LoopInvariance/MCQuicksort",
+   "status": 0,
+   "seconds": 7.701,
+   "cpu_seconds": 13.448,
+   "rss_mb": 1445.6,
+   "states": 4548,
+   "outcome": "agree",
+   "output": "",
+   "generated": 11223,
+   "depth": 9,
+   "got": "pass"
+  },
+  {
+   "model": "Majority/MCMajority",
+   "status": 0,
+   "seconds": 0.916,
+   "cpu_seconds": 2.6,
+   "rss_mb": 173.8,
+   "states": 2733,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3459,
+   "depth": 6,
+   "got": "pass"
+  },
+  {
+   "model": "MisraReachability/MCParReach",
+   "status": 0,
+   "seconds": 13.751,
+   "cpu_seconds": 17.534,
+   "rss_mb": 1437.1,
+   "states": 393,
+   "outcome": "agree",
+   "output": "",
+   "generated": 747,
+   "depth": 18,
+   "got": "pass"
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestAllGraphs",
+   "status": 0,
+   "seconds": 4.125,
+   "cpu_seconds": 6.939,
+   "rss_mb": 1120.4,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestRandomGraphs",
+   "status": 0,
+   "seconds": 1.576,
+   "cpu_seconds": 3.82,
+   "rss_mb": 357.5,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "MissionariesAndCannibals/MissionariesAndCannibals",
+   "status": 12,
+   "seconds": 0.746,
+   "cpu_seconds": 1.95,
+   "rss_mb": 123.1,
+   "states": 61,
+   "outcome": "agree",
+   "output": "",
+   "generated": 225,
+   "depth": 12,
+   "got": "violation"
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatEvenBoxes",
+   "status": 0,
+   "seconds": 0.673,
+   "cpu_seconds": 1.667,
+   "rss_mb": 117.7,
+   "states": 48,
+   "outcome": "agree",
+   "output": "",
+   "generated": 128,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatOddBoxes",
+   "status": 0,
+   "seconds": 0.64,
+   "cpu_seconds": 1.638,
+   "rss_mb": 119.2,
+   "states": 30,
+   "outcome": "agree",
+   "output": "",
+   "generated": 78,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "MultiCarElevator/ElevatorLivenessMedium",
+   "status": 0,
+   "seconds": 19.812,
+   "cpu_seconds": 28.007,
+   "rss_mb": 1174.6,
+   "states": 4122,
+   "outcome": "agree",
+   "output": "",
+   "generated": 14296,
+   "depth": 36,
+   "got": "pass"
+  },
+  {
+   "model": "MultiCarElevator/ElevatorSafetySmall",
+   "status": 0,
+   "seconds": 1.564,
+   "cpu_seconds": 4.485,
+   "rss_mb": 191.4,
+   "states": 4122,
+   "outcome": "agree",
+   "output": "",
+   "generated": 14296,
+   "depth": 36,
+   "got": "pass"
+  },
+  {
+   "model": "MultiPaxos-SMR/MultiPaxos_MC_small",
+   "status": 0,
+   "seconds": 23.943,
+   "cpu_seconds": 32.173,
+   "rss_mb": 1523.2,
+   "states": 343796,
+   "outcome": "agree",
+   "output": "",
+   "generated": 736012,
+   "depth": 28,
+   "got": "pass"
+  },
+  {
+   "model": "N-Queens/Queens.toolbox/FourQueens/MC",
+   "status": 12,
+   "seconds": 0.782,
+   "cpu_seconds": 1.947,
+   "rss_mb": 128.1,
+   "states": 40,
+   "outcome": "agree",
+   "output": "",
+   "generated": 62,
+   "depth": 5,
+   "got": "violation"
+  },
+  {
+   "model": "N-Queens/QueensPluscal.toolbox/FourQueens/MC",
+   "status": 12,
+   "seconds": 0.798,
+   "cpu_seconds": 2.065,
+   "rss_mb": 132.1,
+   "states": 40,
+   "outcome": "agree",
+   "output": "",
+   "generated": 62,
+   "depth": 5,
+   "got": "violation"
+  },
+  {
+   "model": "NanoBlockchain/MCNanoMedium",
+   "status": 0,
+   "seconds": 21.586,
+   "cpu_seconds": 28.425,
+   "rss_mb": 1529.5,
+   "states": 530587,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1120079,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "NanoBlockchain/MCNanoSmall",
+   "status": 0,
+   "seconds": 1.26,
+   "cpu_seconds": 3.679,
+   "rss_mb": 199.4,
+   "states": 3003,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6083,
+   "depth": 7,
+   "got": "pass"
+  },
+  {
+   "model": "Paxos/MCConsensus",
+   "status": 0,
+   "seconds": 0.781,
+   "cpu_seconds": 2.128,
+   "rss_mb": 134.8,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 7,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "Paxos/MCPaxos",
+   "status": 0,
+   "seconds": 0.934,
+   "cpu_seconds": 2.663,
+   "rss_mb": 161.2,
+   "states": 25,
+   "outcome": "agree",
+   "output": "",
+   "generated": 82,
+   "depth": 9,
+   "got": "pass"
+  },
+  {
+   "model": "Paxos/MCVoting",
+   "status": 0,
+   "seconds": 1.01,
+   "cpu_seconds": 2.89,
+   "rss_mb": 167.4,
+   "states": 77,
+   "outcome": "agree",
+   "output": "",
+   "generated": 451,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCConsensus",
+   "status": 0,
+   "seconds": 0.768,
+   "cpu_seconds": 2.115,
+   "rss_mb": 135.4,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 4,
+   "depth": 2,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosSmall",
+   "status": 0,
+   "seconds": 135.942,
+   "cpu_seconds": 143.381,
+   "rss_mb": 1430.7,
+   "states": 185369,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1361380,
+   "depth": 25,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosTiny",
+   "status": 0,
+   "seconds": 3.322,
+   "cpu_seconds": 7.13,
+   "rss_mb": 651.4,
+   "states": 3921,
+   "outcome": "agree",
+   "output": "",
+   "generated": 23563,
+   "depth": 17,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCVoting",
+   "status": 0,
+   "seconds": 3.566,
+   "cpu_seconds": 7.115,
+   "rss_mb": 1134.9,
+   "states": 6752,
+   "outcome": "agree",
+   "output": "",
+   "generated": 41017,
+   "depth": 16,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners/Prisoners",
+   "status": 0,
+   "seconds": 0.814,
+   "cpu_seconds": 2.214,
+   "rss_mb": 131.8,
+   "states": 214,
+   "outcome": "agree",
+   "output": "",
+   "generated": 860,
+   "depth": 14,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/Prisoner",
+   "status": 0,
+   "seconds": 0.673,
+   "cpu_seconds": 1.685,
+   "rss_mb": 120.7,
+   "states": 16,
+   "outcome": "agree",
+   "output": "",
+   "generated": 49,
+   "depth": 5,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerLightUnknown",
+   "status": 0,
+   "seconds": 0.713,
+   "cpu_seconds": 1.845,
+   "rss_mb": 124.4,
+   "states": 62,
+   "outcome": "agree",
+   "output": "",
+   "generated": 188,
+   "depth": 10,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSolo",
+   "status": 0,
+   "seconds": 0.655,
+   "cpu_seconds": 1.632,
+   "rss_mb": 117.6,
+   "states": 2,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3,
+   "depth": 2,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSoloLightUnknown",
+   "status": 0,
+   "seconds": 0.635,
+   "cpu_seconds": 1.61,
+   "rss_mb": 118.3,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6,
+   "depth": 2,
+   "got": "pass"
+  },
+  {
+   "model": "ReadersWriters/MC",
+   "status": 0,
+   "seconds": 3.507,
+   "cpu_seconds": 7.782,
+   "rss_mb": 658.1,
+   "states": 21527,
+   "outcome": "agree",
+   "output": "",
+   "generated": 59674,
+   "depth": 13,
+   "got": "pass"
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_New_Solution_Spec/MC",
+   "status": 0,
+   "seconds": 2.453,
+   "cpu_seconds": 7.392,
+   "rss_mb": 355.9,
+   "states": 2881,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6826,
+   "depth": 21,
+   "got": "pass"
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_Spec/MC",
+   "status": 12,
+   "seconds": 1.457,
+   "cpu_seconds": 4.415,
+   "rss_mb": 216.6,
+   "states": 526,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1103,
+   "depth": 11,
+   "got": "violation"
+  },
+  {
+   "model": "SimplifiedFastPaxos/FastPaxos",
+   "status": 0,
+   "seconds": 37.093,
+   "cpu_seconds": 40.26,
+   "rss_mb": 1413.5,
+   "states": 25617,
+   "outcome": "agree",
+   "output": "",
+   "generated": 320053,
+   "depth": 22,
+   "got": "pass"
+  },
+  {
+   "model": "SimplifiedFastPaxos/Paxos",
+   "status": 0,
+   "seconds": 2.303,
+   "cpu_seconds": 4.949,
+   "rss_mb": 371.6,
+   "states": 1207,
+   "outcome": "agree",
+   "output": "",
+   "generated": 13290,
+   "depth": 22,
+   "got": "pass"
+  },
+  {
+   "model": "SingleLaneBridge/MC",
+   "status": 0,
+   "seconds": 5.98,
+   "cpu_seconds": 10.79,
+   "rss_mb": 1151.0,
+   "states": 3605,
+   "outcome": "agree",
+   "output": "",
+   "generated": 20181,
+   "depth": 29,
+   "got": "pass"
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles",
+   "status": 12,
+   "seconds": 2.247,
+   "cpu_seconds": 4.733,
+   "rss_mb": 376.2,
+   "states": 24005,
+   "outcome": "agree",
+   "output": "",
+   "generated": 81561,
+   "depth": 117,
+   "got": "violation"
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles_anim",
+   "status": 12,
+   "seconds": 2.899,
+   "cpu_seconds": 7.102,
+   "rss_mb": 535.4,
+   "states": 24005,
+   "outcome": "agree",
+   "output": "",
+   "generated": 81561,
+   "depth": 117,
+   "got": "violation"
+  },
+  {
+   "model": "SlushProtocol/SlushMedium",
+   "status": 0,
+   "seconds": 231.866,
+   "cpu_seconds": 275.257,
+   "rss_mb": 2231.5,
+   "states": 9886336,
+   "outcome": "agree",
+   "output": "",
+   "generated": 65138523,
+   "depth": 90,
+   "got": "pass"
+  },
+  {
+   "model": "SlushProtocol/SlushSmall",
+   "status": 0,
+   "seconds": 8.845,
+   "cpu_seconds": 14.352,
+   "rss_mb": 1286.7,
+   "states": 274678,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1621541,
+   "depth": 43,
+   "got": "pass"
+  },
+  {
+   "model": "SpanningTree/SpanTree",
+   "status": 0,
+   "seconds": 1.465,
+   "cpu_seconds": 4.209,
+   "rss_mb": 234.2,
+   "states": 1236,
+   "outcome": "agree",
+   "output": "",
+   "generated": 10278,
+   "depth": 5,
+   "got": "pass"
+  },
+  {
+   "model": "SpanningTree/SpanTreeRandom",
+   "status": 0,
+   "seconds": 27.329,
+   "cpu_seconds": 32.275,
+   "rss_mb": 1477.0,
+   "states": 79550,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1357252,
+   "depth": 6,
+   "got": "pass"
+  },
+  {
+   "model": "SpanningTree/SpanTreeTest4Nodes",
+   "status": 0,
+   "seconds": 1.56,
+   "cpu_seconds": 4.409,
+   "rss_mb": 262.3,
+   "states": 3984,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21784,
+   "depth": 4,
+   "got": "pass"
+  },
+  {
+   "model": "SpecificationRefinement/abstract",
+   "status": 0,
+   "seconds": 0.631,
+   "cpu_seconds": 1.565,
+   "rss_mb": 116.1,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5,
+   "depth": 3,
+   "got": "pass"
+  },
+  {
+   "model": "SpecificationRefinement/bad",
+   "status": 13,
+   "seconds": 0.665,
+   "cpu_seconds": 1.675,
+   "rss_mb": 119.6,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 13,
+   "depth": 5,
+   "got": "violation"
+  },
+  {
+   "model": "SpecificationRefinement/good",
+   "status": 0,
+   "seconds": 0.689,
+   "cpu_seconds": 1.689,
+   "rss_mb": 118.3,
+   "states": 9,
+   "outcome": "agree",
+   "output": "",
+   "generated": 9,
+   "depth": 5,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AdvancedExamples/MCInnerSequential",
+   "status": 0,
+   "seconds": 2.108,
+   "cpu_seconds": 5.925,
+   "rss_mb": 272.1,
+   "states": 3528,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24368,
+   "depth": 9,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/AsynchInterface",
+   "status": 0,
+   "seconds": 0.622,
+   "cpu_seconds": 1.566,
+   "rss_mb": 114.5,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 30,
+   "depth": 2,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/Channel",
+   "status": 0,
+   "seconds": 0.633,
+   "cpu_seconds": 1.557,
+   "rss_mb": 115.7,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 30,
+   "depth": 2,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/PrintValues",
+   "status": 0,
+   "seconds": 0.603,
+   "cpu_seconds": 1.492,
+   "rss_mb": 114.5,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCInternalMemory",
+   "status": 0,
+   "seconds": 0.905,
+   "cpu_seconds": 2.465,
+   "rss_mb": 165.5,
+   "states": 4408,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21400,
+   "depth": 10,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCWriteThroughCache",
+   "status": 0,
+   "seconds": 1.399,
+   "cpu_seconds": 4.016,
+   "rss_mb": 247.1,
+   "states": 5196,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28170,
+   "depth": 18,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/FIFO/MCInnerFIFO",
+   "status": 0,
+   "seconds": 0.816,
+   "cpu_seconds": 2.189,
+   "rss_mb": 134.6,
+   "states": 3864,
+   "outcome": "agree",
+   "output": "",
+   "generated": 9660,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock",
+   "status": 0,
+   "seconds": 0.638,
+   "cpu_seconds": 1.534,
+   "rss_mb": 112.3,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock2",
+   "status": 0,
+   "seconds": 0.63,
+   "cpu_seconds": 1.557,
+   "rss_mb": 113.0,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/LiveHourClock",
+   "status": 0,
+   "seconds": 0.617,
+   "cpu_seconds": 1.559,
+   "rss_mb": 116.2,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveInternalMemory",
+   "status": 0,
+   "seconds": 2.055,
+   "cpu_seconds": 5.538,
+   "rss_mb": 275.9,
+   "states": 4408,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21400,
+   "depth": 10,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveWriteThroughCache",
+   "status": 0,
+   "seconds": 2.692,
+   "cpu_seconds": 6.375,
+   "rss_mb": 391.2,
+   "states": 5196,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28170,
+   "depth": 18,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/RealTime/MCRealTimeHourClock",
+   "status": 13,
+   "seconds": 0.763,
+   "cpu_seconds": 1.971,
+   "rss_mb": 123.1,
+   "states": 216,
+   "outcome": "agree",
+   "output": "",
+   "generated": 696,
+   "depth": 2,
+   "got": "violation"
+  },
+  {
+   "model": "SpecifyingSystems/SimpleMath/SimpleMath",
+   "status": 0,
+   "seconds": 0.655,
+   "cpu_seconds": 1.574,
+   "rss_mb": 113.2,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/TLC/ABCorrectness",
+   "status": 0,
+   "seconds": 0.712,
+   "cpu_seconds": 1.67,
+   "rss_mb": 113.8,
+   "states": 20,
+   "outcome": "agree",
+   "output": "",
+   "generated": 36,
+   "depth": 3,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/TLC/MCAlternatingBit",
+   "status": 0,
+   "seconds": 1.1,
+   "cpu_seconds": 2.888,
+   "rss_mb": 182.6,
+   "states": 240,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1392,
+   "depth": 10,
+   "got": "pass"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrink",
+   "status": 0,
+   "seconds": 1.362,
+   "cpu_seconds": 3.777,
+   "rss_mb": 221.0,
+   "states": 16848,
+   "outcome": "agree",
+   "output": "",
+   "generated": 48663,
+   "depth": 52,
+   "got": "pass"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6Wait2x",
+   "status": 0,
+   "seconds": 2.024,
+   "cpu_seconds": 5.222,
+   "rss_mb": 274.3,
+   "states": 43348,
+   "outcome": "agree",
+   "output": "",
+   "generated": 111445,
+   "depth": 64,
+   "got": "pass"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV3Cascade",
+   "status": 12,
+   "seconds": 1.648,
+   "cpu_seconds": 4.353,
+   "rss_mb": 265.0,
+   "states": 32551,
+   "outcome": "agree",
+   "output": "",
+   "generated": 72107,
+   "depth": 16,
+   "got": "violation"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6TooShort",
+   "status": 12,
+   "seconds": 0.976,
+   "cpu_seconds": 2.669,
+   "rss_mb": 177.0,
+   "states": 2132,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5850,
+   "depth": 10,
+   "got": "violation"
+  },
+  {
+   "model": "Stones/Stones",
+   "status": 0,
+   "seconds": 0.851,
+   "cpu_seconds": 2.222,
+   "rss_mb": 162.3,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "TLC/TestGraphs",
+   "status": 0,
+   "seconds": 2.565,
+   "cpu_seconds": 8.025,
+   "rss_mb": 326.9,
+   "states": 2590,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2790,
+   "depth": 51,
+   "got": "pass"
+  },
+  {
+   "model": "TeachingConcurrency/Simple",
+   "status": 0,
+   "seconds": 0.822,
+   "cpu_seconds": 2.178,
+   "rss_mb": 133.9,
+   "states": 723,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1842,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "TeachingConcurrency/SimpleRegular",
+   "status": 0,
+   "seconds": 5.679,
+   "cpu_seconds": 9.605,
+   "rss_mb": 1223.9,
+   "states": 277726,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1454776,
+   "depth": 25,
+   "got": "pass"
+  },
+  {
+   "model": "TransitiveClosure/TransitiveClosure",
+   "status": 0,
+   "seconds": 1.455,
+   "cpu_seconds": 3.892,
+   "rss_mb": 254.9,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "TwoPhase/MCTwoPhase",
+   "status": 0,
+   "seconds": 0.694,
+   "cpu_seconds": 1.721,
+   "rss_mb": 118.7,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5,
+   "depth": 4,
+   "got": "pass"
+  },
+  {
+   "model": "YoYo/MCYoYoNoPruning",
+   "status": 0,
+   "seconds": 1.022,
+   "cpu_seconds": 2.976,
+   "rss_mb": 177.5,
+   "states": 60,
+   "outcome": "agree",
+   "output": "",
+   "generated": 110,
+   "depth": 19,
+   "got": "pass"
+  },
+  {
+   "model": "YoYo/MCYoYoPruning",
+   "status": 0,
+   "seconds": 1.153,
+   "cpu_seconds": 3.423,
+   "rss_mb": 173.0,
+   "states": 102,
+   "outcome": "agree",
+   "output": "",
+   "generated": 157,
+   "depth": 31,
+   "got": "pass"
+  },
+  {
+   "model": "YoYo/YoYoAllGraphs",
+   "status": 0,
+   "seconds": 7.663,
+   "cpu_seconds": 14.497,
+   "rss_mb": 1239.9,
+   "states": 26731,
+   "outcome": "agree",
+   "output": "",
+   "generated": 48535,
+   "depth": 39,
+   "got": "pass"
+  },
+  {
+   "model": "acp/ACP_NB_TLC",
+   "status": 0,
+   "seconds": 2.018,
+   "cpu_seconds": 5.355,
+   "rss_mb": 333.9,
+   "states": 4284,
+   "outcome": "agree",
+   "output": "",
+   "generated": 23988,
+   "depth": 19,
+   "got": "pass"
+  },
+  {
+   "model": "acp/ACP_NB_WRONG_TLC",
+   "status": 12,
+   "seconds": 1.273,
+   "cpu_seconds": 3.41,
+   "rss_mb": 188.2,
+   "states": 11852,
+   "outcome": "agree",
+   "output": "",
+   "generated": 59286,
+   "depth": 13,
+   "got": "violation"
+  },
+  {
+   "model": "acp/ACP_SB_TLC",
+   "status": 0,
+   "seconds": 1.804,
+   "cpu_seconds": 4.377,
+   "rss_mb": 271.3,
+   "states": 54944,
+   "outcome": "agree",
+   "output": "",
+   "generated": 218352,
+   "depth": 21,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/AllocatorImplementation",
+   "status": 0,
+   "seconds": 10.226,
+   "cpu_seconds": 15.652,
+   "rss_mb": 1442.6,
+   "states": 17701,
+   "outcome": "agree",
+   "output": "",
+   "generated": 64414,
+   "depth": 16,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/AllocatorRefinement",
+   "status": 0,
+   "seconds": 1.741,
+   "cpu_seconds": 4.787,
+   "rss_mb": 272.6,
+   "states": 1690,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5854,
+   "depth": 7,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/SchedulingAllocator",
+   "status": 0,
+   "seconds": 3.487,
+   "cpu_seconds": 7.681,
+   "rss_mb": 648.6,
+   "states": 1690,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5854,
+   "depth": 7,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/SimpleAllocator",
+   "status": 0,
+   "seconds": 1.843,
+   "cpu_seconds": 5.28,
+   "rss_mb": 339.4,
+   "states": 400,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1633,
+   "depth": 6,
+   "got": "pass"
+  },
+  {
+   "model": "barriers/Barrier",
+   "status": 0,
+   "seconds": 0.651,
+   "cpu_seconds": 1.651,
+   "rss_mb": 115.4,
+   "states": 64,
+   "outcome": "agree",
+   "output": "",
+   "generated": 194,
+   "depth": 7,
+   "got": "pass"
+  },
+  {
+   "model": "barriers/Barriers",
+   "status": 0,
+   "seconds": 4.656,
+   "cpu_seconds": 8.227,
+   "rss_mb": 1134.6,
+   "states": 29279,
+   "outcome": "agree",
+   "output": "",
+   "generated": 104515,
+   "depth": 93,
+   "got": "pass"
+  },
+  {
+   "model": "bcastByz/bcastByz",
+   "status": 0,
+   "seconds": 16.349,
+   "cpu_seconds": 23.641,
+   "rss_mb": 1442.1,
+   "states": 14424,
+   "outcome": "agree",
+   "output": "",
+   "generated": 227344,
+   "depth": 7,
+   "got": "pass"
+  },
+  {
+   "model": "bcastByz/bcastByzNoBcast",
+   "status": 0,
+   "seconds": 1.174,
+   "cpu_seconds": 3.434,
+   "rss_mb": 160.7,
+   "states": 45,
+   "outcome": "agree",
+   "output": "",
+   "generated": 90,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "braf/BufferedRandomAccessFile",
+   "status": 0,
+   "seconds": 57.945,
+   "cpu_seconds": 62.355,
+   "rss_mb": 1409.0,
+   "states": 3316,
+   "outcome": "agree",
+   "output": "",
+   "generated": 128581,
+   "depth": 10,
+   "got": "pass"
+  },
+  {
+   "model": "btree/MCbtree",
+   "status": 0,
+   "seconds": 35.562,
+   "cpu_seconds": 43.027,
+   "rss_mb": 1478.1,
+   "states": 374727,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2820091,
+   "depth": 38,
+   "got": "pass"
+  },
+  {
+   "model": "btree/kvstore",
+   "status": 0,
+   "seconds": 0.93,
+   "cpu_seconds": 2.535,
+   "rss_mb": 169.9,
+   "states": 2641,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28585,
+   "depth": 9,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherCancel",
+   "status": 0,
+   "seconds": 1.297,
+   "cpu_seconds": 3.456,
+   "rss_mb": 244.3,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherIssue",
+   "status": 0,
+   "seconds": 1.484,
+   "cpu_seconds": 3.812,
+   "rss_mb": 250.2,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherLifeCycle",
+   "status": 0,
+   "seconds": 0.642,
+   "cpu_seconds": 1.601,
+   "rss_mb": 117.9,
+   "states": 64,
+   "outcome": "agree",
+   "output": "",
+   "generated": 193,
+   "depth": 7,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherRedeem",
+   "status": 0,
+   "seconds": 1.274,
+   "cpu_seconds": 3.406,
+   "rss_mb": 241.5,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherTransfer",
+   "status": 0,
+   "seconds": 1.241,
+   "cpu_seconds": 3.459,
+   "rss_mb": 241.5,
+   "states": 4197,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "byzpaxos/Consensus",
+   "status": 0,
+   "seconds": 0.877,
+   "cpu_seconds": 2.331,
+   "rss_mb": 151.3,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 4,
+   "depth": 2,
+   "got": "pass"
+  },
+  {
+   "model": "byzpaxos/VoteProof",
+   "status": 0,
+   "seconds": 4.139,
+   "cpu_seconds": 8.416,
+   "rss_mb": 1183.0,
+   "states": 6962,
+   "outcome": "agree",
+   "output": "",
+   "generated": 27727,
+   "depth": 14,
+   "got": "pass"
+  },
+  {
+   "model": "cf1s-folklore/cf1s_folklore",
+   "status": 0,
+   "seconds": 239.136,
+   "cpu_seconds": 251.981,
+   "rss_mb": 2327.3,
+   "states": 2057174,
+   "outcome": "agree",
+   "output": "",
+   "generated": 22438432,
+   "depth": 25,
+   "got": "pass"
+  },
+  {
+   "model": "chang_roberts/MCChangRoberts",
+   "status": 0,
+   "seconds": 0.788,
+   "cpu_seconds": 2.06,
+   "rss_mb": 131.3,
+   "states": 137,
+   "outcome": "agree",
+   "output": "",
+   "generated": 227,
+   "depth": 10,
+   "got": "pass"
+  },
+  {
+   "model": "dag-consensus/BlockDagTest",
+   "status": 0,
+   "seconds": 0.659,
+   "cpu_seconds": 1.648,
+   "rss_mb": 115.7,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "dag-consensus/TLCSailfish1",
+   "status": 0,
+   "seconds": 51.125,
+   "cpu_seconds": 56.679,
+   "rss_mb": 1483.4,
+   "states": 109604,
+   "outcome": "agree",
+   "output": "",
+   "generated": 314144,
+   "depth": 16,
+   "got": "pass"
+  },
+  {
+   "model": "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC",
+   "status": 0,
+   "seconds": 25.696,
+   "cpu_seconds": 32.525,
+   "rss_mb": 1490.5,
+   "states": 90882,
+   "outcome": "agree",
+   "output": "",
+   "generated": 282810,
+   "depth": 54,
+   "got": "pass"
+  },
+  {
+   "model": "echo/MCEcho",
+   "status": 0,
+   "seconds": 0.876,
+   "cpu_seconds": 2.385,
+   "rss_mb": 157.3,
+   "states": 75,
+   "outcome": "agree",
+   "output": "",
+   "generated": 116,
+   "depth": 16,
+   "got": "pass"
+  },
+  {
+   "model": "ewd426/TokenRing",
+   "status": 0,
+   "seconds": 2.83,
+   "cpu_seconds": 6.637,
+   "rss_mb": 429.4,
+   "states": 46656,
+   "outcome": "agree",
+   "output": "",
+   "generated": 248832,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "ewd687a/MCEWD687a",
+   "status": 0,
+   "seconds": 6.848,
+   "cpu_seconds": 14.003,
+   "rss_mb": 1255.0,
+   "states": 18028,
+   "outcome": "agree",
+   "output": "",
+   "generated": 137161,
+   "depth": 27,
+   "got": "pass"
+  },
+  {
+   "model": "ewd840/EWD840",
+   "status": 0,
+   "seconds": 1.101,
+   "cpu_seconds": 3.106,
+   "rss_mb": 184.0,
+   "states": 302,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2001,
+   "depth": 9,
+   "got": "pass"
+  },
+  {
+   "model": "ewd840/SyncTerminationDetection",
+   "status": 0,
+   "seconds": 0.776,
+   "cpu_seconds": 2.121,
+   "rss_mb": 132.1,
+   "states": 129,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3722,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "ewd998/AsyncTerminationDetection",
+   "status": 0,
+   "seconds": 1.387,
+   "cpu_seconds": 3.994,
+   "rss_mb": 194.2,
+   "states": 4097,
+   "outcome": "agree",
+   "output": "",
+   "generated": 53271,
+   "depth": 14,
+   "got": "pass"
+  },
+  {
+   "model": "ewd998/EWD998ChanID",
+   "status": 0,
+   "seconds": 1.209,
+   "cpu_seconds": 3.832,
+   "rss_mb": 195.8,
+   "states": 14,
+   "outcome": "agree",
+   "output": "",
+   "generated": 15,
+   "depth": 14,
+   "got": "pass"
+  },
+  {
+   "model": "ewd998/EWD998PCal",
+   "status": 0,
+   "seconds": 41.094,
+   "cpu_seconds": 49.072,
+   "rss_mb": 1770.9,
+   "states": 321370,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2808396,
+   "depth": 47,
+   "got": "pass"
+  },
+  {
+   "model": "glowingRaccoon/clean",
+   "status": 0,
+   "seconds": 0.642,
+   "cpu_seconds": 1.575,
+   "rss_mb": 114.2,
+   "states": 63,
+   "outcome": "agree",
+   "output": "",
+   "generated": 99,
+   "depth": 10,
+   "got": "pass"
+  },
+  {
+   "model": "glowingRaccoon/product",
+   "status": 0,
+   "seconds": 1.09,
+   "cpu_seconds": 3.074,
+   "rss_mb": 182.0,
+   "states": 305,
+   "outcome": "agree",
+   "output": "",
+   "generated": 376,
+   "depth": 23,
+   "got": "pass"
+  },
+  {
+   "model": "glowingRaccoon/stages",
+   "status": 0,
+   "seconds": 0.704,
+   "cpu_seconds": 1.839,
+   "rss_mb": 120.3,
+   "states": 83,
+   "outcome": "agree",
+   "output": "",
+   "generated": 93,
+   "depth": 23,
+   "got": "pass"
+  },
+  {
+   "model": "lamport_mutex/MCLamportMutex",
+   "status": 0,
+   "seconds": 16.387,
+   "cpu_seconds": 23.723,
+   "rss_mb": 1548.3,
+   "states": 724274,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2729079,
+   "depth": 61,
+   "got": "pass"
+  },
+  {
+   "model": "locks_auxiliary_vars/Lock",
+   "status": 0,
+   "seconds": 0.688,
+   "cpu_seconds": 1.709,
+   "rss_mb": 119.8,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21,
+   "depth": 5,
+   "got": "pass"
+  },
+  {
+   "model": "locks_auxiliary_vars/LockHS",
+   "status": 0,
+   "seconds": 0.936,
+   "cpu_seconds": 2.703,
+   "rss_mb": 160.5,
+   "states": 28,
+   "outcome": "agree",
+   "output": "",
+   "generated": 41,
+   "depth": 10,
+   "got": "pass"
+  },
+  {
+   "model": "locks_auxiliary_vars/Peterson",
+   "status": 0,
+   "seconds": 0.812,
+   "cpu_seconds": 2.111,
+   "rss_mb": 134.4,
+   "states": 42,
+   "outcome": "agree",
+   "output": "",
+   "generated": 77,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "nbacc_ray97/nbacc_ray97",
+   "status": 0,
+   "seconds": 1.305,
+   "cpu_seconds": 3.704,
+   "rss_mb": 184.0,
+   "states": 3016,
+   "outcome": "agree",
+   "output": "",
+   "generated": 49592,
+   "depth": 7,
+   "got": "pass"
+  },
+  {
+   "model": "nbacg_guer01/nbacg_guer01",
+   "status": 0,
+   "seconds": 4.902,
+   "cpu_seconds": 10.29,
+   "rss_mb": 893.3,
+   "states": 24922,
+   "outcome": "agree",
+   "output": "",
+   "generated": 159538,
+   "depth": 16,
+   "got": "pass"
+  },
+  {
+   "model": "spanning/MC_spanning",
+   "status": 12,
+   "seconds": 0.677,
+   "cpu_seconds": 1.69,
+   "rss_mb": 119.3,
+   "states": 5,
+   "outcome": "agree",
+   "output": "",
+   "generated": 19,
+   "depth": 3,
+   "got": "violation"
+  },
+  {
+   "model": "sums_even/MC_sums_even",
+   "status": 0,
+   "seconds": 0.922,
+   "cpu_seconds": 2.16,
+   "rss_mb": 258.1,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "tcp/MCtcp",
+   "status": 0,
+   "seconds": 1.398,
+   "cpu_seconds": 4.262,
+   "rss_mb": 261.5,
+   "states": 1182,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6322,
+   "depth": 14,
+   "got": "pass"
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi.toolbox/Model_1/MC",
+   "status": 12,
+   "seconds": 0.813,
+   "cpu_seconds": 2.219,
+   "rss_mb": 166.8,
+   "states": 233,
+   "outcome": "agree",
+   "output": "",
+   "generated": 768,
+   "depth": 32,
+   "got": "violation"
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi_anim",
+   "status": 12,
+   "seconds": 0.978,
+   "cpu_seconds": 2.857,
+   "rss_mb": 165.7,
+   "states": 25,
+   "outcome": "agree",
+   "output": "",
+   "generated": 80,
+   "depth": 8,
+   "got": "violation"
+  },
+  {
+   "model": "transaction_commit/2PCwithBTM",
+   "status": 0,
+   "seconds": 0.821,
+   "cpu_seconds": 2.155,
+   "rss_mb": 141.6,
+   "states": 1245,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5841,
+   "depth": 15,
+   "got": "pass"
+  },
+  {
+   "model": "transaction_commit/PaxosCommit",
+   "status": 0,
+   "seconds": 144.88,
+   "cpu_seconds": 158.858,
+   "rss_mb": 1764.3,
+   "states": 1321761,
+   "outcome": "agree",
+   "output": "",
+   "generated": 16959159,
+   "depth": 28,
+   "got": "pass"
+  },
+  {
+   "model": "transaction_commit/TCommit",
+   "status": 0,
+   "seconds": 0.634,
+   "cpu_seconds": 1.579,
+   "rss_mb": 113.0,
+   "states": 34,
+   "outcome": "agree",
+   "output": "",
+   "generated": 94,
+   "depth": 7,
+   "got": "pass"
+  },
+  {
+   "model": "transaction_commit/TwoPhase",
+   "status": 0,
+   "seconds": 0.722,
+   "cpu_seconds": 1.862,
+   "rss_mb": 121.0,
+   "states": 288,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1146,
+   "depth": 11,
+   "got": "pass"
+  }
+ ]
+}

@@ -1,0 +1,499 @@
+{
+ "checker": "manyan",
+ "revision": "753bdfa89329",
+ "tlc": "cc8aa01",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-29",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52537571700",
+ "workers": [
+  1,
+  4,
+  8
+ ],
+ "repeats": 20,
+ "timeout": 300.0,
+ "total": 159,
+ "models": [
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "DieHard/MCDieHardest",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      10,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      10,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "GameOfLife/GameOfLife",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      65536,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      65536,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      65536,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "LoopInvariance/MCBinarySearch",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      27953,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      27953,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      27953,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "MultiCarElevator/ElevatorSafetySmall",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4122,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4122,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4122,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosSmall",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      185369,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      185369,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      185369,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_Spec/MC",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpanningTree/SpanTreeTest4Nodes",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      3984,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      3984,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      3984,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecifyingSystems/FIFO/MCInnerFIFO",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      3864,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      3864,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      3864,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "StaleViewShrink/StaleShrink",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      16848,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      16848,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      16848,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "YoYo/MCYoYoNoPruning",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      60,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      60,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      60,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "barriers/Barrier",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      64,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      64,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      64,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "byihive/VoucherRedeem",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4199,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4199,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4199,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "ewd426/TokenRing",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      46656,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      46656,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      46656,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "lamport_mutex/MCLamportMutex",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      724274,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      724274,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      724274,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi_anim",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  }
+ ]
+}

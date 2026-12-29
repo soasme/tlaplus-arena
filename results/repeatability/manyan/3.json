@@ -1,0 +1,499 @@
+{
+ "checker": "manyan",
+ "revision": "753bdfa89329",
+ "tlc": "cc8aa01",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-29",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52537571700",
+ "workers": [
+  1,
+  4,
+  8
+ ],
+ "repeats": 20,
+ "timeout": 300.0,
+ "total": 159,
+ "models": [
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      58,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      58,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      58,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "GermanProtocol/MCGermanCMPWithMutex",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      1107,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      1107,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      1107,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "LoopInvariance/MCQuicksort",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4548,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4548,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4548,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "MultiPaxos-SMR/MultiPaxos_MC_small",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      343796,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      343796,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      343796,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosTiny",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      3921,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      3921,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      3921,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SimplifiedFastPaxos/FastPaxos",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      25617,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      25617,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      25617,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecificationRefinement/abstract",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6Wait2x",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      43348,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      43348,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      43348,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "YoYo/MCYoYoPruning",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      102,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      102,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      102,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "barriers/Barriers",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      29279,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      29279,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      29279,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "byihive/VoucherTransfer",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4197,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4197,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4197,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "ewd687a/MCEWD687a",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      18028,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      18028,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      18028,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "locks_auxiliary_vars/Lock",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "transaction_commit/2PCwithBTM",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      1245,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      1245,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      1245,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  }
+ ]
+}

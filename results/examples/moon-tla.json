@@ -1,0 +1,2686 @@
+{
+ "checker": "moon-tla",
+ "revision": "37a60328feda",
+ "tlc": "cc8aa01",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-28",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52204041932",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "Bakery-Boulangerie/MCBakery": [
+   "pass",
+   655200
+  ],
+  "Bakery-Boulangerie/MCBoulanger": [
+   "pass",
+   null
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC": [
+   "pass",
+   0
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC": [
+   "pass",
+   0
+  ],
+  "Chameneos/Chameneos": [
+   "pass",
+   34534
+  ],
+  "CheckpointCoordination/MCCheckpointCoordination": [
+   "pass",
+   null
+  ],
+  "CheckpointCoordination/MCCheckpointCoordinationFailure": [
+   "violation",
+   null
+  ],
+  "CigaretteSmokers/CigaretteSmokers": [
+   "pass",
+   6
+  ],
+  "CoffeeCan/CoffeeCan1000Beans": [
+   "pass",
+   501500
+  ],
+  "CoffeeCan/CoffeeCan100Beans": [
+   "pass",
+   5150
+  ],
+  "DieHard/DieHard": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHarder": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHardest": [
+   "violation",
+   null
+  ],
+  "DiningPhilosophers/DiningPhilosophers": [
+   "pass",
+   58
+  ],
+  "DiningPhilosophers/DiningPhilosophersPCal": [
+   "pass",
+   67
+  ],
+  "DiningPhilosophers/DiningPhilosophers_anim": [
+   "pass",
+   58
+  ],
+  "Disruptor/MCDisruptor_MPMC": [
+   "pass",
+   112929
+  ],
+  "Disruptor/MCDisruptor_MPMC_liveliness": [
+   "pass",
+   14365
+  ],
+  "Disruptor/MCDisruptor_SPMC": [
+   "pass",
+   8496
+  ],
+  "FiniteMonotonic/MCDistributedReplicatedLog": [
+   "violation",
+   null
+  ],
+  "FlashProtocol/MCFlashWithMutex": [
+   "pass",
+   2024
+  ],
+  "FlashProtocol/MCFlashWithMutexLive": [
+   "pass",
+   8096
+  ],
+  "GameOfLife/GameOfLife": [
+   "pass",
+   65536
+  ],
+  "GermanProtocol/MCGermanCMPWithMutex": [
+   "pass",
+   1107
+  ],
+  "GermanProtocol/MCGermanControl": [
+   "pass",
+   735
+  ],
+  "GermanProtocol/MCGermanData": [
+   "pass",
+   852
+  ],
+  "Huang/Huang": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVSSafetySmall": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVsnap": [
+   "pass",
+   null
+  ],
+  "LearnProofs/MCFindHighest": [
+   "pass",
+   742
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringMedium": [
+   "pass",
+   null
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringSmall": [
+   "pass",
+   8554
+  ],
+  "LoopInvariance/MCBinarySearch": [
+   "pass",
+   27953
+  ],
+  "LoopInvariance/MCQuicksort": [
+   "pass",
+   4548
+  ],
+  "Majority/MCMajority": [
+   "pass",
+   2733
+  ],
+  "MisraReachability/MCParReach": [
+   "pass",
+   393
+  ],
+  "MisraReachability/MCReachabilityTestAllGraphs": [
+   "pass",
+   0
+  ],
+  "MisraReachability/MCReachabilityTestRandomGraphs": [
+   "pass",
+   0
+  ],
+  "MissionariesAndCannibals/MissionariesAndCannibals": [
+   "violation",
+   null
+  ],
+  "Moving_Cat_Puzzle/CatEvenBoxes": [
+   "pass",
+   48
+  ],
+  "Moving_Cat_Puzzle/CatOddBoxes": [
+   "pass",
+   30
+  ],
+  "MultiCarElevator/ElevatorLivenessMedium": [
+   "pass",
+   4122
+  ],
+  "MultiCarElevator/ElevatorSafetySmall": [
+   "pass",
+   4122
+  ],
+  "MultiPaxos-SMR/MultiPaxos_MC_small": [
+   "pass",
+   343796
+  ],
+  "N-Queens/Queens.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "N-Queens/QueensPluscal.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "NanoBlockchain/MCNanoMedium": [
+   "pass",
+   530587
+  ],
+  "NanoBlockchain/MCNanoSmall": [
+   "pass",
+   3003
+  ],
+  "Paxos/MCConsensus": [
+   "pass",
+   4
+  ],
+  "Paxos/MCPaxos": [
+   "pass",
+   25
+  ],
+  "Paxos/MCVoting": [
+   "pass",
+   77
+  ],
+  "PaxosHowToWinATuringAward/MCConsensus": [
+   "pass",
+   4
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosSmall": [
+   "pass",
+   null
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosTiny": [
+   "pass",
+   3921
+  ],
+  "PaxosHowToWinATuringAward/MCVoting": [
+   "pass",
+   6752
+  ],
+  "Prisoners/Prisoners": [
+   "pass",
+   214
+  ],
+  "Prisoners_Single_Switch/Prisoner": [
+   "pass",
+   16
+  ],
+  "Prisoners_Single_Switch/PrisonerLightUnknown": [
+   "pass",
+   62
+  ],
+  "Prisoners_Single_Switch/PrisonerSolo": [
+   "pass",
+   2
+  ],
+  "Prisoners_Single_Switch/PrisonerSoloLightUnknown": [
+   "pass",
+   4
+  ],
+  "ReadersWriters/MC": [
+   "pass",
+   21527
+  ],
+  "SDP_Verification/SDP_Attack_New_Solution_Spec/MC": [
+   "pass",
+   2881
+  ],
+  "SDP_Verification/SDP_Attack_Spec/MC": [
+   "violation",
+   null
+  ],
+  "SimplifiedFastPaxos/FastPaxos": [
+   "pass",
+   25617
+  ],
+  "SimplifiedFastPaxos/Paxos": [
+   "pass",
+   1207
+  ],
+  "SingleLaneBridge/MC": [
+   "pass",
+   3605
+  ],
+  "SlidingPuzzles/SlidingPuzzles": [
+   "violation",
+   null
+  ],
+  "SlidingPuzzles/SlidingPuzzles_anim": [
+   "violation",
+   null
+  ],
+  "SlushProtocol/SlushMedium": [
+   "pass",
+   null
+  ],
+  "SlushProtocol/SlushSmall": [
+   "pass",
+   274678
+  ],
+  "SpanningTree/SpanTree": [
+   "pass",
+   1236
+  ],
+  "SpanningTree/SpanTreeRandom": [
+   "pass",
+   null
+  ],
+  "SpanningTree/SpanTreeTest4Nodes": [
+   "pass",
+   3984
+  ],
+  "SpecificationRefinement/abstract": [
+   "pass",
+   4
+  ],
+  "SpecificationRefinement/bad": [
+   "violation",
+   null
+  ],
+  "SpecificationRefinement/good": [
+   "pass",
+   9
+  ],
+  "SpecifyingSystems/AdvancedExamples/MCInnerSequential": [
+   "pass",
+   3528
+  ],
+  "SpecifyingSystems/AsynchronousInterface/AsynchInterface": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/Channel": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/PrintValues": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/CachingMemory/MCInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/CachingMemory/MCWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/FIFO/MCInnerFIFO": [
+   "pass",
+   3864
+  ],
+  "SpecifyingSystems/HourClock/HourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/HourClock/HourClock2": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/LiveHourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/MCLiveInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/Liveness/MCLiveWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/RealTime/MCRealTimeHourClock": [
+   "violation",
+   null
+  ],
+  "SpecifyingSystems/SimpleMath/SimpleMath": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/TLC/ABCorrectness": [
+   "pass",
+   20
+  ],
+  "SpecifyingSystems/TLC/MCAlternatingBit": [
+   "pass",
+   240
+  ],
+  "StaleViewShrink/StaleShrink": [
+   "pass",
+   16848
+  ],
+  "StaleViewShrink/StaleShrinkV6Wait2x": [
+   "pass",
+   43348
+  ],
+  "StaleViewShrink/StaleShrinkV3Cascade": [
+   "violation",
+   null
+  ],
+  "StaleViewShrink/StaleShrinkV6TooShort": [
+   "violation",
+   null
+  ],
+  "Stones/Stones": [
+   "pass",
+   0
+  ],
+  "TLC/TestGraphs": [
+   "pass",
+   2590
+  ],
+  "TeachingConcurrency/Simple": [
+   "pass",
+   723
+  ],
+  "TeachingConcurrency/SimpleRegular": [
+   "pass",
+   277726
+  ],
+  "TransitiveClosure/TransitiveClosure": [
+   "pass",
+   0
+  ],
+  "TwoPhase/MCTwoPhase": [
+   "pass",
+   4
+  ],
+  "YoYo/MCYoYoNoPruning": [
+   "pass",
+   60
+  ],
+  "YoYo/MCYoYoPruning": [
+   "pass",
+   102
+  ],
+  "YoYo/YoYoAllGraphs": [
+   "pass",
+   26731
+  ],
+  "acp/ACP_NB_TLC": [
+   "pass",
+   4284
+  ],
+  "acp/ACP_NB_WRONG_TLC": [
+   "violation",
+   null
+  ],
+  "acp/ACP_SB_TLC": [
+   "pass",
+   54944
+  ],
+  "allocator/AllocatorImplementation": [
+   "pass",
+   17701
+  ],
+  "allocator/AllocatorRefinement": [
+   "pass",
+   1690
+  ],
+  "allocator/SchedulingAllocator": [
+   "pass",
+   1690
+  ],
+  "allocator/SimpleAllocator": [
+   "pass",
+   400
+  ],
+  "barriers/Barrier": [
+   "pass",
+   64
+  ],
+  "barriers/Barriers": [
+   "pass",
+   29279
+  ],
+  "bcastByz/bcastByz": [
+   "pass",
+   14424
+  ],
+  "bcastByz/bcastByzNoBcast": [
+   "pass",
+   45
+  ],
+  "braf/BufferedRandomAccessFile": [
+   "pass",
+   3316
+  ],
+  "btree/MCbtree": [
+   "pass",
+   374727
+  ],
+  "btree/kvstore": [
+   "pass",
+   2641
+  ],
+  "byihive/VoucherCancel": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherIssue": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherLifeCycle": [
+   "pass",
+   64
+  ],
+  "byihive/VoucherRedeem": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherTransfer": [
+   "pass",
+   4197
+  ],
+  "byzpaxos/Consensus": [
+   "pass",
+   4
+  ],
+  "byzpaxos/VoteProof": [
+   "pass",
+   6962
+  ],
+  "cf1s-folklore/cf1s_folklore": [
+   "pass",
+   null
+  ],
+  "chang_roberts/MCChangRoberts": [
+   "pass",
+   137
+  ],
+  "dag-consensus/BlockDagTest": [
+   "pass",
+   null
+  ],
+  "dag-consensus/TLCSailfish1": [
+   "pass",
+   109604
+  ],
+  "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC": [
+   "pass",
+   null
+  ],
+  "echo/MCEcho": [
+   "pass",
+   75
+  ],
+  "ewd426/TokenRing": [
+   "pass",
+   46656
+  ],
+  "ewd687a/MCEWD687a": [
+   "pass",
+   null
+  ],
+  "ewd840/EWD840": [
+   "pass",
+   302
+  ],
+  "ewd840/SyncTerminationDetection": [
+   "pass",
+   129
+  ],
+  "ewd998/AsyncTerminationDetection": [
+   "pass",
+   4097
+  ],
+  "ewd998/EWD998ChanID": [
+   "pass",
+   14
+  ],
+  "ewd998/EWD998PCal": [
+   "pass",
+   321370
+  ],
+  "glowingRaccoon/clean": [
+   "pass",
+   63
+  ],
+  "glowingRaccoon/product": [
+   "pass",
+   305
+  ],
+  "glowingRaccoon/stages": [
+   "pass",
+   83
+  ],
+  "lamport_mutex/MCLamportMutex": [
+   "pass",
+   724274
+  ],
+  "locks_auxiliary_vars/Lock": [
+   "pass",
+   12
+  ],
+  "locks_auxiliary_vars/LockHS": [
+   "pass",
+   28
+  ],
+  "locks_auxiliary_vars/Peterson": [
+   "pass",
+   42
+  ],
+  "nbacc_ray97/nbacc_ray97": [
+   "pass",
+   3016
+  ],
+  "nbacg_guer01/nbacg_guer01": [
+   "pass",
+   24922
+  ],
+  "spanning/MC_spanning": [
+   "violation",
+   null
+  ],
+  "sums_even/MC_sums_even": [
+   "pass",
+   0
+  ],
+  "tcp/MCtcp": [
+   "pass",
+   1182
+  ],
+  "tower_of_hanoi/Hanoi.toolbox/Model_1/MC": [
+   "violation",
+   null
+  ],
+  "tower_of_hanoi/Hanoi_anim": [
+   "violation",
+   null
+  ],
+  "transaction_commit/2PCwithBTM": [
+   "pass",
+   1245
+  ],
+  "transaction_commit/PaxosCommit": [
+   "pass",
+   1321761
+  ],
+  "transaction_commit/TCommit": [
+   "pass",
+   34
+  ],
+  "transaction_commit/TwoPhase": [
+   "pass",
+   288
+  ]
+ },
+ "runs": [
+  {
+   "model": "Bakery-Boulangerie/MCBakery",
+   "status": 1,
+   "seconds": 3.253,
+   "cpu_seconds": 3.252,
+   "rss_mb": 68.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: MCBakery\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=200000, diameter=1, transitions=0\nInvariants: MutualExclusion, TypeOK, Inv\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "Bakery-Boulangerie/MCBoulanger",
+   "status": 1,
+   "seconds": 7.834,
+   "cpu_seconds": 7.833,
+   "rss_mb": 38.1,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: MCBoulanger\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=1243141, diameter=34, transitions=1243140\nInvariants: MutualExclusion, TypeOK, Inv\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC",
+   "status": 2,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "module 'MC' declares no VARIABLES",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC",
+   "status": 2,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "module 'MC' declares no VARIABLES",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "Chameneos/Chameneos",
+   "status": 0,
+   "seconds": 0.357,
+   "cpu_seconds": 0.356,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordination",
+   "status": 1,
+   "seconds": 70.056,
+   "cpu_seconds": 70.05,
+   "rss_mb": 68.4,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: MCCheckpointCoordination\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=3405060, diameter=14, transitions=3405059\nInvariants: TypeInvariant, SafetyInvariant\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordinationFailure",
+   "status": 1,
+   "seconds": 26.637,
+   "cpu_seconds": 26.634,
+   "rss_mb": 32.1,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "State 10: <ProcessReplicatedRequest(n2)>\n  /\\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)\n  /\\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)\n  /\\ Leader = NoNode\n  /\\ ReplicatedLog = (n1 :> <<n2, NoNode, NoNode>> @@ n2 :> <<n2, n3, NoNode>> @@ n3 :> <<n2, n3, NoNode>>)\n  /\\ ExecutionCounter = (n1 :> 1 @@ n2 :> 2 @@ n3 :> 1)\n  /\\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)\n  /\\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> [node |-> n2, counter |-> 1] @@ n3 :> NoCheckpointLease)\n  /\\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE)\n  /\\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)\n  /\\ TimeoutCounter = 1\n  /\\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]\n  [diff] ExecutionCounter: (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1) -> (n1 :> 1 @@ n2 :> 2 @@ n3 :> 1); CurrentLease: (n1 :> NoCheckpointLease @@ n2 :> NoCheckpointLease @@ n3 :> NoCheckpointLease) -> (n1 :> NoCheckpointLease @@ n2 :> [node |-> n2, counter |-> 1] @@ n3 :> NoCheckpointLease); CanTakeCheckpoint: (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) -> (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE)\nState 11: <ProcessReplicatedRequest(n3)>\n  /\\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)\n  /\\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)\n  /\\ Leader = NoNode\n  /\\ ReplicatedLog = (n1 :> <<n2, NoNode, NoNode>> @@ n2 :> <<n2, n3, NoNode>> @@ n3 :> <<n2, n3, NoNode>>)\n  /\\ ExecutionCounter = (n1 :> 1 @@ n2 :> 2 @@ n3 :> 2)\n  /\\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)\n  /\\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> [node |-> n2, counter |-> 1] @@ n3 :> [node |-> n2, counter |-> 1])\n  /\\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE)\n  /\\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)\n  /\\ TimeoutCounter = 1\n  /\\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]\n  [diff] ExecutionCounter: (n1 :> 1 @@ n2 :> 2 @@ n3 :> 1) -> (n1 :> 1 @@ n2 :> 2 @@ n3 :> 2); CurrentLease: (n1 :> NoCheckpointLease @@ n2 :> [node |-> n2, counter |-> 1] @@ n3 :> NoCheckpointLease) -> (n1 :> NoCheckpointLease @@ n2 :> [node |-> n2, counter |-> 1] @@ n3 :> [node |-> n2, counter |-> 1])\nState 12: <ProcessReplicatedRequest(n3)>\n  /\\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)\n  /\\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)\n  /\\ Leader = NoNode\n  /\\ ReplicatedLog = (n1 :> <<n2, NoNode, NoNode>> @@ n2 :> <<n2, n3, NoNode>> @@ n3 :> <<n2, n3, NoNode>>)\n  /\\ ExecutionCounter = (n1 :> 1 @@ n2 :> 2 @@ n3 :> 3)\n  /\\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)\n  /\\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> [node |-> n2, counter |-> 1] @@ n3 :> [node |-> n3, counter |-> 2])\n  /\\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)\n  /\\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)\n  /\\ TimeoutCounter = 1\n  /\\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]\n  [diff] ExecutionCounter: (n1 :> 1 @@ n2 :> 2 @@ n3 :> 2) -> (n1 :> 1 @@ n2 :> 2 @@ n3 :> 3); CurrentLease: (n1 :> NoCheckpointLease @@ n2 :> [node |-> n2, counter |-> 1] @@ n3 :> [node |-> n2, counter |-> 1]) -> (n1 :> NoCheckpointLease @@ n2 :> [node |-> n2, counter |-> 1] @@ n3 :> [node |-> n3, counter |-> 2]); CanTakeCheckpoint: (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) -> (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "CigaretteSmokers/CigaretteSmokers",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan1000Beans",
+   "status": 2,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "record set enumeration exceeds limit (50000)",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan100Beans",
+   "status": 0,
+   "seconds": 0.044,
+   "cpu_seconds": 0.044,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "DieHard/DieHard",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "Module: DieHard\nStatus: Invariant NotSolved is violated\nStats:  distinct_states=14, states_generated=73, diameter=7, transitions=72\nInvariants: TypeOK, NotSolved\n\nCounterexample Trace (7 states):\nState 1: <Initial predicate>\n  /\\ big = 0\n  /\\ small = 0\nState 2: <FillBigJug>\n  /\\ big = 5\n  /\\ small = 0\n  [diff] big: 0 -> 5\nState 3: <BigToSmall>\n  /\\ big = 2\n  /\\ small = 3\n  [diff] big: 5 -> 2; small: 0 -> 3\nState 4: <EmptySmallJug>\n  /\\ big = 2\n  /\\ small = 0\n  [diff] small: 3 -> 0\nState 5: <BigToSmall>\n  /\\ big = 0\n  /\\ small = 2\n  [diff] big: 2 -> 0; small: 0 -> 2\nState 6: <FillBigJug>\n  /\\ big = 5\n  /\\ small = 2\n  [diff] big: 0 -> 5\nState 7: <BigToSmall>\n  /\\ big = 4\n  /\\ small = 3\n  [diff] big: 5 -> 4; small: 2 -> 3\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "DieHard/MCDieHarder",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "Module: MCDieHarder\nStatus: Invariant NotSolved is violated\nStats:  distinct_states=14, states_generated=73, diameter=7, transitions=72\nInvariants: TypeOK, NotSolved\n\nCounterexample Trace (7 states):\nState 1: <Initial predicate>\n  /\\ contents = [j1 |-> 0, j2 |-> 0]\nState 2: <FillJug(\"j2\")>\n  /\\ contents = [j1 |-> 0, j2 |-> 5]\n  [diff] contents: [j1 |-> 0, j2 |-> 0] -> [j1 |-> 0, j2 |-> 5]\nState 3: <JugToJug(\"j2\", \"j1\")>\n  /\\ contents = [j1 |-> 3, j2 |-> 2]\n  [diff] contents: [j1 |-> 0, j2 |-> 5] -> [j1 |-> 3, j2 |-> 2]\nState 4: <EmptyJug(\"j1\")>\n  /\\ contents = [j1 |-> 0, j2 |-> 2]\n  [diff] contents: [j1 |-> 3, j2 |-> 2] -> [j1 |-> 0, j2 |-> 2]\nState 5: <JugToJug(\"j2\", \"j1\")>\n  /\\ contents = [j1 |-> 2, j2 |-> 0]\n  [diff] contents: [j1 |-> 0, j2 |-> 2] -> [j1 |-> 2, j2 |-> 0]\nState 6: <FillJug(\"j2\")>\n  /\\ contents = [j1 |-> 2, j2 |-> 5]\n  [diff] contents: [j1 |-> 2, j2 |-> 0] -> [j1 |-> 2, j2 |-> 5]\nState 7: <JugToJug(\"j2\", \"j1\")>\n  /\\ contents = [j1 |-> 3, j2 |-> 4]\n  [diff] contents: [j1 |-> 2, j2 |-> 5] -> [j1 |-> 3, j2 |-> 4]\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "DieHard/MCDieHardest",
+   "status": 2,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "TLCGet statistics require a completed model check",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophersPCal",
+   "status": 0,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers_anim",
+   "status": 0,
+   "seconds": 0.007,
+   "cpu_seconds": 0.007,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC",
+   "status": 0,
+   "seconds": 4.348,
+   "cpu_seconds": 4.347,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC_liveliness",
+   "status": 0,
+   "seconds": 1.84,
+   "cpu_seconds": 1.84,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_SPMC",
+   "status": 0,
+   "seconds": 0.433,
+   "cpu_seconds": 0.433,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "FiniteMonotonic/MCDistributedReplicatedLog",
+   "status": 1,
+   "seconds": 0.027,
+   "cpu_seconds": 0.027,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "  /\\ cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)\n  [diff] cLogs: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>) -> (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)\nState 19: <Copy(n2)>\n  /\\ cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>)\n  [diff] cLogs: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>) -> (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>)\nState 20: <Extend(n3)>\n  /\\ cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v, v>>)\n  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>) -> (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v, v>>)\nState 21: <Copy(n1)>\n  /\\ cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>)\n  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v, v>>) -> (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>)\nState 22: <Copy(n2)>\n  /\\ cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>)\n  [diff] cLogs: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>) -> (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>)\nState 23: <Extend(n2)>\n  /\\ cLogs = (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v>>)\n  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>) -> (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v>>)\nState 24: <Copy(n3)>\n  /\\ cLogs = (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v, v>>)\n  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v>>) -> (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v, v>>)\nState 25: <Copy(n1)>\n  /\\ cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<>>)\n  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v, v>>) -> (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<>>)\nState 26: <Copy(n3)>\n  /\\ cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>)\n  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<>>) -> (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>)\nState 27: <Extend(n3)>\n  /\\ cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>)\n  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>) -> (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>)\nState 28: <Copy(n1)>\n  /\\ cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>)\n  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>) -> (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>)\nState 29: <Extend(n1)>\n  /\\ cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v>>)\n  [diff] cLogs: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>) -> (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v>>)\nState 30: <Copy(n2)>\n  /\\ cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)\n  [diff] cLogs: (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v>>) -> (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)\nBack to State 2 (infinite cycle)\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutex",
+   "status": 0,
+   "seconds": 0.075,
+   "cpu_seconds": 0.074,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutexLive",
+   "status": 0,
+   "seconds": 0.221,
+   "cpu_seconds": 0.221,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "GameOfLife/GameOfLife",
+   "status": 0,
+   "seconds": 41.794,
+   "cpu_seconds": 41.791,
+   "rss_mb": 55.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "GermanProtocol/MCGermanCMPWithMutex",
+   "status": 0,
+   "seconds": 0.017,
+   "cpu_seconds": 0.017,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "GermanProtocol/MCGermanControl",
+   "status": 0,
+   "seconds": 0.028,
+   "cpu_seconds": 0.028,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "GermanProtocol/MCGermanData",
+   "status": 0,
+   "seconds": 0.311,
+   "cpu_seconds": 0.311,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Huang/Huang",
+   "status": null,
+   "seconds": 300.007,
+   "cpu_seconds": 299.991,
+   "rss_mb": 44.5,
+   "states": null,
+   "outcome": "timeout",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "timeout"
+  },
+  {
+   "model": "KeyValueStore/MCKVSSafetySmall",
+   "status": 1,
+   "seconds": 6.066,
+   "cpu_seconds": 6.065,
+   "rss_mb": 97.9,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: MCKVS\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=1392403, diameter=13, transitions=1392402\nInvariants: TypeInvariant, TxLifecycle\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "KeyValueStore/MCKVsnap",
+   "status": 0,
+   "seconds": 101.35,
+   "cpu_seconds": 101.345,
+   "rss_mb": 168.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "LearnProofs/MCFindHighest",
+   "status": 0,
+   "seconds": 0.007,
+   "cpu_seconds": 0.007,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringMedium",
+   "status": 2,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected local definition or 'IN' inside LET at line 53:5",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringSmall",
+   "status": 2,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected local definition or 'IN' inside LET at line 53:5",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "LoopInvariance/MCBinarySearch",
+   "status": 2,
+   "seconds": 0.016,
+   "cpu_seconds": 0.016,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "function set enumeration exceeds limit (50000)",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "LoopInvariance/MCQuicksort",
+   "status": 2,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected '==' at line 54:3, got Star",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "Majority/MCMajority",
+   "status": 0,
+   "seconds": 0.022,
+   "cpu_seconds": 0.022,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MisraReachability/MCParReach",
+   "status": 2,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "function set enumeration exceeds limit (50000)",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestAllGraphs",
+   "status": 2,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected local definition or 'IN' inside LET at line 102:7",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestRandomGraphs",
+   "status": 2,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected local definition or 'IN' inside LET at line 102:7",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "MissionariesAndCannibals/MissionariesAndCannibals",
+   "status": 1,
+   "seconds": 0.009,
+   "cpu_seconds": 0.009,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "  /\\ bank_of_boat = \"E\"\n  /\\ who_is_on_bank = [E |-> {c1, c3, m1, m2, m3}, W |-> {c2}]\n  [diff] bank_of_boat: \"W\" -> \"E\"; who_is_on_bank: [E |-> {c3, m1, m2, m3}, W |-> {c1, c2}] -> [E |-> {c1, c3, m1, m2, m3}, W |-> {c2}]\nState 4: <Move>\n  /\\ bank_of_boat = \"W\"\n  /\\ who_is_on_bank = [E |-> {m1, m2, m3}, W |-> {c1, c2, c3}]\n  [diff] bank_of_boat: \"E\" -> \"W\"; who_is_on_bank: [E |-> {c1, c3, m1, m2, m3}, W |-> {c2}] -> [E |-> {m1, m2, m3}, W |-> {c1, c2, c3}]\nState 5: <Move>\n  /\\ bank_of_boat = \"E\"\n  /\\ who_is_on_bank = [E |-> {c1, m1, m2, m3}, W |-> {c2, c3}]\n  [diff] bank_of_boat: \"W\" -> \"E\"; who_is_on_bank: [E |-> {m1, m2, m3}, W |-> {c1, c2, c3}] -> [E |-> {c1, m1, m2, m3}, W |-> {c2, c3}]\nState 6: <Move>\n  /\\ bank_of_boat = \"W\"\n  /\\ who_is_on_bank = [E |-> {c1, m3}, W |-> {c2, c3, m1, m2}]\n  [diff] bank_of_boat: \"E\" -> \"W\"; who_is_on_bank: [E |-> {c1, m1, m2, m3}, W |-> {c2, c3}] -> [E |-> {c1, m3}, W |-> {c2, c3, m1, m2}]\nState 7: <Move>\n  /\\ bank_of_boat = \"E\"\n  /\\ who_is_on_bank = [E |-> {c1, c2, m1, m3}, W |-> {c3, m2}]\n  [diff] bank_of_boat: \"W\" -> \"E\"; who_is_on_bank: [E |-> {c1, m3}, W |-> {c2, c3, m1, m2}] -> [E |-> {c1, c2, m1, m3}, W |-> {c3, m2}]\nState 8: <Move>\n  /\\ bank_of_boat = \"W\"\n  /\\ who_is_on_bank = [E |-> {c1, c2}, W |-> {c3, m1, m2, m3}]\n  [diff] bank_of_boat: \"E\" -> \"W\"; who_is_on_bank: [E |-> {c1, c2, m1, m3}, W |-> {c3, m2}] -> [E |-> {c1, c2}, W |-> {c3, m1, m2, m3}]\nState 9: <Move>\n  /\\ bank_of_boat = \"E\"\n  /\\ who_is_on_bank = [E |-> {c1, c2, c3}, W |-> {m1, m2, m3}]\n  [diff] bank_of_boat: \"W\" -> \"E\"; who_is_on_bank: [E |-> {c1, c2}, W |-> {c3, m1, m2, m3}] -> [E |-> {c1, c2, c3}, W |-> {m1, m2, m3}]\nState 10: <Move>\n  /\\ bank_of_boat = \"W\"\n  /\\ who_is_on_bank = [E |-> {c3}, W |-> {c1, c2, m1, m2, m3}]\n  [diff] bank_of_boat: \"E\" -> \"W\"; who_is_on_bank: [E |-> {c1, c2, c3}, W |-> {m1, m2, m3}] -> [E |-> {c3}, W |-> {c1, c2, m1, m2, m3}]\nState 11: <Move>\n  /\\ bank_of_boat = \"E\"\n  /\\ who_is_on_bank = [E |-> {c1, c3}, W |-> {c2, m1, m2, m3}]\n  [diff] bank_of_boat: \"W\" -> \"E\"; who_is_on_bank: [E |-> {c3}, W |-> {c1, c2, m1, m2, m3}] -> [E |-> {c1, c3}, W |-> {c2, m1, m2, m3}]\nState 12: <Move>\n  /\\ bank_of_boat = \"W\"\n  /\\ who_is_on_bank = [E |-> {}, W |-> {c1, c2, c3, m1, m2, m3}]\n  [diff] bank_of_boat: \"E\" -> \"W\"; who_is_on_bank: [E |-> {c1, c3}, W |-> {c2, m1, m2, m3}] -> [E |-> {}, W |-> {c1, c2, c3, m1, m2, m3}]\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatEvenBoxes",
+   "status": 2,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "variable 'observed_box' was not assigned in Next",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatOddBoxes",
+   "status": 2,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "variable 'observed_box' was not assigned in Next",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "MultiCarElevator/ElevatorLivenessMedium",
+   "status": 0,
+   "seconds": 0.344,
+   "cpu_seconds": 0.344,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MultiCarElevator/ElevatorSafetySmall",
+   "status": 0,
+   "seconds": 0.175,
+   "cpu_seconds": 0.175,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MultiPaxos-SMR/MultiPaxos_MC_small",
+   "status": 2,
+   "seconds": 0.007,
+   "cpu_seconds": 0.007,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "unsupported SYMMETRY expression (expected Permutations(S) or union of Permutations)",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "N-Queens/Queens.toolbox/FourQueens/MC",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "Module: MC\nStatus: Invariant NoSolutions is violated\nStats:  distinct_states=34, states_generated=51, diameter=5, transitions=50\nInvariants: inv_129269484700018000, inv_129269484701019000, NoSolutions\n\nCounterexample Trace (5 states):\nState 1: <Initial predicate>\n  /\\ todo = {<<>>}\n  /\\ sols = {}\nState 2: <Action>\n  /\\ todo = {<<1>>, <<2>>, <<3>>, <<4>>}\n  /\\ sols = {}\n  [diff] todo: {<<>>} -> {<<1>>, <<2>>, <<3>>, <<4>>}\nState 3: <Action>\n  /\\ todo = {<<1>>, <<2, 4>>, <<3>>, <<4>>}\n  /\\ sols = {}\n  [diff] todo: {<<1>>, <<2>>, <<3>>, <<4>>} -> {<<1>>, <<2, 4>>, <<3>>, <<4>>}\nState 4: <Action>\n  /\\ todo = {<<1>>, <<2, 4, 1>>, <<3>>, <<4>>}\n  /\\ sols = {}\n  [diff] todo: {<<1>>, <<2, 4>>, <<3>>, <<4>>} -> {<<1>>, <<2, 4, 1>>, <<3>>, <<4>>}\nState 5: <Action>\n  /\\ todo = {<<1>>, <<3>>, <<4>>}\n  /\\ sols = {<<2, 4, 1, 3>>}\n  [diff] todo: {<<1>>, <<2, 4, 1>>, <<3>>, <<4>>} -> {<<1>>, <<3>>, <<4>>}; sols: {} -> {<<2, 4, 1, 3>>}\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "N-Queens/QueensPluscal.toolbox/FourQueens/MC",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "Module: MC\nStatus: Invariant NoSolutions is violated\nStats:  distinct_states=34, states_generated=51, diameter=5, transitions=50\nInvariants: inv_129269506135535000, inv_129269506136536000, NoSolutions\nProperties: prop_129269506137537000\n\nCounterexample Trace (5 states):\nState 1: <Initial predicate>\n  /\\ todo = {<<>>}\n  /\\ sols = {}\n  /\\ pc = \"nxtQ\"\nState 2: <nxtQ>\n  /\\ todo = {<<1>>, <<2>>, <<3>>, <<4>>}\n  /\\ sols = {}\n  /\\ pc = \"nxtQ\"\n  [diff] todo: {<<>>} -> {<<1>>, <<2>>, <<3>>, <<4>>}\nState 3: <nxtQ>\n  /\\ todo = {<<1>>, <<2, 4>>, <<3>>, <<4>>}\n  /\\ sols = {}\n  /\\ pc = \"nxtQ\"\n  [diff] todo: {<<1>>, <<2>>, <<3>>, <<4>>} -> {<<1>>, <<2, 4>>, <<3>>, <<4>>}\nState 4: <nxtQ>\n  /\\ todo = {<<1>>, <<2, 4, 1>>, <<3>>, <<4>>}\n  /\\ sols = {}\n  /\\ pc = \"nxtQ\"\n  [diff] todo: {<<1>>, <<2, 4>>, <<3>>, <<4>>} -> {<<1>>, <<2, 4, 1>>, <<3>>, <<4>>}\nState 5: <nxtQ>\n  /\\ todo = {<<1>>, <<3>>, <<4>>}\n  /\\ sols = {<<2, 4, 1, 3>>}\n  /\\ pc = \"nxtQ\"\n  [diff] todo: {<<1>>, <<2, 4, 1>>, <<3>>, <<4>>} -> {<<1>>, <<3>>, <<4>>}; sols: {} -> {<<2, 4, 1, 3>>}\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "NanoBlockchain/MCNanoMedium",
+   "status": 2,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected '\\in' at line 31:34, got Colon",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "NanoBlockchain/MCNanoSmall",
+   "status": 2,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected '\\in' at line 31:34, got Colon",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "Paxos/MCConsensus",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Paxos/MCPaxos",
+   "status": 2,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected identifier at line 42:16, got Int(2)",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "Paxos/MCVoting",
+   "status": 2,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected identifier at line 32:23, got Colon",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCConsensus",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosSmall",
+   "status": 2,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected identifier at line 25:11, got LBracket",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosTiny",
+   "status": 2,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected identifier at line 25:11, got LBracket",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCVoting",
+   "status": 0,
+   "seconds": 2.212,
+   "cpu_seconds": 2.212,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners/Prisoners",
+   "status": 0,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/Prisoner",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerLightUnknown",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSolo",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSoloLightUnknown",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ReadersWriters/MC",
+   "status": 0,
+   "seconds": 0.971,
+   "cpu_seconds": 0.971,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_New_Solution_Spec/MC",
+   "status": 2,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "unexpected token Caret at line 334:21",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_Spec/MC",
+   "status": 2,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "unexpected token Caret at line 328:21",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SimplifiedFastPaxos/FastPaxos",
+   "status": 1,
+   "seconds": 30.439,
+   "cpu_seconds": 30.438,
+   "rss_mb": 190.7,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: FastPaxos\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=852503, diameter=11, transitions=852502\nInvariants: FastTypeOK, FastNontriviality\nProperties: PaxosConsistency\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SimplifiedFastPaxos/Paxos",
+   "status": 0,
+   "seconds": 17.389,
+   "cpu_seconds": 17.388,
+   "rss_mb": 41.3,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SingleLaneBridge/MC",
+   "status": 0,
+   "seconds": 0.355,
+   "cpu_seconds": 0.355,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles",
+   "status": 1,
+   "seconds": 3.41,
+   "cpu_seconds": 3.409,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "State 105: <Action>\n  /\\ board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}, {<<0, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}}\n  [diff] board: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}, {<<0, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 4>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}} -> {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}, {<<0, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}}\nState 106: <Action>\n  /\\ board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 4>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}}\n  [diff] board: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}, {<<0, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}} -> {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 4>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}}\nState 107: <Action>\n  /\\ board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 4>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}}\n  [diff] board: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 4>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}} -> {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 4>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}}\nState 108: <Action>\n  /\\ board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}}\n  [diff] board: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 4>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}} -> {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}}\nState 109: <Action>\n  /\\ board = {{<<0, 0>>, <<0, 1>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}}\n  [diff] board: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}} -> {{<<0, 0>>, <<0, 1>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}}\nState 110: <Action>\n  /\\ board = {{<<0, 0>>, <<0, 1>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}}\n  [diff] board: {{<<0, 0>>, <<0, 1>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}} -> {{<<0, 0>>, <<0, 1>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}}\nState 111: <Action>\n  /\\ board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}}\n  [diff] board: {{<<0, 0>>, <<0, 1>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}} -> {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}}\nState 112: <Action>\n  /\\ board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}\n  [diff] board: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>}, {<<3, 4>>}} -> {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}\nState 113: <Action>\n  /\\ board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}\n  [diff] board: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}} -> {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}\nState 114: <Action>\n  /\\ board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}\n  [diff] board: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}} -> {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}\nState 115: <Action>\n  /\\ board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<2, 3>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}\n  [diff] board: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<2, 4>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}} -> {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<2, 3>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}}\nState 116: <Action>\n  /\\ board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 3>>}, {<<3, 4>>}}\n  [diff] board: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<2, 3>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 4>>}} -> {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 3>>}, {<<3, 4>>}}\nState 117: <Action>\n  /\\ board = {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<1, 3>>, <<1, 4>>, <<2, 3>>, <<2, 4>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 3>>}, {<<3, 4>>}}\n  [diff] board: {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 3>>}, {<<3, 4>>}} -> {{<<0, 0>>, <<0, 1>>}, {<<0, 2>>}, {<<1, 0>>, <<1, 1>>}, {<<1, 2>>}, {<<1, 3>>, <<1, 4>>, <<2, 3>>, <<2, 4>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 3>>}, {<<3, 4>>}}\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles_anim",
+   "status": 2,
+   "seconds": 3.411,
+   "cpu_seconds": 3.411,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "function set enumeration exceeds limit (50000)",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SlushProtocol/SlushMedium",
+   "status": 1,
+   "seconds": 3.627,
+   "cpu_seconds": 3.626,
+   "rss_mb": 54.8,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: Slush\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=1044510, diameter=23, transitions=1044509\nInvariants: TypeInvariant\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SlushProtocol/SlushSmall",
+   "status": 1,
+   "seconds": 4.818,
+   "cpu_seconds": 4.817,
+   "rss_mb": 40.8,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: Slush\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=1105489, diameter=29, transitions=1105488\nInvariants: TypeInvariant\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SpanningTree/SpanTree",
+   "status": 0,
+   "seconds": 0.033,
+   "cpu_seconds": 0.033,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpanningTree/SpanTreeRandom",
+   "status": 2,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "undefined operator 'RandomElement'",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SpanningTree/SpanTreeTest4Nodes",
+   "status": 2,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "cannot load module 'Randomization' from '/tmp/tmpprguwfh1/spec/Randomization.tla': OSError(\"@fs.open(): \\\"/tmp/tmpprguwfh1/spec/Randomization.tla\\\": No such file or directory\")",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SpecificationRefinement/abstract",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecificationRefinement/bad",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "Module: bad\nStatus: Temporal property Refinement is violated\nStats:  distinct_states=13, states_generated=15, diameter=5, transitions=14\nProperties: Refinement\n\nCounterexample Trace (5 states):\nState 1: <Initial predicate>\n  /\\ pc = <<\"start\", \"start\">>\n  /\\ counter = 0\n  /\\ tmp = <<0, 0>>\nState 2: <Trans(1, \"start\", \"inc\")>\n  /\\ pc = <<\"inc\", \"start\">>\n  /\\ counter = 0\n  /\\ tmp = <<0, 0>>\n  [diff] pc: <<\"start\", \"start\">> -> <<\"inc\", \"start\">>\nState 3: <Trans(2, \"start\", \"inc\")>\n  /\\ pc = <<\"inc\", \"inc\">>\n  /\\ counter = 0\n  /\\ tmp = <<0, 0>>\n  [diff] pc: <<\"inc\", \"start\">> -> <<\"inc\", \"inc\">>\nState 4: <Trans(1, \"inc\", \"done\")>\n  /\\ pc = <<\"done\", \"inc\">>\n  /\\ counter = 1\n  /\\ tmp = <<0, 0>>\n  [diff] pc: <<\"inc\", \"inc\">> -> <<\"done\", \"inc\">>; counter: 0 -> 1\nState 5: <Trans(2, \"inc\", \"done\")>\n  /\\ pc = <<\"done\", \"done\">>\n  /\\ counter = 1\n  /\\ tmp = <<0, 0>>\n  [diff] pc: <<\"done\", \"inc\">> -> <<\"done\", \"done\">>\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SpecificationRefinement/good",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AdvancedExamples/MCInnerSequential",
+   "status": 0,
+   "seconds": 0.171,
+   "cpu_seconds": 0.171,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/AsynchInterface",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/Channel",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/PrintValues",
+   "status": 2,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "module 'PrintValues' declares no VARIABLES",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCInternalMemory",
+   "status": 0,
+   "seconds": 0.046,
+   "cpu_seconds": 0.046,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCWriteThroughCache",
+   "status": 0,
+   "seconds": 0.422,
+   "cpu_seconds": 0.422,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/FIFO/MCInnerFIFO",
+   "status": 0,
+   "seconds": 0.036,
+   "cpu_seconds": 0.035,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock2",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/LiveHourClock",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveInternalMemory",
+   "status": 0,
+   "seconds": 0.169,
+   "cpu_seconds": 0.168,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveWriteThroughCache",
+   "status": 0,
+   "seconds": 1.729,
+   "cpu_seconds": 1.728,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/RealTime/MCRealTimeHourClock",
+   "status": 2,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "unresolved deferred constraint in Next: StutterAction(Ident(\"NowNext\"), VarSlot(0))",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SpecifyingSystems/SimpleMath/SimpleMath",
+   "status": 2,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "module 'SimpleMath' declares no VARIABLES",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SpecifyingSystems/TLC/ABCorrectness",
+   "status": 0,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/TLC/MCAlternatingBit",
+   "status": 0,
+   "seconds": 0.009,
+   "cpu_seconds": 0.009,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrink",
+   "status": 0,
+   "seconds": 0.254,
+   "cpu_seconds": 0.254,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6Wait2x",
+   "status": 0,
+   "seconds": 0.617,
+   "cpu_seconds": 0.617,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV3Cascade",
+   "status": 1,
+   "seconds": 0.405,
+   "cpu_seconds": 0.405,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "  /\\ intent = <<7, 6, 5, 0>>\n  /\\ announced = {1, 2, 3, 4}\n  /\\ snapshots = <<<<{1, 2, 3, 4}, {1, 2, 3, 4}>>, <<{1, 2, 3}, {1, 2, 3}>>>>\n  [diff] now: 4 -> 5; snapshots: <<<<{1, 2, 3, 4}, {2, 3, 4}>>, <<{1, 2, 3, 4}, {1, 2, 3, 4}>>>> -> <<<<{1, 2, 3, 4}, {1, 2, 3, 4}>>, <<{1, 2, 3}, {1, 2, 3}>>>>\nState 12: <Recheck(3)>\n  /\\ now = 5\n  /\\ holds = {1, 2}\n  /\\ intent = <<7, 6, 0, 0>>\n  /\\ announced = {1, 2, 3, 4}\n  /\\ snapshots = <<<<{1, 2, 3, 4}, {1, 2, 3, 4}>>, <<{1, 2, 3}, {1, 2, 3}>>>>\n  [diff] holds: {1, 2, 3} -> {1, 2}; intent: <<7, 6, 5, 0>> -> <<7, 6, 0, 0>>\nState 13: <AdvanceTime>\n  /\\ now = 6\n  /\\ holds = {1, 2}\n  /\\ intent = <<7, 6, 0, 0>>\n  /\\ announced = {1, 2, 3, 4}\n  /\\ snapshots = <<<<{1, 2, 3}, {1, 2, 3}>>, <<{1, 2}, {1, 2}>>>>\n  [diff] now: 5 -> 6; snapshots: <<<<{1, 2, 3, 4}, {1, 2, 3, 4}>>, <<{1, 2, 3}, {1, 2, 3}>>>> -> <<<<{1, 2, 3}, {1, 2, 3}>>, <<{1, 2}, {1, 2}>>>>\nState 14: <Recheck(2)>\n  /\\ now = 6\n  /\\ holds = {1}\n  /\\ intent = <<7, 0, 0, 0>>\n  /\\ announced = {1, 2, 3, 4}\n  /\\ snapshots = <<<<{1, 2, 3}, {1, 2, 3}>>, <<{1, 2}, {1, 2}>>>>\n  [diff] holds: {1, 2} -> {1}; intent: <<7, 6, 0, 0>> -> <<7, 0, 0, 0>>\nState 15: <AdvanceTime>\n  /\\ now = 7\n  /\\ holds = {1}\n  /\\ intent = <<7, 0, 0, 0>>\n  /\\ announced = {1, 2, 3, 4}\n  /\\ snapshots = <<<<{1, 2}, {1, 2}>>, <<{1}, {1}>>>>\n  [diff] now: 6 -> 7; snapshots: <<<<{1, 2, 3}, {1, 2, 3}>>, <<{1, 2}, {1, 2}>>>> -> <<<<{1, 2}, {1, 2}>>, <<{1}, {1}>>>>\nState 16: <Recheck(1)>\n  /\\ now = 7\n  /\\ holds = {}\n  /\\ intent = <<0, 0, 0, 0>>\n  /\\ announced = {1, 2, 3, 4}\n  /\\ snapshots = <<<<{1, 2}, {1, 2}>>, <<{1}, {1}>>>>\n  [diff] holds: {1} -> {}; intent: <<7, 0, 0, 0>> -> <<0, 0, 0, 0>>\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6TooShort",
+   "status": 1,
+   "seconds": 0.029,
+   "cpu_seconds": 0.029,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "  /\\ intent = <<1, 1, 1, 1>>\n  /\\ announced = {1, 2, 3, 4}\n  /\\ snapshots = <<>>\n  [diff] intent: <<1, 1, 1, 0>> -> <<1, 1, 1, 1>>; announced: {1, 2, 3} -> {1, 2, 3, 4}\nState 6: <AdvanceTime>\n  /\\ now = 1\n  /\\ holds = {1, 2, 3, 4}\n  /\\ intent = <<1, 1, 1, 1>>\n  /\\ announced = {1, 2, 3, 4}\n  /\\ snapshots = <<<<{1, 2, 3, 4}, {1, 2, 3, 4}>>>>\n  [diff] now: 0 -> 1; snapshots: <<>> -> <<<<{1, 2, 3, 4}, {1, 2, 3, 4}>>>>\nState 7: <Recheck(1)>\n  /\\ now = 1\n  /\\ holds = {2, 3, 4}\n  /\\ intent = <<0, 1, 1, 1>>\n  /\\ announced = {1, 2, 3, 4}\n  /\\ snapshots = <<<<{1, 2, 3, 4}, {1, 2, 3, 4}>>>>\n  [diff] holds: {1, 2, 3, 4} -> {2, 3, 4}; intent: <<1, 1, 1, 1>> -> <<0, 1, 1, 1>>\nState 8: <Recheck(2)>\n  /\\ now = 1\n  /\\ holds = {3, 4}\n  /\\ intent = <<0, 0, 1, 1>>\n  /\\ announced = {1, 2, 3, 4}\n  /\\ snapshots = <<<<{1, 2, 3, 4}, {1, 2, 3, 4}>>>>\n  [diff] holds: {2, 3, 4} -> {3, 4}; intent: <<0, 1, 1, 1>> -> <<0, 0, 1, 1>>\nState 9: <Recheck(3)>\n  /\\ now = 1\n  /\\ holds = {4}\n  /\\ intent = <<0, 0, 0, 1>>\n  /\\ announced = {1, 2, 3, 4}\n  /\\ snapshots = <<<<{1, 2, 3, 4}, {1, 2, 3, 4}>>>>\n  [diff] holds: {3, 4} -> {4}; intent: <<0, 0, 1, 1>> -> <<0, 0, 0, 1>>\nState 10: <Recheck(4)>\n  /\\ now = 1\n  /\\ holds = {}\n  /\\ intent = <<0, 0, 0, 0>>\n  /\\ announced = {1, 2, 3, 4}\n  /\\ snapshots = <<<<{1, 2, 3, 4}, {1, 2, 3, 4}>>>>\n  [diff] holds: {4} -> {}; intent: <<0, 0, 0, 1>> -> <<0, 0, 0, 0>>\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "Stones/Stones",
+   "status": 2,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "module 'Stones' declares no VARIABLES",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "TLC/TestGraphs",
+   "status": 2,
+   "seconds": 0.007,
+   "cpu_seconds": 0.006,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "cannot enumerate infinite built-in set 'STRING' (use inside \\in)",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "TeachingConcurrency/Simple",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "TeachingConcurrency/SimpleRegular",
+   "status": 1,
+   "seconds": 1.41,
+   "cpu_seconds": 1.41,
+   "rss_mb": 41.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: SimpleRegular\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=1035333, diameter=18, transitions=1035332\nInvariants: PCorrect, TypeOK, Inv\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "TransitiveClosure/TransitiveClosure",
+   "status": 2,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected '==' at line 70:3, got Star",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "TwoPhase/MCTwoPhase",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "YoYo/MCYoYoNoPruning",
+   "status": 2,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "conflicting inherited operator '$extends$UndirectedGraphs$MapThenFoldSet' in 'YoYoNoPruning'",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "YoYo/MCYoYoPruning",
+   "status": 2,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "conflicting inherited operator '$extends$UndirectedGraphs$MapThenFoldSet' in 'YoYoPruning'",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "YoYo/YoYoAllGraphs",
+   "status": 2,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "conflicting inherited operator '$extends$UndirectedGraphs$MapThenFoldSet' in 'YoYoAllGraphs'",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "acp/ACP_NB_TLC",
+   "status": 0,
+   "seconds": 0.111,
+   "cpu_seconds": 0.111,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "acp/ACP_NB_WRONG_TLC",
+   "status": 1,
+   "seconds": 0.249,
+   "cpu_seconds": 0.248,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "  /\\ participant = (p0 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> FALSE])\n  /\\ coordinator = [vote |-> (p0 :> waiting @@ p1 :> waiting), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> undecided, broadcast |-> (p0 :> notsent @@ p1 :> notsent)]\n  [diff] coordinator: [vote |-> (p0 :> waiting @@ p1 :> waiting), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> FALSE), decision |-> undecided, broadcast |-> (p0 :> notsent @@ p1 :> notsent)] -> [vote |-> (p0 :> waiting @@ p1 :> waiting), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> undecided, broadcast |-> (p0 :> notsent @@ p1 :> notsent)]\nState 5: <parProgNNB>\n  /\\ participant = (p0 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE])\n  /\\ coordinator = [vote |-> (p0 :> waiting @@ p1 :> waiting), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> undecided, broadcast |-> (p0 :> notsent @@ p1 :> notsent)]\n  [diff] participant: (p0 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> FALSE]) -> (p0 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE])\nState 6: <coordProgN>\n  /\\ participant = (p0 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE])\n  /\\ coordinator = [vote |-> (p0 :> yes @@ p1 :> waiting), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> undecided, broadcast |-> (p0 :> notsent @@ p1 :> notsent)]\n  [diff] coordinator: [vote |-> (p0 :> waiting @@ p1 :> waiting), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> undecided, broadcast |-> (p0 :> notsent @@ p1 :> notsent)] -> [vote |-> (p0 :> yes @@ p1 :> waiting), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> undecided, broadcast |-> (p0 :> notsent @@ p1 :> notsent)]\nState 7: <coordProgN>\n  /\\ participant = (p0 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE])\n  /\\ coordinator = [vote |-> (p0 :> yes @@ p1 :> yes), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> undecided, broadcast |-> (p0 :> notsent @@ p1 :> notsent)]\n  [diff] coordinator: [vote |-> (p0 :> yes @@ p1 :> waiting), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> undecided, broadcast |-> (p0 :> notsent @@ p1 :> notsent)] -> [vote |-> (p0 :> yes @@ p1 :> yes), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> undecided, broadcast |-> (p0 :> notsent @@ p1 :> notsent)]\nState 8: <coordProgN>\n  /\\ participant = (p0 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE])\n  /\\ coordinator = [vote |-> (p0 :> yes @@ p1 :> yes), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> commit, broadcast |-> (p0 :> notsent @@ p1 :> notsent)]\n  [diff] coordinator: [vote |-> (p0 :> yes @@ p1 :> yes), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> undecided, broadcast |-> (p0 :> notsent @@ p1 :> notsent)] -> [vote |-> (p0 :> yes @@ p1 :> yes), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> commit, broadcast |-> (p0 :> notsent @@ p1 :> notsent)]\nState 9: <coordProgN>\n  /\\ participant = (p0 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE])\n  /\\ coordinator = [vote |-> (p0 :> yes @@ p1 :> yes), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> commit, broadcast |-> (p0 :> commit @@ p1 :> notsent)]\n  [diff] coordinator: [vote |-> (p0 :> yes @@ p1 :> yes), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> commit, broadcast |-> (p0 :> notsent @@ p1 :> notsent)] -> [vote |-> (p0 :> yes @@ p1 :> yes), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> commit, broadcast |-> (p0 :> commit @@ p1 :> notsent)]\nState 10: <parProgNNB>\n  /\\ participant = (p0 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> commit, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE])\n  /\\ coordinator = [vote |-> (p0 :> yes @@ p1 :> yes), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> commit, broadcast |-> (p0 :> commit @@ p1 :> notsent)]\n  [diff] participant: (p0 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE]) -> (p0 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> commit, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE])\nState 11: <parProgNNB>\n  /\\ participant = (p0 :> [vote |-> yes, alive |-> FALSE, faulty |-> TRUE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> commit, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE])\n  /\\ coordinator = [vote |-> (p0 :> yes @@ p1 :> yes), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> commit, broadcast |-> (p0 :> commit @@ p1 :> notsent)]\n  [diff] participant: (p0 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> commit, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE]) -> (p0 :> [vote |-> yes, alive |-> FALSE, faulty |-> TRUE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> commit, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE])\nState 12: <coordProgN>\n  /\\ participant = (p0 :> [vote |-> yes, alive |-> FALSE, faulty |-> TRUE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> commit, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE])\n  /\\ coordinator = [vote |-> (p0 :> yes @@ p1 :> yes), alive |-> FALSE, faulty |-> TRUE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> commit, broadcast |-> (p0 :> commit @@ p1 :> notsent)]\n  [diff] coordinator: [vote |-> (p0 :> yes @@ p1 :> yes), alive |-> TRUE, faulty |-> FALSE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> commit, broadcast |-> (p0 :> commit @@ p1 :> notsent)] -> [vote |-> (p0 :> yes @@ p1 :> yes), alive |-> FALSE, faulty |-> TRUE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> commit, broadcast |-> (p0 :> commit @@ p1 :> notsent)]\nState 13: <parProgNNB>\n  /\\ participant = (p0 :> [vote |-> yes, alive |-> FALSE, faulty |-> TRUE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> commit, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> abort, voteSent |-> TRUE])\n  /\\ coordinator = [vote |-> (p0 :> yes @@ p1 :> yes), alive |-> FALSE, faulty |-> TRUE, request |-> (p0 :> TRUE @@ p1 :> TRUE), decision |-> commit, broadcast |-> (p0 :> commit @@ p1 :> notsent)]\n  [diff] participant: (p0 :> [vote |-> yes, alive |-> FALSE, faulty |-> TRUE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> commit, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> undecided, voteSent |-> TRUE]) -> (p0 :> [vote |-> yes, alive |-> FALSE, faulty |-> TRUE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> commit, voteSent |-> TRUE] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, forward |-> (p0 :> notsent @@ p1 :> notsent), decision |-> abort, voteSent |-> TRUE])\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "acp/ACP_SB_TLC",
+   "status": 0,
+   "seconds": 0.432,
+   "cpu_seconds": 0.432,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/AllocatorImplementation",
+   "status": 0,
+   "seconds": 3.823,
+   "cpu_seconds": 3.823,
+   "rss_mb": 36.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/AllocatorRefinement",
+   "status": 0,
+   "seconds": 0.22,
+   "cpu_seconds": 0.22,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/SchedulingAllocator",
+   "status": 0,
+   "seconds": 0.066,
+   "cpu_seconds": 0.065,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/SimpleAllocator",
+   "status": 0,
+   "seconds": 0.007,
+   "cpu_seconds": 0.007,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "barriers/Barrier",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "barriers/Barriers",
+   "status": 0,
+   "seconds": 3.917,
+   "cpu_seconds": 3.917,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "bcastByz/bcastByz",
+   "status": 2,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected '\\in' at line 287:14, got Colon",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "bcastByz/bcastByzNoBcast",
+   "status": 2,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected '\\in' at line 287:14, got Colon",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "braf/BufferedRandomAccessFile",
+   "status": 0,
+   "seconds": 159.173,
+   "cpu_seconds": 159.167,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "btree/MCbtree",
+   "status": 1,
+   "seconds": 14.873,
+   "cpu_seconds": 14.872,
+   "rss_mb": 46.1,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: MCbtree\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=1319525, diameter=24, transitions=1319524\nInvariants: TypeOk, InnersMustHaveLast, LeavesCantHaveLast, KeyOrderPreserved, KeysInLeavesAreUnique, FreeNodesRemain\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "btree/kvstore",
+   "status": 0,
+   "seconds": 0.036,
+   "cpu_seconds": 0.036,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherCancel",
+   "status": 0,
+   "seconds": 0.784,
+   "cpu_seconds": 0.784,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherIssue",
+   "status": 0,
+   "seconds": 0.786,
+   "cpu_seconds": 0.785,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherLifeCycle",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherRedeem",
+   "status": 0,
+   "seconds": 0.784,
+   "cpu_seconds": 0.783,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherTransfer",
+   "status": 0,
+   "seconds": 0.823,
+   "cpu_seconds": 0.822,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byzpaxos/Consensus",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "byzpaxos/VoteProof",
+   "status": 2,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected '\\in' at line 523:27, got Colon",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "cf1s-folklore/cf1s_folklore",
+   "status": 1,
+   "seconds": 2.139,
+   "cpu_seconds": 2.138,
+   "rss_mb": 96.8,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: cf1s_folklore\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=1421620, diameter=10, transitions=1421604\nInvariants: TypeOK\nProperties: OneStep0_Ltl, OneStep1_Ltl\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "chang_roberts/MCChangRoberts",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "dag-consensus/BlockDagTest",
+   "status": 2,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "module 'BlockDagTest' declares no VARIABLES",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "dag-consensus/TLCSailfish1",
+   "status": 2,
+   "seconds": 0.117,
+   "cpu_seconds": 0.116,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "maximum evaluation recursion depth (256) exceeded",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC",
+   "status": 0,
+   "seconds": 1.347,
+   "cpu_seconds": 1.347,
+   "rss_mb": 45.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "echo/MCEcho",
+   "status": 0,
+   "seconds": 161.788,
+   "cpu_seconds": 161.781,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ewd426/TokenRing",
+   "status": 0,
+   "seconds": 0.292,
+   "cpu_seconds": 0.292,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ewd687a/MCEWD687a",
+   "status": 2,
+   "seconds": 0.006,
+   "cpu_seconds": 0.006,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "undefined operator 'Seq'",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "ewd840/EWD840",
+   "status": 0,
+   "seconds": 0.011,
+   "cpu_seconds": 0.011,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ewd840/SyncTerminationDetection",
+   "status": 0,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ewd998/AsyncTerminationDetection",
+   "status": 0,
+   "seconds": 0.102,
+   "cpu_seconds": 0.102,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ewd998/EWD998ChanID",
+   "status": 2,
+   "seconds": 0.002,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected '==' at line 221:3, got Plus",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "ewd998/EWD998PCal",
+   "status": 1,
+   "seconds": 5.151,
+   "cpu_seconds": 5.151,
+   "rss_mb": 126.0,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: EWD998PCal\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=1496824, diameter=19, transitions=1496816\nProperties: EWD998Spec\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "glowingRaccoon/clean",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "glowingRaccoon/product",
+   "status": 2,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "unparenthesized Cartesian products with more than two factors are unsupported at line 108:72",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "glowingRaccoon/stages",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "lamport_mutex/MCLamportMutex",
+   "status": 1,
+   "seconds": 5.073,
+   "cpu_seconds": 5.072,
+   "rss_mb": 53.9,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: MCLamportMutex\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=622659, diameter=27, transitions=622658\nInvariants: TypeOK, BoundedNetwork, Mutex\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "locks_auxiliary_vars/Lock",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "locks_auxiliary_vars/LockHS",
+   "status": 0,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "locks_auxiliary_vars/Peterson",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "nbacc_ray97/nbacc_ray97",
+   "status": 0,
+   "seconds": 0.119,
+   "cpu_seconds": 0.119,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "nbacg_guer01/nbacg_guer01",
+   "status": 0,
+   "seconds": 0.48,
+   "cpu_seconds": 0.48,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "spanning/MC_spanning",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "Module: MC_spanning\nStatus: Invariant TypeOK is violated\nStats:  distinct_states=5, states_generated=23, diameter=3, transitions=22\nInvariants: TypeOK, SntMsg\n\nCounterexample Trace (3 states):\nState 1: <Initial predicate>\n  /\\ prnt = <<NoPrnt, NoPrnt, NoPrnt>>\n  /\\ rpt = <<FALSE, FALSE, FALSE>>\n  /\\ msg = {}\nState 2: <Send(1)>\n  /\\ prnt = <<NoPrnt, NoPrnt, NoPrnt>>\n  /\\ rpt = <<FALSE, FALSE, FALSE>>\n  /\\ msg = {<<1, 2>>}\n  [diff] msg: {} -> {<<1, 2>>}\nState 3: <Update(2, 1)>\n  /\\ prnt = <<NoPrnt, 1, NoPrnt>>\n  /\\ rpt = <<FALSE, FALSE, FALSE>>\n  /\\ msg = {<<1, 2>>}\n  [diff] prnt: <<NoPrnt, NoPrnt, NoPrnt>> -> <<NoPrnt, 1, NoPrnt>>\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "sums_even/MC_sums_even",
+   "status": 2,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "module 'MC_sums_even' declares no VARIABLES",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tcp/MCtcp",
+   "status": 0,
+   "seconds": 0.064,
+   "cpu_seconds": 0.063,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi.toolbox/Model_1/MC",
+   "status": 2,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "unexpected character '&' at line 7:20",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi_anim",
+   "status": 2,
+   "seconds": 0.001,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "expected local definition or 'IN' inside LET at line 14:9",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "transaction_commit/2PCwithBTM",
+   "status": 0,
+   "seconds": 0.017,
+   "cpu_seconds": 0.017,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "transaction_commit/PaxosCommit",
+   "status": 1,
+   "seconds": 17.298,
+   "cpu_seconds": 17.297,
+   "rss_mb": 127.1,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: PaxosCommit\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=1395002, diameter=14, transitions=1395001\nInvariants: PCTypeOK\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "transaction_commit/TCommit",
+   "status": 0,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "transaction_commit/TwoPhase",
+   "status": 0,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  }
+ ],
+ "max_runtime": "00:01:00"
+}
