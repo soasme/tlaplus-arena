@@ -233,21 +233,32 @@ def multiworker_parity(single: dict | None, multi: dict) -> dict:
     }
 
 
+# Models whose spec allows one worker only, each with why: their runs with more are not counted.
+ONE_WORKER = {
+    "DieHard/MCDieHardest": 'its spec ASSUMEs TLCGet("config").worker = 1, so TLC too exits 10 with more workers',
+}
+
+
 def repeatability(data: dict, *, nonzero: bool = False) -> dict:
     """The share of runs, per worker count, that agree with a model's usual 1-worker result.
 
     Two results agree as outcome.classify says they do. A model the checker could not finish with one worker, or that no run reached, is
-    listed apart. `differed` holds every model where any run gave another result.
+    listed apart. `differed` holds every model where any run gave another result, and `single` the ONE_WORKER
+    models, of which only the 1-worker runs count.
     """
     shares = {n: [0, 0] for n in data["workers"]}
-    differed, skipped = [], []
+    differed, skipped, single = [], [], []
     for m in data["models"]:
         if m["skipped"]:
             skipped.append((m["model"], m["skipped"]))
             continue
         verdict, status, states = max(m["runs"]["1"], key=lambda r: r[-1])[:-1]
         differs = False
-        for n, results in m["runs"].items():
+        runs = m["runs"]
+        if m["model"] in ONE_WORKER:
+            single.append((m["model"], ONE_WORKER[m["model"]]))
+            runs = {"1": runs["1"]}
+        for n, results in runs.items():
             for got, got_status, got_states, count in results:
                 outcome = classify(verdict, got, states, got_states, nonzero=nonzero, other_status=status, got_status=got_status)
                 shares[int(n)][0] += count if outcome == "agree" else 0
@@ -255,7 +266,7 @@ def repeatability(data: dict, *, nonzero: bool = False) -> dict:
                 differs = differs or outcome != "agree"
         if differs:
             differed.append(m)
-    return {"shares": shares, "differed": differed, "skipped": skipped}
+    return {"shares": shares, "differed": differed, "skipped": skipped, "single": single}
 
 
 def examples(data: dict) -> dict:

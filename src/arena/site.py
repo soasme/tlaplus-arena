@@ -849,7 +849,7 @@ def repeatability_section(checkers: dict[str, Checker], rep: dict[str, dict]) ->
         return ""
     first = next(iter(rep.values()))
     workers = first["workers"]
-    rows, differed, skipped = [], [], []
+    rows, differed, skipped, single = [], [], [], {}
     for id, d in rep.items():
         s = report.repeatability(d, nonzero=checkers[id].nonzero)
         cells = [
@@ -868,6 +868,7 @@ def repeatability_section(checkers: dict[str, Checker], rep: dict[str, dict]) ->
                 + f"<td>{e(m['model'])}</td>"
                 + "".join(results_cell(m["runs"].get(str(n), [])) for n in workers)
             )
+        single.update(s["single"])
         skipped += [f"<li>{e(checkers[id].name)}: {e(model)}, {e(why)}</li>" for model, why in s["skipped"]]
     heads = [f"{n} worker{'s' if n > 1 else ''}" for n in workers]
     return (
@@ -876,6 +877,7 @@ def repeatability_section(checkers: dict[str, Checker], rep: dict[str, dict]) ->
         "go wrong in one run and not in the next. A share is the runs that give the verdict and, for a pass, the "
         "distinct states that the checker usually gives with one worker. It says nothing about whether that result "
         "is right, and a share of 100% does not show that no run can differ. A hosted runner has four CPUs.</p>"
+        + "".join(f"<p>{e(model)} counts with 1 worker only: {e(why)}.</p>" for model, why in single.items())
         + table(["Checker", "Models", *heads, "Models that differed"], rows)
         + (
             "<h3>Every model that differed</h3>" + table(["Checker", "Model", *heads], differed, text=2 + len(workers))
