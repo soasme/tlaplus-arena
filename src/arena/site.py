@@ -1232,6 +1232,7 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
 
 
 SKIPPED = "skipped (fuzztla)"
+NOT_RUNNABLE = "not runnable (no command line)"
 
 
 def report_counts(d: dict) -> dict[str, int]:
@@ -1251,13 +1252,14 @@ def report_counts(d: dict) -> dict[str, int]:
 def report_timing(c: Checker, data: dict, perf: dict, places: dict, shared: int) -> str:
     """A checker's CPU time: ranked, beside TLC on its own models, or why there is none."""
     if not c.run:
-        return td("no command line", "", "wrap")
+        return td(NOT_RUNNABLE, "", "wrap")
     if c.id not in data["examples"]:
         return td("not run yet", "")
     d = data["examples"][c.id]
     s = report.examples(d)
     if not s["solved"]:
-        return td("solves 0 of the real specs", "", "wrap")
+        why = f": {e(c.unsolved)}" if c.unsolved else ""
+        return td(f"solves 0 of the real specs{why}", "", "wrap")
     if (p := perf.get(c.id)) and p.get("cpu_seconds") is not None:
         return td(f"{p['cpu_seconds']:.1f} s on {shared} models, place {places.get(c.id, '—')}", p["cpu_seconds"], "wrap")
     if own := data["timing_own"].get(c.id):
@@ -1277,7 +1279,7 @@ def report_timing(c: Checker, data: dict, perf: dict, places: dict, shared: int)
 
 def report_scaling(c: Checker, data: dict) -> str:
     if not c.run:
-        return td("no command line", "", "wrap")
+        return td(NOT_RUNNABLE, "", "wrap")
     if not any("{workers}" in a for a in c.run):
         return td("no worker option", "", "wrap")
     if c.id in data["examples"] and not report.examples(data["examples"][c.id])["solved"]:
@@ -1311,7 +1313,7 @@ def report_page(checkers: dict[str, Checker], data: dict) -> str:
         if k := counts.get(c.id):
             cells = "".join(td(f"{k[n]}/{k['total']}" if n == "agree" else k[n], k[n]) for n in columns)
         else:
-            why = "no command line" if not c.run else "not run yet"
+            why = NOT_RUNNABLE if not c.run else "not run yet"
             cells = td(why, "", "wrap") + td("—", "") * (len(columns) - 1)
         if not (c.preset or c.id == "tlc"):
             pbt = td(SKIPPED, "", "wrap")

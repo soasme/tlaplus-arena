@@ -36,6 +36,7 @@ sha256 = "9939642c286ccbd84806ccdf6e04cb734fff035b5f0c313587eb39dc6ed747e6"
 commit = "67b8ec69d8b3d702ed9afcf6a4a086fe0ab3cb5f"
 exe = "bin/apalache"
 run = ["{exe}", "check", "--config={config}", "--length=10", "{module}"]
+unsolved = "its type checker stops at most specs, which lack the type annotations it needs"
 note = "Apalache is a bounded symbolic checker: it runs with `--length=10`, so a pass says nothing past ten steps, it counts no states, and it needs type annotations, which most specs do not have."
 
 [manyan]

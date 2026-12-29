@@ -69,3 +69,10 @@ def test_the_report_shows_a_checker_under_90_percent_beside_tlc(tmp_path):
     data = report.load(tmp_path)
     cell = site.report_timing(load()["tlac"], data, {}, {}, 0)
     assert "not ranked: 5.0 s, TLC 10.0 s, on 5 models, 3 rounds" in cell
+
+
+def test_the_report_says_why_a_checker_has_no_times():
+    data = {"examples": {"apalache": {"runs": [{"model": "a", "outcome": "unsupported"}], "expected": {"a": ["pass"]}}}}
+    checkers = load()
+    assert "0 of the real specs: its type checker" in site.report_timing(checkers["apalache"], data, {}, {}, 0)
+    assert site.NOT_RUNNABLE in site.report_timing(checkers["bboxy450-tlc"], data, {}, {}, 0)

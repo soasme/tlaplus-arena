@@ -56,6 +56,8 @@ class Checker:
     exe: str = ""
     # The open issue saying its results vary between runs of the same inputs.
     unstable: str = ""
+    # Why it solves none of the real specs, for the Report page.
+    unsolved: str = ""
     note: str = ""
 
     @property
