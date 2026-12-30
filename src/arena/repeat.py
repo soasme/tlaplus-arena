@@ -89,6 +89,7 @@ def run(
             {
                 "checker": checker.id,
                 "revision": checker.revision(),
+                "version": checker.version(),
                 "tlc": tlc_revision(),
                 "examples": examples_dir.name.rsplit("-", 1)[-1][:12],
                 "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs",

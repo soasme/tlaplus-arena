@@ -57,6 +57,7 @@ def run(
             {
                 "checker": checker.id,
                 "revision": checker.revision(),
+                "version": checker.version(),
                 "tlc": tlc_revision(),
                 "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs",
                 "date": time.strftime("%Y-%m-%d"),

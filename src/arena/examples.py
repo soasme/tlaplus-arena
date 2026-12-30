@@ -123,14 +123,40 @@ def group_rss_mb(group: int) -> float:
     return pages * os.sysconf("SC_PAGE_SIZE") / 2**20
 
 
+def check_cgroup() -> Path | None:
+    """A new cgroup below this process's own for one check, where $ARENA_CGROUP asks for one.
+
+    A run's resource usage leaves out a descendant that nothing waited for; its cgroup's CPU time does not. It needs
+    cgroup v2 and this process's cgroup delegated to its user, as compare.yml sets up.
+    """
+    if not os.environ.get("ARENA_CGROUP"):
+        return None
+    own = Path("/proc/self/cgroup").read_text().strip().removeprefix("0::/")
+    return Path(tempfile.mkdtemp(prefix="check-", dir=Path("/sys/fs/cgroup") / own))
+
+
+def cgroup_cpu_seconds(group: Path) -> float:
+    """The CPU time of everything that ran in `group`, after killing what still does; the group is then removed."""
+    (group / "cgroup.kill").write_text("1")
+    while "populated 1" in (group / "cgroup.events").read_text():
+        time.sleep(0.001)
+    stat = dict(line.split() for line in (group / "cpu.stat").read_text().splitlines())
+    group.rmdir()
+    return int(stat["usage_usec"]) / 1e6
+
+
 def measure(command: list[str], cwd: Path, timeout: float, memory_mb: float) -> tuple[int | None, str, float, float, float, str]:
     """Exit status, the limit the run was killed at ("" if none), wall and CPU seconds, peak resident MB, and output.
 
     A watchdog kills the run's process group when it outlives `timeout` or holds more than `memory_mb`.
     """
     with tempfile.TemporaryFile() as out:
+        group = check_cgroup()
+        enter = (lambda: (group / "cgroup.procs").write_text("0")) if group else None
         start = time.perf_counter()
-        process = subprocess.Popen(command, cwd=cwd, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
+        process = subprocess.Popen(
+            command, cwd=cwd, stdout=out, stderr=subprocess.STDOUT, start_new_session=True, preexec_fn=enter
+        )
         killed, done = [], threading.Event()
 
         def watch() -> None:
@@ -154,7 +180,8 @@ def measure(command: list[str], cwd: Path, timeout: float, memory_mb: float) -> 
     # ru_maxrss is in kilobytes on Linux and bytes on macOS.
     rss_mb = usage.ru_maxrss / (2**20 if platform.system() == "Darwin" else 2**10)
     status = None if killed else os.waitstatus_to_exitcode(wait_status)
-    return status, "".join(killed), seconds, usage.ru_utime + usage.ru_stime, rss_mb, output
+    cpu_seconds = cgroup_cpu_seconds(group) if group else usage.ru_utime + usage.ru_stime
+    return status, "".join(killed), seconds, cpu_seconds, rss_mb, output
 
 
 def stage(examples: Path, model: Model, libraries: list[Path], directory: Path) -> None:
@@ -286,6 +313,7 @@ def run(
     head = {
         "checker": checker.id,
         "revision": checker.revision(),
+        "version": checker.version(),
         "tlc": tlc_revision(),
         "examples": examples.name.rsplit("-", 1)[-1][:12],
     }
@@ -308,5 +336,12 @@ def run_tier(
     data = run_models(checker, chosen, libraries, tools, workers=1, timeout=timeout, memory_mb=memory_mb)
     data["limits"] = {name: m.timeout or timeout for m, _, name in chosen}
     data["notes"] = {name: m.note for m, _, name in chosen if m.note}
-    head = {"checker": checker.id, "revision": checker.revision(), "tlc": tlc_revision(), "tier": tier, "sources": pinned}
+    head = {
+        "checker": checker.id,
+        "revision": checker.revision(),
+        "version": checker.version(),
+        "tlc": tlc_revision(),
+        "tier": tier,
+        "sources": pinned,
+    }
     return write(out / "corpus" / tier / f"{checker.id}.json", head | data)

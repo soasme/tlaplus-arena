@@ -1,8 +1,14 @@
 # Changelog
 
+## 2026-12-31
+
+- Measure sTLA+ v1.34.0, from its release.
+- CI caches the library jars, and takes mailapi from a mirror when Maven Central refuses it.
+
 ## 2026-12-30
 
-- Measure sTLA+ v1.25.0, from its release.
+- `compare` counts a check's CPU time by its cgroup, so a compiler `-comp` stops still counts.
+- Add a `compare` workflow that times a Manyan commit with and without `-comp` beside ttla, publishing nothing.
 - Repeatability and the multi-worker comparison count a model whose spec `ASSUME`s the worker count, as `DieHard/MCDieHardest` does, with 1 worker only.
 - Measure Manyan v0.38.2, from its release; the results with v0.38.0 stay at tag [results-manyan-0.38.0](https://github.com/soasme/tlaplus-arena/tree/results-manyan-0.38.0).
 

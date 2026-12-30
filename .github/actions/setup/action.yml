@@ -31,3 +31,11 @@ runs:
         key: deps-${{ steps.fuzztla.outputs.rev }}-${{ hashFiles('Makefile') }}
         restore-keys: |
           deps-
+    # Kept apart from the cache above: a job that fetches no jar saves nothing here, so it cannot
+    # take the key and leave every later job without them.
+    - uses: actions/cache@v4
+      with:
+        path: |
+          .obj/mailapi-*.jar
+          .obj/CommunityModules-*
+        key: jars-${{ hashFiles('Makefile') }}
