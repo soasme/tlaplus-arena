@@ -1,0 +1,499 @@
+{
+ "checker": "manyan",
+ "revision": "dfffbf124465",
+ "tlc": "cc8aa01",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-30",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52631924895",
+ "workers": [
+  1,
+  4,
+  8
+ ],
+ "repeats": 20,
+ "timeout": 300.0,
+ "total": 159,
+ "models": [
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordinationFailure",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      112929,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      112929,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      112929,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Huang/Huang",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      81256,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      81256,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      81256,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestAllGraphs",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "NanoBlockchain/MCNanoMedium",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      530587,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      530587,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      530587,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Prisoners_Single_Switch/Prisoner",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      16,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      16,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      16,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecifyingSystems/AdvancedExamples/MCInnerSequential",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      3528,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      3528,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      3528,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveInternalMemory",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4408,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4408,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4408,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Stones/Stones",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "acp/ACP_NB_WRONG_TLC",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "braf/BufferedRandomAccessFile",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      3316,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      3316,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      3316,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "cf1s-folklore/cf1s_folklore",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      2057174,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      2057174,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      2057174,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "ewd998/AsyncTerminationDetection",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4097,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4097,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4097,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "nbacc_ray97/nbacc_ray97",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      3016,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      3016,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      3016,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "transaction_commit/TwoPhase",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      288,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      288,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      288,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  }
+ ]
+}

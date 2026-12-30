@@ -1,0 +1,499 @@
+{
+ "checker": "manyan",
+ "revision": "dfffbf124465",
+ "tlc": "cc8aa01",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-30",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52631924895",
+ "workers": [
+  1,
+  4,
+  8
+ ],
+ "repeats": 20,
+ "timeout": 300.0,
+ "total": 159,
+ "models": [
+  {
+   "model": "Bakery-Boulangerie/MCBoulanger",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      7866982,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      7866982,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      7866982,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "DieHard/MCDieHarder",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutexLive",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      8096,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      8096,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      8096,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringSmall",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      8554,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      8554,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      8554,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "MultiCarElevator/ElevatorLivenessMedium",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4122,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4122,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4122,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCConsensus",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_New_Solution_Spec/MC",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      2881,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      2881,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      2881,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpanningTree/SpanTreeRandom",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      79550,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      79550,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      79550,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCWriteThroughCache",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      5196,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      5196,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      5196,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecifyingSystems/TLC/MCAlternatingBit",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      240,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      240,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      240,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "TwoPhase/MCTwoPhase",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "allocator/SimpleAllocator",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      400,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      400,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      400,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "byihive/VoucherLifeCycle",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      64,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      64,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      64,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "echo/MCEcho",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      75,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      75,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      75,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "glowingRaccoon/stages",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      83,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      83,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      83,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi.toolbox/Model_1/MC",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  }
+ ]
+}

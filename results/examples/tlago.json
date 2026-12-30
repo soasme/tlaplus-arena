@@ -1,0 +1,2686 @@
+{
+ "checker": "tlago",
+ "revision": "f33ad325af23",
+ "tlc": "cc8aa01",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-28",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52204041932",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "Bakery-Boulangerie/MCBakery": [
+   "pass",
+   655200
+  ],
+  "Bakery-Boulangerie/MCBoulanger": [
+   "pass",
+   null
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC": [
+   "pass",
+   0
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC": [
+   "pass",
+   0
+  ],
+  "Chameneos/Chameneos": [
+   "pass",
+   34534
+  ],
+  "CheckpointCoordination/MCCheckpointCoordination": [
+   "pass",
+   null
+  ],
+  "CheckpointCoordination/MCCheckpointCoordinationFailure": [
+   "violation",
+   null
+  ],
+  "CigaretteSmokers/CigaretteSmokers": [
+   "pass",
+   6
+  ],
+  "CoffeeCan/CoffeeCan1000Beans": [
+   "pass",
+   501500
+  ],
+  "CoffeeCan/CoffeeCan100Beans": [
+   "pass",
+   5150
+  ],
+  "DieHard/DieHard": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHarder": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHardest": [
+   "violation",
+   null
+  ],
+  "DiningPhilosophers/DiningPhilosophers": [
+   "pass",
+   58
+  ],
+  "DiningPhilosophers/DiningPhilosophersPCal": [
+   "pass",
+   67
+  ],
+  "DiningPhilosophers/DiningPhilosophers_anim": [
+   "pass",
+   58
+  ],
+  "Disruptor/MCDisruptor_MPMC": [
+   "pass",
+   112929
+  ],
+  "Disruptor/MCDisruptor_MPMC_liveliness": [
+   "pass",
+   14365
+  ],
+  "Disruptor/MCDisruptor_SPMC": [
+   "pass",
+   8496
+  ],
+  "FiniteMonotonic/MCDistributedReplicatedLog": [
+   "violation",
+   null
+  ],
+  "FlashProtocol/MCFlashWithMutex": [
+   "pass",
+   2024
+  ],
+  "FlashProtocol/MCFlashWithMutexLive": [
+   "pass",
+   8096
+  ],
+  "GameOfLife/GameOfLife": [
+   "pass",
+   65536
+  ],
+  "GermanProtocol/MCGermanCMPWithMutex": [
+   "pass",
+   1107
+  ],
+  "GermanProtocol/MCGermanControl": [
+   "pass",
+   735
+  ],
+  "GermanProtocol/MCGermanData": [
+   "pass",
+   852
+  ],
+  "Huang/Huang": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVSSafetySmall": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVsnap": [
+   "pass",
+   null
+  ],
+  "LearnProofs/MCFindHighest": [
+   "pass",
+   742
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringMedium": [
+   "pass",
+   null
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringSmall": [
+   "pass",
+   8554
+  ],
+  "LoopInvariance/MCBinarySearch": [
+   "pass",
+   27953
+  ],
+  "LoopInvariance/MCQuicksort": [
+   "pass",
+   4548
+  ],
+  "Majority/MCMajority": [
+   "pass",
+   2733
+  ],
+  "MisraReachability/MCParReach": [
+   "pass",
+   393
+  ],
+  "MisraReachability/MCReachabilityTestAllGraphs": [
+   "pass",
+   0
+  ],
+  "MisraReachability/MCReachabilityTestRandomGraphs": [
+   "pass",
+   0
+  ],
+  "MissionariesAndCannibals/MissionariesAndCannibals": [
+   "violation",
+   null
+  ],
+  "Moving_Cat_Puzzle/CatEvenBoxes": [
+   "pass",
+   48
+  ],
+  "Moving_Cat_Puzzle/CatOddBoxes": [
+   "pass",
+   30
+  ],
+  "MultiCarElevator/ElevatorLivenessMedium": [
+   "pass",
+   4122
+  ],
+  "MultiCarElevator/ElevatorSafetySmall": [
+   "pass",
+   4122
+  ],
+  "MultiPaxos-SMR/MultiPaxos_MC_small": [
+   "pass",
+   343796
+  ],
+  "N-Queens/Queens.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "N-Queens/QueensPluscal.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "NanoBlockchain/MCNanoMedium": [
+   "pass",
+   530587
+  ],
+  "NanoBlockchain/MCNanoSmall": [
+   "pass",
+   3003
+  ],
+  "Paxos/MCConsensus": [
+   "pass",
+   4
+  ],
+  "Paxos/MCPaxos": [
+   "pass",
+   25
+  ],
+  "Paxos/MCVoting": [
+   "pass",
+   77
+  ],
+  "PaxosHowToWinATuringAward/MCConsensus": [
+   "pass",
+   4
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosSmall": [
+   "pass",
+   null
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosTiny": [
+   "pass",
+   3921
+  ],
+  "PaxosHowToWinATuringAward/MCVoting": [
+   "pass",
+   6752
+  ],
+  "Prisoners/Prisoners": [
+   "pass",
+   214
+  ],
+  "Prisoners_Single_Switch/Prisoner": [
+   "pass",
+   16
+  ],
+  "Prisoners_Single_Switch/PrisonerLightUnknown": [
+   "pass",
+   62
+  ],
+  "Prisoners_Single_Switch/PrisonerSolo": [
+   "pass",
+   2
+  ],
+  "Prisoners_Single_Switch/PrisonerSoloLightUnknown": [
+   "pass",
+   4
+  ],
+  "ReadersWriters/MC": [
+   "pass",
+   21527
+  ],
+  "SDP_Verification/SDP_Attack_New_Solution_Spec/MC": [
+   "pass",
+   2881
+  ],
+  "SDP_Verification/SDP_Attack_Spec/MC": [
+   "violation",
+   null
+  ],
+  "SimplifiedFastPaxos/FastPaxos": [
+   "pass",
+   25617
+  ],
+  "SimplifiedFastPaxos/Paxos": [
+   "pass",
+   1207
+  ],
+  "SingleLaneBridge/MC": [
+   "pass",
+   3605
+  ],
+  "SlidingPuzzles/SlidingPuzzles": [
+   "violation",
+   null
+  ],
+  "SlidingPuzzles/SlidingPuzzles_anim": [
+   "violation",
+   null
+  ],
+  "SlushProtocol/SlushMedium": [
+   "pass",
+   null
+  ],
+  "SlushProtocol/SlushSmall": [
+   "pass",
+   274678
+  ],
+  "SpanningTree/SpanTree": [
+   "pass",
+   1236
+  ],
+  "SpanningTree/SpanTreeRandom": [
+   "pass",
+   null
+  ],
+  "SpanningTree/SpanTreeTest4Nodes": [
+   "pass",
+   3984
+  ],
+  "SpecificationRefinement/abstract": [
+   "pass",
+   4
+  ],
+  "SpecificationRefinement/bad": [
+   "violation",
+   null
+  ],
+  "SpecificationRefinement/good": [
+   "pass",
+   9
+  ],
+  "SpecifyingSystems/AdvancedExamples/MCInnerSequential": [
+   "pass",
+   3528
+  ],
+  "SpecifyingSystems/AsynchronousInterface/AsynchInterface": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/Channel": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/PrintValues": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/CachingMemory/MCInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/CachingMemory/MCWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/FIFO/MCInnerFIFO": [
+   "pass",
+   3864
+  ],
+  "SpecifyingSystems/HourClock/HourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/HourClock/HourClock2": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/LiveHourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/MCLiveInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/Liveness/MCLiveWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/RealTime/MCRealTimeHourClock": [
+   "violation",
+   null
+  ],
+  "SpecifyingSystems/SimpleMath/SimpleMath": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/TLC/ABCorrectness": [
+   "pass",
+   20
+  ],
+  "SpecifyingSystems/TLC/MCAlternatingBit": [
+   "pass",
+   240
+  ],
+  "StaleViewShrink/StaleShrink": [
+   "pass",
+   16848
+  ],
+  "StaleViewShrink/StaleShrinkV6Wait2x": [
+   "pass",
+   43348
+  ],
+  "StaleViewShrink/StaleShrinkV3Cascade": [
+   "violation",
+   null
+  ],
+  "StaleViewShrink/StaleShrinkV6TooShort": [
+   "violation",
+   null
+  ],
+  "Stones/Stones": [
+   "pass",
+   0
+  ],
+  "TLC/TestGraphs": [
+   "pass",
+   2590
+  ],
+  "TeachingConcurrency/Simple": [
+   "pass",
+   723
+  ],
+  "TeachingConcurrency/SimpleRegular": [
+   "pass",
+   277726
+  ],
+  "TransitiveClosure/TransitiveClosure": [
+   "pass",
+   0
+  ],
+  "TwoPhase/MCTwoPhase": [
+   "pass",
+   4
+  ],
+  "YoYo/MCYoYoNoPruning": [
+   "pass",
+   60
+  ],
+  "YoYo/MCYoYoPruning": [
+   "pass",
+   102
+  ],
+  "YoYo/YoYoAllGraphs": [
+   "pass",
+   26731
+  ],
+  "acp/ACP_NB_TLC": [
+   "pass",
+   4284
+  ],
+  "acp/ACP_NB_WRONG_TLC": [
+   "violation",
+   null
+  ],
+  "acp/ACP_SB_TLC": [
+   "pass",
+   54944
+  ],
+  "allocator/AllocatorImplementation": [
+   "pass",
+   17701
+  ],
+  "allocator/AllocatorRefinement": [
+   "pass",
+   1690
+  ],
+  "allocator/SchedulingAllocator": [
+   "pass",
+   1690
+  ],
+  "allocator/SimpleAllocator": [
+   "pass",
+   400
+  ],
+  "barriers/Barrier": [
+   "pass",
+   64
+  ],
+  "barriers/Barriers": [
+   "pass",
+   29279
+  ],
+  "bcastByz/bcastByz": [
+   "pass",
+   14424
+  ],
+  "bcastByz/bcastByzNoBcast": [
+   "pass",
+   45
+  ],
+  "braf/BufferedRandomAccessFile": [
+   "pass",
+   3316
+  ],
+  "btree/MCbtree": [
+   "pass",
+   374727
+  ],
+  "btree/kvstore": [
+   "pass",
+   2641
+  ],
+  "byihive/VoucherCancel": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherIssue": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherLifeCycle": [
+   "pass",
+   64
+  ],
+  "byihive/VoucherRedeem": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherTransfer": [
+   "pass",
+   4197
+  ],
+  "byzpaxos/Consensus": [
+   "pass",
+   4
+  ],
+  "byzpaxos/VoteProof": [
+   "pass",
+   6962
+  ],
+  "cf1s-folklore/cf1s_folklore": [
+   "pass",
+   null
+  ],
+  "chang_roberts/MCChangRoberts": [
+   "pass",
+   137
+  ],
+  "dag-consensus/BlockDagTest": [
+   "pass",
+   null
+  ],
+  "dag-consensus/TLCSailfish1": [
+   "pass",
+   109604
+  ],
+  "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC": [
+   "pass",
+   null
+  ],
+  "echo/MCEcho": [
+   "pass",
+   75
+  ],
+  "ewd426/TokenRing": [
+   "pass",
+   46656
+  ],
+  "ewd687a/MCEWD687a": [
+   "pass",
+   null
+  ],
+  "ewd840/EWD840": [
+   "pass",
+   302
+  ],
+  "ewd840/SyncTerminationDetection": [
+   "pass",
+   129
+  ],
+  "ewd998/AsyncTerminationDetection": [
+   "pass",
+   4097
+  ],
+  "ewd998/EWD998ChanID": [
+   "pass",
+   14
+  ],
+  "ewd998/EWD998PCal": [
+   "pass",
+   321370
+  ],
+  "glowingRaccoon/clean": [
+   "pass",
+   63
+  ],
+  "glowingRaccoon/product": [
+   "pass",
+   305
+  ],
+  "glowingRaccoon/stages": [
+   "pass",
+   83
+  ],
+  "lamport_mutex/MCLamportMutex": [
+   "pass",
+   724274
+  ],
+  "locks_auxiliary_vars/Lock": [
+   "pass",
+   12
+  ],
+  "locks_auxiliary_vars/LockHS": [
+   "pass",
+   28
+  ],
+  "locks_auxiliary_vars/Peterson": [
+   "pass",
+   42
+  ],
+  "nbacc_ray97/nbacc_ray97": [
+   "pass",
+   3016
+  ],
+  "nbacg_guer01/nbacg_guer01": [
+   "pass",
+   24922
+  ],
+  "spanning/MC_spanning": [
+   "violation",
+   null
+  ],
+  "sums_even/MC_sums_even": [
+   "pass",
+   0
+  ],
+  "tcp/MCtcp": [
+   "pass",
+   1182
+  ],
+  "tower_of_hanoi/Hanoi.toolbox/Model_1/MC": [
+   "violation",
+   null
+  ],
+  "tower_of_hanoi/Hanoi_anim": [
+   "violation",
+   null
+  ],
+  "transaction_commit/2PCwithBTM": [
+   "pass",
+   1245
+  ],
+  "transaction_commit/PaxosCommit": [
+   "pass",
+   1321761
+  ],
+  "transaction_commit/TCommit": [
+   "pass",
+   34
+  ],
+  "transaction_commit/TwoPhase": [
+   "pass",
+   288
+  ]
+ },
+ "runs": [
+  {
+   "model": "Bakery-Boulangerie/MCBakery",
+   "status": 0,
+   "seconds": 114.241,
+   "cpu_seconds": 163.176,
+   "rss_mb": 1062.9,
+   "states": 655200,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3403584,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "Bakery-Boulangerie/MCBoulanger",
+   "status": null,
+   "seconds": 300.187,
+   "cpu_seconds": 524.638,
+   "rss_mb": 2185.2,
+   "states": 641562,
+   "outcome": "timeout",
+   "output": "TLC2 Version 2026.12.27.140524 (rev: ef1ba2c)\nRunning breadth-first search Model-Checking with fp 90 and seed 8514121230661079454 with 1 worker on 4 cores with 3995MB heap and 64MB offheap memory [pid: 2343] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tmpecia4sqt/spec/MCBoulanger.tla\nParsing file /tmp/tmpecia4sqt/spec/Boulanger.tla\nParsing file /tmp/tlc-3872790098/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)\nParsing file /tmp/tlc-3872790098/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)\nParsing file /tmp/tmpecia4sqt/spec/TLAPS.tla\nParsing file /tmp/tlc-3872790098/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)\nParsing file /tmp/tlc-3872790098/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tlc-3872790098/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nParsing file /tmp/tlc-3872790098/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-3872790098/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module TLAPS\nSemantic processing of module Boulanger\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module MCBoulanger\nLinting of module TLAPS\nLinting of module Boulanger\nLinting of module MCBoulanger\nStarting... (2026-12-28 07:41:43)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-12-28 07:41:43.\nProgress(18) at 2026-12-28 07:41:46: 53,733 states generated (53,733 s/min), 10,307 distinct states found (10,307 ds/min), 2,732 states left on queue.\nProgress(33) at 2026-12-28 07:42:46: 1,104,233 states generated (1,050,500 s/min), 176,918 distinct states found (166,611 ds/min), 28,229 states left on queue.\nProgress(37) at 2026-12-28 07:43:46: 2,144,882 states generated (1,040,649 s/min), 340,060 distinct states found (163,142 ds/min), 57,078 states left on queue.\nProgress(39) at 2026-12-28 07:44:46: 3,159,295 states generated (1,014,413 s/min), 494,611 distinct states found (154,551 ds/min), 81,181 states left on queue.\nProgress(41) at 2026-12-28 07:45:46: 4,136,012 states generated (976,717 s/min), 641,562 distinct states found (146,951 ds/min), 102,154 states left on queue.",
+   "generated": 4136012,
+   "depth": 41,
+   "got": "timeout"
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC",
+   "status": 0,
+   "seconds": 0.093,
+   "cpu_seconds": 0.171,
+   "rss_mb": 45.9,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC",
+   "status": 0,
+   "seconds": 2.886,
+   "cpu_seconds": 4.009,
+   "rss_mb": 199.1,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "Chameneos/Chameneos",
+   "status": 0,
+   "seconds": 2.182,
+   "cpu_seconds": 2.809,
+   "rss_mb": 272.5,
+   "states": 34534,
+   "outcome": "agree",
+   "output": "",
+   "generated": 104697,
+   "depth": 13,
+   "got": "pass"
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordination",
+   "status": null,
+   "seconds": 300.157,
+   "cpu_seconds": 468.952,
+   "rss_mb": 776.4,
+   "states": 141565,
+   "outcome": "timeout",
+   "output": "TLC2 Version 2026.12.27.140524 (rev: ef1ba2c)\nRunning breadth-first search Model-Checking with fp 119 and seed -6192472487788488792 with 1 worker on 4 cores with 3995MB heap and 64MB offheap memory [pid: 2465] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tmpxlewsgk_/spec/MCCheckpointCoordination.tla\nParsing file /tmp/tmpxlewsgk_/spec/CheckpointCoordination.tla\nParsing file /tmp/tlc-547261060/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)\nParsing file /tmp/tlc-547261060/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)\nParsing file /tmp/tlc-547261060/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tlc-547261060/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)\nParsing file /tmp/tlc-547261060/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-547261060/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nParsing file /tmp/tlc-547261060/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module CheckpointCoordination\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module MCCheckpointCoordination\nLinting of module CheckpointCoordination\nLinting of module MCCheckpointCoordination\nStarting... (2026-12-28 07:46:49)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-12-28 07:46:49.\nProgress(8) at 2026-12-28 07:46:52: 25,685 states generated (25,685 s/min), 2,688 distinct states found (2,688 ds/min), 1,721 states left on queue.\nProgress(11) at 2026-12-28 07:47:52: 586,082 states generated (560,397 s/min), 43,595 distinct states found (40,907 ds/min), 21,648 states left on queue.\nProgress(12) at 2026-12-28 07:48:52: 1,156,691 states generated (570,609 s/min), 78,643 distinct states found (35,048 ds/min), 35,194 states left on queue.\nProgress(13) at 2026-12-28 07:49:52: 1,726,548 states generated (569,857 s/min), 111,115 distinct states found (32,472 ds/min), 45,982 states left on queue.\nProgress(13) at 2026-12-28 07:50:52: 2,300,067 states generated (573,519 s/min), 141,565 distinct states found (30,450 ds/min), 54,885 states left on queue.",
+   "generated": 2300067,
+   "depth": 13,
+   "got": "timeout"
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordinationFailure",
+   "status": 12,
+   "seconds": 136.675,
+   "cpu_seconds": 197.836,
+   "rss_mb": 531.3,
+   "states": 88152,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1302999,
+   "depth": 12,
+   "got": "violation"
+  },
+  {
+   "model": "CigaretteSmokers/CigaretteSmokers",
+   "status": 0,
+   "seconds": 0.076,
+   "cpu_seconds": 0.137,
+   "rss_mb": 47.1,
+   "states": 6,
+   "outcome": "agree",
+   "output": "",
+   "generated": 15,
+   "depth": 2,
+   "got": "pass"
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan1000Beans",
+   "status": 0,
+   "seconds": 231.907,
+   "cpu_seconds": 287.733,
+   "rss_mb": 1374.6,
+   "states": 501500,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2000002,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan100Beans",
+   "status": 0,
+   "seconds": 1.896,
+   "cpu_seconds": 2.275,
+   "rss_mb": 183.6,
+   "states": 5150,
+   "outcome": "agree",
+   "output": "",
+   "generated": 20002,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "DieHard/DieHard",
+   "status": 12,
+   "seconds": 0.08,
+   "cpu_seconds": 0.148,
+   "rss_mb": 46.4,
+   "states": 14,
+   "outcome": "agree",
+   "output": "",
+   "generated": 73,
+   "depth": 7,
+   "got": "violation"
+  },
+  {
+   "model": "DieHard/MCDieHarder",
+   "status": 12,
+   "seconds": 0.083,
+   "cpu_seconds": 0.158,
+   "rss_mb": 46.3,
+   "states": 14,
+   "outcome": "agree",
+   "output": "",
+   "generated": 73,
+   "depth": 7,
+   "got": "violation"
+  },
+  {
+   "model": "DieHard/MCDieHardest",
+   "status": 12,
+   "seconds": 2.014,
+   "cpu_seconds": 2.534,
+   "rss_mb": 217.5,
+   "states": 11566,
+   "outcome": "agree",
+   "output": "",
+   "generated": 140897,
+   "depth": 12,
+   "got": "violation"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers",
+   "status": 0,
+   "seconds": 0.147,
+   "cpu_seconds": 0.207,
+   "rss_mb": 73.1,
+   "states": 58,
+   "outcome": "agree",
+   "output": "",
+   "generated": 174,
+   "depth": 6,
+   "got": "pass"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophersPCal",
+   "status": 0,
+   "seconds": 0.161,
+   "cpu_seconds": 0.257,
+   "rss_mb": 77.6,
+   "states": 67,
+   "outcome": "agree",
+   "output": "",
+   "generated": 336,
+   "depth": 29,
+   "got": "pass"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers_anim",
+   "status": 0,
+   "seconds": 0.39,
+   "cpu_seconds": 0.596,
+   "rss_mb": 106.1,
+   "states": 58,
+   "outcome": "agree",
+   "output": "",
+   "generated": 174,
+   "depth": 6,
+   "got": "pass"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC",
+   "status": 0,
+   "seconds": 26.018,
+   "cpu_seconds": 44.671,
+   "rss_mb": 590.9,
+   "states": 112929,
+   "outcome": "agree",
+   "output": "",
+   "generated": 422781,
+   "depth": 81,
+   "got": "pass"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC_liveliness",
+   "status": 0,
+   "seconds": 17.331,
+   "cpu_seconds": 23.791,
+   "rss_mb": 283.4,
+   "states": 14365,
+   "outcome": "agree",
+   "output": "",
+   "generated": 44581,
+   "depth": 61,
+   "got": "pass"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_SPMC",
+   "status": 0,
+   "seconds": 6.007,
+   "cpu_seconds": 7.837,
+   "rss_mb": 225.0,
+   "states": 8496,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28049,
+   "depth": 82,
+   "got": "pass"
+  },
+  {
+   "model": "FiniteMonotonic/MCDistributedReplicatedLog",
+   "status": 13,
+   "seconds": 0.299,
+   "cpu_seconds": 0.5,
+   "rss_mb": 100.6,
+   "states": 37,
+   "outcome": "agree",
+   "output": "",
+   "generated": 271,
+   "depth": 4,
+   "got": "violation"
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutex",
+   "status": 0,
+   "seconds": 0.818,
+   "cpu_seconds": 1.15,
+   "rss_mb": 233.1,
+   "states": 2024,
+   "outcome": "agree",
+   "output": "",
+   "generated": 7552,
+   "depth": 21,
+   "got": "pass"
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutexLive",
+   "status": 0,
+   "seconds": 113.85,
+   "cpu_seconds": 148.817,
+   "rss_mb": 334.8,
+   "states": 8096,
+   "outcome": "agree",
+   "output": "",
+   "generated": 30196,
+   "depth": 21,
+   "got": "pass"
+  },
+  {
+   "model": "GameOfLife/GameOfLife",
+   "status": 0,
+   "seconds": 119.329,
+   "cpu_seconds": 152.496,
+   "rss_mb": 403.8,
+   "states": 65536,
+   "outcome": "agree",
+   "output": "",
+   "generated": 131072,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "GermanProtocol/MCGermanCMPWithMutex",
+   "status": 0,
+   "seconds": 0.217,
+   "cpu_seconds": 0.313,
+   "rss_mb": 110.8,
+   "states": 1107,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3281,
+   "depth": 19,
+   "got": "pass"
+  },
+  {
+   "model": "GermanProtocol/MCGermanControl",
+   "status": 0,
+   "seconds": 0.358,
+   "cpu_seconds": 0.455,
+   "rss_mb": 140.0,
+   "states": 735,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1946,
+   "depth": 19,
+   "got": "pass"
+  },
+  {
+   "model": "GermanProtocol/MCGermanData",
+   "status": 0,
+   "seconds": 0.496,
+   "cpu_seconds": 0.701,
+   "rss_mb": 147.9,
+   "states": 852,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2493,
+   "depth": 19,
+   "got": "pass"
+  },
+  {
+   "model": "Huang/Huang",
+   "status": null,
+   "seconds": 300.045,
+   "cpu_seconds": 448.252,
+   "rss_mb": 617.7,
+   "states": 54665,
+   "outcome": "timeout",
+   "output": "Parsing file /tmp/tlc-1417763719/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module DyadicRationals\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module Huang\nLinting of module Folds\nLinting of module Functions\nLinting of module FiniteSetsExt\nLinting of module DyadicRationals\nLinting of module SequencesExt\nLinting of module Huang\nStarting... (2026-12-28 08:02:47)\nImplied-temporal checking--satisfiability problem has 2 branches.\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-12-28 08:02:47.\nChecking 2 branches of temporal properties for the current state space with 5514 total distinct states at (2026-12-28 08:02:50)\nFinished checking temporal properties in 00s at 2026-12-28 08:02:50\nProgress(6) at 2026-12-28 08:02:50: 8,424 states generated (8,424 s/min), 2,757 distinct states found (2,757 ds/min), 1,941 states left on queue.\nChecking 2 branches of temporal properties for the current state space with 49020 total distinct states at (2026-12-28 08:03:50)\nFinished checking temporal properties in 00s at 2026-12-28 08:03:51\nProgress(9) at 2026-12-28 08:03:51: 179,362 states generated (170,938 s/min), 24,510 distinct states found (21,753 ds/min), 11,475 states left on queue.\nChecking 2 branches of temporal properties for the current state space with 74496 total distinct states at (2026-12-28 08:04:51)\nFinished checking temporal properties in 00s at 2026-12-28 08:04:51\nProgress(10) at 2026-12-28 08:04:51: 340,898 states generated (161,536 s/min), 37,248 distinct states found (12,738 ds/min), 13,444 states left on queue.\nChecking 2 branches of temporal properties for the current state space with 94590 total distinct states at (2026-12-28 08:05:51)\nFinished checking temporal properties in 00s at 2026-12-28 08:05:52\nProgress(11) at 2026-12-28 08:05:52: 497,273 states generated (156,375 s/min), 47,295 distinct states found (10,047 ds/min), 13,354 states left on queue.\nChecking 2 branches of temporal properties for the current state space with 109330 total distinct states at (2026-12-28 08:06:52)\nFinished checking temporal properties in 01s at 2026-12-28 08:06:54\nProgress(12) at 2026-12-28 08:06:54: 644,155 states generated (146,882 s/min), 54,665 distinct states found (7,370 ds/min), 11,547 states left on queue.",
+   "generated": 644155,
+   "depth": 12,
+   "got": "timeout"
+  },
+  {
+   "model": "KeyValueStore/MCKVSSafetySmall",
+   "status": null,
+   "seconds": 300.418,
+   "cpu_seconds": 625.226,
+   "rss_mb": 3708.2,
+   "states": 952260,
+   "outcome": "timeout",
+   "output": "TLC2 Version 2026.12.27.140524 (rev: ef1ba2c)\nRunning breadth-first search Model-Checking with fp 103 and seed 4781627053263011438 with 1 worker on 4 cores with 3995MB heap and 64MB offheap memory [pid: 2813] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tmpf83v9wgi/spec/MCKVS.tla\nParsing file /tmp/tmpf83v9wgi/spec/KeyValueStore.tla\nParsing file /tmp/tlc-2888842569/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tlc-2888842569/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)\nParsing file /tmp/tlc-2888842569/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)\nParsing file /tmp/tlc-2888842569/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-2888842569/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)\nParsing file /tmp/tlc-2888842569/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nParsing file /tmp/tlc-2888842569/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)\nSemantic processing of module KeyValueStore\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module MCKVS\nLinting of module KeyValueStore\nLinting of module MCKVS\nStarting... (2026-12-28 08:07:47)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-12-28 08:07:47.\nProgress(10) at 2026-12-28 08:07:50: 114,849 states generated (114,849 s/min), 21,641 distinct states found (21,641 ds/min), 13,340 states left on queue.\nProgress(13) at 2026-12-28 08:08:50: 2,301,039 states generated (2,186,190 s/min), 303,945 distinct states found (282,304 ds/min), 151,422 states left on queue.\nProgress(14) at 2026-12-28 08:09:50: 4,467,227 states generated (2,166,188 s/min), 534,262 distinct states found (230,317 ds/min), 243,690 states left on queue.\nProgress(15) at 2026-12-28 08:10:50: 6,724,556 states generated (2,257,329 s/min), 751,058 distinct states found (216,796 ds/min), 318,439 states left on queue.\nProgress(15) at 2026-12-28 08:11:50: 8,993,782 states generated (2,269,226 s/min), 952,260 distinct states found (201,202 ds/min), 380,748 states left on queue.",
+   "generated": 8993782,
+   "depth": 15,
+   "got": "timeout"
+  },
+  {
+   "model": "KeyValueStore/MCKVsnap",
+   "status": 0,
+   "seconds": 80.073,
+   "cpu_seconds": 113.215,
+   "rss_mb": 426.2,
+   "states": 32293,
+   "outcome": "agree",
+   "output": "",
+   "generated": 63082,
+   "depth": 13,
+   "got": "pass"
+  },
+  {
+   "model": "LearnProofs/MCFindHighest",
+   "status": 0,
+   "seconds": 0.305,
+   "cpu_seconds": 0.523,
+   "rss_mb": 151.0,
+   "states": 742,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1523,
+   "depth": 5,
+   "got": "pass"
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringMedium",
+   "status": null,
+   "seconds": 300.157,
+   "cpu_seconds": 720.894,
+   "rss_mb": 1188.5,
+   "states": 158974,
+   "outcome": "timeout",
+   "output": "Parsing file /tmp/tlc-1796404312/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)\nParsing file /tmp/tmpti96pl_v/spec/ZSequences.tla\nParsing file /tmp/tlc-1796404312/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)\nParsing file /tmp/tlc-1796404312/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-1796404312/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tlc-1796404312/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module ZSequences\nSemantic processing of module LeastCircularSubstring\nSemantic processing of module TLC\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module MCLeastCircularSubstring\nLinting of module ZSequences\nLinting of module LeastCircularSubstring\nLinting of module MCLeastCircularSubstring\nStarting... (2026-12-28 08:14:08)\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nComputed 16 initial states...\nComputed 32 initial states...\nComputed 64 initial states...\nComputed 128 initial states...\nComputed 256 initial states...\nComputed 512 initial states...\nComputed 1024 initial states...\nComputed 2048 initial states...\nComputed 4096 initial states...\nComputed 8192 initial states...\nFinished computing initial states: 9841 distinct states generated at 2026-12-28 08:14:21.\nProgress(2) at 2026-12-28 08:14:24: 12,065 states generated (12,065 s/min), 12,065 distinct states found (12,065 ds/min), 9,840 states left on queue.\nProgress(6) at 2026-12-28 08:15:24: 51,903 states generated (39,838 s/min), 51,902 distinct states found (39,837 ds/min), 9,839 states left on queue.\nProgress(10) at 2026-12-28 08:16:24: 88,969 states generated (37,066 s/min), 88,965 distinct states found (37,063 ds/min), 9,836 states left on queue.\nProgress(13) at 2026-12-28 08:17:24: 124,408 states generated (35,439 s/min), 124,404 distinct states found (35,439 ds/min), 9,836 states left on queue.\nProgress(17) at 2026-12-28 08:18:24: 158,978 states generated (34,570 s/min), 158,974 distinct states found (34,570 ds/min), 9,836 states left on queue.",
+   "generated": 158978,
+   "depth": 17,
+   "got": "timeout"
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringSmall",
+   "status": 0,
+   "seconds": 0.996,
+   "cpu_seconds": 1.373,
+   "rss_mb": 187.1,
+   "states": 8554,
+   "outcome": "agree",
+   "output": "",
+   "generated": 8681,
+   "depth": 95,
+   "got": "pass"
+  },
+  {
+   "model": "LoopInvariance/MCBinarySearch",
+   "status": 0,
+   "seconds": 21.114,
+   "cpu_seconds": 26.389,
+   "rss_mb": 542.9,
+   "states": 27953,
+   "outcome": "agree",
+   "output": "",
+   "generated": 34383,
+   "depth": 6,
+   "got": "pass"
+  },
+  {
+   "model": "LoopInvariance/MCQuicksort",
+   "status": 0,
+   "seconds": 40.705,
+   "cpu_seconds": 54.463,
+   "rss_mb": 350.6,
+   "states": 4548,
+   "outcome": "agree",
+   "output": "",
+   "generated": 11223,
+   "depth": 9,
+   "got": "pass"
+  },
+  {
+   "model": "Majority/MCMajority",
+   "status": 0,
+   "seconds": 0.499,
+   "cpu_seconds": 0.734,
+   "rss_mb": 154.8,
+   "states": 2733,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3459,
+   "depth": 6,
+   "got": "pass"
+  },
+  {
+   "model": "MisraReachability/MCParReach",
+   "status": 0,
+   "seconds": 88.254,
+   "cpu_seconds": 96.215,
+   "rss_mb": 215.8,
+   "states": 393,
+   "outcome": "agree",
+   "output": "",
+   "generated": 747,
+   "depth": 18,
+   "got": "pass"
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestAllGraphs",
+   "status": 0,
+   "seconds": 23.655,
+   "cpu_seconds": 35.375,
+   "rss_mb": 127.0,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestRandomGraphs",
+   "status": 0,
+   "seconds": 5.841,
+   "cpu_seconds": 8.868,
+   "rss_mb": 126.9,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "MissionariesAndCannibals/MissionariesAndCannibals",
+   "status": 12,
+   "seconds": 0.11,
+   "cpu_seconds": 0.205,
+   "rss_mb": 48.8,
+   "states": 61,
+   "outcome": "agree",
+   "output": "",
+   "generated": 225,
+   "depth": 12,
+   "got": "violation"
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatEvenBoxes",
+   "status": 0,
+   "seconds": 0.084,
+   "cpu_seconds": 0.161,
+   "rss_mb": 46.4,
+   "states": 48,
+   "outcome": "agree",
+   "output": "",
+   "generated": 128,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatOddBoxes",
+   "status": 0,
+   "seconds": 0.083,
+   "cpu_seconds": 0.155,
+   "rss_mb": 45.8,
+   "states": 30,
+   "outcome": "agree",
+   "output": "",
+   "generated": 78,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "MultiCarElevator/ElevatorLivenessMedium",
+   "status": 0,
+   "seconds": 44.731,
+   "cpu_seconds": 59.123,
+   "rss_mb": 242.3,
+   "states": 4122,
+   "outcome": "agree",
+   "output": "",
+   "generated": 14296,
+   "depth": 36,
+   "got": "pass"
+  },
+  {
+   "model": "MultiCarElevator/ElevatorSafetySmall",
+   "status": 0,
+   "seconds": 1.08,
+   "cpu_seconds": 1.396,
+   "rss_mb": 179.5,
+   "states": 4122,
+   "outcome": "agree",
+   "output": "",
+   "generated": 14296,
+   "depth": 36,
+   "got": "pass"
+  },
+  {
+   "model": "MultiPaxos-SMR/MultiPaxos_MC_small",
+   "status": 0,
+   "seconds": 162.348,
+   "cpu_seconds": 313.43,
+   "rss_mb": 2182.0,
+   "states": 343796,
+   "outcome": "agree",
+   "output": "",
+   "generated": 736012,
+   "depth": 28,
+   "got": "pass"
+  },
+  {
+   "model": "N-Queens/Queens.toolbox/FourQueens/MC",
+   "status": 12,
+   "seconds": 0.16,
+   "cpu_seconds": 0.224,
+   "rss_mb": 49.6,
+   "states": 40,
+   "outcome": "agree",
+   "output": "",
+   "generated": 62,
+   "depth": 5,
+   "got": "violation"
+  },
+  {
+   "model": "N-Queens/QueensPluscal.toolbox/FourQueens/MC",
+   "status": 12,
+   "seconds": 0.13,
+   "cpu_seconds": 0.238,
+   "rss_mb": 51.8,
+   "states": 40,
+   "outcome": "agree",
+   "output": "",
+   "generated": 62,
+   "depth": 5,
+   "got": "violation"
+  },
+  {
+   "model": "NanoBlockchain/MCNanoMedium",
+   "status": 75,
+   "seconds": 0.197,
+   "cpu_seconds": 0.332,
+   "rss_mb": 75.9,
+   "states": 0,
+   "outcome": "error disputed",
+   "output": "Parsing file /tmp/tlc-2405816800/Bags.tla (embedded:/tla2sany/StandardModules/Bags.tla)\nParsing file /tmp/tlc-2405816800/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tlc-2405816800/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-2405816800/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nParsing file /tmp/tlc-2405816800/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module Bags\nSemantic processing of module Nano\nSemantic processing of module MCNano\nLinting of module Nano\nLinting of module MCNano\nStarting... (2026-12-28 08:25:38)\nComputing initial states...\nError: TLC attempted to evaluate an unbounded CHOOSE.\nMake sure that the expression is of form CHOOSE x \\in S: P(x).\nline 101, col 12 to line 101, col 42 of module Nano\nError: TLC was unable to fingerprint.\n\nFingerprint Stack Trace:\n0. Line 101, column 3 to line 102, column 11 in MCNano\n1. Line 101, column 6 to line 101, column 49 in MCNano\n2. Line 101, column 21 to line 101, column 49 in MCNano\n3. Line 101, column 40 to line 101, column 48 in MCNano\n4. Line 78, column 1 to line 78, column 18 in MCNano\n5. Line 101, column 12 to line 101, column 42 in Nano\n\n\nReason:\nTLC attempted to evaluate an unbounded CHOOSE.\nMake sure that the expression is of form CHOOSE x \\in S: P(x).\nline 101, col 12 to line 101, col 42 of module Nano\n0 states generated, 0 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 0.\nFinished in 00s at (2026-12-28 08:25:38)",
+   "generated": 0,
+   "depth": 0,
+   "got": "error"
+  },
+  {
+   "model": "NanoBlockchain/MCNanoSmall",
+   "status": 75,
+   "seconds": 0.188,
+   "cpu_seconds": 0.309,
+   "rss_mb": 74.1,
+   "states": 0,
+   "outcome": "error disputed",
+   "output": "Parsing file /tmp/tlc-2616653668/Bags.tla (embedded:/tla2sany/StandardModules/Bags.tla)\nParsing file /tmp/tlc-2616653668/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tlc-2616653668/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-2616653668/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nParsing file /tmp/tlc-2616653668/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module Bags\nSemantic processing of module Nano\nSemantic processing of module MCNano\nLinting of module Nano\nLinting of module MCNano\nStarting... (2026-12-28 08:25:38)\nComputing initial states...\nError: TLC attempted to evaluate an unbounded CHOOSE.\nMake sure that the expression is of form CHOOSE x \\in S: P(x).\nline 101, col 12 to line 101, col 42 of module Nano\nError: TLC was unable to fingerprint.\n\nFingerprint Stack Trace:\n0. Line 101, column 3 to line 102, column 11 in MCNano\n1. Line 101, column 6 to line 101, column 49 in MCNano\n2. Line 101, column 21 to line 101, column 49 in MCNano\n3. Line 101, column 40 to line 101, column 48 in MCNano\n4. Line 78, column 1 to line 78, column 18 in MCNano\n5. Line 101, column 12 to line 101, column 42 in Nano\n\n\nReason:\nTLC attempted to evaluate an unbounded CHOOSE.\nMake sure that the expression is of form CHOOSE x \\in S: P(x).\nline 101, col 12 to line 101, col 42 of module Nano\n0 states generated, 0 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 0.\nFinished in 00s at (2026-12-28 08:25:39)",
+   "generated": 0,
+   "depth": 0,
+   "got": "error"
+  },
+  {
+   "model": "Paxos/MCConsensus",
+   "status": 0,
+   "seconds": 0.282,
+   "cpu_seconds": 0.454,
+   "rss_mb": 99.8,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 7,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "Paxos/MCPaxos",
+   "status": 0,
+   "seconds": 0.481,
+   "cpu_seconds": 0.779,
+   "rss_mb": 166.3,
+   "states": 25,
+   "outcome": "agree",
+   "output": "",
+   "generated": 82,
+   "depth": 9,
+   "got": "pass"
+  },
+  {
+   "model": "Paxos/MCVoting",
+   "status": 0,
+   "seconds": 0.5,
+   "cpu_seconds": 0.769,
+   "rss_mb": 175.4,
+   "states": 77,
+   "outcome": "agree",
+   "output": "",
+   "generated": 451,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCConsensus",
+   "status": 0,
+   "seconds": 0.263,
+   "cpu_seconds": 0.427,
+   "rss_mb": 94.8,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 4,
+   "depth": 2,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosSmall",
+   "status": null,
+   "seconds": 300.062,
+   "cpu_seconds": 411.421,
+   "rss_mb": 506.2,
+   "states": 32088,
+   "outcome": "timeout",
+   "output": "Parsing file /tmp/tmpl6m0gt9r/spec/WellFoundedInduction.tla\nParsing file /tmp/tmpl6m0gt9r/spec/Folds.tla\nParsing file /tmp/tmpl6m0gt9r/spec/NaturalsInduction.tla\nParsing file /tmp/tlc-3603479134/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-3603479134/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module TLAPS\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module NaturalsInduction\nSemantic processing of module WellFoundedInduction\nSemantic processing of module FiniteSetTheorems\nSemantic processing of module Consensus\nSemantic processing of module Voting\nSemantic processing of module Paxos\nSemantic processing of module TLC\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module MCPaxos\nLinting of module TLAPS\nLinting of module Folds\nLinting of module Functions\nLinting of module NaturalsInduction\nLinting of module WellFoundedInduction\nLinting of module FiniteSetTheorems\nLinting of module Consensus\nLinting of module Voting\nLinting of module Paxos\nLinting of module MCPaxos\nStarting... (2026-12-28 08:25:40)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-12-28 08:25:41.\nProgress(8) at 2026-12-28 08:25:44: 2,800 states generated (2,800 s/min), 923 distinct states found (923 ds/min), 562 states left on queue.\nProgress(11) at 2026-12-28 08:26:44: 46,776 states generated (43,976 s/min), 10,878 distinct states found (9,955 ds/min), 5,223 states left on queue.\nProgress(12) at 2026-12-28 08:27:44: 83,748 states generated (36,972 s/min), 18,544 distinct states found (7,666 ds/min), 8,435 states left on queue.\nProgress(13) at 2026-12-28 08:28:44: 120,463 states generated (36,715 s/min), 25,510 distinct states found (6,966 ds/min), 10,892 states left on queue.\nProgress(13) at 2026-12-28 08:29:44: 154,713 states generated (34,250 s/min), 32,088 distinct states found (6,578 ds/min), 13,311 states left on queue.",
+   "generated": 154713,
+   "depth": 13,
+   "got": "timeout"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosTiny",
+   "status": 0,
+   "seconds": 21.2,
+   "cpu_seconds": 27.099,
+   "rss_mb": 298.0,
+   "states": 3921,
+   "outcome": "agree",
+   "output": "",
+   "generated": 23563,
+   "depth": 17,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCVoting",
+   "status": 0,
+   "seconds": 16.53,
+   "cpu_seconds": 23.166,
+   "rss_mb": 273.9,
+   "states": 6752,
+   "outcome": "agree",
+   "output": "",
+   "generated": 41017,
+   "depth": 16,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners/Prisoners",
+   "status": 0,
+   "seconds": 0.156,
+   "cpu_seconds": 0.246,
+   "rss_mb": 71.2,
+   "states": 214,
+   "outcome": "agree",
+   "output": "",
+   "generated": 860,
+   "depth": 14,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/Prisoner",
+   "status": 0,
+   "seconds": 0.088,
+   "cpu_seconds": 0.169,
+   "rss_mb": 47.1,
+   "states": 16,
+   "outcome": "agree",
+   "output": "",
+   "generated": 49,
+   "depth": 5,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerLightUnknown",
+   "status": 0,
+   "seconds": 0.1,
+   "cpu_seconds": 0.193,
+   "rss_mb": 48.4,
+   "states": 62,
+   "outcome": "agree",
+   "output": "",
+   "generated": 188,
+   "depth": 10,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSolo",
+   "status": 0,
+   "seconds": 0.081,
+   "cpu_seconds": 0.147,
+   "rss_mb": 47.6,
+   "states": 2,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3,
+   "depth": 2,
+   "got": "pass"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSoloLightUnknown",
+   "status": 0,
+   "seconds": 0.085,
+   "cpu_seconds": 0.152,
+   "rss_mb": 47.5,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6,
+   "depth": 2,
+   "got": "pass"
+  },
+  {
+   "model": "ReadersWriters/MC",
+   "status": 0,
+   "seconds": 12.333,
+   "cpu_seconds": 16.277,
+   "rss_mb": 328.6,
+   "states": 21527,
+   "outcome": "agree",
+   "output": "",
+   "generated": 59674,
+   "depth": 13,
+   "got": "pass"
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_New_Solution_Spec/MC",
+   "status": 0,
+   "seconds": 5.727,
+   "cpu_seconds": 7.554,
+   "rss_mb": 248.0,
+   "states": 2881,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6826,
+   "depth": 21,
+   "got": "pass"
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_Spec/MC",
+   "status": 12,
+   "seconds": 1.169,
+   "cpu_seconds": 1.657,
+   "rss_mb": 223.9,
+   "states": 526,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1103,
+   "depth": 11,
+   "got": "violation"
+  },
+  {
+   "model": "SimplifiedFastPaxos/FastPaxos",
+   "status": 0,
+   "seconds": 189.42,
+   "cpu_seconds": 246.471,
+   "rss_mb": 316.6,
+   "states": 25617,
+   "outcome": "agree",
+   "output": "",
+   "generated": 320053,
+   "depth": 22,
+   "got": "pass"
+  },
+  {
+   "model": "SimplifiedFastPaxos/Paxos",
+   "status": 0,
+   "seconds": 5.492,
+   "cpu_seconds": 6.622,
+   "rss_mb": 164.9,
+   "states": 1207,
+   "outcome": "agree",
+   "output": "",
+   "generated": 13290,
+   "depth": 22,
+   "got": "pass"
+  },
+  {
+   "model": "SingleLaneBridge/MC",
+   "status": 0,
+   "seconds": 70.203,
+   "cpu_seconds": 85.334,
+   "rss_mb": 203.9,
+   "states": 3605,
+   "outcome": "agree",
+   "output": "",
+   "generated": 20181,
+   "depth": 29,
+   "got": "pass"
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles",
+   "status": 12,
+   "seconds": 9.911,
+   "cpu_seconds": 13.187,
+   "rss_mb": 253.8,
+   "states": 24005,
+   "outcome": "agree",
+   "output": "",
+   "generated": 81561,
+   "depth": 117,
+   "got": "violation"
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles_anim",
+   "status": 12,
+   "seconds": 10.534,
+   "cpu_seconds": 14.487,
+   "rss_mb": 432.8,
+   "states": 24005,
+   "outcome": "agree",
+   "output": "",
+   "generated": 81561,
+   "depth": 117,
+   "got": "violation"
+  },
+  {
+   "model": "SlushProtocol/SlushMedium",
+   "status": null,
+   "seconds": 300.387,
+   "cpu_seconds": 742.865,
+   "rss_mb": 3851.7,
+   "states": 1376247,
+   "outcome": "timeout",
+   "output": "TLC2 Version 2026.12.27.140524 (rev: ef1ba2c)\nRunning breadth-first search Model-Checking with fp 90 and seed 787553491345262588 with 1 worker on 4 cores with 3995MB heap and 64MB offheap memory [pid: 3425] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tmp68q4ub0o/spec/Slush.tla\nParsing file /tmp/tlc-3816477644/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)\nParsing file /tmp/tlc-3816477644/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)\nParsing file /tmp/tlc-3816477644/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-3816477644/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)\nParsing file /tmp/tlc-3816477644/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tlc-3816477644/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nParsing file /tmp/tlc-3816477644/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module Slush\nLinting of module Slush\nStarting... (2026-12-28 08:36:23)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-12-28 08:36:23.\nProgress(16) at 2026-12-28 08:36:26: 149,760 states generated (149,760 s/min), 34,254 distinct states found (34,254 ds/min), 10,067 states left on queue.\nProgress(27) at 2026-12-28 08:37:26: 2,454,207 states generated (2,304,447 s/min), 440,057 distinct states found (405,803 ds/min), 65,598 states left on queue.\nProgress(31) at 2026-12-28 08:38:26: 4,557,618 states generated (2,103,411 s/min), 794,768 distinct states found (354,711 ds/min), 105,746 states left on queue.\nProgress(34) at 2026-12-28 08:39:26: 6,550,034 states generated (1,992,416 s/min), 1,125,003 distinct states found (330,235 ds/min), 137,444 states left on queue.\nProgress(35) at 2026-12-28 08:40:26: 8,100,302 states generated (1,550,268 s/min), 1,376,247 distinct states found (251,244 ds/min), 157,703 states left on queue.",
+   "generated": 8100302,
+   "depth": 35,
+   "got": "timeout"
+  },
+  {
+   "model": "SlushProtocol/SlushSmall",
+   "status": 0,
+   "seconds": 49.981,
+   "cpu_seconds": 87.548,
+   "rss_mb": 1117.6,
+   "states": 274678,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1621541,
+   "depth": 43,
+   "got": "pass"
+  },
+  {
+   "model": "SpanningTree/SpanTree",
+   "status": 0,
+   "seconds": 1.696,
+   "cpu_seconds": 2.076,
+   "rss_mb": 158.1,
+   "states": 1236,
+   "outcome": "agree",
+   "output": "",
+   "generated": 10278,
+   "depth": 5,
+   "got": "pass"
+  },
+  {
+   "model": "SpanningTree/SpanTreeRandom",
+   "status": null,
+   "seconds": 300.044,
+   "cpu_seconds": 387.753,
+   "rss_mb": 514.3,
+   "states": 87898,
+   "outcome": "timeout",
+   "output": "TLC2 Version 2026.12.27.140524 (rev: ef1ba2c)\nRunning breadth-first search Model-Checking with fp 23 and seed 2132731624415329720 with 1 worker on 4 cores with 3995MB heap and 64MB offheap memory [pid: 3572] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tmptddag64e/spec/SpanTreeRandom.tla\nParsing file /tmp/tlc-1786555128/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)\nParsing file /tmp/tlc-1786555128/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)\nParsing file /tmp/tlc-1786555128/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tlc-1786555128/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)\nParsing file /tmp/tlc-1786555128/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)\nParsing file /tmp/tlc-1786555128/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-1786555128/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module SpanTreeRandom\nLinting of module SpanTreeRandom\nStarting... (2026-12-28 08:42:16)\nImplied-temporal checking--satisfiability problem has 1 branches.\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-12-28 08:42:16.\nChecking temporal properties for the current state space with 5148 total distinct states at (2026-12-28 08:42:19)\nFinished checking temporal properties in 00s at 2026-12-28 08:42:19\nProgress(5) at 2026-12-28 08:42:19: 12,272 states generated (12,272 s/min), 5,148 distinct states found (5,148 ds/min), 4,684 states left on queue.\nChecking temporal properties for the current state space with 54660 total distinct states at (2026-12-28 08:43:19)\nFinished checking temporal properties in 00s at 2026-12-28 08:43:19\nProgress(6) at 2026-12-28 08:43:19: 275,091 states generated (262,819 s/min), 54,864 distinct states found (49,716 ds/min), 42,431 states left on queue.\nChecking temporal properties for the current state space with 87408 total distinct states at (2026-12-28 08:44:19)\nFinished checking temporal properties in 00s at 2026-12-28 08:44:19\nProgress(6) at 2026-12-28 08:44:19: 555,696 states generated (280,605 s/min), 87,898 distinct states found (33,034 ds/min), 61,318 states left on queue.\nChecking temporal properties for the current state space with 87562 total distinct states at (2026-12-28 08:45:19)\nFinished checking temporal properties in 00s at 2026-12-28 08:45:20\nProgress(6) at 2026-12-28 08:45:20: 802,897 states generated (247,201 s/min), 87,898 distinct states found (0 ds/min), 45,183 states left on queue.\nChecking temporal properties for the current state space with 87615 total distinct states at (2026-12-28 08:46:20)\nFinished checking temporal properties in 01s at 2026-12-28 08:46:22\nProgress(6) at 2026-12-28 08:46:22: 1,107,349 states generated (304,452 s/min), 87,898 distinct states found (0 ds/min), 24,851 states left on queue.",
+   "generated": 1107349,
+   "depth": 6,
+   "got": "timeout"
+  },
+  {
+   "model": "SpanningTree/SpanTreeTest4Nodes",
+   "status": 0,
+   "seconds": 3.546,
+   "cpu_seconds": 4.287,
+   "rss_mb": 174.4,
+   "states": 3984,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21784,
+   "depth": 4,
+   "got": "pass"
+  },
+  {
+   "model": "SpecificationRefinement/abstract",
+   "status": 0,
+   "seconds": 0.09,
+   "cpu_seconds": 0.127,
+   "rss_mb": 95.0,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5,
+   "depth": 3,
+   "got": "pass"
+  },
+  {
+   "model": "SpecificationRefinement/bad",
+   "status": 13,
+   "seconds": 0.087,
+   "cpu_seconds": 0.166,
+   "rss_mb": 48.1,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 13,
+   "depth": 5,
+   "got": "violation"
+  },
+  {
+   "model": "SpecificationRefinement/good",
+   "status": 0,
+   "seconds": 0.102,
+   "cpu_seconds": 0.181,
+   "rss_mb": 51.5,
+   "states": 9,
+   "outcome": "agree",
+   "output": "",
+   "generated": 9,
+   "depth": 5,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AdvancedExamples/MCInnerSequential",
+   "status": 0,
+   "seconds": 4.045,
+   "cpu_seconds": 4.898,
+   "rss_mb": 179.4,
+   "states": 3528,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24368,
+   "depth": 9,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/AsynchInterface",
+   "status": 0,
+   "seconds": 0.074,
+   "cpu_seconds": 0.131,
+   "rss_mb": 45.9,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 30,
+   "depth": 2,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/Channel",
+   "status": 0,
+   "seconds": 0.073,
+   "cpu_seconds": 0.132,
+   "rss_mb": 46.0,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 30,
+   "depth": 2,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/PrintValues",
+   "status": 0,
+   "seconds": 0.073,
+   "cpu_seconds": 0.129,
+   "rss_mb": 45.3,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCInternalMemory",
+   "status": 0,
+   "seconds": 0.361,
+   "cpu_seconds": 0.488,
+   "rss_mb": 141.4,
+   "states": 4408,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21400,
+   "depth": 10,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCWriteThroughCache",
+   "status": 0,
+   "seconds": 3.043,
+   "cpu_seconds": 3.879,
+   "rss_mb": 187.3,
+   "states": 5196,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28170,
+   "depth": 18,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/FIFO/MCInnerFIFO",
+   "status": 0,
+   "seconds": 0.279,
+   "cpu_seconds": 0.372,
+   "rss_mb": 133.8,
+   "states": 3864,
+   "outcome": "agree",
+   "output": "",
+   "generated": 9660,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock",
+   "status": 0,
+   "seconds": 0.071,
+   "cpu_seconds": 0.126,
+   "rss_mb": 45.1,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock2",
+   "status": 0,
+   "seconds": 0.072,
+   "cpu_seconds": 0.133,
+   "rss_mb": 46.0,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/LiveHourClock",
+   "status": 0,
+   "seconds": 0.075,
+   "cpu_seconds": 0.138,
+   "rss_mb": 45.6,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveInternalMemory",
+   "status": 0,
+   "seconds": 4.898,
+   "cpu_seconds": 6.02,
+   "rss_mb": 182.8,
+   "states": 4408,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21400,
+   "depth": 10,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveWriteThroughCache",
+   "status": 0,
+   "seconds": 12.754,
+   "cpu_seconds": 16.109,
+   "rss_mb": 257.5,
+   "states": 5196,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28170,
+   "depth": 18,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/RealTime/MCRealTimeHourClock",
+   "status": 13,
+   "seconds": 0.138,
+   "cpu_seconds": 0.258,
+   "rss_mb": 49.0,
+   "states": 216,
+   "outcome": "agree",
+   "output": "",
+   "generated": 696,
+   "depth": 2,
+   "got": "violation"
+  },
+  {
+   "model": "SpecifyingSystems/SimpleMath/SimpleMath",
+   "status": 0,
+   "seconds": 0.107,
+   "cpu_seconds": 0.2,
+   "rss_mb": 47.0,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/TLC/ABCorrectness",
+   "status": 0,
+   "seconds": 0.098,
+   "cpu_seconds": 0.181,
+   "rss_mb": 46.4,
+   "states": 20,
+   "outcome": "agree",
+   "output": "",
+   "generated": 36,
+   "depth": 3,
+   "got": "pass"
+  },
+  {
+   "model": "SpecifyingSystems/TLC/MCAlternatingBit",
+   "status": 0,
+   "seconds": 0.495,
+   "cpu_seconds": 0.687,
+   "rss_mb": 178.3,
+   "states": 240,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1392,
+   "depth": 10,
+   "got": "pass"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrink",
+   "status": 0,
+   "seconds": 2.105,
+   "cpu_seconds": 2.733,
+   "rss_mb": 217.5,
+   "states": 16848,
+   "outcome": "agree",
+   "output": "",
+   "generated": 48663,
+   "depth": 52,
+   "got": "pass"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6Wait2x",
+   "status": 0,
+   "seconds": 4.852,
+   "cpu_seconds": 6.583,
+   "rss_mb": 288.8,
+   "states": 43348,
+   "outcome": "agree",
+   "output": "",
+   "generated": 111445,
+   "depth": 64,
+   "got": "pass"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV3Cascade",
+   "status": 12,
+   "seconds": 3.318,
+   "cpu_seconds": 4.334,
+   "rss_mb": 265.3,
+   "states": 32551,
+   "outcome": "agree",
+   "output": "",
+   "generated": 72107,
+   "depth": 16,
+   "got": "violation"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6TooShort",
+   "status": 12,
+   "seconds": 0.351,
+   "cpu_seconds": 0.52,
+   "rss_mb": 135.6,
+   "states": 2132,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5850,
+   "depth": 10,
+   "got": "violation"
+  },
+  {
+   "model": "Stones/Stones",
+   "status": 0,
+   "seconds": 0.456,
+   "cpu_seconds": 0.629,
+   "rss_mb": 124.1,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "TLC/TestGraphs",
+   "status": 0,
+   "seconds": 3.065,
+   "cpu_seconds": 4.043,
+   "rss_mb": 281.0,
+   "states": 2590,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2790,
+   "depth": 51,
+   "got": "pass"
+  },
+  {
+   "model": "TeachingConcurrency/Simple",
+   "status": 0,
+   "seconds": 0.165,
+   "cpu_seconds": 0.272,
+   "rss_mb": 73.4,
+   "states": 723,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1842,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "TeachingConcurrency/SimpleRegular",
+   "status": 0,
+   "seconds": 32.983,
+   "cpu_seconds": 55.739,
+   "rss_mb": 1023.5,
+   "states": 277726,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1454776,
+   "depth": 25,
+   "got": "pass"
+  },
+  {
+   "model": "TransitiveClosure/TransitiveClosure",
+   "status": 0,
+   "seconds": 2.434,
+   "cpu_seconds": 3.081,
+   "rss_mb": 153.0,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "TwoPhase/MCTwoPhase",
+   "status": 0,
+   "seconds": 0.108,
+   "cpu_seconds": 0.189,
+   "rss_mb": 52.4,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5,
+   "depth": 4,
+   "got": "pass"
+  },
+  {
+   "model": "YoYo/MCYoYoNoPruning",
+   "status": 0,
+   "seconds": 0.439,
+   "cpu_seconds": 0.729,
+   "rss_mb": 124.6,
+   "states": 60,
+   "outcome": "agree",
+   "output": "",
+   "generated": 110,
+   "depth": 19,
+   "got": "pass"
+  },
+  {
+   "model": "YoYo/MCYoYoPruning",
+   "status": 0,
+   "seconds": 0.548,
+   "cpu_seconds": 0.853,
+   "rss_mb": 168.1,
+   "states": 102,
+   "outcome": "agree",
+   "output": "",
+   "generated": 157,
+   "depth": 31,
+   "got": "pass"
+  },
+  {
+   "model": "YoYo/YoYoAllGraphs",
+   "status": 0,
+   "seconds": 47.208,
+   "cpu_seconds": 67.224,
+   "rss_mb": 457.6,
+   "states": 26731,
+   "outcome": "agree",
+   "output": "",
+   "generated": 48535,
+   "depth": 39,
+   "got": "pass"
+  },
+  {
+   "model": "acp/ACP_NB_TLC",
+   "status": 0,
+   "seconds": 7.696,
+   "cpu_seconds": 9.754,
+   "rss_mb": 193.8,
+   "states": 4284,
+   "outcome": "agree",
+   "output": "",
+   "generated": 23988,
+   "depth": 19,
+   "got": "pass"
+  },
+  {
+   "model": "acp/ACP_NB_WRONG_TLC",
+   "status": 12,
+   "seconds": 2.042,
+   "cpu_seconds": 2.674,
+   "rss_mb": 218.4,
+   "states": 11852,
+   "outcome": "agree",
+   "output": "",
+   "generated": 59286,
+   "depth": 13,
+   "got": "violation"
+  },
+  {
+   "model": "acp/ACP_SB_TLC",
+   "status": 0,
+   "seconds": 5.677,
+   "cpu_seconds": 7.708,
+   "rss_mb": 325.4,
+   "states": 54944,
+   "outcome": "agree",
+   "output": "",
+   "generated": 218352,
+   "depth": 21,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/AllocatorImplementation",
+   "status": 0,
+   "seconds": 68.58,
+   "cpu_seconds": 92.066,
+   "rss_mb": 322.0,
+   "states": 17701,
+   "outcome": "agree",
+   "output": "",
+   "generated": 64414,
+   "depth": 16,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/AllocatorRefinement",
+   "status": 0,
+   "seconds": 3.327,
+   "cpu_seconds": 4.221,
+   "rss_mb": 174.8,
+   "states": 1690,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5854,
+   "depth": 7,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/SchedulingAllocator",
+   "status": 0,
+   "seconds": 14.54,
+   "cpu_seconds": 18.032,
+   "rss_mb": 172.1,
+   "states": 1690,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5854,
+   "depth": 7,
+   "got": "pass"
+  },
+  {
+   "model": "allocator/SimpleAllocator",
+   "status": 0,
+   "seconds": 3.559,
+   "cpu_seconds": 4.469,
+   "rss_mb": 157.5,
+   "states": 400,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1633,
+   "depth": 6,
+   "got": "pass"
+  },
+  {
+   "model": "barriers/Barrier",
+   "status": 0,
+   "seconds": 0.104,
+   "cpu_seconds": 0.189,
+   "rss_mb": 48.5,
+   "states": 64,
+   "outcome": "agree",
+   "output": "",
+   "generated": 194,
+   "depth": 7,
+   "got": "pass"
+  },
+  {
+   "model": "barriers/Barriers",
+   "status": 0,
+   "seconds": 37.108,
+   "cpu_seconds": 52.632,
+   "rss_mb": 401.5,
+   "states": 29279,
+   "outcome": "agree",
+   "output": "",
+   "generated": 104515,
+   "depth": 93,
+   "got": "pass"
+  },
+  {
+   "model": "bcastByz/bcastByz",
+   "status": 0,
+   "seconds": 147.636,
+   "cpu_seconds": 201.381,
+   "rss_mb": 585.6,
+   "states": 14424,
+   "outcome": "agree",
+   "output": "",
+   "generated": 227344,
+   "depth": 7,
+   "got": "pass"
+  },
+  {
+   "model": "bcastByz/bcastByzNoBcast",
+   "status": 0,
+   "seconds": 1.28,
+   "cpu_seconds": 2.213,
+   "rss_mb": 397.8,
+   "states": 45,
+   "outcome": "agree",
+   "output": "",
+   "generated": 90,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "braf/BufferedRandomAccessFile",
+   "status": null,
+   "seconds": 300.031,
+   "cpu_seconds": 379.493,
+   "rss_mb": 232.1,
+   "states": 2191,
+   "outcome": "timeout",
+   "output": "TLC2 Version 2026.12.27.140524 (rev: ef1ba2c)\nRunning breadth-first search Model-Checking with fp 90 and seed 78067259431362067 with 1 worker on 4 cores with 3995MB heap and 64MB offheap memory [pid: 4021] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tmpkbhbv79z/spec/BufferedRandomAccessFile.tla\nParsing file /tmp/tlc-3657486825/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)\nParsing file /tmp/tlc-3657486825/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-3657486825/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tmpkbhbv79z/spec/.states/26-12-28-08-54-16.318/72400875/Common.tla (/tmp/tmpkbhbv79z/spec/BufferedRandomAccessFile.tla)\nParsing file /tmp/tlc-3657486825/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)\nParsing file /tmp/tlc-3657486825/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)\nParsing file /tmp/tmpkbhbv79z/spec/.states/26-12-28-08-54-16.318/2406315740/RandomAccessFile.tla (/tmp/tmpkbhbv79z/spec/BufferedRandomAccessFile.tla)\nParsing file /tmp/tlc-3657486825/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nParsing file /tmp/tlc-3657486825/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Common\nSemantic processing of module Integers\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module RandomAccessFile\nSemantic processing of module BufferedRandomAccessFile\nLinting of module Common\nLinting of module RandomAccessFile\nLinting of module BufferedRandomAccessFile\nStarting... (2026-12-28 08:54:16)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-12-28 08:54:16.\nProgress(3) at 2026-12-28 08:54:19: 692 states generated (692 s/min), 127 distinct states found (127 ds/min), 115 states left on queue.\nProgress(5) at 2026-12-28 08:55:19: 14,894 states generated (14,202 s/min), 559 distinct states found (432 ds/min), 181 states left on queue.\nProgress(7) at 2026-12-28 08:56:19: 29,421 states generated (14,527 s/min), 1,516 distinct states found (957 ds/min), 690 states left on queue.\nProgress(7) at 2026-12-28 08:57:19: 43,540 states generated (14,119 s/min), 1,943 distinct states found (427 ds/min), 676 states left on queue.\nProgress(8) at 2026-12-28 08:58:19: 56,340 states generated (12,800 s/min), 2,191 distinct states found (248 ds/min), 577 states left on queue.",
+   "generated": 56340,
+   "depth": 8,
+   "got": "timeout"
+  },
+  {
+   "model": "btree/MCbtree",
+   "status": 0,
+   "seconds": 206.111,
+   "cpu_seconds": 361.443,
+   "rss_mb": 1358.4,
+   "states": 374727,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2820091,
+   "depth": 38,
+   "got": "pass"
+  },
+  {
+   "model": "btree/kvstore",
+   "status": 0,
+   "seconds": 0.345,
+   "cpu_seconds": 0.475,
+   "rss_mb": 137.8,
+   "states": 2641,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28585,
+   "depth": 9,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherCancel",
+   "status": 0,
+   "seconds": 1.836,
+   "cpu_seconds": 2.471,
+   "rss_mb": 180.5,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherIssue",
+   "status": 0,
+   "seconds": 3.314,
+   "cpu_seconds": 4.295,
+   "rss_mb": 179.8,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherLifeCycle",
+   "status": 0,
+   "seconds": 0.096,
+   "cpu_seconds": 0.178,
+   "rss_mb": 45.9,
+   "states": 64,
+   "outcome": "agree",
+   "output": "",
+   "generated": 193,
+   "depth": 7,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherRedeem",
+   "status": 0,
+   "seconds": 1.83,
+   "cpu_seconds": 2.449,
+   "rss_mb": 180.8,
+   "states": 4199,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "byihive/VoucherTransfer",
+   "status": 0,
+   "seconds": 1.901,
+   "cpu_seconds": 2.531,
+   "rss_mb": 180.4,
+   "states": 4197,
+   "outcome": "agree",
+   "output": "",
+   "generated": 26848,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "byzpaxos/Consensus",
+   "status": 0,
+   "seconds": 0.267,
+   "cpu_seconds": 0.419,
+   "rss_mb": 140.4,
+   "states": 4,
+   "outcome": "agree",
+   "output": "",
+   "generated": 4,
+   "depth": 2,
+   "got": "pass"
+  },
+  {
+   "model": "byzpaxos/VoteProof",
+   "status": 0,
+   "seconds": 103.257,
+   "cpu_seconds": 151.659,
+   "rss_mb": 385.0,
+   "states": 6962,
+   "outcome": "agree",
+   "output": "",
+   "generated": 318877,
+   "depth": 14,
+   "got": "pass"
+  },
+  {
+   "model": "cf1s-folklore/cf1s_folklore",
+   "status": null,
+   "seconds": 300.072,
+   "cpu_seconds": 423.355,
+   "rss_mb": 746.0,
+   "states": 236008,
+   "outcome": "timeout",
+   "output": "Running breadth-first search Model-Checking with fp 58 and seed -394227250936225906 with 1 worker on 4 cores with 3995MB heap and 64MB offheap memory [pid: 4165] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tmpva3uoe06/spec/cf1s_folklore.tla\nParsing file /tmp/tlc-2856772653/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)\nParsing file /tmp/tlc-2856772653/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)\nParsing file /tmp/tlc-2856772653/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)\nParsing file /tmp/tlc-2856772653/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-2856772653/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tlc-2856772653/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nParsing file /tmp/tlc-2856772653/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module cf1s_folklore\nLinting of module cf1s_folklore\nStarting... (2026-12-28 09:04:35)\nImplied-temporal checking--satisfiability problem has 2 branches.\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nFinished computing initial states: 16 distinct states generated at 2026-12-28 09:04:35.\nChecking 2 branches of temporal properties for the current state space with 3589 total distinct states at (2026-12-28 09:04:38)\nFinished checking temporal properties in 00s at 2026-12-28 09:04:38\nProgress(5) at 2026-12-28 09:04:38: 21,108 states generated (21,108 s/min), 5,569 distinct states found (5,569 ds/min), 3,956 states left on queue.\nChecking 2 branches of temporal properties for the current state space with 73952 total distinct states at (2026-12-28 09:05:38)\nFinished checking temporal properties in 00s at 2026-12-28 09:05:38\nProgress(8) at 2026-12-28 09:05:38: 455,621 states generated (434,513 s/min), 75,972 distinct states found (70,403 ds/min), 39,709 states left on queue.\nChecking 2 branches of temporal properties for the current state space with 145027 total distinct states at (2026-12-28 09:06:38)\nFinished checking temporal properties in 00s at 2026-12-28 09:06:38\nProgress(9) at 2026-12-28 09:06:38: 881,762 states generated (426,141 s/min), 132,828 distinct states found (56,856 ds/min), 61,207 states left on queue.\nChecking 2 branches of temporal properties for the current state space with 215701 total distinct states at (2026-12-28 09:07:38)\nFinished checking temporal properties in 00s at 2026-12-28 09:07:38\nProgress(9) at 2026-12-28 09:07:38: 1,303,681 states generated (421,919 s/min), 185,786 distinct states found (52,958 ds/min), 78,828 states left on queue.\nChecking 2 branches of temporal properties for the current state space with 288316 total distinct states at (2026-12-28 09:08:38)\nFinished checking temporal properties in 00s at 2026-12-28 09:08:38\nProgress(10) at 2026-12-28 09:08:38: 1,722,548 states generated (418,867 s/min), 236,008 distinct states found (50,222 ds/min), 92,919 states left on queue.",
+   "generated": 1722548,
+   "depth": 10,
+   "got": "timeout"
+  },
+  {
+   "model": "chang_roberts/MCChangRoberts",
+   "status": 0,
+   "seconds": 0.152,
+   "cpu_seconds": 0.26,
+   "rss_mb": 64.4,
+   "states": 137,
+   "outcome": "agree",
+   "output": "",
+   "generated": 227,
+   "depth": 10,
+   "got": "pass"
+  },
+  {
+   "model": "dag-consensus/BlockDagTest",
+   "status": 0,
+   "seconds": 0.147,
+   "cpu_seconds": 0.218,
+   "rss_mb": 103.6,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "dag-consensus/TLCSailfish1",
+   "status": null,
+   "seconds": 300.112,
+   "cpu_seconds": 513.114,
+   "rss_mb": 822.8,
+   "states": 77822,
+   "outcome": "timeout",
+   "output": "TLC2 Version 2026.12.27.140524 (rev: ef1ba2c)\nRunning breadth-first search Model-Checking with fp 10 and seed -1201146798585263974 with 1 worker on 4 cores with 3995MB heap and 64MB offheap memory [pid: 4293] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tmpng8n3bed/spec/TLCSailfish1.tla\nParsing file /tmp/tlc-1464198574/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)\nParsing file /tmp/tlc-1464198574/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)\nParsing file /tmp/tlc-1464198574/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)\nParsing file /tmp/tlc-1464198574/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)\nParsing file /tmp/tmpng8n3bed/spec/Sailfish.tla\nParsing file /tmp/tlc-1464198574/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-1464198574/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tlc-1464198574/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nParsing file /tmp/tmpng8n3bed/spec/BlockDag.tla\nParsing file /tmp/tmpng8n3bed/spec/Utils.tla\nParsing file /tmp/tmpng8n3bed/spec/Digraph.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module Utils\nSemantic processing of module Digraph\nSemantic processing of module BlockDag\nSemantic processing of module Sailfish\nSemantic processing of module TLCSailfish1\nLinting of module Utils\nLinting of module Digraph\nLinting of module BlockDag\nLinting of module Sailfish\nLinting of module TLCSailfish1\nStarting... (2026-12-28 09:09:35)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-12-28 09:09:35.\nProgress(11) at 2026-12-28 09:09:38: 4,548 states generated (4,548 s/min), 2,167 distinct states found (2,167 ds/min), 1,214 states left on queue.\nProgress(14) at 2026-12-28 09:10:38: 58,065 states generated (53,517 s/min), 27,926 distinct states found (25,759 ds/min), 14,957 states left on queue.\nProgress(15) at 2026-12-28 09:11:38: 101,149 states generated (43,084 s/min), 48,580 distinct states found (20,654 ds/min), 26,025 states left on queue.\nProgress(15) at 2026-12-28 09:12:38: 137,602 states generated (36,453 s/min), 63,232 distinct states found (14,652 ds/min), 31,934 states left on queue.\nProgress(15) at 2026-12-28 09:13:38: 172,780 states generated (35,178 s/min), 77,822 distinct states found (14,590 ds/min), 38,125 states left on queue.",
+   "generated": 172780,
+   "depth": 15,
+   "got": "timeout"
+  },
+  {
+   "model": "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC",
+   "status": 0,
+   "seconds": 246.93,
+   "cpu_seconds": 331.63,
+   "rss_mb": 593.7,
+   "states": 90882,
+   "outcome": "agree",
+   "output": "",
+   "generated": 282810,
+   "depth": 54,
+   "got": "pass"
+  },
+  {
+   "model": "echo/MCEcho",
+   "status": 0,
+   "seconds": 0.216,
+   "cpu_seconds": 0.344,
+   "rss_mb": 108.0,
+   "states": 75,
+   "outcome": "agree",
+   "output": "",
+   "generated": 116,
+   "depth": 16,
+   "got": "pass"
+  },
+  {
+   "model": "ewd426/TokenRing",
+   "status": 0,
+   "seconds": 11.213,
+   "cpu_seconds": 13.793,
+   "rss_mb": 311.0,
+   "states": 46656,
+   "outcome": "agree",
+   "output": "",
+   "generated": 248832,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "ewd687a/MCEWD687a",
+   "status": 0,
+   "seconds": 40.101,
+   "cpu_seconds": 50.947,
+   "rss_mb": 357.4,
+   "states": 18028,
+   "outcome": "agree",
+   "output": "",
+   "generated": 137161,
+   "depth": 27,
+   "got": "pass"
+  },
+  {
+   "model": "ewd840/EWD840",
+   "status": 0,
+   "seconds": 0.346,
+   "cpu_seconds": 0.5,
+   "rss_mb": 135.8,
+   "states": 302,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2001,
+   "depth": 9,
+   "got": "pass"
+  },
+  {
+   "model": "ewd840/SyncTerminationDetection",
+   "status": 0,
+   "seconds": 0.177,
+   "cpu_seconds": 0.299,
+   "rss_mb": 67.0,
+   "states": 129,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3722,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "ewd998/AsyncTerminationDetection",
+   "status": 0,
+   "seconds": 1.438,
+   "cpu_seconds": 1.788,
+   "rss_mb": 172.8,
+   "states": 4097,
+   "outcome": "agree",
+   "output": "",
+   "generated": 53271,
+   "depth": 14,
+   "got": "pass"
+  },
+  {
+   "model": "ewd998/EWD998ChanID",
+   "status": 0,
+   "seconds": 0.798,
+   "cpu_seconds": 1.244,
+   "rss_mb": 190.8,
+   "states": 14,
+   "outcome": "agree",
+   "output": "",
+   "generated": 15,
+   "depth": 14,
+   "got": "pass"
+  },
+  {
+   "model": "ewd998/EWD998PCal",
+   "status": null,
+   "seconds": 300.265,
+   "cpu_seconds": 523.708,
+   "rss_mb": 987.7,
+   "states": 189755,
+   "outcome": "timeout",
+   "output": "Parsing file /tmp/tmpr85j2x8s/spec/EWD998.tla\nParsing file /tmp/tlc-2941281682/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)\nParsing file /tmp/tmpr85j2x8s/spec/Functions.tla\nParsing file /tmp/tmpr85j2x8s/spec/TLAPS.tla\nParsing file /tmp/tmpr85j2x8s/spec/Folds.tla\nParsing file /tmp/tlc-2941281682/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-2941281682/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nParsing file /tmp/tmpr85j2x8s/spec/AsyncTerminationDetection.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module Folds\nSemantic processing of module BagsExt\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module Functions\nSemantic processing of module TLAPS\nSemantic processing of module AsyncTerminationDetection\nSemantic processing of module EWD998\nSemantic processing of module EWD998PCal\nLinting of module Folds\nLinting of module BagsExt\nLinting of module Functions\nLinting of module TLAPS\nLinting of module AsyncTerminationDetection\nLinting of module EWD998\nLinting of module EWD998PCal\nStarting... (2026-12-28 09:19:37)\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nFinished computing initial states: 8 distinct states generated at 2026-12-28 09:19:37.\nProgress(7) at 2026-12-28 09:19:40: 20,556 states generated (20,556 s/min), 3,994 distinct states found (3,994 ds/min), 1,874 states left on queue.\nProgress(14) at 2026-12-28 09:20:40: 395,600 states generated (375,044 s/min), 65,222 distinct states found (61,228 ds/min), 19,432 states left on queue.\nProgress(16) at 2026-12-28 09:21:40: 743,073 states generated (347,473 s/min), 112,779 distinct states found (47,557 ds/min), 27,409 states left on queue.\nProgress(17) at 2026-12-28 09:22:40: 1,078,649 states generated (335,576 s/min), 154,569 distinct states found (41,790 ds/min), 30,911 states left on queue.\nProgress(19) at 2026-12-28 09:23:40: 1,400,108 states generated (321,459 s/min), 189,755 distinct states found (35,186 ds/min), 29,623 states left on queue.",
+   "generated": 1400108,
+   "depth": 19,
+   "got": "timeout"
+  },
+  {
+   "model": "glowingRaccoon/clean",
+   "status": 0,
+   "seconds": 0.086,
+   "cpu_seconds": 0.161,
+   "rss_mb": 47.2,
+   "states": 63,
+   "outcome": "agree",
+   "output": "",
+   "generated": 99,
+   "depth": 10,
+   "got": "pass"
+  },
+  {
+   "model": "glowingRaccoon/product",
+   "status": 0,
+   "seconds": 0.739,
+   "cpu_seconds": 0.962,
+   "rss_mb": 186.8,
+   "states": 305,
+   "outcome": "agree",
+   "output": "",
+   "generated": 376,
+   "depth": 23,
+   "got": "pass"
+  },
+  {
+   "model": "glowingRaccoon/stages",
+   "status": 0,
+   "seconds": 0.121,
+   "cpu_seconds": 0.226,
+   "rss_mb": 50.1,
+   "states": 83,
+   "outcome": "agree",
+   "output": "",
+   "generated": 93,
+   "depth": 23,
+   "got": "pass"
+  },
+  {
+   "model": "lamport_mutex/MCLamportMutex",
+   "status": 0,
+   "seconds": 133.185,
+   "cpu_seconds": 270.041,
+   "rss_mb": 3722.8,
+   "states": 724274,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2729079,
+   "depth": 61,
+   "got": "pass"
+  },
+  {
+   "model": "locks_auxiliary_vars/Lock",
+   "status": 0,
+   "seconds": 0.101,
+   "cpu_seconds": 0.172,
+   "rss_mb": 51.3,
+   "states": 12,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21,
+   "depth": 5,
+   "got": "pass"
+  },
+  {
+   "model": "locks_auxiliary_vars/LockHS",
+   "status": 0,
+   "seconds": 0.405,
+   "cpu_seconds": 0.654,
+   "rss_mb": 151.4,
+   "states": 28,
+   "outcome": "agree",
+   "output": "",
+   "generated": 41,
+   "depth": 10,
+   "got": "pass"
+  },
+  {
+   "model": "locks_auxiliary_vars/Peterson",
+   "status": 0,
+   "seconds": 0.164,
+   "cpu_seconds": 0.301,
+   "rss_mb": 62.0,
+   "states": 42,
+   "outcome": "agree",
+   "output": "",
+   "generated": 77,
+   "depth": 11,
+   "got": "pass"
+  },
+  {
+   "model": "nbacc_ray97/nbacc_ray97",
+   "status": 0,
+   "seconds": 0.719,
+   "cpu_seconds": 0.924,
+   "rss_mb": 156.1,
+   "states": 3016,
+   "outcome": "agree",
+   "output": "",
+   "generated": 49592,
+   "depth": 7,
+   "got": "pass"
+  },
+  {
+   "model": "nbacg_guer01/nbacg_guer01",
+   "status": 0,
+   "seconds": 29.247,
+   "cpu_seconds": 36.717,
+   "rss_mb": 279.9,
+   "states": 24922,
+   "outcome": "agree",
+   "output": "",
+   "generated": 159538,
+   "depth": 16,
+   "got": "pass"
+  },
+  {
+   "model": "spanning/MC_spanning",
+   "status": 12,
+   "seconds": 0.097,
+   "cpu_seconds": 0.177,
+   "rss_mb": 47.9,
+   "states": 5,
+   "outcome": "agree",
+   "output": "",
+   "generated": 19,
+   "depth": 3,
+   "got": "violation"
+  },
+  {
+   "model": "sums_even/MC_sums_even",
+   "status": 0,
+   "seconds": 1.724,
+   "cpu_seconds": 2.29,
+   "rss_mb": 155.4,
+   "states": 0,
+   "outcome": "agree",
+   "output": "",
+   "generated": 0,
+   "depth": 0,
+   "got": "pass"
+  },
+  {
+   "model": "tcp/MCtcp",
+   "status": 0,
+   "seconds": 2.1,
+   "cpu_seconds": 2.884,
+   "rss_mb": 282.8,
+   "states": 1182,
+   "outcome": "agree",
+   "output": "",
+   "generated": 6322,
+   "depth": 14,
+   "got": "pass"
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi.toolbox/Model_1/MC",
+   "status": 12,
+   "seconds": 0.56,
+   "cpu_seconds": 0.778,
+   "rss_mb": 132.3,
+   "states": 233,
+   "outcome": "agree",
+   "output": "",
+   "generated": 768,
+   "depth": 32,
+   "got": "violation"
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi_anim",
+   "status": 12,
+   "seconds": 0.425,
+   "cpu_seconds": 0.713,
+   "rss_mb": 106.5,
+   "states": 25,
+   "outcome": "agree",
+   "output": "",
+   "generated": 80,
+   "depth": 8,
+   "got": "violation"
+  },
+  {
+   "model": "transaction_commit/2PCwithBTM",
+   "status": 0,
+   "seconds": 0.264,
+   "cpu_seconds": 0.361,
+   "rss_mb": 143.8,
+   "states": 1245,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5841,
+   "depth": 15,
+   "got": "pass"
+  },
+  {
+   "model": "transaction_commit/PaxosCommit",
+   "status": null,
+   "seconds": 300.234,
+   "cpu_seconds": 603.499,
+   "rss_mb": 3128.9,
+   "states": 529861,
+   "outcome": "timeout",
+   "output": "TLC2 Version 2026.12.27.140524 (rev: ef1ba2c)\nRunning breadth-first search Model-Checking with fp 90 and seed -4862436521668071560 with 1 worker on 4 cores with 3995MB heap and 64MB offheap memory [pid: 4586] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tmp78jd7jsm/spec/PaxosCommit.tla\nParsing file /tmp/tlc-791782961/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)\nParsing file /tmp/tlc-791782961/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)\nParsing file /tmp/tlc-791782961/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)\nParsing file /tmp/tmp78jd7jsm/spec/TCommit.tla\nParsing file /tmp/tlc-791782961/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tlc-791782961/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nParsing file /tmp/tlc-791782961/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-791782961/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module TCommit\nSemantic processing of module PaxosCommit\nLinting of module TCommit\nLinting of module PaxosCommit\nStarting... (2026-12-28 09:27:27)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-12-28 09:27:27.\nProgress(10) at 2026-12-28 09:27:30: 75,884 states generated (75,884 s/min), 15,285 distinct states found (15,285 ds/min), 7,973 states left on queue.\nProgress(14) at 2026-12-28 09:28:30: 1,258,600 states generated (1,182,716 s/min), 183,672 distinct states found (168,387 ds/min), 71,572 states left on queue.\nProgress(15) at 2026-12-28 09:29:30: 2,334,624 states generated (1,076,024 s/min), 310,041 distinct states found (126,369 ds/min), 106,738 states left on queue.\nProgress(16) at 2026-12-28 09:30:30: 3,407,693 states generated (1,073,069 s/min), 423,280 distinct states found (113,239 ds/min), 131,418 states left on queue.\nProgress(17) at 2026-12-28 09:31:30: 4,446,692 states generated (1,038,999 s/min), 529,861 distinct states found (106,581 ds/min), 152,778 states left on queue.",
+   "generated": 4446692,
+   "depth": 17,
+   "got": "timeout"
+  },
+  {
+   "model": "transaction_commit/TCommit",
+   "status": 0,
+   "seconds": 0.087,
+   "cpu_seconds": 0.165,
+   "rss_mb": 46.0,
+   "states": 34,
+   "outcome": "agree",
+   "output": "",
+   "generated": 94,
+   "depth": 7,
+   "got": "pass"
+  },
+  {
+   "model": "transaction_commit/TwoPhase",
+   "status": 0,
+   "seconds": 0.119,
+   "cpu_seconds": 0.226,
+   "rss_mb": 50.1,
+   "states": 288,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1146,
+   "depth": 11,
+   "got": "pass"
+  }
+ ],
+ "max_runtime": "00:01:00"
+}

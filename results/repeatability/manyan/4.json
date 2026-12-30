@@ -1,0 +1,499 @@
+{
+ "checker": "manyan",
+ "revision": "dfffbf124465",
+ "tlc": "cc8aa01",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-30",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52631924895",
+ "workers": [
+  1,
+  4,
+  8
+ ],
+ "repeats": 20,
+ "timeout": 300.0,
+ "total": 159,
+ "models": [
+  {
+   "model": "Chameneos/Chameneos",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      34534,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      34534,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      34534,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophersPCal",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      67,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      67,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      67,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "GermanProtocol/MCGermanControl",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      735,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      735,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      735,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Majority/MCMajority",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      2733,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      2733,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      2733,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "N-Queens/Queens.toolbox/FourQueens/MC",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCVoting",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      6752,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      6752,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      6752,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SimplifiedFastPaxos/Paxos",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      1207,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      1207,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      1207,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecificationRefinement/bad",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      13,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      13,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      13,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock2",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV3Cascade",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "YoYo/YoYoAllGraphs",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      26731,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      26731,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      26731,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "bcastByz/bcastByz",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      14424,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      14424,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      14424,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "byzpaxos/Consensus",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "ewd840/EWD840",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      302,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      302,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      302,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "locks_auxiliary_vars/LockHS",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      28,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      28,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      28,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "transaction_commit/PaxosCommit",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      1321761,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      1321761,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      1321761,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  }
+ ]
+}

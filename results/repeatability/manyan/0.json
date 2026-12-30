@@ -1,0 +1,499 @@
+{
+ "checker": "manyan",
+ "revision": "dfffbf124465",
+ "tlc": "cc8aa01",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-30",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52631924895",
+ "workers": [
+  1,
+  4,
+  8
+ ],
+ "repeats": 20,
+ "timeout": 300.0,
+ "total": 159,
+ "models": [
+  {
+   "model": "Bakery-Boulangerie/MCBakery",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      655200,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      655200,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      655200,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "DieHard/DieHard",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutex",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      2024,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      2024,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      2024,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringMedium",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      1007232,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      1007232,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      1007232,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatOddBoxes",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      30,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      30,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      30,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Paxos/MCVoting",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      77,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      77,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      77,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "ReadersWriters/MC",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      21527,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      21527,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      21527,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpanningTree/SpanTree",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      1236,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      1236,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      1236,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCInternalMemory",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4408,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4408,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4408,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecifyingSystems/TLC/ABCorrectness",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      20,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      20,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      20,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "TransitiveClosure/TransitiveClosure",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "allocator/SchedulingAllocator",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      1690,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      1690,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      1690,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "byihive/VoucherIssue",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4199,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4199,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4199,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      90882,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      90882,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      90882,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "glowingRaccoon/product",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      305,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      305,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      305,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "tcp/MCtcp",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      1182,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      1182,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      1182,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  }
+ ]
+}
