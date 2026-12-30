@@ -15,6 +15,8 @@ TLA2TOOLS_SHA256 = a98382595d9ed128e6e49e43fa9ec2165f961636409e4e0a4e242e991ab50
 TLC_REV = cc8aa01
 # TLC's command line also needs the one library its POM declares.
 MAILAPI_URL = https://repo1.maven.org/maven2/com/sun/mail/mailapi/1.6.8/mailapi-1.6.8.jar
+# The same bytes from a second host, for when Central rate-limits a runner. MAILAPI_SHA256 decides.
+MAILAPI_MIRROR = https://maven-central.storage-download.googleapis.com/maven2/com/sun/mail/mailapi/1.6.8/mailapi-1.6.8.jar
 MAILAPI_SHA256 = 7e48062979926440efc304514035bff83199d9fbb34470fbc6355f0827755914
 COMMUNITY_REV = 202611060952
 COMMUNITY_SHA256 = a3b27c40f1fb5085f30c6ead37e918457f8cfc62c1e50a1dc668ef592ad2b5fb
@@ -154,7 +156,8 @@ $(OBJ)/Examples-% $(OBJ)/tlapm-%:
 	git -C $@.tmp checkout -q FETCH_HEAD && mv $@.tmp $@
 
 $(MAILAPI):
-	mkdir -p $(OBJ) && curl -fsSL --retry 3 -o $@.tmp $(MAILAPI_URL)
+	mkdir -p $(OBJ) && { curl -fsSL --retry 3 -o $@.tmp $(MAILAPI_URL) || \
+		curl -fsSL --retry 3 -o $@.tmp $(MAILAPI_MIRROR); }
 	echo "$(MAILAPI_SHA256)  $@.tmp" | shasum -a 256 -c -
 	mv $@.tmp $@
 

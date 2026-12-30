@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31
+
+- CI caches the library jars, and takes mailapi from a mirror when Maven Central refuses it.
+
 ## 2026-12-30
 
 - `compare` counts a check's CPU time by its cgroup, so a compiler `-comp` stops still counts.
