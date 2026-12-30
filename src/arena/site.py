@@ -451,6 +451,10 @@ def unrun_rows(checkers: dict[str, Checker], ran: dict[str, dict], columns: int,
 
 
 def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label: str, track: str) -> str:
+    # Match the outcome chart: highest agreement share first, then checker name.
+    conf = dict(
+        sorted(conf.items(), key=lambda item: (-report.conformance(item[1])["share"]["agree"], checkers[item[0]].name.casefold()))
+    )
     rows = []
     for id, c in conf.items():
         s = report.conformance(c)
