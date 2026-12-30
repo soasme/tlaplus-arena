@@ -1,0 +1,61 @@
+# Times a Manyan commit for work on Manyan: its build with -comp, the same build
+# without it, and ttla take turns on one runner over the models of the site's
+# performance table (src/arena/compare.py). The result is the run's artifact and
+# summary only: nothing is published.
+name: compare
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: The soasme/manyan commit to build, its full 40-digit sha
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+# One run at a time; a newer dispatch replaces one that waits.
+concurrency:
+  group: compare
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      # The arena holds six runners: this one does not make a seventh.
+      - name: Refuse while the arena measures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::commit must be a full sha"; exit 1; }
+          busy=$(gh run list -R "$GITHUB_REPOSITORY" -w arena.yml --limit 20 --json status,event \
+            -q '[.[] | select(.event != "push" and .status != "completed")] | length')
+          [ "$busy" = 0 ] || { echo "::error::arena.yml is measuring: dispatch again when it is done"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: soasme/manyan
+          ref: ${{ inputs.commit }}
+          path: .obj/manyan-src
+          persist-credentials: false
+      # The recipe of Manyan's release.yml for linux-x86_64: PGO, static, its dependencies built in.
+      - name: Build Manyan as its release does
+        run: make -C .obj/manyan-src CLI_DEPS=1 LDFLAGS="-static -Wl,-Map=manyan.map" manyan
+      - uses: ./.github/actions/setup
+        with:
+          checker: ttla
+      - run: make fuzztla libraries
+      - run: make checker CHECKER=ttla
+      - run: git fetch -q --depth 1 origin gh-pages && git archive FETCH_HEAD results | tar -x
+      - run: make compare BINARY=.obj/manyan-src/manyan COMMIT="$COMMIT"
+        env:
+          COMMIT: ${{ inputs.commit }}
+      - run: cat .obj/compare/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compare-${{ inputs.commit }}
+          path: .obj/compare

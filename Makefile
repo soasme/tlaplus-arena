@@ -42,7 +42,7 @@ SEED ?=
 MAX_CPUS ?=
 CAMPAIGN = --corpora $(OBJ)/corpora --entries $(ENTRIES) $(if $(SEED),--seed $(SEED)) $(if $(MAX_CPUS),--max-cpus $(MAX_CPUS))
 
-.PHONY: check test lint typecheck fuzztla libraries checker conformance gbt mt coverage examples multiworker timing scaling repeatability findings site corpus corpus-timing
+.PHONY: check test lint typecheck fuzztla libraries checker conformance gbt mt coverage examples multiworker timing scaling repeatability findings site corpus corpus-timing compare
 
 check: test lint typecheck
 
@@ -124,6 +124,10 @@ timing: libraries $(EXAMPLES) $(TLAPM)
 
 scaling: libraries $(EXAMPLES) $(TLAPM)
 	$(ARENA) scaling $(CHECKERS) --shard $(SHARD) --shards $(SHARDS) $(TIMED)
+
+# A Manyan BINARY built from COMMIT, with and without -comp, beside ttla (make checker CHECKER=ttla first).
+compare: libraries $(EXAMPLES) $(TLAPM)
+	$(ARENA) compare $(BINARY) --commit $(COMMIT) --out $(OBJ)/compare $(TIMED)
 
 # CHECKER beside TLC on the models it solves, for one too few to be timed with the others.
 timing-own: checker libraries $(EXAMPLES) $(TLAPM)

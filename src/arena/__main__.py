@@ -8,7 +8,7 @@ import os
 import secrets
 from pathlib import Path
 
-from . import coverage, examples, findings, fuzz, plan, repeat, site, timing
+from . import compare, coverage, examples, findings, fuzz, plan, repeat, site, timing
 from .registry import RESULTS, load
 
 
@@ -72,6 +72,11 @@ def main() -> None:
     p.add_argument("--shards", type=int, default=1)
     p = commands.add_parser("timing-own", parents=[timed], help="time CHECKER beside TLC on the models it solves")
     p.add_argument("checker")
+
+    p = commands.add_parser("compare", parents=[timed], help="time a Manyan build with and without -comp beside ttla")
+    p.add_argument("binary", type=Path)
+    p.add_argument("--commit", required=True, help="the soasme/manyan commit BINARY is built from")
+    p.add_argument("--out", type=Path, required=True)
 
     p = commands.add_parser("untimed", help="print the checkers timed beside TLC only, as JSON")
     p.add_argument("--among", type=json.loads, help="a JSON list: print only those of them")
@@ -181,6 +186,22 @@ def main() -> None:
             print(f"{name}={json.dumps(value)}")
     elif args.command == "merge-shards":
         timing.merge_shards(args.shards, RESULTS / args.track)
+    elif args.command == "compare":
+        tools = {name: str(Path(path).resolve()) for name, path in (tool.split("=", 1) for tool in args.tool)}
+        print(
+            compare.run(
+                checkers,
+                args.binary.resolve(),
+                args.commit,
+                args.examples.resolve(),
+                [library.resolve() for library in args.library],
+                tools,
+                args.out.resolve(),
+                timeout=args.timeout,
+                memory_mb=args.memory,
+                rounds=args.rounds,
+            )
+        )
     elif args.command in ("timing", "scaling", "timing-own"):
         tools = {name: str(Path(path).resolve()) for name, path in (tool.split("=", 1) for tool in args.tool)}
         if args.command == "timing":
