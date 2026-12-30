@@ -393,6 +393,35 @@ def test_conformance_page_renders_gbt_and_mt_separately(tmp_path, monkeypatch):
     assert 'id="mt">Metamorphic testing (MT)' in html
 
 
+def test_conformance_campaigns_sort_checkers_by_agreement_share(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    root = results(tmp_path)
+    base = json.loads((root / "conformance" / "manyan.json").read_text())
+    for track, scores in {
+        "conformance": {"everystate": (90, 100), "manyan": (99, 100), "tlx": (950, 1000)},
+        "gbt": {"everystate": (99, 100), "manyan": (95, 100), "tlx": (900, 1000)},
+        "mt": {"everystate": (90, 100), "manyan": (90, 100), "tlx": (990, 1000)},
+    }.items():
+        (root / track).mkdir(exist_ok=True)
+        for cid, (agree, total) in scores.items():
+            counts = {**dict.fromkeys(OUTCOMES, 0), "agree": agree, "unsupported": total - agree}
+            (root / track / f"{cid}.json").write_text(
+                json.dumps({**base, "checker": cid, "counts": counts, "entries": total, "samples": {}})
+            )
+    out = tmp_path / "site"
+    site.build(root, out, load())
+    html = (out / "conformance" / "index.html").read_text()
+    for track, expected in {
+        "pbt": ["manyan", "tlx", "everystate"],
+        "gbt": ["everystate", "manyan", "tlx"],
+        "mt": ["tlx", "everystate", "manyan"],
+    }.items():
+        tbody = html.split(f'id="{track}"', 1)[1].split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+        ids = re.findall(r'checkers/([^/]+)/index\.html">', tbody)
+        assert ids[:3] == expected
+        assert len(ids) > 3  # checkers without results follow the measured checkers
+
+
 def test_conformance_page_shows_corpus_constructs_when_present(tmp_path, monkeypatch):
     monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
     root = results(tmp_path)
