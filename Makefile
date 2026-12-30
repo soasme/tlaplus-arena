@@ -129,7 +129,8 @@ scaling: libraries $(EXAMPLES) $(TLAPM)
 
 # A Manyan BINARY built from COMMIT, with and without -comp, beside ttla (make checker CHECKER=ttla first).
 compare: libraries $(EXAMPLES) $(TLAPM)
-	$(ARENA) compare $(BINARY) --commit $(COMMIT) --out $(OBJ)/compare $(TIMED)
+	$(ARENA) compare $(BINARY) --commit $(COMMIT) --out $(OBJ)/compare $(TIMED) \
+		$(if $(BASE),--base $(BASE) --base-commit $(BASE_COMMIT))
 
 # CHECKER beside TLC on the models it solves, for one too few to be timed with the others.
 timing-own: checker libraries $(EXAMPLES) $(TLAPM)

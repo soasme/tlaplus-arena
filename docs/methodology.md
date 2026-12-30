@@ -508,6 +508,12 @@ which includes a compiler that Manyan stops before it ends and does not wait
 for; the site's tracks read the process's resource usage, which would leave that
 out.
 
+Given a `base` commit or tag as well, the workflow builds that the same way, and
+in the same rounds runs it and the commit's build with `-jit`. The summary then
+sets the two side by side for every model: median wall and CPU seconds, distinct
+states, and a tie, `=`, where the two builds' rounds overlap. Three rounds make
+a narrow spread, so one model marked faster or slower can be noise.
+
 ## When it runs
 
 A manual run measures every checker it is given. The weekly run measures what

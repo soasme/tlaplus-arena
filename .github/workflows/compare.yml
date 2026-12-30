@@ -1,6 +1,7 @@
 # Times a Manyan commit for work on Manyan: its build with -comp, the same build
 # without it, and ttla take turns on one runner over the models of the site's
-# performance table (src/arena/compare.py). The result is the run's artifact and
+# performance table (src/arena/compare.py). With `base`, both builds also run with
+# -jit, side by side per model. The result is the run's artifact and
 # summary only: nothing is published.
 name: compare
 
@@ -10,6 +11,9 @@ on:
       commit:
         description: The soasme/manyan commit to build, its full 40-digit sha
         required: true
+      base:
+        description: An earlier soasme/manyan commit (full sha) or tag, to run with -jit beside it
+        required: false
 
 permissions:
   contents: read
@@ -30,7 +34,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           COMMIT: ${{ inputs.commit }}
+          BASE: ${{ inputs.base }}
         run: |
+          [[ -z "$BASE" || "$BASE" =~ ^[0-9A-Za-z._/-]+$ ]] || { echo "::error::base must be a full sha or a tag"; exit 1; }
           [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::commit must be a full sha"; exit 1; }
           busy=$(gh run list -R "$GITHUB_REPOSITORY" -w arena.yml --limit 20 --json status,event \
             -q '[.[] | select(.event != "push" and .status != "completed")] | length')
@@ -42,9 +48,19 @@ jobs:
           ref: ${{ inputs.commit }}
           path: .obj/manyan-src
           persist-credentials: false
+      - if: inputs.base != ''
+        uses: actions/checkout@v4
+        with:
+          repository: soasme/manyan
+          ref: ${{ inputs.base }}
+          path: .obj/manyan-base
+          persist-credentials: false
       # The recipe of Manyan's release.yml for linux-x86_64: PGO, static, its dependencies built in.
       - name: Build Manyan as its release does
         run: make -C .obj/manyan-src CLI_DEPS=1 LDFLAGS="-static -Wl,-Map=manyan.map" manyan
+      - name: Build the base the same way
+        if: inputs.base != ''
+        run: make -C .obj/manyan-base CLI_DEPS=1 LDFLAGS="-static -Wl,-Map=manyan.map" manyan
       - uses: ./.github/actions/setup
         with:
           checker: ttla
@@ -58,10 +74,14 @@ jobs:
           COMMIT: ${{ inputs.commit }}
           ARENA_CGROUP: "1"
         run: |
+          base=()
+          if [ -d .obj/manyan-base ]; then
+            base=(BASE=.obj/manyan-base/manyan "BASE_COMMIT=$(git -C .obj/manyan-base rev-parse HEAD)")
+          fi
           environment=()
           while IFS= read -r name; do environment+=("--setenv=$name=${!name}"); done < <(compgen -e)
           sudo systemd-run --wait --pipe --quiet -p Delegate=yes -p "User=$USER" -p "WorkingDirectory=$PWD" \
-            "${environment[@]}" "$(command -v make)" compare BINARY=.obj/manyan-src/manyan "COMMIT=$COMMIT"
+            "${environment[@]}" "$(command -v make)" compare BINARY=.obj/manyan-src/manyan "COMMIT=$COMMIT" "${base[@]}"
       - run: cat .obj/compare/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:

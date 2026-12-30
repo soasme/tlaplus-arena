@@ -76,6 +76,8 @@ def main() -> None:
     p = commands.add_parser("compare", parents=[timed], help="time a Manyan build with and without -comp beside ttla")
     p.add_argument("binary", type=Path)
     p.add_argument("--commit", required=True, help="the soasme/manyan commit BINARY is built from")
+    p.add_argument("--base", type=Path, help="an earlier build, to run with -jit beside BINARY's")
+    p.add_argument("--base-commit", help="the soasme/manyan commit --base is built from")
     p.add_argument("--out", type=Path, required=True)
 
     p = commands.add_parser("untimed", help="print the checkers timed beside TLC only, as JSON")
@@ -200,6 +202,7 @@ def main() -> None:
                 timeout=args.timeout,
                 memory_mb=args.memory,
                 rounds=args.rounds,
+                base=(args.base.resolve(), args.base_commit) if args.base else None,
             )
         )
     elif args.command in ("timing", "scaling", "timing-own"):
