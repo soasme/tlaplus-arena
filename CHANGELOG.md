@@ -2,7 +2,7 @@
 
 ## 2026-12-30
 
-- Measure sTLA+ v1.21.0, from its release.
+- Measure sTLA+ v1.25.0, from its release.
 - Repeatability and the multi-worker comparison count a model whose spec `ASSUME`s the worker count, as `DieHard/MCDieHardest` does, with 1 worker only.
 - Measure Manyan v0.38.2, from its release; the results with v0.38.0 stay at tag [results-manyan-0.38.0](https://github.com/soasme/tlaplus-arena/tree/results-manyan-0.38.0).
 
