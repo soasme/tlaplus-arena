@@ -502,7 +502,11 @@ times that build with `-comp`, the same build without it, and ttla, in turns on
 one runner over the models of the site's performance table, three rounds. Its
 totals cover the models all three solve, so they are not those of the site's
 table, and nothing of it is published: the numbers are in the run's summary and
-artifact. `-comp` compiles C while it checks, and that CPU time counts.
+artifact. `-comp` compiles C while it checks, in a fresh temporary directory
+each time, and that CPU time counts. A check's CPU time here is its cgroup's,
+which includes a compiler that Manyan stops before it ends and does not wait
+for; the site's tracks read the process's resource usage, which would leave that
+out.
 
 ## When it runs
 
