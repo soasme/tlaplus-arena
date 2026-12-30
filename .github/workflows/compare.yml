@@ -51,9 +51,17 @@ jobs:
       - run: make fuzztla libraries
       - run: make checker CHECKER=ttla
       - run: git fetch -q --depth 1 origin gh-pages && git archive FETCH_HEAD results | tar -x
-      - run: make compare BINARY=.obj/manyan-src/manyan COMMIT="$COMMIT"
+      # A service with its cgroup delegated to this user, so that each check gets its own below it
+      # (ARENA_CGROUP, examples.check_cgroup). It gets this step's environment.
+      - name: Time them
         env:
           COMMIT: ${{ inputs.commit }}
+          ARENA_CGROUP: "1"
+        run: |
+          environment=()
+          while IFS= read -r name; do environment+=("--setenv=$name=${!name}"); done < <(compgen -e)
+          sudo systemd-run --wait --pipe --quiet -p Delegate=yes -p "User=$USER" -p "WorkingDirectory=$PWD" \
+            "${environment[@]}" "$(command -v make)" compare BINARY=.obj/manyan-src/manyan "COMMIT=$COMMIT"
       - run: cat .obj/compare/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:

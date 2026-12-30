@@ -1,6 +1,7 @@
 """A build of Manyan from a commit, timed with and without -comp beside ttla.
 
-For work on Manyan, not for the site: it writes to its own directory, which the
+A check's CPU time is its cgroup's (examples.check_cgroup), so that a compiler Manyan stops
+and does not wait for still counts. For work on Manyan, not for the site: it writes to its own directory, which the
 compare workflow keeps as a run artifact, and publishes nothing.
 """
 
