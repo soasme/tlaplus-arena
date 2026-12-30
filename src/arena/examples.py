@@ -313,6 +313,7 @@ def run(
     head = {
         "checker": checker.id,
         "revision": checker.revision(),
+        "version": checker.version(),
         "tlc": tlc_revision(),
         "examples": examples.name.rsplit("-", 1)[-1][:12],
     }
@@ -335,5 +336,12 @@ def run_tier(
     data = run_models(checker, chosen, libraries, tools, workers=1, timeout=timeout, memory_mb=memory_mb)
     data["limits"] = {name: m.timeout or timeout for m, _, name in chosen}
     data["notes"] = {name: m.note for m, _, name in chosen if m.note}
-    head = {"checker": checker.id, "revision": checker.revision(), "tlc": tlc_revision(), "tier": tier, "sources": pinned}
+    head = {
+        "checker": checker.id,
+        "revision": checker.revision(),
+        "version": checker.version(),
+        "tlc": tlc_revision(),
+        "tier": tier,
+        "sources": pinned,
+    }
     return write(out / "corpus" / tier / f"{checker.id}.json", head | data)

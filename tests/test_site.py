@@ -445,6 +445,7 @@ def test_checker_revision_reads_fuzztla_version_file(tmp_path, monkeypatch):
     staged.mkdir(parents=True)
     (staged / "VERSION").write_text("tag v0.16.0\ncommit 5b91dac5f619cbd7f8817953617c332ed7201331\n")
     assert load()["irontla"].revision() == "5b91dac5f619"
+    assert load()["irontla"].version() == "v0.16.0"
 
 
 def test_overview_highlights_robustness_and_is_fair_to_tlc(tmp_path, monkeypatch):
@@ -666,7 +667,7 @@ def test_a_checker_without_fuzztla_data_keeps_its_page_and_its_place(tmp_path, m
         return re.split(r'(?=<h2 id=")', html.split('<footer class="provenance">')[0])
 
     before, after = (sections(pages["checkers/tlx/index.html"]) for pages in (full, without))
-    assert [a == b for a, b in zip(before, after, strict=True)] == [True, True, True, True, False]
+    assert [a == b for a, b in zip(before, after, strict=True)] == [True, False, True, True, True, False]
     assert after[-1].startswith('<h2 id="fuzztla">FuzzTLA report</h2><p>No FuzzTLA run yet.</p>')
     # The Conformance page keeps it in all four tables: PBT, its disputes, GBT and MT.
     conformance = without["conformance/index.html"]
@@ -716,3 +717,45 @@ def test_a_checker_page_times_each_model_beside_tlc(tmp_path, monkeypatch):
     page = (out / "checkers" / "manyan" / "index.html").read_text()
     perf = page.split('<h2 id="performance">')[1].split('<h2 id="coverage">')[0]
     assert "distinct states / s" in perf and 'data-v="200.0"' in perf and 'data-v="50.0"' in perf  # 100 states in 0.5 s and 2 s
+
+
+def test_measured_versions_show_actual_revisions_and_release_versions(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    root = results(tmp_path)
+    checkers = load()
+    checker = checkers["manyan"]
+    revision = checker.commit[:12]
+    version = checker.release_version(revision)
+    assert version
+    for track in ("examples", "conformance"):
+        path = root / track / "manyan.json"
+        old = json.loads(path.read_text())
+        path.write_text(json.dumps({**old, "revision": revision}))
+
+    out = tmp_path / "site"
+    site.build(root, out, checkers)
+    home = (out / "index.html").read_text()
+    conf = (out / "conformance/index.html").read_text()
+    page = (out / "checkers/manyan/index.html").read_text()
+    for html in (home, conf, page):
+        assert f"{version} (" in html
+        assert f"{checker.repo}/commit/{revision}" in html
+    assert "Measured versions" in page
+    assert "PBT, Real specs" in page
+    assert "No recorded revision yet." in (out / "checkers/bboxy450-tlc/index.html").read_text()
+
+    # The next pin does not relabel older results, and the timing run may be a third revision.
+    checkers["manyan"] = replace(checker, commit="f" * 40)
+    path = root / "examples/manyan.json"
+    old = json.loads(path.read_text())
+    path.write_text(json.dumps({**old, "revision": "abc123456789", "version": "v0.1.2"}))
+    (root / "timing").mkdir()
+    (root / "timing/manyan.json").write_text(json.dumps({**old, "revision": "def123456789", "rounds": 1}))
+    site.build(root, out, checkers)
+    home = (out / "index.html").read_text()
+    page = (out / "checkers/manyan/index.html").read_text()
+    assert 'checkers/manyan/index.html#versions">Mixed (3)' in home
+    assert "v0.1.2 (" in page
+    assert revision in page and "def123456789" in page and "abc123456789" in page
+    assert version + " (" not in page
+    assert "f" * 12 not in page

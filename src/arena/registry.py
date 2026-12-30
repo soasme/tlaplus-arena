@@ -88,6 +88,25 @@ class Checker:
         name = exe.parent.name if exe.parent != fuzztla() / "target" / "checkers" else exe.name
         return name.rsplit("-", 1)[-1]
 
+    def release_version(self, revision: str) -> str:
+        """The archive's version, only if it is the revision that was measured."""
+        prefix, suffix = f"{self.id}-", "-linux-x86_64.tar.gz"
+        name = self.url.rsplit("/", 1)[-1]
+        if len(revision) >= 7 and self.commit.startswith(revision) and name.startswith(prefix) and name.endswith(suffix):
+            return name.removeprefix(prefix).removesuffix(suffix)
+        return ""
+
+    def version(self) -> str:
+        """The release version or the tag recorded by FuzzTLA at build time, if known."""
+        if self.url:
+            return self.release_version(self.revision())
+        exe = self.executable()
+        if exe is not None and (version := exe.parent / "VERSION").exists():
+            for line in version.read_text().splitlines():
+                if line.startswith("tag "):
+                    return line.removeprefix("tag ").strip()
+        return ""
+
     def fetch(self) -> None:
         """Unpack the release archive, and put its executable where a preset expects a build."""
         if not self.url:
