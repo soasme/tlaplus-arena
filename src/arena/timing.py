@@ -80,6 +80,7 @@ def run(
                 {
                     "checker": c.id,
                     "revision": c.revision(),
+                    "version": c.version(),
                     "tlc": tlc_revision(),
                     **about,
                     "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs",

@@ -79,6 +79,70 @@ def name_cell(c: Checker) -> str:
     return f"<td>{checker_link(c)}{unstable_note(c)}</td>"
 
 
+def measured_versions(c: Checker, data: dict) -> dict[str, tuple[str, list[str]]]:
+    """Group published tracks by the revision they actually measured, not today's pin."""
+    versions: dict[str, tuple[str, list[str]]] = {}
+
+    def add(track: str, d: dict) -> None:
+        if revision := d.get("revision"):
+            version, tracks = versions.get(revision, ("", []))
+            versions[revision] = (d.get("version") or version or c.release_version(revision), tracks + [track])
+
+    for track, label in (
+        ("conformance", "PBT"),
+        ("gbt", "GBT"),
+        ("mt", "MT"),
+        ("coverage", "Feature coverage"),
+        ("examples", "Real specs"),
+        ("multiworker", "Multiworker"),
+        ("repeatability", "Repeatability"),
+        ("scaling", "Scaling"),
+        ("timing", "Timing"),
+    ):
+        if (d := data[track].get(c.id)) and (track != "timing" or "rounds" in d):
+            add(label, d)
+    if c.id == "tlc":
+        for revision in dict.fromkeys(d.get("tlc") for d in data["conformance"].values()):
+            add("PBT reference", {"revision": revision})
+    for track, label in (("corpus", "Corpus"), ("corpus_timing", "Corpus timing"), ("timing_own", "Timing beside TLC")):
+        for group, results in data[track].items():
+            if d := results.get(c.id):
+                add(f"{label}: {group}", d)
+    return versions
+
+
+def version_label(c: Checker, revision: str, version: str = "") -> str:
+    code = f"<code>{e(revision)}</code>"
+    if re.fullmatch(r"[0-9a-fA-F]{7,40}", revision):
+        code = f'<a href="{e(c.repo)}/commit/{e(revision)}">{code}</a>'
+    return f"{e(version)} ({code})" if version else code
+
+
+def version_cell(c: Checker, data: dict) -> str:
+    versions = measured_versions(c, data)
+    if not versions:
+        return td("—", "", "wrap")
+    if len(versions) > 1:
+        return td(f'<a href="{{ROOT}}checkers/{c.id}/index.html#versions">Mixed ({len(versions)})</a>', "", "wrap")
+    revision, (version, _) = next(iter(versions.items()))
+    return td(version_label(c, revision, version), None, "wrap")
+
+
+def versions_of(c: Checker, data: dict) -> str:
+    versions = measured_versions(c, data)
+    if not versions:
+        return '<h2 id="versions">Measured versions</h2><p>No recorded revision yet.</p>'
+    rows = [
+        td(version_label(c, revision, version), None, "wrap") + td(e(", ".join(tracks)), None, "wrap")
+        for revision, (version, tracks) in versions.items()
+    ]
+    return (
+        '<h2 id="versions">Measured versions</h2>'
+        "<p>Revisions of the published results, with release versions when known. Tracks can be measured at different revisions.</p>"
+        + table(["Version / commit", "Tracks"], rows, text=2)
+    )
+
+
 def model_name(path: str) -> str:
     spec = e(path.rsplit("/", 1)[0])
     return f'<a href="https://github.com/tlaplus/Examples/tree/master/specifications/{spec}">{e(path).replace("/", "/<wbr>")}</a>'
@@ -200,6 +264,7 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         solved = td("—", "") if m["total"] is None else td(f"{m['solved']}/{m['total']}", m["solved"] / (m["total"] or 1))
         rows.append(
             name_cell(c)
+            + version_cell(c, data)
             + td(m["place"] or "—", (m["place"] or "").rstrip("="))
             + violations
             + unsound
@@ -213,6 +278,7 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         )
     head = [
         "Checker",
+        "Version / commit",
         "Rank",
         "Disagrees with TLC: missed / false violation",
         "Unsupported + failed",
@@ -291,7 +357,8 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         f'<p class="lead">{e(theme.TAGLINE)}</p>'
         '<p class="muted"><a href="#how-scoring-works">How scoring works</a></p>'
         + SEEDS_NOTE
-        + table(head, rows)
+        + table(head, rows, text=2)
+        + "<p>Version / commit identifies the measured revision; mixed revisions link to the checker’s track details.</p>"
         + tlc_note
         + skipped_note(data)
         + f'<p class="muted">{stamps(data)} Rows are in rank order, unranked checkers last; click a column to sort by it.'
@@ -437,7 +504,9 @@ def excluded_section(checkers: dict[str, Checker], conf: dict[str, dict]) -> str
     )
 
 
-def unrun_rows(checkers: dict[str, Checker], ran: dict[str, dict], columns: int, *, track: str) -> list[str]:
+def unrun_rows(
+    checkers: dict[str, Checker], ran: dict[str, dict], columns: int, *, track: str, version: bool = False
+) -> list[str]:
     """A row for each checker without a campaign, saying why in its first cell."""
 
     def why(c: Checker) -> str:
@@ -447,7 +516,11 @@ def unrun_rows(checkers: dict[str, Checker], ran: dict[str, dict], columns: int,
             return "Not run: its exit statuses are not TLC's"
         return "No FuzzTLA run yet" if c.preset or c.id == "tlc" else "No FuzzTLA preset"
 
-    return [name_cell(c) + td(why(c), "", "") + td("—", "") * (columns - 1) for id, c in checkers.items() if id not in ran]
+    return [
+        name_cell(c) + (td("—", "", "wrap") if version else "") + td(why(c), "", "") + td("—", "") * (columns - 1)
+        for id, c in checkers.items()
+        if id not in ran
+    ]
 
 
 def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label: str, track: str) -> str:
@@ -458,8 +531,12 @@ def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label
     rows = []
     for id, c in conf.items():
         s = report.conformance(c)
+        checker = checkers[id]
+        revision = c.get("revision", "")
+        version = c.get("version") or checker.release_version(revision)
         rows.append(
-            name_cell(checkers[id])
+            name_cell(checker)
+            + td(version_label(checker, revision, version) if revision else "—", None, "wrap")
             + td(c["seed"], c["seed"])
             + td(f"{s['total']:,}", s["total"])
             + td(f"{s['excluded']:,}", s["excluded"])
@@ -479,8 +556,9 @@ def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label
             charts.legend(GROUP_NAMES),
         )
         + table(
-            ["Checker", "Seed", "Total", "Excluded", "Compared", *(o.capitalize() for o in OUTCOMES)],
-            rows + unrun_rows(checkers, conf, 4 + len(OUTCOMES), track=track),
+            ["Checker", "Version / commit", "Seed", "Total", "Excluded", "Compared", *(o.capitalize() for o in OUTCOMES)],
+            rows + unrun_rows(checkers, conf, 4 + len(OUTCOMES), track=track, version=True),
+            text=2,
         )
         + kind_section(checkers, conf)
     )
@@ -1672,6 +1750,7 @@ def checker_page(c: Checker, checkers: dict[str, Checker], data: dict) -> str:
     out = [
         f'<p class="lead"><a href="{e(c.repo)}">{e(c.repo.removeprefix("https://"))}</a>, in {e(c.language)}.{unstable_note(c)}</p>'
     ]
+    out.append(versions_of(c, data))
     if c.note:
         out.append(f"<p>{markdown.markdown(c.note).removeprefix('<p>').removesuffix('</p>')}</p>")
     if c.id == "manyan":

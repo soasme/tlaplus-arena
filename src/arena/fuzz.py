@@ -445,6 +445,7 @@ def run(
                 "checker": checker.id,
                 "how": how,
                 "revision": checker.revision(),
+                "version": checker.version(),
                 "fuzztla": commit,
                 "tlc": tlc_revision(),
                 "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs",

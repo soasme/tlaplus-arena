@@ -67,7 +67,7 @@ def timings(ex: dict[str, dict], timed_runs: dict[str, dict]) -> dict[str, dict]
             }
             for rounds in by_model.values()
         ]
-        out[id] = {**ex.get(id, {}), **d, "runs": runs}
+        out[id] = {**ex.get(id, {}), **d, "version": d.get("version", ""), "runs": runs}
     return out
 
 
