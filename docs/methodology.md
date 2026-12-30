@@ -494,6 +494,16 @@ It claims no speedup. The models take seconds or less, so for the faster
 checkers much of a time is startup, and a hosted runner has four CPUs. The
 roadmap plans dedicated hardware and larger models.
 
+## Comparing a Manyan build
+
+The `compare` workflow is for work on Manyan, not for the site. It takes a
+soasme/manyan commit, builds it as Manyan's release builds linux-x86_64, and
+times that build with `-comp`, the same build without it, and ttla, in turns on
+one runner over the models of the site's performance table, three rounds. Its
+totals cover the models all three solve, so they are not those of the site's
+table, and nothing of it is published: the numbers are in the run's summary and
+artifact. `-comp` compiles C while it checks, and that CPU time counts.
+
 ## When it runs
 
 A manual run measures every checker it is given. The weekly run measures what
