@@ -4,7 +4,7 @@
 #   (tlaplus/fuzztla). It pins the checker's revision, and
 #   `make <build>` in FuzzTLA builds that revision. The conformance track runs it.
 # - `url`, `sha256`, `commit`, `exe`: a release archive the arena fetches the checker from,
-#   in place of a build by FuzzTLA: most are tlaplus-mc-standalone's, Manyan's is its own.
+#   in place of a build by FuzzTLA: most are tlaplus-mc-standalone's, Manyan's and sTLA+'s are their own.
 #   `exe` is the executable's path below the archive's top directory.
 # - `run`: the command line that checks a TLA+ spec, for the real-specs track.
 #   {exe} is the preset's or the archive's executable, {fuzztla} the FuzzTLA checkout, and
@@ -210,11 +210,12 @@ run = ["{exe}", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config",
 name = "sTLA+"
 repo = "https://github.com/vjeux/stlaplus"
 language = "Java"
-url = "https://github.com/soasme/tlaplus-mc-standalone/releases/download/20261227.1/stla-1.0.0-linux-x86_64.tar.gz"
-sha256 = "beffe14176b41e3773f3445b600b4f14caff7f5215fb82bf23f67f687252edbf"
-commit = "3ae7e1c50946b59ae9f8a166ae4dd7d6ba21f8bb"
-exe = "bin/stla"
-run = ["{exe}", "tlc", "-fp", "0", "-seed", "0", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
+url = "https://github.com/vjeux/stlaplus/releases/download/v1.34.0/stla-linux-x86_64.tar.gz"
+sha256 = "784352f4b887f330f1826c585c5a0ded9e602c51d1a7c0517e69229d081fa7cc"
+commit = "b3d4386300ad7eed23648916ce7555cd7435496f"
+exe = "stla"
+note = "This is sTLA+'s own release binary, built with profile-guided optimisation trained on its tests and on public specs, tlaplus/Examples among them, so part of a difference in speed is the build."
+run = ["{exe}", "-cp", "{community}/modules.jar", "tlc2.TLC", "-fp", "0", "-seed", "0", "-workers", "{workers}", "-metadir", "{dir}/.states", "-config", "{config}", "{module}"]
 
 [taehoon-tla-rs]
 name = "tlc-rs (taehoon1lee/tla-rs)"

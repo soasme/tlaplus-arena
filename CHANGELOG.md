@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 
+- Measure sTLA+ v1.34.0, from its release.
 - CI caches the library jars, and takes mailapi from a mirror when Maven Central refuses it.
 
 ## 2026-12-30
