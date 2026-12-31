@@ -40,7 +40,7 @@ excluded = [
 models = [
   { config = "specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC.cfg", module = "specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC.tla", runtime = "00:00:02", status = 11, depth = 7, note = "deadlock (as configured)" },
   { config = "specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC.cfg", module = "specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC.tla", runtime = "00:00:03", status = 11, depth = 7, note = "deadlock (as configured)" },
-  { config = "specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC.cfg", module = "specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC.tla", runtime = "00:00:02", status = 13, depth = 5 },
+  { config = "specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC.cfg", module = "specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC.tla", runtime = "00:00:02", status = 13, violates = ["line 53, col 17 to line 53, col 42 of module Voting"], depth = 5 },
   { config = "specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC.cfg", module = "specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC.tla", runtime = "00:00:11", status = 0, states = 26221, depth = 27 },
   { config = "specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC.cfg", module = "specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC.tla", runtime = "00:00:20", status = 0, states = 26221, depth = 27 },
 ]

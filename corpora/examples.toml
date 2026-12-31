@@ -96,7 +96,7 @@ models = [
   { config = "specifications/SpanningTree/SpanTreeRandom.cfg", module = "specifications/SpanningTree/SpanTreeRandom.tla", runtime = "00:00:01", status = 0 },
   { config = "specifications/SpanningTree/SpanTreeTest4Nodes.cfg", module = "specifications/SpanningTree/SpanTreeTest.tla", runtime = "00:00:01", status = 0, states = 3984 },
   { config = "specifications/SpecificationRefinement/abstract.cfg", module = "specifications/SpecificationRefinement/abstract.tla", runtime = "00:00:01", status = 0, states = 4 },
-  { config = "specifications/SpecificationRefinement/bad.cfg", module = "specifications/SpecificationRefinement/bad.tla", runtime = "00:00:01", status = 13 },
+  { config = "specifications/SpecificationRefinement/bad.cfg", module = "specifications/SpecificationRefinement/bad.tla", runtime = "00:00:01", status = 13, violates = ["line 28, col 17 to line 28, col 29 of module abstract"] },
   { config = "specifications/SpecificationRefinement/good.cfg", module = "specifications/SpecificationRefinement/good.tla", runtime = "00:00:01", status = 0, states = 9 },
   { config = "specifications/SpecifyingSystems/AdvancedExamples/MCInnerSequential.cfg", module = "specifications/SpecifyingSystems/AdvancedExamples/MCInnerSequential.tla", runtime = "00:00:01", status = 0, states = 3528 },
   { config = "specifications/SpecifyingSystems/AdvancedExamples/MCInnerSerial.cfg", module = "specifications/SpecifyingSystems/AdvancedExamples/MCInnerSerial.tla", runtime = "00:01:30", status = 0 },
