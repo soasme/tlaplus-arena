@@ -22,7 +22,7 @@ import time
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
-from . import corpus
+from . import corpus, lasso
 from .corpus import Model
 from .outcome import classify, verdict_of_status, violated
 from .registry import RESULTS, Checker, ci_run, tlc_revision
@@ -68,6 +68,7 @@ class Run:
     depth: int | None = None
     got: str = ""  # the verdict
     violates: tuple[str, ...] = ()  # the invariants or properties the output says are broken
+    trace: str = ""  # "valid" or "invalid" where the liveness counterexample was checked (lasso.check)
 
 
 def parse_metrics(output: str) -> tuple[int | None, int | None, int | None]:
@@ -215,20 +216,26 @@ def check(
             **tools,
         )
         status, killed, seconds, cpu_seconds, rss_mb, output = measure(command, directory, timeout, memory_mb)
-    generated, states, depth = parse_metrics(output)
-    got = killed or verdict_of_status(status or 0, nonzero=checker.nonzero, output=output)
-    names = violated(output) if got == "violation" else ()
-    outcome = classify(
-        model.expected,
-        got,
-        model.states,
-        states,
-        nonzero=checker.nonzero,
-        other_status=model.status,
-        got_status=status,
-        other_names=model.violates,
-        got_names=names,
-    )
+        generated, states, depth = parse_metrics(output)
+        got = killed or verdict_of_status(status or 0, nonzero=checker.nonzero, output=output)
+        names = violated(output) if got == "violation" else ()
+        outcome = classify(
+            model.expected,
+            got,
+            model.states,
+            states,
+            nonzero=checker.nonzero,
+            other_status=model.status,
+            got_status=status,
+            other_names=model.violates,
+            got_names=names,
+        )
+        trace = ""
+        if outcome == "agree" and got == "violation" and status == 13:
+            module = directory / Path(model.module).name
+            tlc = lasso.tlc_command(tools.get("community", ""))
+            trace = lasso.check(directory, module.stem, directory / Path(model.path).name, output, tlc)
+            outcome = "bad trace" if trace == "invalid" else outcome
     return Run(
         model.path.removeprefix("specifications/").removesuffix(".cfg"),
         status,
@@ -242,6 +249,7 @@ def check(
         depth=depth,
         got=got,
         violates=names,
+        trace=trace,
     )
 
 

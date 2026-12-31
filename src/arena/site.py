@@ -581,6 +581,12 @@ STATUS_NAMES = {
 TOP_PAIRS = 3
 
 
+BAD_TRACE_NOTE = (
+    "Bad trace: a liveness counterexample that TLC rejects. Only a lasso printed in TLC's form, under a "
+    "configuration without VIEW or SYMMETRY, is judged, so none says nothing about the other counterexamples."
+)
+
+
 def kind_side(verdict: str, status: int | None) -> str:
     if status is None:
         return f"{verdict}, status unknown"
@@ -832,6 +838,7 @@ def coverage_page(checkers: dict[str, Checker], data: dict) -> str:
     return (
         '<p class="lead">How much of TLC\'s supported TLA⁺ fragment each checker covers: targeted feature tests, '
         "practical tlaplus/Examples specs, and unsupported rate on generated modules.</p>"
+        + f"<p>{BAD_TRACE_NOTE}</p>"
         + chart_html
         + table(["Checker", "Feature tests", "Practical specs", "Conformance unsupported"], summary_rows)
         + matrix_html
@@ -911,6 +918,7 @@ def real_specs_page(checkers: dict[str, Checker], data: dict) -> str:
             charts.legend(GROUP_NAMES),
         )
         + table(["Checker", "Models", *(o.capitalize() for o in OUTCOMES)], rows)
+        + f"<p>{BAD_TRACE_NOTE}</p>"
         + "".join(
             f"<p>{e(checkers[id].name)}{':' if note else ''}{note}</p>"
             for id, d in ex.items()
