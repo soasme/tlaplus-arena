@@ -5,7 +5,8 @@ checks twice: it must be a behaviour of the model's specification, fairness
 included, and it must break a property of the model's configuration. So a trace is
 judged for validity, not compared with TLC's: another lasso, longer or shorter,
 passes too. Under VIEW or SYMMETRY a loop may close only up to the view or a
-permutation, TLC's own traces too, so those are not judged.
+permutation, TLC's own traces too, and under ALIAS a trace need not show the
+variables, so those are not judged.
 """
 
 from __future__ import annotations
@@ -123,10 +124,11 @@ def tlc_command(community: str) -> list[str]:
     return ["java", "-XX:+UseSerialGC", "-cp", ":".join(map(str, [*jars, Path(community) / "modules.jar"])), "tlc2.TLC"]
 
 
-def check(directory: Path, name: str, config: Path, output: str, tlc: list[str]) -> str:
+def check(directory: Path, name: str, config: Path, output: str, tlc: list[str], named: tuple[str, ...] = ()) -> str:
     """ "valid" or "invalid" for the lasso in `output` on the module `name` under `config`, both in
-    `directory`, or "" where there is none that TLC can check. `tlc` is TLC's command line without
-    its arguments."""
+    `directory`; "" where there is none to judge, and "unjudged" where TLC could not judge it. The lasso
+    must break one of `named`, where those are all properties of the configuration, and else any of them.
+    `tlc` is TLC's command line without its arguments."""
     found = lasso(output)
     if not found:
         return ""
@@ -137,7 +139,7 @@ def check(directory: Path, name: str, config: Path, output: str, tlc: list[str])
         words.setdefault(keyword, []).extend(following)
         if keyword.startswith("CONSTANT"):
             constants += ["CONSTANTS", *following]
-    if words.keys() & {"VIEW", "SYMMETRY"}:
+    if words.keys() & {"VIEW", "SYMMETRY", "ALIAS"}:
         return ""
     properties = words.get("PROPERTY", []) + words.get("PROPERTIES", [])
     if words.get("SPECIFICATION"):
@@ -148,6 +150,8 @@ def check(directory: Path, name: str, config: Path, output: str, tlc: list[str])
         return ""
     if not properties:
         return ""
+    if named and set(named) <= set(properties):
+        properties = list(named)
     declared = model_values(" ".join(constants), states)
     constants += [word for value in declared for word in ("CONSTANTS", value, "=", value)]
     (directory / "ArenaLasso.tla").write_text(module(name, states, loop, behaviour, declared))
@@ -159,9 +163,9 @@ def check(directory: Path, name: str, config: Path, output: str, tlc: list[str])
         try:
             run = subprocess.run([*command, "ArenaLasso.tla"], cwd=directory, capture_output=True, timeout=TIMEOUT)
         except (OSError, subprocess.TimeoutExpired):
-            return ""
+            return "unjudged"
         statuses.append(run.returncode)
     behaves, breaks = statuses
     if behaves not in (0, 12, 13) or breaks not in (0, 12, 13):
-        return ""
+        return "unjudged"
     return "valid" if behaves == 0 and breaks != 0 else "invalid"

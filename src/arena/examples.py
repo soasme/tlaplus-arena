@@ -68,7 +68,7 @@ class Run:
     depth: int | None = None
     got: str = ""  # the verdict
     violates: tuple[str, ...] = ()  # the invariants or properties the output says are broken
-    trace: str = ""  # "valid" or "invalid" where the liveness counterexample was checked (lasso.check)
+    trace: str = ""  # what lasso.check says of the liveness counterexample
 
 
 def parse_metrics(output: str) -> tuple[int | None, int | None, int | None]:
@@ -234,7 +234,7 @@ def check(
         if outcome == "agree" and got == "violation" and status == 13:
             module = directory / Path(model.module).name
             tlc = lasso.tlc_command(tools.get("community", ""))
-            trace = lasso.check(directory, module.stem, directory / Path(model.path).name, output, tlc)
+            trace = lasso.check(directory, module.stem, directory / Path(model.path).name, output, tlc, names)
             outcome = "bad trace" if trace == "invalid" else outcome
     return Run(
         model.path.removeprefix("specifications/").removesuffix(".cfg"),

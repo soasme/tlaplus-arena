@@ -139,8 +139,10 @@ configuration. A lasso that does not is `bad trace`. It is judged for validity,
 not compared with TLC's, so a longer or another counterexample passes. Not
 judged: output without a lasso in TLC's form; the trace of an action property or
 an invariant, which has no loop; a configuration with `VIEW` or `SYMMETRY`,
-where a loop can close only up to the view or a permutation, TLC's own too; and
-the conformance tracks, which FuzzTLA runs.
+where a loop can close only up to the view or a permutation, TLC's own too, or
+with `ALIAS`, under which a trace need not show the variables; and the
+conformance tracks, which FuzzTLA runs. Where TLC cannot read the trace as TLA⁺,
+it stays unjudged, and the run records that.
 
 FuzzTLA records exit 255,
 TLC's status for a general error, as a crash; the arena reads the crash report

@@ -31,8 +31,14 @@ def test_the_module_declares_the_model_values_the_states_hold():
     assert "arena_i = 2 /\\ arena_i' = 1" in text and "EXTENDS M, TLC" in text and "CONSTANTS n1" in text
 
 
-def test_a_trace_under_view_or_symmetry_is_not_judged(tmp_path):
+def test_a_trace_under_view_symmetry_or_alias_is_not_judged(tmp_path):
     config = tmp_path / "M.cfg"
-    for word in ("VIEW v", "SYMMETRY s"):
+    for word in ("VIEW v", "SYMMETRY s", "ALIAS a"):
         config.write_text(f"SPECIFICATION Spec\nPROPERTY Live\n{word}\n")
         assert lasso.check(tmp_path, "M", config, OUTPUT, ["false"]) == ""
+
+
+def test_a_judge_that_cannot_run_is_not_a_verdict(tmp_path):
+    config = tmp_path / "M.cfg"
+    config.write_text("SPECIFICATION Spec\nPROPERTY Live\n")
+    assert lasso.check(tmp_path, "M", config, OUTPUT, ["false"]) == "unjudged"
