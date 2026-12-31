@@ -17,7 +17,7 @@ GROUPS = {
     "agree": ("agree",),
     "unsupported": ("unsupported",),
     "failed": ("crash", "timeout", "out of memory", "unconfirmed"),
-    "disputed": ("missed violation", "false violation", "error disputed", "kind differs", "state count"),
+    "disputed": ("missed violation", "false violation", "error disputed", "kind differs", "state count", "bad trace"),
 }
 OUTCOMES = tuple(o for group in GROUPS.values() for o in group)
 GROUP_OF = {o: group for group, outcomes in GROUPS.items() for o in outcomes}

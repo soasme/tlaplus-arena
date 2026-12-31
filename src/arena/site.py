@@ -454,6 +454,10 @@ def outcome_definitions() -> str:
     )
 
 
+# FuzzTLA runs the campaigns, so no trace of theirs is judged.
+CAMPAIGN_OUTCOMES = tuple(o for o in OUTCOMES if o != "bad trace")
+
+
 def corpus_section(checkers: dict[str, Checker], conf: dict[str, dict]) -> str:
     """Construct diversity of the generated corpus and each checker's unsupported counts per construct."""
     with_corpus = {id: c["corpus"] for id, c in conf.items() if c.get("corpus", {}).get("constructs")}
@@ -542,7 +546,7 @@ def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label
             + td(f"{s['excluded']:,}", s["excluded"])
             + td(f"{s['compared']:,}", s["compared"])
             # A result measured before an outcome existed says nothing about it.
-            + "".join(number(c["counts"].get(o), "d") for o in OUTCOMES)
+            + "".join(number(c["counts"].get(o), "d") for o in CAMPAIGN_OUTCOMES)
         )
     return (
         charts.figure(
@@ -556,8 +560,16 @@ def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label
             charts.legend(GROUP_NAMES),
         )
         + table(
-            ["Checker", "Version / commit", "Seed", "Total", "Excluded", "Compared", *(o.capitalize() for o in OUTCOMES)],
-            rows + unrun_rows(checkers, conf, 4 + len(OUTCOMES), track=track, version=True),
+            [
+                "Checker",
+                "Version / commit",
+                "Seed",
+                "Total",
+                "Excluded",
+                "Compared",
+                *(o.capitalize() for o in CAMPAIGN_OUTCOMES),
+            ],
+            rows + unrun_rows(checkers, conf, 4 + len(CAMPAIGN_OUTCOMES), track=track, version=True),
             text=2,
         )
         + kind_section(checkers, conf)
@@ -579,6 +591,12 @@ STATUS_NAMES = {
     255: "general error",
 }
 TOP_PAIRS = 3
+
+
+BAD_TRACE_NOTE = (
+    "Bad trace: a liveness counterexample that TLC rejects. Only a lasso printed in TLC's form, under a "
+    "configuration without VIEW, SYMMETRY or ALIAS, is judged, so none says nothing about the other counterexamples."
+)
 
 
 def kind_side(verdict: str, status: int | None) -> str:
@@ -832,6 +850,7 @@ def coverage_page(checkers: dict[str, Checker], data: dict) -> str:
     return (
         '<p class="lead">How much of TLC\'s supported TLA⁺ fragment each checker covers: targeted feature tests, '
         "practical tlaplus/Examples specs, and unsupported rate on generated modules.</p>"
+        + f"<p>{BAD_TRACE_NOTE}</p>"
         + chart_html
         + table(["Checker", "Feature tests", "Practical specs", "Conformance unsupported"], summary_rows)
         + matrix_html
@@ -911,6 +930,7 @@ def real_specs_page(checkers: dict[str, Checker], data: dict) -> str:
             charts.legend(GROUP_NAMES),
         )
         + table(["Checker", "Models", *(o.capitalize() for o in OUTCOMES)], rows)
+        + f"<p>{BAD_TRACE_NOTE}</p>"
         + "".join(
             f"<p>{e(checkers[id].name)}{':' if note else ''}{note}</p>"
             for id, d in ex.items()
@@ -1050,6 +1070,7 @@ def corpus_tier(checkers: dict[str, Checker], tier: str, results: dict[str, dict
 def corpus_page(checkers: dict[str, Checker], data: dict) -> str:
     lead = (
         '<p class="lead">Public specs beyond tlaplus/Examples, pinned at commits, in tiers.</p>'
+        f"<p>{BAD_TRACE_NOTE}</p>"
         "<p>The recorded result is one TLC run of the model as its repository publishes it, so a difference is a "
         "dispute, not a verdict on either side. Where a model leaves deadlock checking on and TLC reports a deadlock, "
         "it reads <b>deadlock (as configured)</b>: that is the spec's configuration, not a checker's defect.</p>"

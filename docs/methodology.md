@@ -131,6 +131,19 @@ track's; the repeatability track keeps none. A different name is not
 by itself a defect: where one spec breaks several things, TLA⁺ does not say
 which a checker reports first.
 
+Where a checker reports the recorded liveness violation (13) and prints a lasso
+in TLC's form, TLC judges the lasso itself (`src/arena/lasso.py`): the states,
+taken in order and round the loop for ever, must satisfy the model's own
+specification, fairness included, and must break a property of its
+configuration. A lasso that does not is `bad trace`. It is judged for validity,
+not compared with TLC's, so a longer or another counterexample passes. Not
+judged: output without a lasso in TLC's form; the trace of an action property or
+an invariant, which has no loop; a configuration with `VIEW` or `SYMMETRY`,
+where a loop can close only up to the view or a permutation, TLC's own too, or
+with `ALIAS`, under which a trace need not show the variables; and the
+conformance tracks, which FuzzTLA runs. Where TLC cannot read the trace as TLA⁺,
+it stays unjudged, and the run records that.
+
 FuzzTLA records exit 255,
 TLC's status for a general error, as a crash; the arena reads the crash report
 and counts it as an error. A stack overflow stays a crash. The expected status of a
@@ -164,6 +177,7 @@ the distinct-state count is compared too.
 | false violation | disputed | the checker finds a violation where the other side passes |
 | error disputed | disputed | one side reports an error, the other does not |
 | kind differs | disputed | both find a violation or both reject, with different kinds |
+| bad trace | disputed | a liveness violation as recorded, with a counterexample that TLC rejects |
 | state count | disputed | both pass, with different numbers of distinct states |
 
 Unsupported features are counted apart from disputes.
