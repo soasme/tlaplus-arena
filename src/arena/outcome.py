@@ -37,10 +37,11 @@ EVALUATION_STATUSES = (75, 255)
 # What TLC says, with 151, of an invariant that is constantly FALSE.
 CONSTANT_FALSE = re.compile(r"The invariant of (\w+) is equal to FALSE")
 # TLC's line that names what a violation broke. An invariant or a property it cannot name, one
-# written out in place, it gives by its location, which is not matched.
+# written out in place, it gives by its location in a module.
+LOCATION = r"line \d+, col \d+ to line \d+, col \d+ of module \w+"
+NAMES = r"[\w!]+(?:(?:, (?:and )?| and )[\w!]+)*"
 VIOLATED = re.compile(
-    r"\b(?:Invariant|Action property|Temporal propert(?:y|ies)|Property) "
-    r"([\w!]+(?:(?:, (?:and )?| and )[\w!]+)*) (?:is|was|were) violated"
+    rf"\b(?:Invariant|Action property|Temporal propert(?:y|ies)|Property) ({LOCATION}|{NAMES}) (?:is|was|were) violated"
 )
 # What a checker's output says, by the exit status it says it with, where it does not check a spec.
 # Only the stable start of a line is matched, so that a reworded reason still counts, and only
@@ -66,9 +67,19 @@ def same_error(output: str, other: str) -> bool:
 
 
 def violated(output: str) -> tuple[str, ...]:
-    """The invariants or properties the first violation line of `output` names, sorted; none where it names none."""
+    """The invariants or properties the first violation line of `output` names, sorted, or the location it gives;
+    none where it gives neither."""
     found = VIOLATED.search(output)
-    return tuple(sorted(re.split(r", (?:and )?| and ", found[1]))) if found else ()
+    if not found:
+        return ()
+    return (found[1],) if re.fullmatch(LOCATION, found[1]) else tuple(sorted(re.split(r", (?:and )?| and ", found[1])))
+
+
+def another(names: tuple[str, ...], other: tuple[str, ...]) -> bool:
+    """Whether two `violated` results say different things were broken. A name and a location may be one
+    property, so they are not compared, and neither is nothing."""
+    located = [bool(re.fullmatch(LOCATION, found[0])) for found in (names, other) if found]
+    return len(located) == 2 and located[0] == located[1] and set(names) != set(other)
 
 
 def one_kind(status: int, other: int, *, same: bool = False) -> bool:
@@ -120,7 +131,7 @@ def classify(
     on the same kind: the verdict's name and, where both exit statuses are known, statuses that
     one_kind takes as one. With `nonzero`, the checker's statuses say nothing about the kind,
     and its violations are errors, so an error against a violation is unconfirmed.
-    Two violations that each name what they broke (`violated`) must name the same set.
+    Two violations must also not break different things (`another`).
     """
     if got == "unsupported" and got_status in DECLINED:
         return "agree" if other in REJECTS else got
@@ -132,7 +143,7 @@ def classify(
                 other_status is not None and got_status is not None and not one_kind(other_status, got_status, same=same)
             ):
                 return "kind differs"
-            if got == "violation" and other_names and got_names and set(other_names) != set(got_names):
+            if got == "violation" and another(other_names, got_names):
                 return "kind differs"
         if got == "pass" and None not in (other_states, got_states) and other_states != got_states:
             return "state count"

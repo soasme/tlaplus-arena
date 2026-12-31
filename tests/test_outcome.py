@@ -154,7 +154,10 @@ def test_a_decline_counts_only_with_its_own_status():
         ("Error: Temporal properties B and A were violated.", ("A", "B")),
         ("Error: Temporal properties A, B, and C were violated.", ("A", "B", "C")),
         ("Error: Temporal properties were violated.", ()),
-        ("Error: Action property line 13, col 11 to line 13, col 22 of module P is violated.", ()),
+        (
+            "Error: Action property line 13, col 11 to line 13, col 22 of module P is violated.",
+            ("line 13, col 11 to line 13, col 22 of module P",),
+        ),
     ],
 )
 def test_violated_reads_the_names_tlc_prints(output, names):
@@ -169,3 +172,16 @@ def test_one_exit_status_with_another_property_name_is_another_kind(got_names, o
     assert (
         classify("violation", "violation", other_status=13, got_status=13, other_names=("B", "A"), got_names=got_names) == outcome
     )
+
+
+@pytest.mark.parametrize(
+    "got_names,outcome",
+    [
+        (("line 1, col 1 to line 1, col 9 of module M",), "agree"),
+        (("line 2, col 1 to line 2, col 9 of module M",), "kind differs"),
+        (("Refines",), "agree"),
+    ],
+)
+def test_a_location_is_compared_with_a_location_only(got_names, outcome):
+    tlc = ("line 1, col 1 to line 1, col 9 of module M",)
+    assert classify("violation", "violation", other_status=13, got_status=13, other_names=tlc, got_names=got_names) == outcome

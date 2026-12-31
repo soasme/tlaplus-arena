@@ -120,11 +120,14 @@ name it in TLC's words: `Invariant X is violated`, `Action property X is
 violated`, `Temporal property X was violated`, `Property X is violated by the
 initial state`. The names are compared as a set, as TLC lists several in
 `Temporal properties A and B were violated`, and a different set is
-`kind differs`. Nothing is compared where either side names nothing: a checker
-that words it otherwise, a property written out in place, which TLC names by its
-location, or TLC's `Temporal properties were violated`. Nor where the recorded
-result has no name: tlaplus/Examples records none, so the real-specs track
-compares none, and the repeatability track keeps none. A different name is not
+`kind differs`. A property written out in place TLC names by its location,
+`line 28, col 17 to line 28, col 29 of module abstract`, and that location is
+compared the same way, with a checker that gives a location too: a checker that
+gives a name instead may mean the same property. Nothing is compared where
+either side says neither: a checker that words it otherwise, or TLC's
+`Temporal properties were violated`. The recorded result's names are TLC's, in
+the manifests of `features/` and `corpora/`, which include the real-specs
+track's; the repeatability track keeps none. A different name is not
 by itself a defect: where one spec breaks several things, TLA⁺ does not say
 which a checker reports first.
 
