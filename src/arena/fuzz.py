@@ -24,7 +24,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from .findings import all_findings
-from .kinds import exit_statuses
+from .kinds import Statuses, exit_statuses
 from .outcome import GROUP_OF, JUDGMENTS, OUTCOMES, VIOLATION_DISPUTES, classify, tally, verdict_of_status
 from .registry import RESULTS, Checker, ci_run, fuzztla, tlc_revision
 
@@ -177,7 +177,7 @@ def summarize(
     database: Path,
     nonzero: bool,
     judge: Callable[[str], str] = lambda _: "unresolved",
-    statuses: dict[str, tuple[int, int, bool]] | None = None,
+    statuses: dict[str, Statuses] | None = None,
 ) -> dict:
     """Counts per outcome and per judgment, entries left out, and samples of each dispute.
 
@@ -199,9 +199,18 @@ def summarize(
             gave = excluded_verdicts.setdefault(tlc, {})
             gave[got] = gave.get(got, 0) + 1
             continue
-        tlc_status, got_status, same = (statuses or {}).get(hash, (tlc_status, got_status, False))
+        tlc_status, got_status, same, tlc_names, got_names = (statuses or {}).get(hash, (tlc_status, got_status, False, (), ()))
         outcome = classify(
-            tlc, got, tlc_states, got_states, nonzero=nonzero, other_status=tlc_status, got_status=got_status, same=same
+            tlc,
+            got,
+            tlc_states,
+            got_states,
+            nonzero=nonzero,
+            other_status=tlc_status,
+            got_status=got_status,
+            same=same,
+            other_names=tlc_names,
+            got_names=got_names,
         )
         outcomes.append(outcome)
         if outcome == "kind differs":
@@ -245,7 +254,7 @@ def summarize_oracle(
     stage: str,
     nonzero: bool,
     judge: Callable[[str], str] = lambda _: "unresolved",
-    statuses: dict[str, tuple[int, int, bool]] | None = None,
+    statuses: dict[str, Statuses] | None = None,
 ) -> dict:
     """Counts per outcome for oracle-backed campaigns (GBT graph oracle and MT metamorphic oracle).
 
@@ -266,9 +275,20 @@ def summarize_oracle(
             continue
         got, got_status, got_states, detail, directory = record[stage]
         tlc_status = tlc[1] if tlc else None
-        tlc_status, got_status, same = (statuses or {}).get(hash, (tlc_status, got_status, False))
+        tlc_status, got_status, same, tlc_names, got_names = (statuses or {}).get(hash, (tlc_status, got_status, False, (), ()))
         differs = (
-            classify(tlc[0], got, tlc[2], got_states, nonzero=nonzero, other_status=tlc_status, got_status=got_status, same=same)
+            classify(
+                tlc[0],
+                got,
+                tlc[2],
+                got_states,
+                nonzero=nonzero,
+                other_status=tlc_status,
+                got_status=got_status,
+                same=same,
+                other_names=tlc_names,
+                got_names=got_names,
+            )
             if tlc
             else "agree"
         )

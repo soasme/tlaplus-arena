@@ -24,7 +24,7 @@ excluded = [
 models = [
   { config = "jay-jamieson-objwal/ObjWAL.cfg", module = "jay-jamieson-objwal/ObjWAL.tla", runtime = "00:00:09", status = 0, states = 75793, depth = 44 },
   { config = "s2c/S2C.cfg", module = "s2c/S2C.tla", runtime = "00:00:55", timeout = 550, status = 0, states = 684441, depth = 82 },
-  { config = "walgit/Walgit.cfg", module = "walgit/Walgit.tla", runtime = "00:00:01", status = 12 },
+  { config = "walgit/Walgit.cfg", module = "walgit/Walgit.tla", runtime = "00:00:01", status = 12, violates = ["ValidManifest"] },
 ]
 
 [[source]]
