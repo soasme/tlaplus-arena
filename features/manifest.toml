@@ -376,3 +376,47 @@ module = "EnvironmentController.tla"
 config = "EnvironmentController.cfg"
 expected = "pass"
 states = 1042
+
+# TLC reports the invariant, though the property is already false in states it found earlier.
+[live_invariant_first]
+category = "Temporal and fairness"
+name = "Invariant reached after a liveness violation exists"
+module = "LiveInvariantFirst.tla"
+config = "LiveInvariantFirst.cfg"
+expected = "violation"
+violates = ["Inv"]
+status = 12
+
+[live_true_fairness]
+category = "Temporal and fairness"
+name = "A TRUE conjunct beside fairness"
+module = "LiveTrueFairness.tla"
+config = "LiveTrueFairness.cfg"
+expected = "pass"
+states = 3
+
+# TLC warns that symmetry may make it miss liveness violations: this records its answer, on a property it gets
+# right. No state count, since a checker may soundly leave symmetry out of a liveness check.
+[live_symmetry]
+category = "Temporal and fairness"
+name = "Liveness with SYMMETRY"
+module = "LiveSymmetry.tla"
+config = "LiveSymmetry.cfg"
+expected = "pass"
+
+[live_enabled_fairness]
+category = "Temporal and fairness"
+name = "ENABLED in a fairness condition"
+module = "LiveEnabledFairness.tla"
+config = "LiveEnabledFairness.cfg"
+expected = "pass"
+states = 3
+
+[action_property_fails]
+category = "Temporal and fairness"
+name = "[][A]_v violated"
+module = "ActionPropertyFails.tla"
+config = "ActionPropertyFails.cfg"
+expected = "violation"
+violates = ["Prop"]
+status = 13

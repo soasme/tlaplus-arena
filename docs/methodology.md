@@ -316,7 +316,11 @@ Coverage of TLC's supported TLA⁺ fragment is measured in two ways:
   language constructs, standard modules (`Integers`, `Sequences`, `FiniteSets`,
   `Bags`, `TLC`, `TLCExt`, `Randomization`, `RealTime`), the community `Json`
   module, temporal properties and fairness (`<>`, `[]<>`, `<>[]`, `~>`,
-  `[][A]_v`, `WF`, `SF`, and their failures under stuttering), and
+  `[][A]_v`, `WF`, `SF`, and their failures under stuttering; also a fairness
+  condition with `ENABLED` or a `TRUE` conjunct, a model whose invariant fails
+  after its liveness property is already false, where TLC reports the
+  invariant, and liveness under `SYMMETRY`, where TLC itself warns that it may
+  miss violations), and
   configuration options (`CONSTANT` model values, `CONSTRAINT`,
   `ACTION_CONSTRAINT`, `SYMMETRY`, `VIEW`, `ALIAS`, `POSTCONDITION`,
   `CHECK_DEADLOCK`). A spec expects a pass, a violation, an error, or an

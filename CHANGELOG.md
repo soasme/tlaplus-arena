@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 
+- Add five liveness features: invariant against liveness order, `TRUE` and `ENABLED` in fairness, `SYMMETRY`, and a violated `[][A]_v`.
 - A violation of another invariant or property than TLC's, with the same exit status, is `kind differs`.
 - `compare` takes a `base` build, and sets both builds' `-jit` runs side by side per model.
 - Measure sTLA+ v1.34.0, from its release.
