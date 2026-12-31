@@ -102,6 +102,17 @@ def assumes_workers(module: Path) -> bool:
     return False
 
 
+def has_property(config: Path) -> bool:
+    """Whether a model's configuration lists a temporal property."""
+    return config.is_file() and bool(lasso.properties(lasso.sections(config.read_text(errors="replace"))))
+
+
+def temporal(examples: Path) -> set[str]:
+    """The models of the examples tier that check a temporal property, by result name."""
+    found = [m for source in corpus.load(corpus.EXAMPLES) for m in source.models]
+    return {name for m, root, name in named(found, examples) if has_property(root / m.path)}
+
+
 def one_worker(examples: Path) -> dict[str, str]:
     """The models whose spec ASSUMEs the worker count, by result name, each with why its runs with more do not count."""
     found = [m for source in corpus.load(corpus.EXAMPLES) for m in source.models]

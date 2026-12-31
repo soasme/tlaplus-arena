@@ -90,6 +90,11 @@ def model_values(constants: str, states: list[dict[str, str]]) -> list[str]:
     return sorted((given - declared - {"TRUE", "FALSE"}) & held)
 
 
+def properties(config: list[tuple[str, list[str]]]) -> list[str]:
+    """The properties a configuration's sections list."""
+    return [word for keyword, following in config if keyword in ("PROPERTY", "PROPERTIES") for word in following]
+
+
 def module(name: str, states: list[dict[str, str]], loop: int, behaviour: str, values_declared: list[str]) -> str:
     """The module ArenaLasso: `name` extended, stepping through the states and round the loop for ever."""
     variables = list(states[0])
@@ -133,30 +138,29 @@ def check(directory: Path, name: str, config: Path, output: str, tlc: list[str],
     if not found:
         return ""
     states, loop = found
-    words: dict[str, list[str]] = {}
-    constants = []
-    for keyword, following in sections(config.read_text(errors="replace")):
-        words.setdefault(keyword, []).extend(following)
-        if keyword.startswith("CONSTANT"):
-            constants += ["CONSTANTS", *following]
+    found_sections = sections(config.read_text(errors="replace"))
+    words = dict(found_sections)
+    constants = [
+        word for keyword, following in found_sections if keyword.startswith("CONSTANT") for word in ("CONSTANTS", *following)
+    ]
     if words.keys() & {"VIEW", "SYMMETRY", "ALIAS"}:
         return ""
-    properties = words.get("PROPERTY", []) + words.get("PROPERTIES", [])
+    checked_properties = properties(found_sections)
     if words.get("SPECIFICATION"):
         behaviour = words["SPECIFICATION"][0]
     elif words.get("INIT") and words.get("NEXT"):
         behaviour = f"{words['INIT'][0]} /\\ [][{words['NEXT'][0]}]_<<{', '.join(states[0])}>>"
     else:
         return ""
-    if not properties:
+    if not checked_properties:
         return ""
-    if named and set(named) <= set(properties):
-        properties = list(named)
+    if named and set(named) <= set(checked_properties):
+        checked_properties = list(named)
     declared = model_values(" ".join(constants), states)
     constants += [word for value in declared for word in ("CONSTANTS", value, "=", value)]
     (directory / "ArenaLasso.tla").write_text(module(name, states, loop, behaviour, declared))
     statuses = []
-    for checked in (["ArenaBehaviour"], properties):
+    for checked in (["ArenaBehaviour"], checked_properties):
         lines = [*constants, "SPECIFICATION ArenaSpec", "PROPERTIES", *checked]
         (directory / "ArenaLasso.cfg").write_text("\n".join(lines) + "\n")
         command = [*tlc, "-workers", "1", "-deadlock", "-metadir", "arena-states", "-config", "ArenaLasso.cfg"]

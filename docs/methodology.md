@@ -344,6 +344,11 @@ Coverage of TLC's supported TLA⁺ fragment is measured in two ways:
   unsupported spec, as TLC gives it, and the distinct states of a pass. Each spec is
   checked with the same runner and outcome classification as the real-specs
   track.
+- **Temporal properties**, a row per checker on the front page: the feature
+  specs and the `tlaplus/Examples` models whose configuration lists a
+  `PROPERTY`, counted from those two tracks' outcomes, so a checker that is fast
+  but wrong on liveness shows it. A recorded result is TLC's, and a disputed one
+  is not yet a defect.
 - **Practical coverage**: the share of `tlaplus/Examples` models each checker
   completes with the recorded result, paired with its unsupported share on
   FuzzTLA conformance modules.

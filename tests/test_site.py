@@ -759,3 +759,21 @@ def test_measured_versions_show_actual_revisions_and_release_versions(tmp_path, 
     assert revision in page and "def123456789" in page and "abc123456789" in page
     assert version + " (" not in page
     assert "f" * 12 not in page
+
+
+def test_temporal_properties_have_their_own_row():
+    runs = [{"model": m, "outcome": o} for m, o in (("A", "agree"), ("B", "bad trace"), ("C", "timeout"), ("D", "crash"))]
+    assert report.temporal(runs, "model", {"A", "B", "C"}) == {
+        "agree": 1,
+        "unsupported": 0,
+        "failed": 1,
+        "disputed": 1,
+        "bad trace": 1,
+        "total": 3,
+    }
+    assert report.temporal(runs, "model", set()) is None
+    checkers = load()
+    feature = [{"feature": "live_no_fairness", "outcome": "missed violation"}, {"feature": "sets", "outcome": "agree"}]
+    data = {"coverage": {"manyan": {"runs": feature}}, "examples": {}, "temporal": set()}
+    section = site.temporal_section(checkers, data)
+    assert "Temporal properties" in section and ">0/1<" in section
