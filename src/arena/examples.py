@@ -24,7 +24,7 @@ from pathlib import Path
 
 from . import corpus
 from .corpus import Model
-from .outcome import classify, verdict_of_status
+from .outcome import classify, verdict_of_status, violated
 from .registry import RESULTS, Checker, ci_run, tlc_revision
 
 COUNTS = re.compile(r"([\d,]+) states? generated(?:\s*\([^)]*\))?,\s*([\d,]+) distinct states? found")
@@ -67,6 +67,7 @@ class Run:
     generated: int | None = None
     depth: int | None = None
     got: str = ""  # the verdict
+    violates: tuple[str, ...] = ()  # the invariants or properties the output says are broken
 
 
 def parse_metrics(output: str) -> tuple[int | None, int | None, int | None]:
@@ -216,8 +217,17 @@ def check(
         status, killed, seconds, cpu_seconds, rss_mb, output = measure(command, directory, timeout, memory_mb)
     generated, states, depth = parse_metrics(output)
     got = killed or verdict_of_status(status or 0, nonzero=checker.nonzero, output=output)
+    names = violated(output) if got == "violation" else ()
     outcome = classify(
-        model.expected, got, model.states, states, nonzero=checker.nonzero, other_status=model.status, got_status=status
+        model.expected,
+        got,
+        model.states,
+        states,
+        nonzero=checker.nonzero,
+        other_status=model.status,
+        got_status=status,
+        other_names=model.violates,
+        got_names=names,
     )
     return Run(
         model.path.removeprefix("specifications/").removesuffix(".cfg"),
@@ -231,6 +241,7 @@ def check(
         generated=generated,
         depth=depth,
         got=got,
+        violates=names,
     )
 
 

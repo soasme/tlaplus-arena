@@ -115,6 +115,19 @@ a generic one mean something else:
    checker that cannot parse input TLC parses lacks the syntax, and that is
    `unsupported` whatever TLC then does with the input.
 
+Two violations of one status must also break the same thing, where both outputs
+name it in TLC's words: `Invariant X is violated`, `Action property X is
+violated`, `Temporal property X was violated`, `Property X is violated by the
+initial state`. The names are compared as a set, as TLC lists several in
+`Temporal properties A and B were violated`, and a different set is
+`kind differs`. Nothing is compared where either side names nothing: a checker
+that words it otherwise, a property written out in place, which TLC names by its
+location, or TLC's `Temporal properties were violated`. Nor where the recorded
+result has no name: tlaplus/Examples records none, so the real-specs track
+compares none, and the repeatability track keeps none. A different name is not
+by itself a defect: where one spec breaks several things, TLA⁺ does not say
+which a checker reports first.
+
 FuzzTLA records exit 255,
 TLC's status for a general error, as a crash; the arena reads the crash report
 and counts it as an error. A stack overflow stays a crash. The expected status of a
@@ -127,7 +140,7 @@ FuzzTLA records that a checker finds a violation, not which, and one code for
 every evaluation error. So in PBT, GBT and MT, wherever TLC and the checker both
 find a violation or both reject a module, the arena runs TLC's command line and the
 checker again on the files FuzzTLA writes for it (`src/arena/kinds.py`) and
-compares the exit statuses. A rerun that does not give the campaign's verdict
+compares the exit statuses and names. A rerun that does not give the campaign's verdict
 leaves the kind unknown: such a module is judged on the statuses FuzzTLA
 recorded, which mostly agree, and the conformance page says how many there are.
 In GBT and MT, a different kind is `kind differs` even where FuzzTLA's oracle

@@ -45,7 +45,7 @@ excluded = [
 ]
 models = [
   { config = "MCMVCC.cfg", module = "MCMVCC.tla", runtime = "00:00:22", status = 0, states = 56585, depth = 14 },
-  { config = "MCSSI.cfg", module = "MCSSI.tla", runtime = "00:00:12", status = 12, depth = 9 },
+  { config = "MCSSI.cfg", module = "MCSSI.tla", runtime = "00:00:12", status = 12, violates = ["NeverAbortsWrite"], depth = 9 },
   { config = "MCSequential.cfg", module = "MCSequential.tla", runtime = "00:00:51", timeout = 510, status = 0, states = 796184, depth = 7 },
   { config = "SerializabilityDRefinement.cfg", module = "SerializabilityDRefinement.tla", runtime = "00:00:01", status = 0, states = 140, depth = 4 },
 ]

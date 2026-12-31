@@ -26,6 +26,7 @@ class Feature:
     expected: str
     states: int | None = None
     status: int | None = None  # TLC's exit status, when it is not 0
+    violates: tuple[str, ...] = ()  # the names TLC's violation line gives
 
 
 def load_features(directory: Path = FEATURES_DIR) -> list[Feature]:
@@ -46,7 +47,7 @@ def run(
     features = load_features(directory)
     runs = []
     for f in features:
-        model = examples.Model(f.config, f.module, "00:00:01", f.expected, f.states, f.status)
+        model = examples.Model(f.config, f.module, "00:00:01", f.expected, f.states, f.status, violates=tuple(f.violates))
         result = examples.check(checker, model, directory, libraries, tools, 1, timeout, memory_mb)
         runs.append({**asdict(result), "feature": f.id, "category": f.category, "name": f.name})
         print(f"[coverage] {f.id}: {result.outcome}", flush=True)

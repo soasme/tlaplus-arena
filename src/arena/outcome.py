@@ -36,6 +36,12 @@ PARSE_STATUSES = (150, 151)
 EVALUATION_STATUSES = (75, 255)
 # What TLC says, with 151, of an invariant that is constantly FALSE.
 CONSTANT_FALSE = re.compile(r"The invariant of (\w+) is equal to FALSE")
+# TLC's line that names what a violation broke. An invariant or a property it cannot name, one
+# written out in place, it gives by its location, which is not matched.
+VIOLATED = re.compile(
+    r"\b(?:Invariant|Action property|Temporal propert(?:y|ies)|Property) "
+    r"([\w!]+(?:(?:, (?:and )?| and )[\w!]+)*) (?:is|was|were) violated"
+)
 # What a checker's output says, by the exit status it says it with, where it does not check a spec.
 # Only the stable start of a line is matched, so that a reworded reason still counts, and only
 # with that status: WarpSpec prints `unsupported:` too where it goes on to exit 255 with an error.
@@ -57,6 +63,12 @@ def same_error(output: str, other: str) -> bool:
     """Whether two outputs report an error that one tool may exit 150 for and another 151."""
     found = [CONSTANT_FALSE.search(text) for text in (output, other)]
     return None not in found and len({match[1] for match in found if match}) == 1
+
+
+def violated(output: str) -> tuple[str, ...]:
+    """The invariants or properties the first violation line of `output` names, sorted; none where it names none."""
+    found = VIOLATED.search(output)
+    return tuple(sorted(re.split(r", (?:and )?| and ", found[1]))) if found else ()
 
 
 def one_kind(status: int, other: int, *, same: bool = False) -> bool:
@@ -95,6 +107,8 @@ def classify(
     other_status: int | None = None,
     got_status: int | None = None,
     same: bool = False,
+    other_names: tuple[str, ...] = (),
+    got_names: tuple[str, ...] = (),
 ) -> str:
     """The outcome of a checker that gave `got` where the other side gave `other`.
 
@@ -106,6 +120,7 @@ def classify(
     on the same kind: the verdict's name and, where both exit statuses are known, statuses that
     one_kind takes as one. With `nonzero`, the checker's statuses say nothing about the kind,
     and its violations are errors, so an error against a violation is unconfirmed.
+    Two violations that each name what they broke (`violated`) must name the same set.
     """
     if got == "unsupported" and got_status in DECLINED:
         return "agree" if other in REJECTS else got
@@ -116,6 +131,8 @@ def classify(
             if other != got or (
                 other_status is not None and got_status is not None and not one_kind(other_status, got_status, same=same)
             ):
+                return "kind differs"
+            if got == "violation" and other_names and got_names and set(other_names) != set(got_names):
                 return "kind differs"
         if got == "pass" and None not in (other_states, got_states) and other_states != got_states:
             return "state count"

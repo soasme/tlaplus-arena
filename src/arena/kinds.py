@@ -14,10 +14,11 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from .outcome import REJECTS, same_error, verdict_of_status
+from .outcome import REJECTS, same_error, verdict_of_status, violated
 from .registry import fuzztla
 
 FAILURES = ("violation", *REJECTS)
+Statuses = tuple[int, int, bool, tuple[str, ...], tuple[str, ...]]
 
 
 def without_apalache(module: str) -> str:
@@ -101,10 +102,11 @@ def rerun(printed: Path, preset: dict, timeout: float) -> list[tuple[int | None,
 
 def exit_statuses(
     corpus: Path, stages: dict[str, dict[str, tuple]], preset: dict, *, timeout: float, cpus: int
-) -> tuple[dict[str, tuple[int, int, bool]], int]:
+) -> tuple[dict[str, Statuses], int]:
     """TLC's and the checker's exit statuses, by entry hash, and how many could not be had.
 
-    The third value is whether both outputs report one error (outcome.same_error).
+    The third value is whether both outputs report one error (outcome.same_error), and the last
+    two what each says is broken (outcome.violated).
 
     A status counts only where the rerun gives the verdict the campaign recorded.
     """
@@ -126,7 +128,7 @@ def exit_statuses(
         with ThreadPoolExecutor(cpus) as pool:
             results = dict(zip(same, pool.map(lambda hash: rerun(out / hash, preset, timeout), same), strict=True))
     found = {
-        hash: (tlc, got, same_error(tlc_output, output))
+        hash: (tlc, got, same_error(tlc_output, output), violated(tlc_output), violated(output))
         for hash, ((tlc, tlc_output), (got, output)) in results.items()
         if tlc is not None
         and got is not None

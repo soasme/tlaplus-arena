@@ -1,6 +1,6 @@
 import pytest
 
-from arena.outcome import GROUP_OF, OUTCOMES, classify, same_error, tally, verdict_of_status
+from arena.outcome import GROUP_OF, OUTCOMES, classify, same_error, tally, verdict_of_status, violated
 
 
 @pytest.mark.parametrize(
@@ -141,3 +141,31 @@ def test_a_decline_counts_only_with_its_own_status():
     assert verdict_of_status(3, output="type input error:") == "error"
     assert classify("error", "unsupported", got_status=3) == "agree"
     assert classify("pass", "unsupported", got_status=3) == "unsupported"
+
+
+@pytest.mark.parametrize(
+    "output,names",
+    [
+        ("Error: Invariant Small is violated.", ("Small",)),
+        ("Error: Invariant Init1 is violated by the initial state:", ("Init1",)),
+        ("Error: Property P is violated by the initial state:", ("P",)),
+        ("Error: Action property Act is violated.", ("Act",)),
+        ("Error: Temporal property Live was violated.", ("Live",)),
+        ("Error: Temporal properties B and A were violated.", ("A", "B")),
+        ("Error: Temporal properties A, B, and C were violated.", ("A", "B", "C")),
+        ("Error: Temporal properties were violated.", ()),
+        ("Error: Action property line 13, col 11 to line 13, col 22 of module P is violated.", ()),
+    ],
+)
+def test_violated_reads_the_names_tlc_prints(output, names):
+    assert violated(output) == names
+
+
+@pytest.mark.parametrize(
+    "got_names,outcome",
+    [(("A", "B"), "agree"), (("A",), "kind differs"), (("C",), "kind differs"), ((), "agree")],
+)
+def test_one_exit_status_with_another_property_name_is_another_kind(got_names, outcome):
+    assert (
+        classify("violation", "violation", other_status=13, got_status=13, other_names=("B", "A"), got_names=got_names) == outcome
+    )

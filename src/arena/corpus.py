@@ -37,6 +37,7 @@ class Model:
     status: int | None = None  # the exit status of the expected result
     timeout: float | None = None  # seconds each check of it may take, where its tier sets one
     note: str = ""  # what a reader should know about the expected result
+    violates: tuple[str, ...] = ()  # the names TLC's violation line gives
 
 
 @dataclass(frozen=True)
@@ -61,6 +62,7 @@ def load(path: Path) -> list[Source]:
                 m["status"],
                 m.get("timeout"),
                 m.get("note", ""),
+                tuple(m.get("violates", ())),
             )
             for m in source["models"]
         )

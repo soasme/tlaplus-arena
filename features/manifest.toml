@@ -183,6 +183,7 @@ name = "Eventually fails under stuttering"
 module = "LiveNoFairness.tla"
 config = "LiveNoFairness.cfg"
 expected = "violation"
+violates = ["Prop"]
 status = 13
 
 [live_weak_insufficient]
@@ -191,6 +192,7 @@ name = "WF does not force an intermittent action"
 module = "LiveWeakInsufficient.tla"
 config = "LiveWeakInsufficient.cfg"
 expected = "violation"
+violates = ["Prop"]
 status = 13
 
 [live_strong_sufficient]
@@ -223,6 +225,7 @@ name = "Eventually always (<>[]P) fails"
 module = "LiveEventuallyAlwaysFails.tla"
 config = "LiveEventuallyAlwaysFails.cfg"
 expected = "violation"
+violates = ["Prop"]
 status = 13
 
 [live_leads_to_stutter]
@@ -231,6 +234,7 @@ name = "Leads-to (~>) fails under stuttering"
 module = "LiveLeadsToStutter.tla"
 config = "LiveLeadsToStutter.cfg"
 expected = "violation"
+violates = ["Prop"]
 status = 13
 
 [live_fairness_quantified]
@@ -361,6 +365,7 @@ name = "CONSTRAINT on TLCGet level, violation"
 module = "Depth.tla"
 config = "Depth.cfg"
 expected = "violation"
+violates = ["Good"]
 status = 12
 
 # TLC's test-model/examples/detector_chan96, unchanged (tlaplus/tlaplus cc8aa015, MIT).

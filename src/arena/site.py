@@ -607,7 +607,11 @@ def pair_table(checkers: dict[str, Checker], conf: dict[str, dict], key: str, le
 def kind_section(checkers: dict[str, Checker], conf: dict[str, dict]) -> str:
     """The most frequent exit status pairs, of kind differences and of agreements on different statuses."""
     pairs_html = pair_table(
-        checkers, conf, "kind_pairs", f"Kind differs, by exit status: each checker's {TOP_PAIRS} most frequent pairs."
+        checkers,
+        conf,
+        "kind_pairs",
+        f"Kind differs, by exit status: each checker's {TOP_PAIRS} most frequent pairs. "
+        "A pair with one status on both sides differs in the name of what is broken.",
     ) + pair_table(
         checkers,
         conf,
