@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 
+- The front page counts each checker's results on specs with a temporal property in their own table.
 - TLC checks each checker's liveness counterexample, and one that is not a counterexample is `bad trace`.
 - Compare the location TLC gives for a property it cannot name.
 - Add five liveness features: invariant against liveness order, `TRUE` and `ENABLED` in fairness, `SYMMETRY`, and a violated `[][A]_v`.

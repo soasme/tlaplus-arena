@@ -415,6 +415,16 @@ def performance(ex: dict[str, dict], *, kind: str = "") -> tuple[int, dict[str, 
     return len(models), out
 
 
+def temporal(runs: list[dict], key: str, chosen: set[str]) -> dict[str, int] | None:
+    """How a checker does on the `chosen` runs, those with a temporal property: the count of each
+    outcome group and of `bad trace`, and their total; None where it ran none of them."""
+    outcomes = [r["outcome"] for r in runs if r[key] in chosen]
+    if not outcomes:
+        return None
+    counts = {group: sum(GROUP_OF[o] == group for o in outcomes) for group in GROUPS}
+    return {**counts, "bad trace": outcomes.count("bad trace"), "total": len(outcomes)}
+
+
 def ranks(perf: dict[str, dict], range_key: str) -> dict[str, str]:
     """Each timed checker's place, best first, with overlapping spreads tied.
 

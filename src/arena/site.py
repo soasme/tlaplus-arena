@@ -12,7 +12,10 @@ from pathlib import Path
 import markdown
 
 from . import charts, corpus, report, theme
+from .coverage import FEATURES_DIR, load_features
+from .examples import has_property
 from .examples import one_worker as one_worker_models
+from .examples import temporal as temporal_models
 from .outcome import GROUPS, JUDGMENTS, OUTCOMES, VERDICTS
 from .registry import ROOT, Checker, ci_run
 
@@ -219,6 +222,38 @@ def number(x: float | None, fmt: str) -> str:
     return td("—", "") if x is None else td(format(x, fmt), x)
 
 
+def temporal_section(checkers: dict[str, Checker], data: dict) -> str:
+    """Each checker on the feature specs and real specs that check a temporal property."""
+    features = {f.id for f in load_features() if has_property(FEATURES_DIR / f.config)}
+    found = []
+    for id, c in checkers.items():
+        sides = [
+            report.temporal(data[track][id]["runs"], key, chosen) if id in data[track] else None
+            for track, key, chosen in (("coverage", "feature", features), ("examples", "model", data["temporal"]))
+        ]
+        if any(sides):
+            wrong, failed, traces = (sum(s[k] for s in sides if s) for k in ("disputed", "failed", "bad trace"))
+            unsupported = sum(s["unsupported"] for s in sides if s)
+            found.append((wrong, failed + unsupported, c.name.lower(), c, sides, traces))
+    if not found:
+        return ""
+    rows = [
+        name_cell(c)
+        + "".join(td(f"{s['agree']}/{s['total']}", s["agree"] / s["total"]) if s else td("—", "") for s in sides)
+        + td(wrong, wrong)
+        + td(traces, traces)
+        + td(missing, missing)
+        for wrong, missing, _, c, sides, traces in sorted(found, key=lambda row: row[:3])
+    ]
+    head = ["Checker", "Feature specs", "Real specs", "Disputed", "of which bad trace", "Unsupported + failed"]
+    return (
+        '<h2 id="temporal">Temporal properties</h2>'
+        "<p>The specs and models whose configuration lists a <code>PROPERTY</code>: liveness, fairness and action "
+        "properties. A count is of those the checker ran, matching the recorded verdict, names and state count. "
+        f"{BAD_TRACE_NOTE}</p>" + table(head, rows)
+    )
+
+
 def overview(checkers: dict[str, Checker], data: dict) -> str:
     measured, pending = [], []
     for c in checkers.values():
@@ -361,6 +396,7 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
         + "<p>Version / commit identifies the measured revision; mixed revisions link to the checker’s track details.</p>"
         + tlc_note
         + skipped_note(data)
+        + temporal_section(checkers, data)
         + f'<p class="muted">{stamps(data)} Rows are in rank order, unranked checkers last; click a column to sort by it.'
         ' See <a href="{ROOT}conformance/index.html">Conformance</a> '
         'for outcome breakdowns and <a href="{ROOT}methodology/index.html">Methodology</a> for how each track is measured.</p>'
@@ -1818,6 +1854,7 @@ def build(results: Path, out: Path, checkers: dict[str, Checker], examples_dir: 
     data = report.load(results)
     # Which models allow one worker only is read from their specs, so a site built without them has none.
     data["one_worker"] = one_worker_models(examples_dir) if examples_dir else {}
+    data["temporal"] = temporal_models(examples_dir) if examples_dir else set()
     pages = [
         page("", "Overview", "Overview", theme.TAGLINE, overview(checkers, data)),
         page(
