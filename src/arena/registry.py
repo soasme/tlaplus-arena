@@ -97,9 +97,11 @@ class Checker:
         return self.version() if len(revision) >= 7 and self.commit.startswith(revision) else ""
 
     def version(self) -> str:
-        """The tag of the release the archive is pinned to, or the tag FuzzTLA recorded at build time, if known."""
+        """The version in the archive name, else the release tag, without a leading v; or the tag FuzzTLA recorded at build time, if known."""
         if self.url:
-            return m[2] if (m := RELEASE_TAG.match(self.url)) else ""
+            archive = re.fullmatch(rf"{re.escape(self.id)}-(.+)-linux-x86_64\.tar\.gz", self.url.rsplit("/", 1)[-1])
+            tag = m[2] if (m := RELEASE_TAG.match(self.url)) else ""
+            return (archive[1] if archive else tag).removeprefix("v")
         exe = self.executable()
         if exe is not None and (version := exe.parent / "VERSION").exists():
             for line in version.read_text().splitlines():

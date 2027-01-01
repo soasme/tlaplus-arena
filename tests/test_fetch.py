@@ -48,16 +48,24 @@ def test_fetch_puts_the_executable_where_the_preset_expects_it(tmp_path, monkeyp
     checker.fetch()
     assert checker.executable().read_text() == "binary"
     assert checker.revision() == "0123456789ab"
-    assert (checker.executable().parent / "VERSION").read_text() == "tag v1.2.3\ncommit 0123456789abcdef\n"
-    assert checker.version() == "v1.2.3"
+    assert (checker.executable().parent / "VERSION").read_text() == "tag 1.2.3\ncommit 0123456789abcdef\n"
+    assert checker.version() == "1.2.3"
 
 
-def test_the_version_is_the_release_tag_of_the_pinned_commit():
-    url = "https://github.com/o/tool/releases/download/{}/tool-linux-x86_64.tar.gz"
-    tool = registry.Checker(id="tool", name="Tool", repo="", language="", url=url.format("v1.2.3"), commit="0123456789abcdef")
-    assert tool.version() == "v1.2.3"
-    assert tool.release_version("0123456789ab") == "v1.2.3"
-    assert tool.release_version("fedcba987654") == ""
+@pytest.mark.parametrize(
+    "id, repo, tag, archive, version",
+    [
+        ("apalache", "soasme/tlaplus-mc-standalone", "20261227.1", "apalache-0.63.0-linux-x86_64.tar.gz", "0.63.0"),
+        ("manyan", "soasme/manyan", "v0.39.2", "manyan-0.39.2-linux-x86_64.tar.gz", "0.39.2"),
+        ("stla", "vjeux/stlaplus", "v1.34.0", "stla-linux-x86_64.tar.gz", "1.34.0"),
+    ],
+)
+def test_the_version_is_in_the_archive_name_else_the_release_tag(id, repo, tag, archive, version):
+    url = f"https://github.com/{repo}/releases/download/{tag}/{archive}"
+    tool = registry.Checker(id=id, name=id, repo="", language="", url=url, commit="0123456789abcdef")
+    assert tool.version() == version
+    assert tool.release_version("0123456789ab") == version
+    assert tool.release_version("fedcba987654") == ""  # a result of another pin keeps no version
     assert replace(tool, url="built here").version() == ""
     assert replace(tool, url="", commit="").release_version("0123456789ab") == ""
 
