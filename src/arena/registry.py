@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import shutil
 import tarfile
 import time
@@ -35,6 +36,9 @@ def tlc_revision() -> str:
     with zipfile.ZipFile(fuzztla() / "target" / "tla2tools.jar") as jar:
         manifest = jar.read("META-INF/MANIFEST.MF").decode()
     return next(line.split(":", 1)[1].strip() for line in manifest.splitlines() if line.startswith("X-Git-ShortRevision:"))
+
+
+RELEASE_TAG = re.compile(r"^https://github\.com/([^/]+/[^/]+)/releases/download/([^/]+)/")
 
 
 @dataclass(frozen=True)
@@ -89,17 +93,13 @@ class Checker:
         return name.rsplit("-", 1)[-1]
 
     def release_version(self, revision: str) -> str:
-        """The archive's version, only if it is the revision that was measured."""
-        prefix, suffix = f"{self.id}-", "-linux-x86_64.tar.gz"
-        name = self.url.rsplit("/", 1)[-1]
-        if len(revision) >= 7 and self.commit.startswith(revision) and name.startswith(prefix) and name.endswith(suffix):
-            return name.removeprefix(prefix).removesuffix(suffix)
-        return ""
+        """The release's tag, only if `revision` is the pinned commit: an older result keeps no tag of its own."""
+        return self.version() if len(revision) >= 7 and self.commit.startswith(revision) else ""
 
     def version(self) -> str:
-        """The release version or the tag recorded by FuzzTLA at build time, if known."""
+        """The tag of the release the archive is pinned to, or the tag FuzzTLA recorded at build time, if known."""
         if self.url:
-            return self.release_version(self.revision())
+            return m[2] if (m := RELEASE_TAG.match(self.url)) else ""
         exe = self.executable()
         if exe is not None and (version := exe.parent / "VERSION").exists():
             for line in version.read_text().splitlines():
@@ -138,7 +138,8 @@ class Checker:
         if target := self.executable() if self.preset else None:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(directory / self.exe, target)
-            (target.parent / "VERSION").write_text(f"commit {self.commit}\n")
+            tag = f"tag {version}\n" if (version := self.version()) else ""
+            (target.parent / "VERSION").write_text(f"{tag}commit {self.commit}\n")
 
     def command(self, **values: str) -> list[str]:
         exe = self.executable()

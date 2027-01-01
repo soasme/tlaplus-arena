@@ -1,4 +1,5 @@
 import hashlib
+import shutil
 import tarfile
 from dataclasses import replace
 
@@ -39,10 +40,26 @@ def test_fetch_puts_the_executable_where_the_preset_expects_it(tmp_path, monkeyp
     monkeypatch.setenv("FUZZTLA", str(tmp_path / "fuzztla"))
     (tmp_path / "fuzztla/generic").mkdir(parents=True)
     (tmp_path / "fuzztla/generic/tool.toml").write_text('[generic]\nexecutable = "../target/checkers/tool/tool"\n')
-    checker = replace(release(tmp_path), preset="generic/tool.toml")
+    checker = release(tmp_path)
+    archive = tmp_path / "tool.tar.gz"
+    monkeypatch.setattr(registry.urllib.request, "urlretrieve", lambda url, path: shutil.copy(archive, path))
+    url = "https://github.com/o/tool/releases/download/v1.2.3/tool-linux-x86_64.tar.gz"
+    checker = replace(checker, preset="generic/tool.toml", url=url)
     checker.fetch()
     assert checker.executable().read_text() == "binary"
     assert checker.revision() == "0123456789ab"
+    assert (checker.executable().parent / "VERSION").read_text() == "tag v1.2.3\ncommit 0123456789abcdef\n"
+    assert checker.version() == "v1.2.3"
+
+
+def test_the_version_is_the_release_tag_of_the_pinned_commit():
+    url = "https://github.com/o/tool/releases/download/{}/tool-linux-x86_64.tar.gz"
+    tool = registry.Checker(id="tool", name="Tool", repo="", language="", url=url.format("v1.2.3"), commit="0123456789abcdef")
+    assert tool.version() == "v1.2.3"
+    assert tool.release_version("0123456789ab") == "v1.2.3"
+    assert tool.release_version("fedcba987654") == ""
+    assert replace(tool, url="built here").version() == ""
+    assert replace(tool, url="", commit="").release_version("0123456789ab") == ""
 
 
 def test_fetch_refuses_another_archive(tmp_path, monkeypatch):

@@ -726,7 +726,7 @@ def test_measured_versions_show_actual_revisions_and_release_versions(tmp_path, 
     checker = checkers["manyan"]
     revision = checker.commit[:12]
     version = checker.release_version(revision)
-    assert version
+    assert version == "v0.39.2"
     for track in ("examples", "conformance"):
         path = root / track / "manyan.json"
         old = json.loads(path.read_text())
@@ -739,7 +739,7 @@ def test_measured_versions_show_actual_revisions_and_release_versions(tmp_path, 
     page = (out / "checkers/manyan/index.html").read_text()
     for html in (home, conf, page):
         assert f"{version} (" in html
-        assert f"{checker.repo}/commit/{revision}" in html
+        assert f'<a href="{checker.repo}/commit/{revision}"><code>{revision[:7]}</code></a>' in html
     assert "Measured versions" in page
     assert "PBT, Real specs" in page
     assert "No recorded revision yet." in (out / "checkers/bboxy450-tlc/index.html").read_text()
