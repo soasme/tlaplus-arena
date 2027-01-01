@@ -730,7 +730,7 @@ def test_measured_versions_show_actual_revisions_and_release_versions(tmp_path, 
     checker = checkers["manyan"]
     revision = checker.commit[:12]
     version = checker.release_version(revision)
-    assert version == "0.39.2"
+    assert version == "0.40.2"
     for track in ("examples", "conformance"):
         path = root / track / "manyan.json"
         old = json.loads(path.read_text())
@@ -768,7 +768,7 @@ def test_measured_versions_show_actual_revisions_and_release_versions(tmp_path, 
     checkers["manyan"] = checker
     path.write_text(json.dumps({k: v for k, v in {**old, "revision": revision}.items() if k != "version"}))
     site.build(root, out, checkers)
-    assert "0.39.2 (" in (out / "checkers/manyan/index.html").read_text()
+    assert "0.40.2 (" in (out / "checkers/manyan/index.html").read_text()
 
 
 def test_temporal_properties_have_their_own_row():

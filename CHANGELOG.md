@@ -2,6 +2,7 @@
 
 ## 2027-01-01
 
+- Measure Manyan v0.40.2, from its release.
 - Measure Manyan v0.39.2, from its release.
 - Show a release-pinned checker's version before its commit, such as `0.39.2 (75df402)`, everywhere the site shows a revision. The version comes from the archive name, else the release's tag.
 - Add CONTRIBUTING.md and issue forms for a wrong result, a dispute and a site bug.

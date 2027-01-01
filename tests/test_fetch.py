@@ -56,7 +56,7 @@ def test_fetch_puts_the_executable_where_the_preset_expects_it(tmp_path, monkeyp
     "id, repo, tag, archive, version",
     [
         ("apalache", "soasme/tlaplus-mc-standalone", "20261227.1", "apalache-0.63.0-linux-x86_64.tar.gz", "0.63.0"),
-        ("manyan", "soasme/manyan", "v0.39.2", "manyan-0.39.2-linux-x86_64.tar.gz", "0.39.2"),
+        ("manyan", "soasme/manyan", "v0.40.2", "manyan-0.40.2-linux-x86_64.tar.gz", "0.40.2"),
         ("stla", "vjeux/stlaplus", "v1.34.0", "stla-linux-x86_64.tar.gz", "1.34.0"),
     ],
 )
