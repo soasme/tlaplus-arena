@@ -121,10 +121,15 @@ def measured_versions(c: Checker, data: dict) -> dict[str, tuple[str, list[str]]
 
 
 def version_label(c: Checker, revision: str, version: str = "") -> str:
-    code = f"<code>{e(revision)}</code>"
-    if re.fullmatch(r"[0-9a-fA-F]{7,40}", revision):
+    commit = re.fullmatch(r"[0-9a-fA-F]{7,40}", revision)
+    code = f"<code>{e(revision[:7] if version and commit else revision)}</code>"
+    if commit:
         code = f'<a href="{e(c.repo)}/commit/{e(revision)}">{code}</a>'
     return f"{e(version)} ({code})" if version else code
+
+
+def revision_label(c: Checker, d: dict) -> str:
+    return version_label(c, d["revision"], d.get("version") or c.release_version(d["revision"]))
 
 
 def version_cell(c: Checker, data: dict) -> str:
@@ -1706,7 +1711,7 @@ def coverage_of(c: Checker, data: dict) -> str:
         td(e(f["category"]), None, "") + td(e(f["name"]), None, "wrap") + feature_cell(runs.get(f["id"])) for f in d["features"]
     ]
     return (
-        f"<p>Revision <code>{e(d['revision'])}</code> reaches the expected verdict and state count on {s['supported']} of "
+        f"<p>Revision {revision_label(c, d)} reaches the expected verdict and state count on {s['supported']} of "
         f"{s['total']} targeted specs, on {e(d['date'])}{ci_link(d)}.</p>"
         + table(["Category", "Feature", "Outcome"], rows, text=3)
     )
@@ -1786,7 +1791,7 @@ def fuzztla_of(c: Checker, data: dict) -> str:
             continue
         s = report.conformance(d)
         out.append(
-            f"<h3>{title}</h3><p>{against} Revision <code>{e(d['revision'])}</code>, {s['compared']:,} compared modules "
+            f"<h3>{title}</h3><p>{against} Revision {revision_label(c, d)}, {s['compared']:,} compared modules "
             f"({s['excluded']:,} excluded of {s['total']:,} generated) on {e(d['date'])}{ci_link(d)}: "
             f"{pct(s['share']['agree'])} agree.</p>"
             + charts.legend(GROUP_NAMES)

@@ -8,7 +8,7 @@ import os
 import secrets
 from pathlib import Path
 
-from . import compare, coverage, examples, findings, fuzz, plan, repeat, site, timing
+from . import bump, compare, coverage, examples, findings, fuzz, plan, repeat, site, timing
 from .registry import RESULTS, load
 
 
@@ -106,6 +106,9 @@ def main() -> None:
     commands.add_parser("findings", help="count FuzzTLA's findings per checker")
 
     p = commands.add_parser("fetch", help="unpack CHECKER's release archive, if it comes as one")
+    p.add_argument("checker")
+
+    p = commands.add_parser("bump", help="pin CHECKER to the latest release of its repository")
     p.add_argument("checker")
 
     p = commands.add_parser("site", help="build the site from the results")
@@ -265,6 +268,8 @@ def main() -> None:
                 memory_mb=args.memory,
             )
         )
+    elif args.command == "bump":
+        print(bump.latest(checkers[args.checker]))
     elif args.command == "fetch":
         checkers[args.checker].fetch()
     elif args.command == "findings":

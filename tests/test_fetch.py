@@ -1,4 +1,5 @@
 import hashlib
+import shutil
 import tarfile
 from dataclasses import replace
 
@@ -39,10 +40,34 @@ def test_fetch_puts_the_executable_where_the_preset_expects_it(tmp_path, monkeyp
     monkeypatch.setenv("FUZZTLA", str(tmp_path / "fuzztla"))
     (tmp_path / "fuzztla/generic").mkdir(parents=True)
     (tmp_path / "fuzztla/generic/tool.toml").write_text('[generic]\nexecutable = "../target/checkers/tool/tool"\n')
-    checker = replace(release(tmp_path), preset="generic/tool.toml")
+    checker = release(tmp_path)
+    archive = tmp_path / "tool.tar.gz"
+    monkeypatch.setattr(registry.urllib.request, "urlretrieve", lambda url, path: shutil.copy(archive, path))
+    url = "https://github.com/o/tool/releases/download/v1.2.3/tool-linux-x86_64.tar.gz"
+    checker = replace(checker, preset="generic/tool.toml", url=url)
     checker.fetch()
     assert checker.executable().read_text() == "binary"
     assert checker.revision() == "0123456789ab"
+    assert (checker.executable().parent / "VERSION").read_text() == "tag 1.2.3\ncommit 0123456789abcdef\n"
+    assert checker.version() == "1.2.3"
+
+
+@pytest.mark.parametrize(
+    "id, repo, tag, archive, version",
+    [
+        ("apalache", "soasme/tlaplus-mc-standalone", "20261227.1", "apalache-0.63.0-linux-x86_64.tar.gz", "0.63.0"),
+        ("manyan", "soasme/manyan", "v0.39.2", "manyan-0.39.2-linux-x86_64.tar.gz", "0.39.2"),
+        ("stla", "vjeux/stlaplus", "v1.34.0", "stla-linux-x86_64.tar.gz", "1.34.0"),
+    ],
+)
+def test_the_version_is_in_the_archive_name_else_the_release_tag(id, repo, tag, archive, version):
+    url = f"https://github.com/{repo}/releases/download/{tag}/{archive}"
+    tool = registry.Checker(id=id, name=id, repo="", language="", url=url, commit="0123456789abcdef")
+    assert tool.version() == version
+    assert tool.release_version("0123456789ab") == version
+    assert tool.release_version("fedcba987654") == ""  # a result of another pin keeps no version
+    assert replace(tool, url="built here").version() == ""
+    assert replace(tool, url="", commit="").release_version("0123456789ab") == ""
 
 
 def test_fetch_refuses_another_archive(tmp_path, monkeypatch):

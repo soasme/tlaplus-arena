@@ -730,7 +730,7 @@ def test_measured_versions_show_actual_revisions_and_release_versions(tmp_path, 
     checker = checkers["manyan"]
     revision = checker.commit[:12]
     version = checker.release_version(revision)
-    assert version
+    assert version == "0.39.2"
     for track in ("examples", "conformance"):
         path = root / track / "manyan.json"
         old = json.loads(path.read_text())
@@ -743,7 +743,7 @@ def test_measured_versions_show_actual_revisions_and_release_versions(tmp_path, 
     page = (out / "checkers/manyan/index.html").read_text()
     for html in (home, conf, page):
         assert f"{version} (" in html
-        assert f"{checker.repo}/commit/{revision}" in html
+        assert f'<a href="{checker.repo}/commit/{revision}"><code>{revision[:7]}</code></a>' in html
     assert "Measured versions" in page
     assert "PBT, Real specs" in page
     assert "No recorded revision yet." in (out / "checkers/bboxy450-tlc/index.html").read_text()
@@ -763,6 +763,12 @@ def test_measured_versions_show_actual_revisions_and_release_versions(tmp_path, 
     assert revision in page and "def123456789" in page and "abc123456789" in page
     assert version + " (" not in page
     assert "f" * 12 not in page
+
+    # An old result without a recorded version, measured at the current pin, gets that pin's version.
+    checkers["manyan"] = checker
+    path.write_text(json.dumps({k: v for k, v in {**old, "revision": revision}.items() if k != "version"}))
+    site.build(root, out, checkers)
+    assert "0.39.2 (" in (out / "checkers/manyan/index.html").read_text()
 
 
 def test_temporal_properties_have_their_own_row():
