@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-01
+
+- Measure Manyan v0.39.2, from its release.
+- Show a release-pinned checker's version before its commit, such as `v0.39.2 (75df402)`, everywhere the site shows a revision.
+- Add `make bump CHECKER=manyan`, which pins a checker to its repository's latest release.
+
 ## 2026-12-31
 
 - The front page counts each checker's results on specs with a temporal property in their own table.

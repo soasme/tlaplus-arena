@@ -44,7 +44,7 @@ SEED ?=
 MAX_CPUS ?=
 CAMPAIGN = --corpora $(OBJ)/corpora --entries $(ENTRIES) $(if $(SEED),--seed $(SEED)) $(if $(MAX_CPUS),--max-cpus $(MAX_CPUS))
 
-.PHONY: check test lint typecheck fuzztla libraries checker conformance gbt mt coverage examples multiworker timing scaling repeatability findings site corpus corpus-timing compare
+.PHONY: bump check test lint typecheck fuzztla libraries checker conformance gbt mt coverage examples multiworker timing scaling repeatability findings site corpus corpus-timing compare
 
 check: test lint typecheck
 
@@ -81,6 +81,10 @@ libraries: $(MAILAPI) $(COMMUNITY)
 checker: fuzztla
 	$(if $(filter-out package,$(BUILD)),$(MAKE) -C $(FUZZTLA) $(BUILD))
 	$(ARENA) fetch $(CHECKER)
+
+# CHECKER, if it comes as a release of its own repository, at that repository's latest release.
+bump:
+	$(ARENA) bump $(CHECKER)
 
 conformance: checker
 	$(ARENA) conformance $(CHECKER) --how $(HOW) $(CAMPAIGN)
