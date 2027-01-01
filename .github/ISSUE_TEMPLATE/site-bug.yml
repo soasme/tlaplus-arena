@@ -1,0 +1,27 @@
+name: Site bug
+description: A page of the site is wrong or broken.
+title: "Site: what is wrong, and on which page"
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Seen
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser

@@ -1,0 +1,24 @@
+name: Dispute a result
+description: You write or know a checker and contest how the arena measured it.
+title: "CHECKER: the result you contest"
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A claim about TLA+ semantics, such as a finding filed against the wrong tool, goes to [FuzzTLA](https://github.com/tlaplus/fuzztla/issues).
+        Use this form for a checker's command line, build flags or output parsing here.
+  - type: input
+    id: result
+    attributes:
+      label: The result
+      description: The link to the result, module or run you contest.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is wrong
+      description: Say whether the model is not valid TLA+, TLC is in error, or the arena runs the checker wrongly.
+    validations:
+      required: true

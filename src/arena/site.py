@@ -11,7 +11,7 @@ from pathlib import Path
 
 import markdown
 
-from . import charts, corpus, report, theme
+from . import charts, corpus, order, report, theme
 from .coverage import FEATURES_DIR, load_features
 from .examples import has_property
 from .examples import one_worker as one_worker_models
@@ -83,13 +83,15 @@ def name_cell(c: Checker) -> str:
 
 
 def measured_versions(c: Checker, data: dict) -> dict[str, tuple[str, list[str]]]:
-    """Group published tracks by the revision they actually measured, not today's pin."""
+    """Group published tracks by the revision they actually measured, not today's pin, newest first."""
     versions: dict[str, tuple[str, list[str]]] = {}
+    dates: dict[str, str] = {}
 
     def add(track: str, d: dict) -> None:
         if revision := d.get("revision"):
             version, tracks = versions.get(revision, ("", []))
             versions[revision] = (d.get("version") or version or c.release_version(revision), tracks + [track])
+            dates[revision] = max(dates.get(revision, ""), d.get("date", ""))
 
     for track, label in (
         ("conformance", "PBT"),
@@ -105,13 +107,17 @@ def measured_versions(c: Checker, data: dict) -> dict[str, tuple[str, list[str]]
         if (d := data[track].get(c.id)) and (track != "timing" or "rounds" in d):
             add(label, d)
     if c.id == "tlc":
-        for revision in dict.fromkeys(d.get("tlc") for d in data["conformance"].values()):
-            add("PBT reference", {"revision": revision})
+        references: dict[str, str] = {}
+        for d in data["conformance"].values():
+            references[d.get("tlc")] = max(references.get(d.get("tlc"), ""), d.get("date", ""))
+        for revision, date in references.items():
+            add("PBT reference", {"revision": revision, "date": date})
     for track, label in (("corpus", "Corpus"), ("corpus_timing", "Corpus timing"), ("timing_own", "Timing beside TLC")):
         for group, results in data[track].items():
             if d := results.get(c.id):
                 add(f"{label}: {group}", d)
-    return versions
+    # Newest first, and by revision among those of one date.
+    return {revision: versions[revision] for revision in sorted(sorted(versions), key=dates.__getitem__, reverse=True)}
 
 
 def version_label(c: Checker, revision: str, version: str = "") -> str:
@@ -239,7 +245,7 @@ def temporal_section(checkers: dict[str, Checker], data: dict) -> str:
         if any(sides):
             wrong, failed, traces = (sum(s[k] for s in sides if s) for k in ("disputed", "failed", "bad trace"))
             unsupported = sum(s["unsupported"] for s in sides if s)
-            found.append((wrong, failed + unsupported, c.name.lower(), c, sides, traces))
+            found.append((wrong, failed + unsupported, order.name(c.name), c, sides, traces))
     if not found:
         return ""
     rows = [
@@ -272,13 +278,6 @@ def overview(checkers: dict[str, Checker], data: dict) -> str:
                 + f'<td><a href="{e(c.repo)}">{e(c.repo.removeprefix("https://github.com/"))}</a></td>'
                 + td(f["open"], f["open"])
             )
-    measured.sort(
-        key=lambda item: (
-            item[0].id != "tlc",
-            int(item[1]["place"].rstrip("=")) if item[1]["place"] else float("inf"),
-            item[0].name.lower(),
-        )
-    )
     rows = []
     for c, m in measured:
         f = report.findings(data["findings"], c.findings)
@@ -532,7 +531,7 @@ def seed_text(conf: dict[str, dict]) -> str:
 
 def excluded_section(checkers: dict[str, Checker], conf: dict[str, dict]) -> str:
     """What each checker gave on the modules left out of PBT because TLC gave no verdict: information only."""
-    found = [(id, tlc, gave) for id, c in conf.items() for tlc, gave in c.get("excluded_verdicts", {}).items()]
+    found = [(id, tlc, gave) for id, c in conf.items() for tlc, gave in sorted(c.get("excluded_verdicts", {}).items())]
     if not found:
         return ""
     verdicts = [v for v in VERDICTS if any(v in gave for _, _, gave in found)]
@@ -571,7 +570,9 @@ def unrun_rows(
 def campaign_block(checkers: dict[str, Checker], conf: dict[str, dict], *, label: str, track: str) -> str:
     # Match the outcome chart: highest agreement share first, then checker name.
     conf = dict(
-        sorted(conf.items(), key=lambda item: (-report.conformance(item[1])["share"]["agree"], checkers[item[0]].name.casefold()))
+        sorted(
+            conf.items(), key=lambda item: (-report.conformance(item[1])["share"]["agree"], order.name(checkers[item[0]].name))
+        )
     )
     rows = []
     for id, c in conf.items():
@@ -793,7 +794,7 @@ def skipped_note(data: dict) -> str:
     items = "".join(
         f"<li><code>{e(path.removeprefix('specifications/').removesuffix('.cfg'))}</code>: {e(reason)}</li>"
         for source in corpus.load(corpus.EXAMPLES)
-        for path, reason in source.excluded.items()
+        for path, reason in sorted(source.excluded.items())
     )
     at = f" TLC here is at <code>{e(tlc)}</code>." if tlc else ""
     return f'<p class="muted">Left out of the real-specs track for every checker:{at}</p><ul class="muted">{items}</ul>'
@@ -996,7 +997,7 @@ def results_cell(results: list[list]) -> str:
 
 
 def one_worker_note(models: dict[str, str]) -> str:
-    return "".join(f"<p>{e(model)} counts with 1 worker only: {e(why)}.</p>" for model, why in models.items())
+    return "".join(f"<p>{e(model)} counts with 1 worker only: {e(why)}.</p>" for model, why in sorted(models.items()))
 
 
 def repeatability_section(checkers: dict[str, Checker], rep: dict[str, dict], one_worker: dict[str, str]) -> str:
@@ -1051,7 +1052,7 @@ def corpus_tier(checkers: dict[str, Checker], tier: str, results: dict[str, dict
     ids = [id for id in checkers if id in results]
     runs = {id: {r["model"]: r for r in results[id]["runs"]} for id in ids}
     first = results[ids[0]]
-    models = list(first["expected"])
+    models = sorted(first["expected"])
     timed = report.timings(results, timed_runs)
     shared, perf = report.performance(timed)
     places = report.ranks(perf, "cpu_range")
@@ -1093,7 +1094,7 @@ def corpus_tier(checkers: dict[str, Checker], tier: str, results: dict[str, dict
     sources = ", ".join(
         f'<a href="{e(s["repo"])}/tree/{e(s["commit"])}">{e(s["repo"].removeprefix("https://github.com/"))}</a> '
         f"(<code>{e(s['commit'][:7])}</code>, {e(s['license'])})"
-        for s in first["sources"]
+        for s in sorted(first["sources"], key=lambda s: s["repo"])
     )
     dates = sorted({results[id]["date"] for id in ids})
     return (
@@ -1247,9 +1248,9 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
     shared_pass, perf_pass = report.performance(ex, kind="pass")
     places = report.ranks(perf_pass, "cpu_range")
     shared_viol, perf_viol = report.performance(ex, kind="violation")
-    rows, viol_rows, memory, gen_rates, dist_rates = [], [], [], [], []
-    for id in ex:
-        s, p, ep, vp = report.examples(data["examples"][id]), perf[id], perf_pass[id], perf_viol[id]
+    rows, memory, gen_rates, dist_rates = [], [], [], []
+    for id in sorted(ex, key=lambda id: (order.place(places.get(id)), order.name(checkers[id].name))):
+        s, p, ep = report.examples(data["examples"][id]), perf[id], perf_pass[id]
         exposed = ep["exposes_metrics"]
         rows.append(
             name_cell(checkers[id])
@@ -1264,15 +1265,21 @@ def performance_page(checkers: dict[str, Checker], data: dict) -> str:
             + metric(ep["generated_per_min"], None, exposed=exposed)
             + metric(ep["distinct_per_min"], None, exposed=exposed)
         )
-        viol_rows.append(
-            name_cell(checkers[id])
-            + ranged(vp["cpu_seconds"], vp.get("cpu_range"), ".1f")
-            + ranged(vp["seconds"], vp.get("seconds_range"), ".1f")
-            + ranged(vp["rss_mb"], vp.get("rss_range"), ".0f")
-        )
         memory.append((checkers[id].name, p["rss_mb"], "—" if p["rss_mb"] is None else f"{p['rss_mb']:.0f} MB"))
         gen_rates.append((checkers[id].name, ep["generated_per_min"], f"{compact(ep['generated_per_min'])}/min"))
         dist_rates.append((checkers[id].name, ep["distinct_per_min"], f"{compact(ep['distinct_per_min'])}/min"))
+
+    # The counterexample table says CPU time: least first, and a checker without one last.
+    viol_rows = [
+        name_cell(checkers[id])
+        + ranged(vp["cpu_seconds"], vp.get("cpu_range"), ".1f")
+        + ranged(vp["seconds"], vp.get("seconds_range"), ".1f")
+        + ranged(vp["rss_mb"], vp.get("rss_range"), ".0f")
+        for id, vp in sorted(
+            perf_viol.items(),
+            key=lambda item: (item[1]["cpu_seconds"] is None, item[1]["cpu_seconds"], order.name(checkers[item[0]].name)),
+        )
+    ]
 
     rate_charts = ""
     if any(v is not None for _, v, _ in gen_rates):
@@ -1457,17 +1464,17 @@ def report_page(checkers: dict[str, Checker], data: dict) -> str:
     shared, perf = report.performance(data["timing"])
     places = report.ranks(perf, "cpu_range")
 
-    def order(c: Checker) -> tuple:
+    def by_counts(c: Checker) -> tuple:
         k = counts.get(c.id)
         if not k:
-            return (c.id != "tlc", True, 0, 0, 0, 0, c.name.lower())
+            return (c.id != "tlc", True, 0, 0, 0, 0, order.name(c.name))
         wrong = k["missed"] + k["false"]
         unchecked = (k["unsupported"] + k["failed"]) / k["total"]
-        return (c.id != "tlc", False, wrong, unchecked, -k["agree"] / k["total"], k["disputed"], c.name.lower())
+        return (c.id != "tlc", False, wrong, unchecked, -k["agree"] / k["total"], k["disputed"], order.name(c.name))
 
     columns = ("agree", "missed", "false", "unsupported", "failed", "disputed")
     rows = []
-    for c in sorted(checkers.values(), key=order):
+    for c in sorted(checkers.values(), key=by_counts):
         if k := counts.get(c.id):
             cells = "".join(td(f"{k[n]}/{k['total']}" if n == "agree" else k[n], k[n]) for n in columns)
         else:
@@ -1515,10 +1522,12 @@ def report_page(checkers: dict[str, Checker], data: dict) -> str:
 
 def findings_page(checkers: dict[str, Checker], data: dict) -> str:
     rows, bars = [], []
-    for c in checkers.values():
-        if not c.findings:
-            continue
-        f = report.findings(data["findings"], c.findings)
+    counted = {c.id: report.findings(data["findings"], c.findings) for c in checkers.values() if c.findings}
+    # The fewest findings first, as the chart draws them.
+    for c in sorted(
+        (checkers[id] for id in counted), key=lambda c: (counted[c.id]["open"] + counted[c.id]["closed"], order.name(c.name))
+    ):
+        f = counted[c.id]
         rows.append(name_cell(c) + td(f["open"], f["open"]) + td(f["closed"], f["closed"]))
         bars.append((c.name, {"f-open": f["open"], "f-closed": f["closed"]}))
     names = {"f-open": "open", "f-closed": "closed"}
@@ -1557,7 +1566,7 @@ def findings_table(found: list[dict]) -> str:
     rows = [
         f'<td><a href="{FINDINGS_URL}{e(f["path"])}"><code>{e(f["id"])}</code></a></td>'
         + td(render_title(f["title"]), None, "wrap")
-        for f in found
+        for f in sorted(found, key=lambda f: f["id"])
     ]
     return table(["Finding", "Title"], rows, text=2)
 
@@ -1716,7 +1725,7 @@ def conformance_of(c: Checker, data: dict) -> str:
     ]
     if ex := data["examples"].get(c.id):
         s = report.examples(ex)
-        differ = [r for r in ex["runs"] if r["outcome"] != "agree"]
+        differ = sorted((r for r in ex["runs"] if r["outcome"] != "agree"), key=lambda r: r["model"])
         out.append(
             f"<p>{s['groups']['agree']} of {s['total']} models reach the recorded result, on {e(ex['date'])}{ci_link(ex)}."
             f"{cut_short(s)}</p>" + charts.segmented([(c.name, parts(s["groups"]))], GROUP_NAMES, "Outcomes")
@@ -1736,7 +1745,7 @@ def conformance_of(c: Checker, data: dict) -> str:
             f"result, on {e(d['date'])}{ci_link(d)}.</p>"
             + "".join(
                 run_details(r, f"{tier}/{r['model']}", e(d["notes"].get(r["model"], d["expected"][r["model"]][0])))
-                for r in d["runs"]
+                for r in sorted(d["runs"], key=lambda r: r["model"])
                 if r["outcome"] != "agree"
             )
         )
@@ -1801,8 +1810,11 @@ def fuzztla_of(c: Checker, data: dict) -> str:
                 f"<p>Of the disputes, {j['checker defect']} were settled against {e(c.name)}, {j['TLC defect']} against "
                 f"TLC, {j['documented difference']} as documented differences, and {j['unresolved']} are unresolved.</p>"
             )
-            for outcome, samples in d["samples"].items():
-                out.append(f"<h4>{e(outcome.capitalize())}</h4>" + "".join(sample(c, x) for x in samples))
+            for outcome, samples in sorted(d["samples"].items()):
+                out.append(
+                    f"<h4>{e(outcome.capitalize())}</h4>"
+                    + "".join(sample(c, x) for x in sorted(samples, key=lambda x: x["hash"]))
+                )
     found = by_state(report.findings(data["findings"], c.findings)["list"])
     if any(found.values()):
         panels = {state: findings_table(fs) if fs else "" for state, fs in found.items()}
@@ -1860,6 +1872,7 @@ def build(results: Path, out: Path, checkers: dict[str, Checker], examples_dir: 
     # Which models allow one worker only is read from their specs, so a site built without them has none.
     data["one_worker"] = one_worker_models(examples_dir) if examples_dir else {}
     data["temporal"] = temporal_models(examples_dir) if examples_dir else set()
+    checkers, data = order.ranked(checkers, data)
     pages = [
         page("", "Overview", "Overview", theme.TAGLINE, overview(checkers, data)),
         page(
@@ -1918,7 +1931,7 @@ def build(results: Path, out: Path, checkers: dict[str, Checker], examples_dir: 
         ),
         page("roadmap", "Roadmap", "About", "Planned improvements to TLA⁺ Arena.", doc_page("roadmap.md")),
     ]
-    footer = provenance()
+    footer = f'{provenance()} <a href="{theme.REPO}/blob/main/CONTRIBUTING.md">Contribute or report a problem</a>.'
     if out.exists():
         shutil.rmtree(out)
     (out / "assets").mkdir(parents=True)
