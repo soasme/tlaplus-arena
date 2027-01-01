@@ -1,0 +1,40 @@
+name: Wrong result
+description: A checker's result on a model or a generated module is wrong.
+title: "CHECKER REVISION: what is wrong, and on which model"
+labels: [bug]
+body:
+  - type: input
+    id: checker
+    attributes:
+      label: Checker and version
+      description: The checker and the version or commit the site shows for it.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: The model or generated module, and the page where you saw the result.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: TLC's result, unless you say why another is right.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The checker's `run` line from checkers.toml with its placeholders filled in.
+      render: sh
+    validations:
+      required: true

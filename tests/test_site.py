@@ -656,7 +656,11 @@ def test_a_checker_without_fuzztla_data_keeps_its_page_and_its_place(tmp_path, m
     def build(name):
         out = tmp_path / name
         site.build(root, out, load())
-        return {str(p.relative_to(out)): p.read_text() for p in out.rglob("*.html")}
+        # The sidebar lists the checkers by rank, and tlx has none without its campaigns.
+        return {
+            str(p.relative_to(out)): re.sub(r"<nav class=\"sidebar\".*?</nav>", "", p.read_text(), flags=re.S)
+            for p in out.rglob("*.html")
+        }
 
     full = build("full")
     for track in ("conformance", "gbt", "mt"):
@@ -777,3 +781,145 @@ def test_temporal_properties_have_their_own_row():
     data = {"coverage": {"manyan": {"runs": feature}}, "examples": {}, "temporal": set()}
     section = site.temporal_section(checkers, data)
     assert "Temporal properties" in section and ">0/1<" in section
+
+
+def many(tmp_path):
+    """Results of five checkers, whose files hold their rows out of order."""
+    root = results(tmp_path)
+    conf = json.loads((root / "conformance" / "manyan.json").read_text())
+    clean = {**dict.fromkeys(OUTCOMES, 0), "agree": 1000}
+    for id in ("tlx", "everystate"):  # equal, so they share a place and go by name
+        (root / "conformance" / f"{id}.json").write_text(json.dumps({**conf, "checker": id, "counts": clean}))
+        (root / "examples" / f"{id}.json").write_text((root / "examples" / "manyan.json").read_text())
+    base = json.loads((root / "examples" / "manyan.json").read_text())
+    models = [r["model"] for r in base["runs"] if r["outcome"] == "agree"]
+    (root / "timing").mkdir()
+    # manyan and tlc overlap, tlx is slower, and everystate slowest: so the names come after the places.
+    for id, each in {
+        "manyan": (1.0, 1.2, 2.0),
+        "tlc": (1.1, 1.3, 1.4),
+        "tlx": (5.0, 5.0, 5.0),
+        "everystate": (9.0, 9.0, 9.0),
+    }.items():
+        runs = [{**run(m, "agree", s), "round": i} for i, s in enumerate(each) for m in models]
+        date = "2026-12-23" if id == "manyan" else "2026-12-20"
+        data = {"checker": id, "machine": "Linux", "date": date, "rounds": 3, "runs": runs}
+        (root / "timing" / f"{id}.json").write_text(json.dumps({**data, "revision": "a" * 12} if id == "manyan" else data))
+    (root / "gbt").mkdir()
+    (root / "gbt" / "manyan.json").write_text(json.dumps({**conf, "how": "gbt", "revision": "b" * 12, "date": "2026-12-01"}))
+    for id in ("tlx", "everystate"):  # a checker is ranked on PBT and GBT alike
+        (root / "gbt" / f"{id}.json").write_text(json.dumps({**conf, "checker": id, "how": "gbt", "counts": clean}))
+    tier = root / "corpus" / "raft"
+    tier.mkdir(parents=True)
+    names = ["raft/Zed", "raft/Alpha", "raft/Mid"]
+    sources = [{"repo": f"https://github.com/{owner}/raft", "commit": "c" * 40, "license": "MIT"} for owner in ("zed", "alpha")]
+    for id in ("tlc", "manyan"):
+        (tier / f"{id}.json").write_text(
+            json.dumps(
+                {
+                    "date": "2026-12-27",
+                    "sources": sources,
+                    "expected": {name: ["pass", 3] for name in names},
+                    "notes": {},
+                    "limits": dict.fromkeys(names, 90),
+                    "runs": [run(name, "agree", 1.0) for name in names],
+                }
+            )
+        )
+    found = json.loads((root / "findings.json").read_text())
+    found["findings"] = [
+        {**found["findings"][0], "id": f"manyan-00{n}", "path": f"findings/manyan/manyan-00{n}.md"} for n in (3, 1, 2)
+    ]
+    (root / "findings.json").write_text(json.dumps(found))
+    return root
+
+
+def page_ids(html):
+    """The checkers in the rows of a page's first table, in row order."""
+    tbody = html.split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+    return re.findall(r'<tr><td[^>]*><a href="[^"]*checkers/([^/]+)/index\.html">', tbody)
+
+
+def test_checkers_are_listed_by_rank_then_name(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    root = many(tmp_path)
+    out = tmp_path / "site"
+    site.build(root, out, load())
+    home = page_ids((out / "index.html").read_text())
+    # TLC, the reference, then the ranks: everystate and tlx tie, so by name, then manyan, which misses violations.
+    assert home[:4] == ["tlc", "everystate", "tlx", "manyan"]
+    # Every checker without a place follows, by name.
+    assert home[4:] == sorted(home[4:], key=lambda id: load()[id].name.casefold())
+    for page in ("coverage", "real-specs"):
+        assert page_ids((out / page / "index.html").read_text())[:4] == home[:4]
+    # The Findings table keeps its chart's order, the fewest first.
+    findings = page_ids((out / "findings" / "index.html").read_text())
+    assert findings[-1] == "manyan"
+
+
+def test_the_performance_page_lists_checkers_by_cpu_place(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    out = tmp_path / "site"
+    site.build(many(tmp_path), out, load())
+    # manyan and tlc share place 1 and go by name; tlx is third and everystate fourth, though it leads by name.
+    assert page_ids((out / "performance" / "index.html").read_text())[:4] == ["manyan", "tlc", "tlx", "everystate"]
+
+
+def test_versions_are_newest_first(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    out = tmp_path / "site"
+    site.build(many(tmp_path), out, load())
+    versions = (out / "checkers" / "manyan" / "index.html").read_text().split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+    # Timing (2026-12-23), then the results of 2026-12-11, then GBT (2026-12-01).
+    assert re.findall(r"<code>(\w+)</code>", versions) == ["a" * 12, "7d0b682d6bd2", "b" * 12]
+
+
+def test_models_and_findings_are_listed_by_name(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    out = tmp_path / "site"
+    site.build(many(tmp_path), out, load())
+    corpus = (out / "corpus" / "index.html").read_text()
+    assert re.findall(r"raft/<wbr>(\w+)", corpus) == ["Alpha", "Mid", "Zed"]
+    assert corpus.index("alpha/raft") < corpus.index("zed/raft")
+    page = (out / "checkers" / "manyan" / "index.html").read_text()
+    assert re.findall(r"<code>(manyan-\d+)</code>", page) == ["manyan-001", "manyan-002", "manyan-003"]
+
+
+def test_charts_break_a_tie_by_name():
+    parts = {"a": 1, "b": 1}
+    rows = [("tlx", parts), ("TLC", parts), ("everystate", parts)]
+    for chart in (charts.segmented(rows, {"a": "a", "b": "b"}, "x"), charts.counts(rows, {"a": "a", "b": "b"}, "x")):
+        assert [chart.index(name) for name in ("everystate", "TLC", "tlx")] == sorted(
+            chart.index(n) for n in ("everystate", "TLC", "tlx")
+        )
+    bars = charts.bars([("tlx", 1.0, "1"), ("TLC", 1.0, "1"), ("everystate", 1.0, "1")], "x")
+    assert bars.index("everystate") < bars.index("TLC") < bars.index("tlx")
+
+
+def reversed_order(value):
+    """Every mapping and every list of records of `value` in the opposite order."""
+    if isinstance(value, dict):
+        return {key: reversed_order(item) for key, item in reversed(value.items())}
+    if isinstance(value, list) and all(isinstance(item, dict) for item in value):
+        return [reversed_order(item) for item in reversed(value)]
+    return value
+
+
+def test_the_site_does_not_depend_on_the_order_of_its_results(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    root = many(tmp_path)
+    site.build(root, tmp_path / "sorted", load())
+    original = report.load
+    monkeypatch.setattr(report, "load", lambda results: reversed_order(original(results)))
+    site.build(root, tmp_path / "shuffled", load())
+    pages = sorted(p.relative_to(tmp_path / "sorted") for p in (tmp_path / "sorted").rglob("*.html"))
+    assert pages
+    assert [p for p in pages if (tmp_path / "sorted" / p).read_text() != (tmp_path / "shuffled" / p).read_text()] == []
+
+
+def test_every_page_links_the_contributing_guide(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    out = tmp_path / "site"
+    site.build(results(tmp_path), out, load())
+    pages = list(out.rglob("*.html"))
+    assert pages and all("/blob/main/CONTRIBUTING.md" in p.read_text() for p in pages)

@@ -20,7 +20,7 @@ The arena's author, Ju Lin ([soasme](https://github.com/soasme)), also writes [M
 - **Performance**: CPU time, wall-clock time, median peak resident memory, search depth, states generated, distinct states, and exploration throughput (`generated/min`, `distinct/min`), computed over the shared subset of models solved by every timed checker. Every checker takes turns on each model on one runner for three rounds, over jobs that each time a third of the models; the site shows the range and marks ties. Exhaustive verification and counterexample discovery are reported separately.
 - **Findings**: Confirmed defects filed in FuzzTLA's `findings/` catalog, tracked by open and closed status per checker.
 
-Detailed metric definitions, outcome classifications, and procedures for joining or appealing results are specified in [`docs/methodology.md`](docs/methodology.md).
+Detailed metric definitions, outcome classifications, and procedures for joining or appealing results are specified in [`docs/methodology.md`](docs/methodology.md). To add a checker, add specs to a corpus, or report a problem, read [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Reproducibility and Automation
 
@@ -64,6 +64,7 @@ Set `FUZZTLA=/path/to/fuzztla` to use an existing local FuzzTLA checkout instead
 | [`features/`](features/manifest.toml) | Targeted TLA⁺ feature coverage specifications and manifest |
 | [`src/arena/`](src/arena/) | Runners (`fuzz.py`, `kinds.py`, `corpus.py`, `examples.py`, `coverage.py`, `timing.py`, `findings.py`), aggregation (`report.py`), and site generator (`site.py`) |
 | [`tests/`](tests/) | Unit tests for outcome classification, runners, aggregation, and site rendering |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to add a checker, add a corpus or models, and report a problem |
 | [`docs/methodology.md`](docs/methodology.md) | Evaluation methodology, joining instructions, and appeals process |
 | [`docs/roadmap.md`](docs/roadmap.md) | Planned improvements, including private held-out datasets and scaling tracks |
 | [`CHANGELOG.md`](CHANGELOG.md) | Chronological summary of major changes |

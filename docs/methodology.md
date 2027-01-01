@@ -599,7 +599,8 @@ A checker joins the board in two steps:
 
 The next weekly run measures it. A checker should exit with TLC's
 statuses and print TLC's statistics line. Without them, it can only agree on
-pass or fail.
+pass or fail. [CONTRIBUTING.md](https://github.com/soasme/tlaplus-arena/blob/main/CONTRIBUTING.md)
+gives the fields and the steps.
 
 ## Appeals
 
@@ -619,7 +620,16 @@ contest a result:
 Every chart sits beside a table with the same numbers, and draws one number
 per checker, on a scale that starts at zero. Checkers are drawn best first:
 the fewest defects, disputes, findings, seconds or megabytes, and the most
-agreement or recorded results.
+agreement or recorded results. Checkers with the same number are drawn by name.
+
+## Order of rows
+
+A table lists checkers by rank, with TLC first and checkers without a place
+last, and then by name. A table that shows a score sorts by it, and a tie goes
+by name: the Conformance tables by agreement, the Performance table by CPU place,
+and the Findings table by the fewest findings. Models, corpora and findings run
+by name, and a checker's measured versions run newest first. The rules are in
+`src/arena/order.py`.
 
 ## Limits
 

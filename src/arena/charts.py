@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import html
 
+from . import order
+
 e = html.escape
 WIDTH = 640
 LABEL = 112  # the left column of names
@@ -45,7 +47,7 @@ def segmented(rows: list[tuple[str, dict[str, int]]], names: dict[str, str], lab
 
     `names` maps each part's CSS class to its name, in drawing order.
     """
-    rows = sorted(rows, key=lambda r: -_share(r[1]))
+    rows = sorted(rows, key=lambda r: (-_share(r[1]), order.name(r[0])))
     span = WIDTH - LABEL - 64
     body = []
     for i, (row, parts) in enumerate(rows):
@@ -70,7 +72,7 @@ def segmented(rows: list[tuple[str, dict[str, int]]], names: dict[str, str], lab
 
 def counts(rows: list[tuple[str, dict[str, int]]], names: dict[str, str], label: str) -> str:
     """One bar per row, its parts stacked by count on a shared scale; the total is printed at the end, lowest first."""
-    rows = sorted(rows, key=lambda r: sum(r[1].values()))
+    rows = sorted(rows, key=lambda r: (sum(r[1].values()), order.name(r[0])))
     top = max((sum(p.values()) for _, p in rows), default=0) or 1
     span = WIDTH - LABEL - 48
     body = []
@@ -99,7 +101,7 @@ def bars(
     Rows go lowest first, or highest first when `higher` is better. When `scale` is true, bars shift from
     green (best) to red (worst) by rank position.
     """
-    rows = sorted((r for r in rows if r[1] is not None), key=lambda r: r[1] or 0, reverse=higher)
+    rows = sorted((r for r in rows if r[1] is not None), key=lambda r: (-(r[1] or 0) if higher else r[1] or 0, order.name(r[0])))
     top = max((v for _, v, _ in rows if v), default=0) or 1
     span = WIDTH - LABEL - 72
     body = []
