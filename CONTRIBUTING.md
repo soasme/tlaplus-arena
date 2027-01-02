@@ -38,6 +38,7 @@ The table's name is the checker's id, such as `[manyan]`. Results and pages use 
 | `exe` | The executable's path below the archive's one top directory. |
 | `run` | The command line that checks one spec, as a list of arguments. The placeholders are below. |
 | `errors` | Write `"nonzero"` if the checker exits with another status than TLC's. Then the arena does not compare which kind of failure it names. |
+| `flags` | Arguments the conformance track puts before those of the preset's command, for a table that runs a preset's checker another way, such as `["-jit"]`. |
 | `findings` | The labels of its findings in FuzzTLA's `findings/`. |
 | `unstable` | The URL of the open issue that says its results vary between runs of the same input. |
 | `unsolved` | Why it solves none of the real specs. The Report page shows it. |

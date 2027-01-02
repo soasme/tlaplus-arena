@@ -860,7 +860,7 @@ def test_checkers_are_listed_by_rank_then_name(tmp_path, monkeypatch):
         assert page_ids((out / page / "index.html").read_text())[:4] == home[:4]
     # The Findings table keeps its chart's order, the fewest first.
     findings = page_ids((out / "findings" / "index.html").read_text())
-    assert findings[-1] == "manyan"
+    assert sorted(findings[-2:]) == ["manyan", "manyan-jit"]  # the binary's findings count for both
 
 
 def test_the_performance_page_lists_checkers_by_cpu_place(tmp_path, monkeypatch):

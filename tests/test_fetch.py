@@ -2,6 +2,7 @@ import hashlib
 import shutil
 import tarfile
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
@@ -74,3 +75,13 @@ def test_fetch_refuses_another_archive(tmp_path, monkeypatch):
     monkeypatch.setattr(registry, "RELEASES", tmp_path / "releases")
     with pytest.raises(ValueError, match="sha256"):
         replace(release(tmp_path), sha256="0" * 64).fetch()
+
+
+def test_checkers_of_one_release_download_it_once(tmp_path, monkeypatch):
+    monkeypatch.setattr(registry, "RELEASES", tmp_path / "releases")
+    checker = release(tmp_path)
+    twin = replace(checker, id="twin")
+    checker.fetch()
+    Path(checker.url.removeprefix("file://")).unlink()  # a second download would fail
+    twin.fetch()
+    assert twin.executable() == tmp_path / "releases/twin/bin/tool"

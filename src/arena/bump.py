@@ -40,10 +40,13 @@ def bump(text: str, c: Checker, release: dict, commit: str, digest: Callable[[st
     return text.replace(table[0], moved)
 
 
-def latest(c: Checker, path: Path = ROOT / "checkers.toml") -> str:
-    """Pin c in checkers.toml to its repository's latest release, and name it."""
+def latest(c: Checker, checkers: dict[str, Checker], path: Path = ROOT / "checkers.toml") -> str:
+    """Pin c, and every checker pinned to the same release, in checkers.toml to its repository's latest release, and name it."""
     repo = c.repo.removeprefix("https://github.com/")
     release = gh(f"repos/{repo}/releases/latest")
     commit = gh(f"repos/{repo}/commits/{release['tag_name']}")["sha"]
-    path.write_text(bump(path.read_text(), c, release, commit))
+    text = path.read_text()
+    for twin in (t for t in checkers.values() if t.url == c.url):
+        text = bump(text, twin, release, commit)
+    path.write_text(text)
     return release["tag_name"]

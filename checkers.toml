@@ -6,6 +6,7 @@
 # - `url`, `sha256`, `commit`, `exe`: a release archive the arena fetches the checker from,
 #   in place of a build by FuzzTLA: most are tlaplus-mc-standalone's, Manyan's and sTLA+'s are their own.
 #   `exe` is the executable's path below the archive's top directory.
+# - `flags`: arguments the conformance track puts before those of the preset's command.
 # - `run`: the command line that checks a TLA+ spec, for the real-specs track.
 #   {exe} is the preset's or the archive's executable, {fuzztla} the FuzzTLA checkout, and
 #   {community} and {mailapi} the jars of the Makefile's pins; {dir} the spec's directory, {module} and
@@ -53,6 +54,20 @@ preset = "generic/manyan.toml"
 run = ["{exe}", "-allow-io", "-workers", "{workers}", "-config", "{config}", "{module}"]
 findings = ["manyan"]
 
+[manyan-jit]
+name = "Manyan (JIT)"
+repo = "https://github.com/soasme/manyan"
+language = "C"
+url = "https://github.com/soasme/manyan/releases/download/v0.40.2/manyan-0.40.2-linux-x86_64.tar.gz"
+sha256 = "2750fc5d96a3d53b61462c17dba8df2840bc47e3c20e03b6bae27d8d4ae87859"
+commit = "835b3a77bfe62538c36a5bc1dcdd893a85b2c5d3"
+exe = "manyan"
+note = "The same binary as Manyan, run with `-jit`, its opt-in compiled engine. It is not Manyan's default, so read it beside Manyan, not in its place. Both are pinned to one release (tests/test_checkers.py)."
+preset = "generic/manyan.toml"
+flags = ["-jit"]
+run = ["{exe}", "-jit", "-allow-io", "-workers", "{workers}", "-config", "{config}", "{module}"]
+findings = ["manyan", "manyan-jit"]
+
 [everystate]
 name = "everystate"
 repo = "https://github.com/mattzcarey/everystate"
@@ -81,13 +96,14 @@ run = ["{exe}", "--config", "{config}", "{module}"]
 findings = ["tla-rs"]
 
 [warpspec]
-name = "WarpSpec"
+name = "WarpSpec (CPU)"
 repo = "https://github.com/praveenperera/warpspec"
 language = "Rust"
 build = "warpspec-build"
 preset = "generic/warpspec.toml"
 run = ["{exe}", "check", "--cpu", "--threads", "{workers}", "{module}", "{config}"]
 findings = ["warpspec"]
+note = "The runners have no GPU, so WarpSpec runs its CPU mode (`--cpu`), not the GPU mode its name suggests."
 unstable = "https://github.com/soasme/tlaplus-arena/issues/21"
 
 [ttla]

@@ -31,6 +31,7 @@ GROUP_NAMES = {
     "g-disputed": "disputed",
 }
 JUDGMENT_NAMES = {f"j-{i}": j for i, j in enumerate(JUDGMENTS)}
+DISCLOSED_REPO = "https://github.com/soasme/manyan"
 # Shown on the overview and on Manyan's page; the README and docs/methodology.md say it too.
 DISCLOSURE = (
     "The arena's author, Ju Lin (soasme), also writes Manyan, one of the checkers measured here. "
@@ -1831,7 +1832,7 @@ def checker_page(c: Checker, checkers: dict[str, Checker], data: dict) -> str:
     out.append(versions_of(c, data))
     if c.note:
         out.append(f"<p>{markdown.markdown(c.note).removeprefix('<p>').removesuffix('</p>')}</p>")
-    if c.id == "manyan":
+    if c.repo == DISCLOSED_REPO:
         out.append('<p class="muted"><a href="#disclosure">Disclosure</a></p>')
     for id, title, body in (
         ("performance", "Performance", performance_of(c, checkers, data)),
@@ -1840,7 +1841,7 @@ def checker_page(c: Checker, checkers: dict[str, Checker], data: dict) -> str:
         ("fuzztla", "FuzzTLA report", fuzztla_of(c, data)),
     ):
         out.append(f'<h2 id="{id}">{title}</h2>{body}')
-    if c.id == "manyan":
+    if c.repo == DISCLOSED_REPO:
         out.append(f'<p id="disclosure"><b>Disclosure.</b> {e(DISCLOSURE)}</p>')
     return "".join(out)
 

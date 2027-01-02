@@ -98,6 +98,7 @@ def preset(checker: Checker, directory: Path) -> Path:
     table["executable"] = str((source.parent / table["executable"]).resolve())
     if "files" in table:
         table["files"] = [str((source.parent / f).resolve()) for f in table["files"]]
+    table["arguments"] = [*checker.flags, *table["arguments"]]
     table["apalache"] = False
     path = directory / f"{checker.id}.toml"
     path.write_text("[generic]\n" + "".join(f"{k} = {toml_value(v)}\n" for k, v in table.items()))

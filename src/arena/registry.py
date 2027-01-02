@@ -52,6 +52,8 @@ class Checker:
     run: tuple[str, ...] = ()
     errors: str = "exact"
     findings: tuple[str, ...] = field(default_factory=tuple)
+    # Arguments the conformance track puts before those of the preset's command.
+    flags: tuple[str, ...] = ()
     # A release archive holding the checker, in place of a build by FuzzTLA: its address and
     # digest, the commit it was built from, and the executable's path below its top directory.
     url: str = ""
@@ -114,8 +116,8 @@ class Checker:
         if not self.url:
             return
         RELEASES.mkdir(parents=True, exist_ok=True)
-        archive = RELEASES / f"{self.id}.tar.gz"
-        for attempt in range(3):
+        archive = RELEASES / f"{self.sha256}.tar.gz"  # checkers pinned to one release share its download
+        for attempt in range(0 if archive.exists() else 3):
             try:
                 urllib.request.urlretrieve(self.url, archive)
                 break
@@ -126,6 +128,7 @@ class Checker:
         with archive.open("rb") as file:
             digest = hashlib.file_digest(file, "sha256").hexdigest()
         if digest != self.sha256:
+            archive.unlink()
             raise ValueError(f"{self.url} has sha256 {digest}, not {self.sha256}")
         unpacked = RELEASES / f"{self.id}.tmp"
         shutil.rmtree(unpacked, ignore_errors=True)
@@ -136,7 +139,6 @@ class Checker:
         shutil.rmtree(directory, ignore_errors=True)
         top.rename(directory)
         unpacked.rmdir()
-        archive.unlink()
         if target := self.executable() if self.preset else None:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(directory / self.exe, target)
