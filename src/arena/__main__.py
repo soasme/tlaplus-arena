@@ -269,7 +269,7 @@ def main() -> None:
             )
         )
     elif args.command == "bump":
-        print(bump.latest(checkers[args.checker]))
+        print(bump.latest(checkers[args.checker], checkers))
     elif args.command == "fetch":
         checkers[args.checker].fetch()
     elif args.command == "findings":

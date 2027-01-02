@@ -53,7 +53,16 @@ revision, and the version in the archive name `<id>-<version>-linux-x86_64.tar.g
 sTLA+'s own releases. These are release builds, made by their publishers with
 their own compiler settings, while FuzzTLA builds the others from source, so
 part of a difference in speed can be the build. `make bump CHECKER=manyan` moves a
-checker that comes as a release of its own repository to that repository's latest release.
+checker that comes as a release of its own repository to that repository's latest release,
+and every checker pinned to the same release with it.
+
+Manyan is measured twice, from one release binary: as `Manyan`, with its default engine,
+and as `Manyan (JIT)`, run with `-jit`, its opt-in compiled engine. The two tables are pinned
+to the same release, and the conformance track runs both by the same preset, the second with `-jit`
+added. A finding that both hit is labelled `manyan`; one that only `-jit` hits is labelled `manyan-jit`.
+
+WarpSpec is shown as `WarpSpec (CPU)`: the runners have no GPU, so it runs with
+`--cpu`, and what the arena measures is its CPU mode. Its id stays `warpspec`.
 
 ## Checkers
 

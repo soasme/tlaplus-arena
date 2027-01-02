@@ -1,7 +1,11 @@
+import hashlib
+import io
+
 import pytest
 
+from arena import bump as bump_module
 from arena.bump import bump
-from arena.registry import load
+from arena.registry import ROOT, load
 
 RELEASE = "https://github.com/soasme/manyan/releases/download/v0.40.0"
 FAKE = {
@@ -36,3 +40,16 @@ def test_bump_refuses_a_release_of_another_repository():
     apalache = load()["apalache"]
     with pytest.raises(ValueError, match="not pinned to a release of"):
         bump("", apalache, FAKE, "c" * 40)
+
+
+def test_latest_moves_every_checker_pinned_to_the_same_release(tmp_path, monkeypatch):
+    checkers = load()
+    path = tmp_path / "checkers.toml"
+    path.write_text((ROOT / "checkers.toml").read_text())
+    monkeypatch.setattr(bump_module, "gh", lambda api: FAKE if api.endswith("latest") else {"sha": "c" * 40})
+    monkeypatch.setattr(bump_module.urllib.request, "urlopen", lambda url: io.BytesIO(b"archive"))
+    assert bump_module.latest(checkers["manyan"], checkers, path) == "v0.40.0"
+    moved = load(path)
+    assert moved["manyan"].url == moved["manyan-jit"].url == f"{RELEASE}/manyan-0.40.0-linux-x86_64.tar.gz"
+    assert moved["manyan"].sha256 == moved["manyan-jit"].sha256 == hashlib.sha256(b"archive").hexdigest()
+    assert moved["apalache"] == checkers["apalache"]

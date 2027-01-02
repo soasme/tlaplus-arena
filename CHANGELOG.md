@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-02
+
+- Measure Manyan with `-jit` as its own checker, `Manyan (JIT)`, beside Manyan, from the same release. `make bump` moves both.
+- Show WarpSpec as `WarpSpec (CPU)`: the runners have no GPU, so it runs its CPU mode.
+
 ## 2027-01-01
 
 - Measure Manyan v0.40.2, from its release.
