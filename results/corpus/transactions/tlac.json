@@ -1,0 +1,328 @@
+{
+ "checker": "tlac",
+ "revision": "02fb55033222",
+ "version": "20261226-g02fb550",
+ "tlc": "cc8aa01",
+ "tier": "transactions",
+ "sources": [
+  {
+   "repo": "https://github.com/pingcap/tla-plus",
+   "commit": "da5121c0e04e930360ca9a6efd4c84bc8ce2c0b9",
+   "license": "Apache-2.0"
+  },
+  {
+   "repo": "https://github.com/lorin/snapshot-isolation-tla",
+   "commit": "5a6cd3d3b72f063784f8847731e28f291208231e",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "tla-plus/CollapseRollbacks/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/ConcurrentPercolator/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexMergeHistory": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexOwnerHistoryTest": [
+   "pass",
+   23
+  ],
+  "tla-plus/DDL/FastAddIndexRollback": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexSQLLookupTest": [
+   "pass",
+   2
+  ],
+  "tla-plus/DDL/FastAddIndexSentinel": [
+   "pass",
+   2831
+  ],
+  "tla-plus/DistributedTransaction/Test3": [
+   "pass",
+   1722
+  ],
+  "tla-plus/OptimizedCommitTS/Test2": [
+   "pass",
+   4546
+  ],
+  "tla-plus/Percolator/Test1": [
+   "violation",
+   null
+  ],
+  "tla-plus/Percolator/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/ResolvedTS/MC": [
+   "pass",
+   481533
+  ],
+  "snapshot-isolation-tla/MCMVCC": [
+   "pass",
+   56585
+  ],
+  "snapshot-isolation-tla/MCSSI": [
+   "violation",
+   null
+  ],
+  "snapshot-isolation-tla/MCSequential": [
+   "pass",
+   796184
+  ],
+  "snapshot-isolation-tla/SerializabilityDRefinement": [
+   "pass",
+   140
+  ]
+ },
+ "runs": [
+  {
+   "model": "tla-plus/CollapseRollbacks/Test2",
+   "status": 11,
+   "seconds": 1.688,
+   "cpu_seconds": 2.747,
+   "rss_mb": 94.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/ConcurrentPercolator/Test2",
+   "status": 11,
+   "seconds": 1.546,
+   "cpu_seconds": 2.589,
+   "rss_mb": 96.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexMergeHistory",
+   "status": 6,
+   "seconds": 1.347,
+   "cpu_seconds": 2.117,
+   "rss_mb": 74.8,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "FastAddIndexMergeHistory | exit 6 | Error: internal error: C errored where TLC did not | ? | trace 0 states | build 1.0s search ?s",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexOwnerHistoryTest",
+   "status": 0,
+   "seconds": 2.14,
+   "cpu_seconds": 4.728,
+   "rss_mb": 105.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexRollback",
+   "status": 11,
+   "seconds": 0.958,
+   "cpu_seconds": 1.564,
+   "rss_mb": 81.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexSQLLookupTest",
+   "status": 6,
+   "seconds": 1.546,
+   "cpu_seconds": 2.524,
+   "rss_mb": 88.2,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "FastAddIndexSQLLookupTest | exit 6 | Error: internal error: C errored where TLC did not | ? | trace 0 states | build 1.2s search ?s",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexSentinel",
+   "status": 0,
+   "seconds": 1.732,
+   "cpu_seconds": 3.392,
+   "rss_mb": 98.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/DistributedTransaction/Test3",
+   "status": 0,
+   "seconds": 2.809,
+   "cpu_seconds": 5.398,
+   "rss_mb": 177.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/OptimizedCommitTS/Test2",
+   "status": 0,
+   "seconds": 1.6,
+   "cpu_seconds": 2.669,
+   "rss_mb": 93.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/Percolator/Test1",
+   "status": 11,
+   "seconds": 1.969,
+   "cpu_seconds": 4.128,
+   "rss_mb": 84.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/Percolator/Test2",
+   "status": 11,
+   "seconds": 1.542,
+   "cpu_seconds": 2.516,
+   "rss_mb": 85.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/ResolvedTS/MC",
+   "status": 0,
+   "seconds": 1.577,
+   "cpu_seconds": 3.396,
+   "rss_mb": 81.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCMVCC",
+   "status": 0,
+   "seconds": 1.853,
+   "cpu_seconds": 3.331,
+   "rss_mb": 80.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCSSI",
+   "status": 4,
+   "seconds": 0.196,
+   "cpu_seconds": 0.267,
+   "rss_mb": 47.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "MCSSI | refused | failed: tlc2.tool.ConfigFileException: TLC found an error in the configuration file at line 22 | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCSequential",
+   "status": 0,
+   "seconds": 3.344,
+   "cpu_seconds": 9.99,
+   "rss_mb": 184.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "snapshot-isolation-tla/SerializabilityDRefinement",
+   "status": 4,
+   "seconds": 0.21,
+   "cpu_seconds": 0.297,
+   "rss_mb": 47.7,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "SerializabilityDRefinement | refused | failed: tlc2.tool.ConfigFileException: TLC found an error in the configuration file at line 22 | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "tla-plus/CollapseRollbacks/Test2": 300.0,
+  "tla-plus/ConcurrentPercolator/Test2": 300.0,
+  "tla-plus/DDL/FastAddIndexMergeHistory": 300.0,
+  "tla-plus/DDL/FastAddIndexOwnerHistoryTest": 300.0,
+  "tla-plus/DDL/FastAddIndexRollback": 300.0,
+  "tla-plus/DDL/FastAddIndexSQLLookupTest": 300.0,
+  "tla-plus/DDL/FastAddIndexSentinel": 300.0,
+  "tla-plus/DistributedTransaction/Test3": 300.0,
+  "tla-plus/OptimizedCommitTS/Test2": 300.0,
+  "tla-plus/Percolator/Test1": 300.0,
+  "tla-plus/Percolator/Test2": 300.0,
+  "tla-plus/ResolvedTS/MC": 300.0,
+  "snapshot-isolation-tla/MCMVCC": 300.0,
+  "snapshot-isolation-tla/MCSSI": 300.0,
+  "snapshot-isolation-tla/MCSequential": 510,
+  "snapshot-isolation-tla/SerializabilityDRefinement": 300.0
+ },
+ "notes": {
+  "tla-plus/CollapseRollbacks/Test2": "deadlock (as configured)",
+  "tla-plus/ConcurrentPercolator/Test2": "deadlock (as configured)",
+  "tla-plus/DDL/FastAddIndexMergeHistory": "deadlock (as configured)",
+  "tla-plus/DDL/FastAddIndexRollback": "deadlock (as configured)",
+  "tla-plus/Percolator/Test1": "deadlock (as configured)",
+  "tla-plus/Percolator/Test2": "deadlock (as configured)"
+ }
+}

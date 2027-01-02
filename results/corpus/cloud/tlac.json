@@ -1,0 +1,205 @@
+{
+ "checker": "tlac",
+ "revision": "02fb55033222",
+ "version": "20261226-g02fb550",
+ "tlc": "cc8aa01",
+ "tier": "cloud",
+ "sources": [
+  {
+   "repo": "https://github.com/Vanlightly/s3-wal-collection",
+   "commit": "d7a27fd742550cb3164fb844b3a561bdde8c7441",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Vanlightly/table-formats-tlaplus",
+   "commit": "6ba20c1291b6868bb3145c9ba7ce33340eea9128",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/muratdem/MDBTLA",
+   "commit": "39ba8ba327c57366e82f7aee970f2c1e366e94b7",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": [
+   "pass",
+   75793
+  ],
+  "s3-wal-collection/s2c/S2C": [
+   "pass",
+   684441
+  ],
+  "s3-wal-collection/walgit/Walgit": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/ClientCentricTests": [
+   "pass",
+   801
+  ],
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/Storage": [
+   "violation",
+   null
+  ],
+  "MDBTLA/SingleLog/MDBLinearizability": [
+   "pass",
+   2247
+  ]
+ },
+ "runs": [
+  {
+   "model": "s3-wal-collection/jay-jamieson-objwal/ObjWAL",
+   "status": 0,
+   "seconds": 8.859,
+   "cpu_seconds": 22.784,
+   "rss_mb": 222.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "s3-wal-collection/s2c/S2C",
+   "status": 0,
+   "seconds": 4.717,
+   "cpu_seconds": 7.021,
+   "rss_mb": 146.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "s3-wal-collection/walgit/Walgit",
+   "status": 12,
+   "seconds": 1.741,
+   "cpu_seconds": 3.183,
+   "rss_mb": 159.2,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "table-formats-tlaplus/delta-lake/basic_cow/delta_lake",
+   "status": 11,
+   "seconds": 1.636,
+   "cpu_seconds": 2.564,
+   "rss_mb": 89.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi",
+   "status": 11,
+   "seconds": 1.673,
+   "cpu_seconds": 3.024,
+   "rss_mb": 130.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/ClientCentricTests",
+   "status": 0,
+   "seconds": 11.508,
+   "cpu_seconds": 13.759,
+   "rss_mb": 388.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/MCMultiShardTxn",
+   "status": 11,
+   "seconds": 2.195,
+   "cpu_seconds": 4.928,
+   "rss_mb": 127.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/Storage",
+   "status": 75,
+   "seconds": 2.996,
+   "cpu_seconds": 3.686,
+   "rss_mb": 105.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Storage | exit 75 | Error: TLC threw an unexpected exception | 1807 distinct states found | trace 5 states | build 2.5s search ?s",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "MDBTLA/SingleLog/MDBLinearizability",
+   "status": 4,
+   "seconds": 0.567,
+   "cpu_seconds": 0.54,
+   "rss_mb": 64.9,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "MDBLinearizability | refused | failed: util.Assert$TLCRuntimeException: The constraint ALIAS specified in the configuration file | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": 300.0,
+  "s3-wal-collection/s2c/S2C": 550,
+  "s3-wal-collection/walgit/Walgit": 300.0,
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": 300.0,
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": 300.0,
+  "MDBTLA/MultiShardTxn/ClientCentricTests": 300.0,
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": 300.0,
+  "MDBTLA/MultiShardTxn/Storage": 300.0,
+  "MDBTLA/SingleLog/MDBLinearizability": 300.0
+ },
+ "notes": {
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": "deadlock (as configured)",
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/Storage": "deadlock (as configured)"
+ }
+}

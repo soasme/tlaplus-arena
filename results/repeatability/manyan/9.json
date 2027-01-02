@@ -1,0 +1,470 @@
+{
+ "checker": "manyan",
+ "revision": "835b3a77bfe6",
+ "version": "0.40.2",
+ "tlc": "cc8aa01",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2027-01-02",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/53210253505",
+ "workers": [
+  1,
+  4,
+  8
+ ],
+ "repeats": 20,
+ "timeout": 300.0,
+ "total": 159,
+ "models": [
+  {
+   "model": "CoffeeCan/CoffeeCan100Beans",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      5150,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      5150,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      5150,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "FiniteMonotonic/MCDistributedReplicatedLog",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      13,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      13,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      13,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "LearnProofs/MCFindHighest",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      742,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      742,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      742,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatEvenBoxes",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      48,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      48,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      48,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Paxos/MCPaxos",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      25,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      25,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      25,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSoloLightUnknown",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SlushProtocol/SlushSmall",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      274678,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      274678,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      274678,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/PrintValues",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecifyingSystems/SimpleMath/SimpleMath",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "TeachingConcurrency/SimpleRegular",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      277726,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      277726,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      277726,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "allocator/AllocatorRefinement",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      1690,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      1690,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      1690,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "byihive/VoucherCancel",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4199,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4199,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4199,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "dag-consensus/TLCSailfish1",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      109604,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      109604,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      109604,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "glowingRaccoon/clean",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      63,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      63,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      63,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "sums_even/MC_sums_even",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  }
+ ]
+}

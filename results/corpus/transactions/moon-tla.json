@@ -1,0 +1,328 @@
+{
+ "checker": "moon-tla",
+ "revision": "37a60328feda",
+ "version": "20261226-g37a6032",
+ "tlc": "cc8aa01",
+ "tier": "transactions",
+ "sources": [
+  {
+   "repo": "https://github.com/pingcap/tla-plus",
+   "commit": "da5121c0e04e930360ca9a6efd4c84bc8ce2c0b9",
+   "license": "Apache-2.0"
+  },
+  {
+   "repo": "https://github.com/lorin/snapshot-isolation-tla",
+   "commit": "5a6cd3d3b72f063784f8847731e28f291208231e",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "tla-plus/CollapseRollbacks/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/ConcurrentPercolator/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexMergeHistory": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexOwnerHistoryTest": [
+   "pass",
+   23
+  ],
+  "tla-plus/DDL/FastAddIndexRollback": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexSQLLookupTest": [
+   "pass",
+   2
+  ],
+  "tla-plus/DDL/FastAddIndexSentinel": [
+   "pass",
+   2831
+  ],
+  "tla-plus/DistributedTransaction/Test3": [
+   "pass",
+   1722
+  ],
+  "tla-plus/OptimizedCommitTS/Test2": [
+   "pass",
+   4546
+  ],
+  "tla-plus/Percolator/Test1": [
+   "violation",
+   null
+  ],
+  "tla-plus/Percolator/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/ResolvedTS/MC": [
+   "pass",
+   481533
+  ],
+  "snapshot-isolation-tla/MCMVCC": [
+   "pass",
+   56585
+  ],
+  "snapshot-isolation-tla/MCSSI": [
+   "violation",
+   null
+  ],
+  "snapshot-isolation-tla/MCSequential": [
+   "pass",
+   796184
+  ],
+  "snapshot-isolation-tla/SerializabilityDRefinement": [
+   "pass",
+   140
+  ]
+ },
+ "runs": [
+  {
+   "model": "tla-plus/CollapseRollbacks/Test2",
+   "status": 1,
+   "seconds": 0.155,
+   "cpu_seconds": 0.154,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "  /\\ key_data = <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1]}>>\n  /\\ key_lock = <<{[ts |-> 3, primary |-> 2]}, {}>>\n  /\\ key_write = <<<<[ts |-> 2, type |-> \"write\", start_ts |-> 1, is_deleted |-> FALSE]>>, <<[ts |-> 2, type |-> \"write\", start_ts |-> 1, is_deleted |-> FALSE]>>>>\n  /\\ key_last_read_ts = <<0, 0>>\n  /\\ key_si = <<TRUE, TRUE>>\n  [diff] client_key: (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {1, 2}, primary |-> 2, secondary |-> {1}]) -> (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {2}, primary |-> 2, secondary |-> {1}]); key_data: <<{[ts |-> 1]}, {[ts |-> 1]}>> -> <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1]}>>; key_lock: <<{}, {}>> -> <<{[ts |-> 3, primary |-> 2]}, {}>>\nState 12: <ClientOp(c2)>\n  /\\ next_ts = 3\n  /\\ client_state = (c1 :> \"committed\" @@ c2 :> \"prewriting\")\n  /\\ client_ts = (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 0])\n  /\\ client_key = (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {}, primary |-> 2, secondary |-> {1}])\n  /\\ key_data = <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1], [ts |-> 3]}>>\n  /\\ key_lock = <<{[ts |-> 3, primary |-> 2]}, {[ts |-> 3, primary |-> 2]}>>\n  /\\ key_write = <<<<[ts |-> 2, type |-> \"write\", start_ts |-> 1, is_deleted |-> FALSE]>>, <<[ts |-> 2, type |-> \"write\", start_ts |-> 1, is_deleted |-> FALSE]>>>>\n  /\\ key_last_read_ts = <<0, 0>>\n  /\\ key_si = <<TRUE, TRUE>>\n  [diff] client_key: (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {2}, primary |-> 2, secondary |-> {1}]) -> (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {}, primary |-> 2, secondary |-> {1}]); key_data: <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1]}>> -> <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1], [ts |-> 3]}>>; key_lock: <<{[ts |-> 3, primary |-> 2]}, {}>> -> <<{[ts |-> 3, primary |-> 2]}, {[ts |-> 3, primary |-> 2]}>>\nState 13: <ClientOp(c2)>\n  /\\ next_ts = 4\n  /\\ client_state = (c1 :> \"committed\" @@ c2 :> \"committing\")\n  /\\ client_ts = (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 4])\n  /\\ client_key = (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {}, primary |-> 2, secondary |-> {1}])\n  /\\ key_data = <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1], [ts |-> 3]}>>\n  /\\ key_lock = <<{[ts |-> 3, primary |-> 2]}, {[ts |-> 3, primary |-> 2]}>>\n  /\\ key_write = <<<<[ts |-> 2, type |-> \"write\", start_ts |-> 1, is_deleted |-> FALSE]>>, <<[ts |-> 2, type |-> \"write\", start_ts |-> 1, is_deleted |-> FALSE]>>>>\n  /\\ key_last_read_ts = <<0, 0>>\n  /\\ key_si = <<TRUE, TRUE>>\n  [diff] next_ts: 3 -> 4; client_state: (c1 :> \"committed\" @@ c2 :> \"prewriting\") -> (c1 :> \"committed\" @@ c2 :> \"committing\"); client_ts: (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 0]) -> (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 4])\nState 14: <ClientOp(c2)>\n  /\\ next_ts = 4\n  /\\ client_state = (c1 :> \"committed\" @@ c2 :> \"committed\")\n  /\\ client_ts = (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 4])\n  /\\ client_key = (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {}, primary |-> 2, secondary |-> {1}])\n  /\\ key_data = <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1], [ts |-> 3]}>>\n  /\\ key_lock = <<{[ts |-> 3, primary |-> 2]}, {}>>\n  /\\ key_write = <<<<[ts |-> 2, type |-> \"write\", start_ts |-> 1, is_deleted |-> FALSE]>>, <<[ts |-> 2, type |-> \"write\", start_ts |-> 1, is_deleted |-> FALSE], [ts |-> 4, type |-> \"write\", start_ts |-> 3, is_deleted |-> FALSE]>>>>\n  /\\ key_last_read_ts = <<0, 0>>\n  /\\ key_si = <<TRUE, TRUE>>\n  [diff] client_state: (c1 :> \"committed\" @@ c2 :> \"committing\") -> (c1 :> \"committed\" @@ c2 :> \"committed\"); key_lock: <<{[ts |-> 3, primary |-> 2]}, {[ts |-> 3, primary |-> 2]}>> -> <<{[ts |-> 3, primary |-> 2]}, {}>>; key_write: <<<<[ts |-> 2, type |-> \"write\", start_ts |-> 1, is_deleted |-> FALSE]>>, <<[ts |-> 2, type |-> \"write\", start_ts |-> 1, is_deleted |-> FALSE]>>>> -> <<<<[ts |-> 2, type |-> \"write\", start_ts |-> 1, is_deleted |-> FALSE]>>, <<[ts |-> 2, type |-> \"write\", start_ts |-> 1, is_deleted |-> FALSE], [ts |-> 4, type |-> \"write\", start_ts |-> 3, is_deleted |-> FALSE]>>>>\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/ConcurrentPercolator/Test2",
+   "status": 1,
+   "seconds": 0.153,
+   "cpu_seconds": 0.153,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "  /\\ key_data = <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1]}>>\n  /\\ key_lock = <<{[ts |-> 3, primary |-> 2]}, {}>>\n  /\\ key_write = <<<<[ts |-> 2, type |-> \"write\", start_ts |-> 1]>>, <<[ts |-> 2, type |-> \"write\", start_ts |-> 1]>>>>\n  /\\ key_last_read_ts = <<0, 0>>\n  /\\ key_si = <<TRUE, TRUE>>\n  [diff] client_key: (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {1, 2}, primary |-> 2, secondary |-> {1}]) -> (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {2}, primary |-> 2, secondary |-> {1}]); key_data: <<{[ts |-> 1]}, {[ts |-> 1]}>> -> <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1]}>>; key_lock: <<{}, {}>> -> <<{[ts |-> 3, primary |-> 2]}, {}>>\nState 12: <ClientOp(c2)>\n  /\\ next_ts = 3\n  /\\ client_state = (c1 :> \"committed\" @@ c2 :> \"prewriting\")\n  /\\ client_ts = (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 0])\n  /\\ client_key = (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {}, primary |-> 2, secondary |-> {1}])\n  /\\ key_data = <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1], [ts |-> 3]}>>\n  /\\ key_lock = <<{[ts |-> 3, primary |-> 2]}, {[ts |-> 3, primary |-> 2]}>>\n  /\\ key_write = <<<<[ts |-> 2, type |-> \"write\", start_ts |-> 1]>>, <<[ts |-> 2, type |-> \"write\", start_ts |-> 1]>>>>\n  /\\ key_last_read_ts = <<0, 0>>\n  /\\ key_si = <<TRUE, TRUE>>\n  [diff] client_key: (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {2}, primary |-> 2, secondary |-> {1}]) -> (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {}, primary |-> 2, secondary |-> {1}]); key_data: <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1]}>> -> <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1], [ts |-> 3]}>>; key_lock: <<{[ts |-> 3, primary |-> 2]}, {}>> -> <<{[ts |-> 3, primary |-> 2]}, {[ts |-> 3, primary |-> 2]}>>\nState 13: <ClientOp(c2)>\n  /\\ next_ts = 4\n  /\\ client_state = (c1 :> \"committed\" @@ c2 :> \"committing\")\n  /\\ client_ts = (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 4])\n  /\\ client_key = (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {}, primary |-> 2, secondary |-> {1}])\n  /\\ key_data = <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1], [ts |-> 3]}>>\n  /\\ key_lock = <<{[ts |-> 3, primary |-> 2]}, {[ts |-> 3, primary |-> 2]}>>\n  /\\ key_write = <<<<[ts |-> 2, type |-> \"write\", start_ts |-> 1]>>, <<[ts |-> 2, type |-> \"write\", start_ts |-> 1]>>>>\n  /\\ key_last_read_ts = <<0, 0>>\n  /\\ key_si = <<TRUE, TRUE>>\n  [diff] next_ts: 3 -> 4; client_state: (c1 :> \"committed\" @@ c2 :> \"prewriting\") -> (c1 :> \"committed\" @@ c2 :> \"committing\"); client_ts: (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 0]) -> (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 4])\nState 14: <ClientOp(c2)>\n  /\\ next_ts = 4\n  /\\ client_state = (c1 :> \"committed\" @@ c2 :> \"committed\")\n  /\\ client_ts = (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 4])\n  /\\ client_key = (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {}, primary |-> 2, secondary |-> {1}])\n  /\\ key_data = <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1], [ts |-> 3]}>>\n  /\\ key_lock = <<{[ts |-> 3, primary |-> 2]}, {}>>\n  /\\ key_write = <<<<[ts |-> 2, type |-> \"write\", start_ts |-> 1]>>, <<[ts |-> 2, type |-> \"write\", start_ts |-> 1], [ts |-> 4, type |-> \"write\", start_ts |-> 3]>>>>\n  /\\ key_last_read_ts = <<0, 0>>\n  /\\ key_si = <<TRUE, TRUE>>\n  [diff] client_state: (c1 :> \"committed\" @@ c2 :> \"committing\") -> (c1 :> \"committed\" @@ c2 :> \"committed\"); key_lock: <<{[ts |-> 3, primary |-> 2]}, {[ts |-> 3, primary |-> 2]}>> -> <<{[ts |-> 3, primary |-> 2]}, {}>>; key_write: <<<<[ts |-> 2, type |-> \"write\", start_ts |-> 1]>>, <<[ts |-> 2, type |-> \"write\", start_ts |-> 1]>>>> -> <<<<[ts |-> 2, type |-> \"write\", start_ts |-> 1]>>, <<[ts |-> 2, type |-> \"write\", start_ts |-> 1], [ts |-> 4, type |-> \"write\", start_ts |-> 3]>>>>\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexMergeHistory",
+   "status": 1,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "Module: FastAddIndexMergeHistory\nStatus: Deadlock reached (no enabled Next transition)\nStats:  distinct_states=18, states_generated=18, diameter=2, transitions=9\nInvariants: TypeOK, ReplayableHistoryCorrect, NormalOwnerCorrect, ReplayCountCorrect, SkippedHistoryRetired, NonReplayableHistoryRetained\n\nCounterexample Trace (2 states):\nState 1: <Initial predicate>\n  /\\ phase = \"pending\"\n  /\\ historyCase = \"dOnly\"\n  /\\ normalOwner = 2\n  /\\ tempPresent = TRUE\n  /\\ replayedCount = 0\nState 2: <Action>\n  /\\ phase = \"done\"\n  /\\ historyCase = \"dOnly\"\n  /\\ normalOwner = 2\n  /\\ tempPresent = TRUE\n  /\\ replayedCount = 0\n  [diff] phase: \"pending\" -> \"done\"\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexOwnerHistoryTest",
+   "status": 0,
+   "seconds": 0.006,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexRollback",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "  /\\ rollbackVer = 1\n  /\\ stepOutcomeVer = 1\n  /\\ loaded = (0 :> 3 @@ 1 :> 2)\n  /\\ removalVer = 3\n  /\\ indexPresent = FALSE\n  /\\ preexistingMarker = \"b\"\n  /\\ rollbackWriteMarker = \"none\"\n  /\\ rollbackWriteState = \"none\"\n  [diff] loaded: (0 :> 2 @@ 1 :> 2) -> (0 :> 3 @@ 1 :> 2)\nState 13: <SyncRemovalNode(1)>\n  /\\ step = \"RemovalPublished\"\n  /\\ job = \"RollbackDone\"\n  /\\ indexState = \"None\"\n  /\\ backfillState = \"Running\"\n  /\\ conversionCalls = 1\n  /\\ rollbackVer = 1\n  /\\ stepOutcomeVer = 1\n  /\\ loaded = (0 :> 3 @@ 1 :> 3)\n  /\\ removalVer = 3\n  /\\ indexPresent = FALSE\n  /\\ preexistingMarker = \"b\"\n  /\\ rollbackWriteMarker = \"none\"\n  /\\ rollbackWriteState = \"none\"\n  [diff] loaded: (0 :> 3 @@ 1 :> 2) -> (0 :> 3 @@ 1 :> 3)\nState 14: <FinishRemovalSync>\n  /\\ step = \"Done\"\n  /\\ job = \"RollbackDone\"\n  /\\ indexState = \"None\"\n  /\\ backfillState = \"Running\"\n  /\\ conversionCalls = 1\n  /\\ rollbackVer = 1\n  /\\ stepOutcomeVer = 1\n  /\\ loaded = (0 :> 3 @@ 1 :> 3)\n  /\\ removalVer = 3\n  /\\ indexPresent = FALSE\n  /\\ preexistingMarker = \"b\"\n  /\\ rollbackWriteMarker = \"none\"\n  /\\ rollbackWriteState = \"none\"\n  [diff] step: \"RemovalPublished\" -> \"Done\"\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexSQLLookupTest",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexSentinel",
+   "status": 0,
+   "seconds": 0.261,
+   "cpu_seconds": 0.261,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/DistributedTransaction/Test3",
+   "status": 0,
+   "seconds": 0.341,
+   "cpu_seconds": 0.341,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/OptimizedCommitTS/Test2",
+   "status": 0,
+   "seconds": 0.167,
+   "cpu_seconds": 0.167,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/Percolator/Test1",
+   "status": 1,
+   "seconds": 10.099,
+   "cpu_seconds": 10.099,
+   "rss_mb": 67.6,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "Module: Test1\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=810959, diameter=17, transitions=810958\nInvariants: TypeInvariant, WriteConsistency, LockConsistency, CommittedConsistency, AbortedConsistency, SnapshotIsolation\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/Percolator/Test2",
+   "status": 1,
+   "seconds": 0.072,
+   "cpu_seconds": 0.072,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "  /\\ key_data = <<{[ts |-> 1]}, {[ts |-> 1], [ts |-> 3]}>>\n  /\\ key_lock = <<{}, {[ts |-> 3, primary |-> 2]}>>\n  /\\ key_write = <<<<[ts |-> 2, start_ts |-> 1]>>, <<[ts |-> 2, start_ts |-> 1]>>>>\n  /\\ key_last_read_ts = <<0, 0>>\n  /\\ key_si = <<TRUE, TRUE>>\n  [diff] client_key: (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {1, 2}, primary |-> 2, secondary |-> {1}]) -> (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {1}, primary |-> 2, secondary |-> {1}]); key_data: <<{[ts |-> 1]}, {[ts |-> 1]}>> -> <<{[ts |-> 1]}, {[ts |-> 1], [ts |-> 3]}>>; key_lock: <<{}, {}>> -> <<{}, {[ts |-> 3, primary |-> 2]}>>\nState 12: <ClientOp(c2)>\n  /\\ next_ts = 3\n  /\\ client_state = (c1 :> \"committed\" @@ c2 :> \"prewriting\")\n  /\\ client_ts = (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 0])\n  /\\ client_key = (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {}, primary |-> 2, secondary |-> {1}])\n  /\\ key_data = <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1], [ts |-> 3]}>>\n  /\\ key_lock = <<{[ts |-> 3, primary |-> 2]}, {[ts |-> 3, primary |-> 2]}>>\n  /\\ key_write = <<<<[ts |-> 2, start_ts |-> 1]>>, <<[ts |-> 2, start_ts |-> 1]>>>>\n  /\\ key_last_read_ts = <<0, 0>>\n  /\\ key_si = <<TRUE, TRUE>>\n  [diff] client_key: (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {1}, primary |-> 2, secondary |-> {1}]) -> (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {}, primary |-> 2, secondary |-> {1}]); key_data: <<{[ts |-> 1]}, {[ts |-> 1], [ts |-> 3]}>> -> <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1], [ts |-> 3]}>>; key_lock: <<{}, {[ts |-> 3, primary |-> 2]}>> -> <<{[ts |-> 3, primary |-> 2]}, {[ts |-> 3, primary |-> 2]}>>\nState 13: <ClientOp(c2)>\n  /\\ next_ts = 4\n  /\\ client_state = (c1 :> \"committed\" @@ c2 :> \"committing\")\n  /\\ client_ts = (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 4])\n  /\\ client_key = (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {}, primary |-> 2, secondary |-> {1}])\n  /\\ key_data = <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1], [ts |-> 3]}>>\n  /\\ key_lock = <<{[ts |-> 3, primary |-> 2]}, {[ts |-> 3, primary |-> 2]}>>\n  /\\ key_write = <<<<[ts |-> 2, start_ts |-> 1]>>, <<[ts |-> 2, start_ts |-> 1]>>>>\n  /\\ key_last_read_ts = <<0, 0>>\n  /\\ key_si = <<TRUE, TRUE>>\n  [diff] next_ts: 3 -> 4; client_state: (c1 :> \"committed\" @@ c2 :> \"prewriting\") -> (c1 :> \"committed\" @@ c2 :> \"committing\"); client_ts: (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 0]) -> (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 4])\nState 14: <ClientOp(c2)>\n  /\\ next_ts = 4\n  /\\ client_state = (c1 :> \"committed\" @@ c2 :> \"committed\")\n  /\\ client_ts = (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 4])\n  /\\ client_key = (c1 :> [pending |-> {}, primary |-> 1, secondary |-> {2}] @@ c2 :> [pending |-> {}, primary |-> 2, secondary |-> {1}])\n  /\\ key_data = <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1], [ts |-> 3]}>>\n  /\\ key_lock = <<{[ts |-> 3, primary |-> 2]}, {}>>\n  /\\ key_write = <<<<[ts |-> 2, start_ts |-> 1]>>, <<[ts |-> 2, start_ts |-> 1], [ts |-> 4, start_ts |-> 3]>>>>\n  /\\ key_last_read_ts = <<0, 0>>\n  /\\ key_si = <<TRUE, TRUE>>\n  [diff] client_state: (c1 :> \"committed\" @@ c2 :> \"committing\") -> (c1 :> \"committed\" @@ c2 :> \"committed\"); key_lock: <<{[ts |-> 3, primary |-> 2]}, {[ts |-> 3, primary |-> 2]}>> -> <<{[ts |-> 3, primary |-> 2]}, {}>>; key_write: <<<<[ts |-> 2, start_ts |-> 1]>>, <<[ts |-> 2, start_ts |-> 1]>>>> -> <<<<[ts |-> 2, start_ts |-> 1]>>, <<[ts |-> 2, start_ts |-> 1], [ts |-> 4, start_ts |-> 3]>>>>\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/ResolvedTS/MC",
+   "status": 1,
+   "seconds": 9.964,
+   "cpu_seconds": 9.962,
+   "rss_mb": 122.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: MC\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=674095, diameter=15, transitions=674094\nInvariants: RTTypeOK, CommitConsistency, ResolvedConsistency\nProperties: ResolveLiveness\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCMVCC",
+   "status": 2,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected '==' at line 8:3, got Star",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCSSI",
+   "status": 2,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "expected '==' at line 8:3, got Star",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCSequential",
+   "status": 1,
+   "seconds": 5.713,
+   "cpu_seconds": 5.713,
+   "rss_mb": 140.0,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: MCSequential\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=228553, diameter=7, transitions=223369\nInvariants: TypeOk, TypeOkH, ReadLastWrite, SuccessiveReads\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "snapshot-isolation-tla/SerializabilityDRefinement",
+   "status": 2,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "ALIAS 'Alias' must name a zero-argument operator",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "tla-plus/CollapseRollbacks/Test2": 300.0,
+  "tla-plus/ConcurrentPercolator/Test2": 300.0,
+  "tla-plus/DDL/FastAddIndexMergeHistory": 300.0,
+  "tla-plus/DDL/FastAddIndexOwnerHistoryTest": 300.0,
+  "tla-plus/DDL/FastAddIndexRollback": 300.0,
+  "tla-plus/DDL/FastAddIndexSQLLookupTest": 300.0,
+  "tla-plus/DDL/FastAddIndexSentinel": 300.0,
+  "tla-plus/DistributedTransaction/Test3": 300.0,
+  "tla-plus/OptimizedCommitTS/Test2": 300.0,
+  "tla-plus/Percolator/Test1": 300.0,
+  "tla-plus/Percolator/Test2": 300.0,
+  "tla-plus/ResolvedTS/MC": 300.0,
+  "snapshot-isolation-tla/MCMVCC": 300.0,
+  "snapshot-isolation-tla/MCSSI": 300.0,
+  "snapshot-isolation-tla/MCSequential": 510,
+  "snapshot-isolation-tla/SerializabilityDRefinement": 300.0
+ },
+ "notes": {
+  "tla-plus/CollapseRollbacks/Test2": "deadlock (as configured)",
+  "tla-plus/ConcurrentPercolator/Test2": "deadlock (as configured)",
+  "tla-plus/DDL/FastAddIndexMergeHistory": "deadlock (as configured)",
+  "tla-plus/DDL/FastAddIndexRollback": "deadlock (as configured)",
+  "tla-plus/Percolator/Test1": "deadlock (as configured)",
+  "tla-plus/Percolator/Test2": "deadlock (as configured)"
+ }
+}

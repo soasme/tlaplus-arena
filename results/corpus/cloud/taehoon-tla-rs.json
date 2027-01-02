@@ -1,0 +1,205 @@
+{
+ "checker": "taehoon-tla-rs",
+ "revision": "5c63f2227667",
+ "version": "0.0.2",
+ "tlc": "cc8aa01",
+ "tier": "cloud",
+ "sources": [
+  {
+   "repo": "https://github.com/Vanlightly/s3-wal-collection",
+   "commit": "d7a27fd742550cb3164fb844b3a561bdde8c7441",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Vanlightly/table-formats-tlaplus",
+   "commit": "6ba20c1291b6868bb3145c9ba7ce33340eea9128",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/muratdem/MDBTLA",
+   "commit": "39ba8ba327c57366e82f7aee970f2c1e366e94b7",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": [
+   "pass",
+   75793
+  ],
+  "s3-wal-collection/s2c/S2C": [
+   "pass",
+   684441
+  ],
+  "s3-wal-collection/walgit/Walgit": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/ClientCentricTests": [
+   "pass",
+   801
+  ],
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/Storage": [
+   "violation",
+   null
+  ],
+  "MDBTLA/SingleLog/MDBLinearizability": [
+   "pass",
+   2247
+  ]
+ },
+ "runs": [
+  {
+   "model": "s3-wal-collection/jay-jamieson-objwal/ObjWAL",
+   "status": 0,
+   "seconds": 3.57,
+   "cpu_seconds": 3.569,
+   "rss_mb": 30.4,
+   "states": 75793,
+   "outcome": "agree",
+   "output": "",
+   "generated": 190893,
+   "depth": 44,
+   "got": "pass"
+  },
+  {
+   "model": "s3-wal-collection/s2c/S2C",
+   "status": 0,
+   "seconds": 53.064,
+   "cpu_seconds": 53.061,
+   "rss_mb": 101.0,
+   "states": 684441,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2058641,
+   "depth": 82,
+   "got": "pass"
+  },
+  {
+   "model": "s3-wal-collection/walgit/Walgit",
+   "status": 12,
+   "seconds": 0.01,
+   "cpu_seconds": 0.01,
+   "rss_mb": 30.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "table-formats-tlaplus/delta-lake/basic_cow/delta_lake",
+   "status": 11,
+   "seconds": 0.339,
+   "cpu_seconds": 0.338,
+   "rss_mb": 30.9,
+   "states": 39713,
+   "outcome": "agree",
+   "output": "",
+   "generated": 74506,
+   "depth": 10,
+   "got": "violation"
+  },
+  {
+   "model": "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi",
+   "status": 11,
+   "seconds": 0.359,
+   "cpu_seconds": 0.359,
+   "rss_mb": 30.9,
+   "states": 24565,
+   "outcome": "agree",
+   "output": "",
+   "generated": 41309,
+   "depth": 14,
+   "got": "violation"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/ClientCentricTests",
+   "status": 0,
+   "seconds": 2.005,
+   "cpu_seconds": 2.005,
+   "rss_mb": 160.7,
+   "states": 801,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1602,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/MCMultiShardTxn",
+   "status": 11,
+   "seconds": 1.063,
+   "cpu_seconds": 1.062,
+   "rss_mb": 49.8,
+   "states": 10776,
+   "outcome": "agree",
+   "output": "",
+   "generated": 31328,
+   "depth": 10,
+   "got": "violation"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/Storage",
+   "status": 151,
+   "seconds": 0.006,
+   "cpu_seconds": 0.006,
+   "rss_mb": 30.9,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "TLC2 Version 2026.11.19.180144 (rev: bc1b506)\nRunning breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 4 cores with 5461MB heap and 64MB offheap memory [pid: 2490] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).\nStarting SANY...\nParsing file /tmp/tmpaileco0u/spec/Storage.tla\nParsing file <standard-modules>/Sequences.tla\nParsing file <standard-modules>/Naturals.tla\nParsing file <standard-modules>/Integers.tla\nParsing file /tmp/tmpaileco0u/spec/Util.tla\nParsing file <standard-modules>/TLC.tla\nParsing file /tmp/tmpaileco0u/spec/Functions.tla\nParsing file <standard-modules>/FiniteSets.tla\nParsing file /tmp/tmpaileco0u/spec/Folds.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSets\nSemantic processing of module Util\nSemantic processing of module TLC\nSemantic processing of module Storage\nLinting of module Folds\nLinting of module Functions\nLinting of module Util\nLinting of module Storage\nSANY finished.\nStarting... (2026-12-31 01:42:18)\nThe configuration file substitutes for SetStableTimestamp with the undefined identifier FALSE.\nFinished in 4ms at (2026-12-31 01:42:18)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MDBTLA/SingleLog/MDBLinearizability",
+   "status": 0,
+   "seconds": 1.573,
+   "cpu_seconds": 1.573,
+   "rss_mb": 30.9,
+   "states": 2247,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21748,
+   "depth": 9,
+   "got": "pass"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": 300.0,
+  "s3-wal-collection/s2c/S2C": 550,
+  "s3-wal-collection/walgit/Walgit": 300.0,
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": 300.0,
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": 300.0,
+  "MDBTLA/MultiShardTxn/ClientCentricTests": 300.0,
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": 300.0,
+  "MDBTLA/MultiShardTxn/Storage": 300.0,
+  "MDBTLA/SingleLog/MDBLinearizability": 300.0
+ },
+ "notes": {
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": "deadlock (as configured)",
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/Storage": "deadlock (as configured)"
+ }
+}

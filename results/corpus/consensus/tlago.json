@@ -1,0 +1,181 @@
+{
+ "checker": "tlago",
+ "revision": "f33ad325af23",
+ "version": "0.2.2",
+ "tlc": "cc8aa01",
+ "tier": "consensus",
+ "sources": [
+  {
+   "repo": "https://github.com/afonsonf/ceph-consensus-spec",
+   "commit": "9000a6dea1e14b6ef48550e97bdfa0beb6ec2741",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Starydark/PaxosStore-tla",
+   "commit": "e17d08df9291f6e60d159c9e8c1d701d64f4d5ab",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": [
+   "pass",
+   1452593
+  ],
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": [
+   "pass",
+   618152
+  ],
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": [
+   "pass",
+   26221
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": [
+   "pass",
+   26221
+  ]
+ },
+ "runs": [
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-4/paxos",
+   "status": null,
+   "seconds": 330.34,
+   "cpu_seconds": 767.103,
+   "rss_mb": 4064.4,
+   "states": 991490,
+   "outcome": "timeout",
+   "output": "Parsing file /tmp/tmp5iskfzyp/spec/paxos.tla\nParsing file /tmp/tlc-2713761149/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)\nParsing file /tmp/tlc-2713761149/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)\nParsing file /tmp/tlc-2713761149/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-2713761149/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tmp5iskfzyp/spec/SequencesExt.tla\nParsing file /tmp/tmp5iskfzyp/spec/FiniteSetsExt.tla\nParsing file /tmp/tlc-2713761149/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)\nParsing file /tmp/tlc-2713761149/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)\nParsing file /tmp/tmp5iskfzyp/spec/Folds.tla\nParsing file /tmp/tmp5iskfzyp/spec/Functions.tla\nParsing file /tmp/tlc-2713761149/Bags.tla (embedded:/tla2sany/StandardModules/Bags.tla)\nParsing file /tmp/tlc-2713761149/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module paxos\nLinting of module Folds\nLinting of module Functions\nLinting of module FiniteSetsExt\nLinting of module SequencesExt\nLinting of module paxos\nStarting... (2026-12-31 02:08:03)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-12-31 02:08:03.\nProgress(12) at 2026-12-31 02:08:06: 27,510 states generated (27,510 s/min), 12,910 distinct states found (12,910 ds/min), 5,235 states left on queue.\nProgress(23) at 2026-12-31 02:09:06: 550,400 states generated (522,890 s/min), 251,963 distinct states found (239,053 ds/min), 40,681 states left on queue.\nProgress(28) at 2026-12-31 02:10:06: 1,044,895 states generated (494,495 s/min), 488,314 distinct states found (236,351 ds/min), 62,180 states left on queue.\nProgress(31) at 2026-12-31 02:11:06: 1,512,707 states generated (467,812 s/min), 710,913 distinct states found (222,599 ds/min), 73,770 states left on queue.\nProgress(33) at 2026-12-31 02:12:06: 1,899,346 states generated (386,639 s/min), 887,720 distinct states found (176,807 ds/min), 77,993 states left on queue.\nProgress(34) at 2026-12-31 02:13:06: 2,129,866 states generated (230,520 s/min), 991,490 distinct states found (103,770 ds/min), 80,042 states left on queue.",
+   "generated": 2129866,
+   "depth": 34,
+   "got": "timeout"
+  },
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-5/ceph",
+   "status": 0,
+   "seconds": 230.758,
+   "cpu_seconds": 403.267,
+   "rss_mb": 3532.2,
+   "states": 618152,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1212950,
+   "depth": 53,
+   "got": "pass"
+  },
+  {
+   "model": "ceph-consensus-spec/src/ceph.toolbox/test-model/MC",
+   "status": 11,
+   "seconds": 1.375,
+   "cpu_seconds": 1.945,
+   "rss_mb": 226.8,
+   "states": 1726,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3949,
+   "depth": 13,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC",
+   "status": 11,
+   "seconds": 1.624,
+   "cpu_seconds": 2.444,
+   "rss_mb": 255.5,
+   "states": 519,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5082,
+   "depth": 7,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC",
+   "status": 11,
+   "seconds": 11.882,
+   "cpu_seconds": 16.7,
+   "rss_mb": 282.0,
+   "states": 2869,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28698,
+   "depth": 7,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC",
+   "status": 13,
+   "seconds": 1.188,
+   "cpu_seconds": 1.937,
+   "rss_mb": 259.0,
+   "states": 83,
+   "outcome": "agree",
+   "output": "",
+   "generated": 471,
+   "depth": 5,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC",
+   "status": 0,
+   "seconds": 78.138,
+   "cpu_seconds": 105.111,
+   "rss_mb": 299.5,
+   "states": 26221,
+   "outcome": "agree",
+   "output": "",
+   "generated": 536582,
+   "depth": 27,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC",
+   "status": 0,
+   "seconds": 204.465,
+   "cpu_seconds": 281.299,
+   "rss_mb": 453.4,
+   "states": 26221,
+   "outcome": "agree",
+   "output": "",
+   "generated": 536582,
+   "depth": 27,
+   "got": "pass"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": 330,
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": 300.0,
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": 300.0
+ },
+ "notes": {
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": "deadlock (as configured)"
+ }
+}

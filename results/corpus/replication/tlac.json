@@ -1,0 +1,185 @@
+{
+ "checker": "tlac",
+ "revision": "02fb55033222",
+ "version": "20261226-g02fb550",
+ "tlc": "cc8aa01",
+ "tier": "replication",
+ "sources": [
+  {
+   "repo": "https://github.com/Vanlightly/raft-tlaplus",
+   "commit": "69ad9d6092f1ff32536726e4dd945e306bc1b73d",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Vanlightly/bookkeeper-tlaplus",
+   "commit": "fe199dc717b5723f5308aca74eda6ab3b03917e5",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "raft-tlaplus/specifications/pull-raft/PullRaft": [
+   "violation",
+   null
+  ],
+  "raft-tlaplus/specifications/pull-raft/PullRaftVariant2": [
+   "violation",
+   null
+  ],
+  "raft-tlaplus/specifications/raft-and-fsync/RaftFsync": [
+   "violation",
+   null
+  ],
+  "raft-tlaplus/specifications/standard-raft/Raft": [
+   "violation",
+   null
+  ],
+  "raft-tlaplus/specifications/standard-raft/RaftWithReconfigJointConsensus": [
+   "violation",
+   null
+  ],
+  "bookkeeper-tlaplus/BookKeeperProtocol": [
+   "violation",
+   null
+  ],
+  "bookkeeper-tlaplus/BookKeeperProtocol_v4_13": [
+   "violation",
+   null
+  ],
+  "bookkeeper-tlaplus/LedgerChaining": [
+   "pass",
+   375963
+  ]
+ },
+ "runs": [
+  {
+   "model": "raft-tlaplus/specifications/pull-raft/PullRaft",
+   "status": 4,
+   "seconds": 0.396,
+   "cpu_seconds": 0.867,
+   "rss_mb": 84.8,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "PullRaft | refused | refused: VIEW with SYMMETRY | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "raft-tlaplus/specifications/pull-raft/PullRaftVariant2",
+   "status": 4,
+   "seconds": 0.397,
+   "cpu_seconds": 0.859,
+   "rss_mb": 81.2,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "PullRaftVariant2 | refused | refused: VIEW with SYMMETRY | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "raft-tlaplus/specifications/raft-and-fsync/RaftFsync",
+   "status": 4,
+   "seconds": 0.373,
+   "cpu_seconds": 0.798,
+   "rss_mb": 78.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "RaftFsync | refused | refused: VIEW with SYMMETRY | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "raft-tlaplus/specifications/standard-raft/Raft",
+   "status": 4,
+   "seconds": 0.379,
+   "cpu_seconds": 0.828,
+   "rss_mb": 79.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "Raft | refused | refused: VIEW with SYMMETRY | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "raft-tlaplus/specifications/standard-raft/RaftWithReconfigJointConsensus",
+   "status": 4,
+   "seconds": 0.51,
+   "cpu_seconds": 1.24,
+   "rss_mb": 86.2,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "RaftWithReconfigJointConsensus | refused | refused: VIEW with SYMMETRY | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "bookkeeper-tlaplus/BookKeeperProtocol",
+   "status": 11,
+   "seconds": 2.061,
+   "cpu_seconds": 4.649,
+   "rss_mb": 167.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "bookkeeper-tlaplus/BookKeeperProtocol_v4_13",
+   "status": 11,
+   "seconds": 2.057,
+   "cpu_seconds": 4.862,
+   "rss_mb": 188.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "bookkeeper-tlaplus/LedgerChaining",
+   "status": 0,
+   "seconds": 1.675,
+   "cpu_seconds": 3.391,
+   "rss_mb": 91.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "raft-tlaplus/specifications/pull-raft/PullRaft": 300.0,
+  "raft-tlaplus/specifications/pull-raft/PullRaftVariant2": 300.0,
+  "raft-tlaplus/specifications/raft-and-fsync/RaftFsync": 300.0,
+  "raft-tlaplus/specifications/standard-raft/Raft": 300.0,
+  "raft-tlaplus/specifications/standard-raft/RaftWithReconfigJointConsensus": 300.0,
+  "bookkeeper-tlaplus/BookKeeperProtocol": 300.0,
+  "bookkeeper-tlaplus/BookKeeperProtocol_v4_13": 300.0,
+  "bookkeeper-tlaplus/LedgerChaining": 300.0
+ },
+ "notes": {
+  "raft-tlaplus/specifications/pull-raft/PullRaft": "deadlock (as configured)",
+  "raft-tlaplus/specifications/pull-raft/PullRaftVariant2": "deadlock (as configured)",
+  "raft-tlaplus/specifications/raft-and-fsync/RaftFsync": "deadlock (as configured)",
+  "raft-tlaplus/specifications/standard-raft/Raft": "deadlock (as configured)",
+  "raft-tlaplus/specifications/standard-raft/RaftWithReconfigJointConsensus": "deadlock (as configured)",
+  "bookkeeper-tlaplus/BookKeeperProtocol": "deadlock (as configured)",
+  "bookkeeper-tlaplus/BookKeeperProtocol_v4_13": "deadlock (as configured)"
+ }
+}

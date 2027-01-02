@@ -1,0 +1,205 @@
+{
+ "checker": "tlx",
+ "revision": "a435a8413f2d",
+ "version": "",
+ "tlc": "cc8aa01",
+ "tier": "cloud",
+ "sources": [
+  {
+   "repo": "https://github.com/Vanlightly/s3-wal-collection",
+   "commit": "d7a27fd742550cb3164fb844b3a561bdde8c7441",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Vanlightly/table-formats-tlaplus",
+   "commit": "6ba20c1291b6868bb3145c9ba7ce33340eea9128",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/muratdem/MDBTLA",
+   "commit": "39ba8ba327c57366e82f7aee970f2c1e366e94b7",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": [
+   "pass",
+   75793
+  ],
+  "s3-wal-collection/s2c/S2C": [
+   "pass",
+   684441
+  ],
+  "s3-wal-collection/walgit/Walgit": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/ClientCentricTests": [
+   "pass",
+   801
+  ],
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/Storage": [
+   "violation",
+   null
+  ],
+  "MDBTLA/SingleLog/MDBLinearizability": [
+   "pass",
+   2247
+  ]
+ },
+ "runs": [
+  {
+   "model": "s3-wal-collection/jay-jamieson-objwal/ObjWAL",
+   "status": 0,
+   "seconds": 1.186,
+   "cpu_seconds": 1.404,
+   "rss_mb": 118.5,
+   "states": 75793,
+   "outcome": "agree",
+   "output": "",
+   "generated": 190893,
+   "depth": 44,
+   "got": "pass"
+  },
+  {
+   "model": "s3-wal-collection/s2c/S2C",
+   "status": 0,
+   "seconds": 8.599,
+   "cpu_seconds": 14.454,
+   "rss_mb": 254.1,
+   "states": 684441,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2058641,
+   "depth": 82,
+   "got": "pass"
+  },
+  {
+   "model": "s3-wal-collection/walgit/Walgit",
+   "status": 12,
+   "seconds": 0.275,
+   "cpu_seconds": 0.34,
+   "rss_mb": 118.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "table-formats-tlaplus/delta-lake/basic_cow/delta_lake",
+   "status": 11,
+   "seconds": 1.816,
+   "cpu_seconds": 1.833,
+   "rss_mb": 235.5,
+   "states": 39713,
+   "outcome": "agree",
+   "output": "",
+   "generated": 74506,
+   "depth": 10,
+   "got": "violation"
+  },
+  {
+   "model": "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi",
+   "status": 11,
+   "seconds": 0.587,
+   "cpu_seconds": 0.702,
+   "rss_mb": 128.4,
+   "states": 24565,
+   "outcome": "agree",
+   "output": "",
+   "generated": 41309,
+   "depth": 14,
+   "got": "violation"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/ClientCentricTests",
+   "status": 0,
+   "seconds": 19.006,
+   "cpu_seconds": 19.006,
+   "rss_mb": 121.5,
+   "states": 801,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1602,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/MCMultiShardTxn",
+   "status": 11,
+   "seconds": 3.099,
+   "cpu_seconds": 5.433,
+   "rss_mb": 336.0,
+   "states": 10776,
+   "outcome": "agree",
+   "output": "",
+   "generated": 31328,
+   "depth": 10,
+   "got": "violation"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/Storage",
+   "status": 151,
+   "seconds": 0.032,
+   "cpu_seconds": 0.031,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "tlx version 0.3.3\nRunning breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 4 cores with 7991MB fingerprint memory [pid: 4211] (linux x86_64, tlx 0.3.3).\nError: The configuration file substitutes for SetStableTimestamp with the undefined identifier FALSE.",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MDBTLA/SingleLog/MDBLinearizability",
+   "status": 0,
+   "seconds": 2.748,
+   "cpu_seconds": 3.044,
+   "rss_mb": 72.4,
+   "states": 2247,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21748,
+   "depth": 9,
+   "got": "pass"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": 300.0,
+  "s3-wal-collection/s2c/S2C": 550,
+  "s3-wal-collection/walgit/Walgit": 300.0,
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": 300.0,
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": 300.0,
+  "MDBTLA/MultiShardTxn/ClientCentricTests": 300.0,
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": 300.0,
+  "MDBTLA/MultiShardTxn/Storage": 300.0,
+  "MDBTLA/SingleLog/MDBLinearizability": 300.0
+ },
+ "notes": {
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": "deadlock (as configured)",
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/Storage": "deadlock (as configured)"
+ }
+}

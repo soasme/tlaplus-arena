@@ -1,0 +1,181 @@
+{
+ "checker": "tlac",
+ "revision": "02fb55033222",
+ "version": "20261226-g02fb550",
+ "tlc": "cc8aa01",
+ "tier": "consensus",
+ "sources": [
+  {
+   "repo": "https://github.com/afonsonf/ceph-consensus-spec",
+   "commit": "9000a6dea1e14b6ef48550e97bdfa0beb6ec2741",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Starydark/PaxosStore-tla",
+   "commit": "e17d08df9291f6e60d159c9e8c1d701d64f4d5ab",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": [
+   "pass",
+   1452593
+  ],
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": [
+   "pass",
+   618152
+  ],
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": [
+   "pass",
+   26221
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": [
+   "pass",
+   26221
+  ]
+ },
+ "runs": [
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-4/paxos",
+   "status": 0,
+   "seconds": 3.084,
+   "cpu_seconds": 8.889,
+   "rss_mb": 168.4,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-5/ceph",
+   "status": 0,
+   "seconds": 2.103,
+   "cpu_seconds": 5.102,
+   "rss_mb": 97.0,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "ceph-consensus-spec/src/ceph.toolbox/test-model/MC",
+   "status": 4,
+   "seconds": 0.485,
+   "cpu_seconds": 1.243,
+   "rss_mb": 110.0,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "MC | refused | refused: VIEW with SYMMETRY | ? | trace 0 states",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC",
+   "status": 11,
+   "seconds": 0.971,
+   "cpu_seconds": 1.761,
+   "rss_mb": 91.5,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC",
+   "status": 11,
+   "seconds": 1.006,
+   "cpu_seconds": 1.906,
+   "rss_mb": 93.9,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC",
+   "status": 13,
+   "seconds": 1.22,
+   "cpu_seconds": 2.309,
+   "rss_mb": 123.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC",
+   "status": 0,
+   "seconds": 1.499,
+   "cpu_seconds": 3.341,
+   "rss_mb": 76.1,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC",
+   "status": 0,
+   "seconds": 2.614,
+   "cpu_seconds": 6.866,
+   "rss_mb": 123.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": 330,
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": 300.0,
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": 300.0
+ },
+ "notes": {
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": "deadlock (as configured)"
+ }
+}

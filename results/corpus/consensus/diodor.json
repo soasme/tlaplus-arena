@@ -1,0 +1,181 @@
+{
+ "checker": "diodor",
+ "revision": "a6c84cf5c8e6",
+ "version": "0.1.0",
+ "tlc": "cc8aa01",
+ "tier": "consensus",
+ "sources": [
+  {
+   "repo": "https://github.com/afonsonf/ceph-consensus-spec",
+   "commit": "9000a6dea1e14b6ef48550e97bdfa0beb6ec2741",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Starydark/PaxosStore-tla",
+   "commit": "e17d08df9291f6e60d159c9e8c1d701d64f4d5ab",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": [
+   "pass",
+   1452593
+  ],
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": [
+   "pass",
+   618152
+  ],
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": [
+   "pass",
+   26221
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": [
+   "pass",
+   26221
+  ]
+ },
+ "runs": [
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-4/paxos",
+   "status": 0,
+   "seconds": 42.769,
+   "cpu_seconds": 42.764,
+   "rss_mb": 195.9,
+   "states": 1452593,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3161727,
+   "depth": 53,
+   "got": "pass"
+  },
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-5/ceph",
+   "status": 0,
+   "seconds": 37.283,
+   "cpu_seconds": 37.279,
+   "rss_mb": 459.7,
+   "states": 618152,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1212950,
+   "depth": 53,
+   "got": "pass"
+  },
+  {
+   "model": "ceph-consensus-spec/src/ceph.toolbox/test-model/MC",
+   "status": 11,
+   "seconds": 0.402,
+   "cpu_seconds": 0.401,
+   "rss_mb": 38.0,
+   "states": 1726,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3949,
+   "depth": 13,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC",
+   "status": 3,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "Error: unsupported: /tmp/tmpxde_yb1t/spec/EagerVoting.tla:11:1: unsupported module declaration at \"BY\"",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC",
+   "status": 3,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "Error: unsupported: /tmp/tmpvtyg03bv/spec/EagerVoting.tla:11:1: unsupported module declaration at \"BY\"",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC",
+   "status": 3,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "Error: unsupported: /tmp/tmp__1h8whl/spec/EagerVoting.tla:11:1: unsupported module declaration at \"BY\"",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC",
+   "status": 150,
+   "seconds": 0.002,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "Error: /tmp/tmpgj222tpk/spec/UniversalPaxosStore.tla:14:19: module \"FiniteSets\" is both standard and local (/tmp/tmpgj222tpk/spec/FiniteSets.tla)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC",
+   "status": 150,
+   "seconds": 0.002,
+   "cpu_seconds": 0.001,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "Error: /tmp/tmpiojdo25w/spec/UniversalPaxosStore.tla:14:19: module \"FiniteSets\" is both standard and local (/tmp/tmpiojdo25w/spec/FiniteSets.tla)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": 330,
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": 300.0,
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": 300.0
+ },
+ "notes": {
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": "deadlock (as configured)"
+ }
+}

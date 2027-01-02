@@ -1,0 +1,205 @@
+{
+ "checker": "apalache",
+ "revision": "67b8ec69d8b3",
+ "version": "0.63.0",
+ "tlc": "cc8aa01",
+ "tier": "cloud",
+ "sources": [
+  {
+   "repo": "https://github.com/Vanlightly/s3-wal-collection",
+   "commit": "d7a27fd742550cb3164fb844b3a561bdde8c7441",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Vanlightly/table-formats-tlaplus",
+   "commit": "6ba20c1291b6868bb3145c9ba7ce33340eea9128",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/muratdem/MDBTLA",
+   "commit": "39ba8ba327c57366e82f7aee970f2c1e366e94b7",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": [
+   "pass",
+   75793
+  ],
+  "s3-wal-collection/s2c/S2C": [
+   "pass",
+   684441
+  ],
+  "s3-wal-collection/walgit/Walgit": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/ClientCentricTests": [
+   "pass",
+   801
+  ],
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/Storage": [
+   "violation",
+   null
+  ],
+  "MDBTLA/SingleLog/MDBLinearizability": [
+   "pass",
+   2247
+  ]
+ },
+ "runs": [
+  {
+   "model": "s3-wal-collection/jay-jamieson-objwal/ObjWAL",
+   "status": 255,
+   "seconds": 2.092,
+   "cpu_seconds": 5.578,
+   "rss_mb": 256.7,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpe713k2no/spec/_apalache-out/ObjWAL.tla/2026-12-31T01-09-35_3886499196179586579\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:09:35.060\n  > ObjWAL.cfg: Loading TLC configuration                         I@01:09:35.064\nTLC config option SYMMETRY identifier 'Symmetry' will be ignored  W@01:09:35.166\n  > Using inv predicate(s) TypeOK, ValidWriters, ConsistentMachineData, UniqueEpochs, ValidSnapshots, ManifestRepresentsCommittedLog from the TLC config I@01:09:35.175\nUsing CHECK_DEADLOCK=false from the TLC configuration.            W@01:09:35.179\nTuning:                                                           I@01:09:35.180\nPASS #0: SanyParser                                               I@01:09:35.379\nPASS #1: TypeCheckerSnowcat                                       I@01:09:36.095\n > Running Snowcat .::.                                           I@01:09:36.096\nObjWAL.tla:54:11-54:16: type input error: Expected a type annotation for VARIABLE rState E@01:09:36.623\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:09:36.623\nTotal time: 1.561 sec                                             I@01:09:36.623\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "s3-wal-collection/s2c/S2C",
+   "status": 255,
+   "seconds": 2.397,
+   "cpu_seconds": 6.662,
+   "rss_mb": 273.2,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp32eq1pcx/spec/_apalache-out/S2C.tla/2026-12-31T01-09-37_4768674764889817366\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:09:37.144\n  > S2C.cfg: Loading TLC configuration                            I@01:09:37.148\nTLC config option SYMMETRY identifier 'Symmetry' will be ignored  W@01:09:37.251\n  > Using inv predicate(s) TypeOK, ValidReplicas, ValidLeaderState, ReplicaStateIsCommittedPrefix, SnapshotIsCommittedPrefix, LogMatchesCommittedHistory from the TLC config I@01:09:37.258\nUsing CHECK_DEADLOCK=false from the TLC configuration.            W@01:09:37.262\nTuning:                                                           I@01:09:37.263\nPASS #0: SanyParser                                               I@01:09:37.453\nPASS #1: TypeCheckerSnowcat                                       I@01:09:38.330\n > Running Snowcat .::.                                           I@01:09:38.330\nS2C.tla:58:11-58:21: type input error: Expected a type annotation for VARIABLE rApplyIndex E@01:09:39.027\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:09:39.028\nTotal time: 1.881 sec                                             I@01:09:39.028\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "s3-wal-collection/walgit/Walgit",
+   "status": 255,
+   "seconds": 2.497,
+   "cpu_seconds": 6.867,
+   "rss_mb": 289.9,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp7aoeg60u/spec/_apalache-out/Walgit.tla/2026-12-31T01-09-39_14651291039564844564\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:09:39.566\n  > Walgit.cfg: Loading TLC configuration                         I@01:09:39.570\nTLC config option SYMMETRY identifier 'Symmetry' will be ignored  W@01:09:39.671\n  > Using inv predicate(s) TypeOK, ValidReplicas, ValidManifest, ValidLogSegments, ReplicaStateIsCommittedPrefix, ManifestRepresentsCommittedState, ConsistentReads from the TLC config I@01:09:39.678\nUsing CHECK_DEADLOCK=false from the TLC configuration.            W@01:09:39.683\nTuning:                                                           I@01:09:39.683\nPASS #0: SanyParser                                               I@01:09:39.888\nPASS #1: TypeCheckerSnowcat                                       I@01:09:40.792\n > Running Snowcat .::.                                           I@01:09:40.792\nWalgit.tla:64:11-64:23: type input error: Expected a type annotation for VARIABLE auxAttemptKey E@01:09:41.531\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:09:41.532\nTotal time: 1.962 sec                                             I@01:09:41.532\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "table-formats-tlaplus/delta-lake/basic_cow/delta_lake",
+   "status": 255,
+   "seconds": 2.127,
+   "cpu_seconds": 5.665,
+   "rss_mb": 255.1,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpegll6p9m/spec/_apalache-out/delta_lake.tla/2026-12-31T01-09-42_2393949349840216632\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:09:42.078\n  > delta_lake.cfg: Loading TLC configuration                     I@01:09:42.082\n  > Using init predicate(s) Init from the TLC config              I@01:09:42.194\n  > Using next predicate(s) Next from the TLC config              I@01:09:42.194\n  > Using inv predicate(s) ConsistentRead from the TLC config     I@01:09:42.194\nTuning:                                                           I@01:09:42.197\nPASS #0: SanyParser                                               I@01:09:42.403\nPASS #1: TypeCheckerSnowcat                                       I@01:09:43.142\n > Running Snowcat .::.                                           I@01:09:43.143\ndelta_lake.tla:48:11-48:20: type input error: Expected a type annotation for VARIABLE data_files E@01:09:43.672\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:09:43.673\nTotal time: 1.591 sec                                             I@01:09:43.673\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi",
+   "status": 255,
+   "seconds": 2.622,
+   "cpu_seconds": 7.406,
+   "rss_mb": 273.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp5uq6mt_s/spec/_apalache-out/hudi.tla/2026-12-31T01-09-44_6628405379800342963\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:09:44.200\n  > hudi.cfg: Loading TLC configuration                           I@01:09:44.205\n  > Using init predicate(s) Init from the TLC config              I@01:09:44.328\n  > Using next predicate(s) Next from the TLC config              I@01:09:44.328\n  > Using inv predicate(s) ConsistentRead from the TLC config     I@01:09:44.328\nTuning:                                                           I@01:09:44.332\nPASS #0: SanyParser                                               I@01:09:44.539\nWORKAROUND #130: labelling operator fs_id as recursive, though SANY did not tell us so. W@01:09:45.074\nWORKAROUND #130: labelling operator fs_id as recursive, though SANY did not tell us so. W@01:09:45.136\nWORKAROUND #130: labelling operator id as recursive, though SANY did not tell us so. W@01:09:45.143\nWORKAROUND #130: labelling operator id as recursive, though SANY did not tell us so. W@01:09:45.143\nWORKAROUND #130: labelling operator fs_id as recursive, though SANY did not tell us so. W@01:09:45.205\nWORKAROUND #130: labelling operator id as recursive, though SANY did not tell us so. W@01:09:45.211\nWORKAROUND #130: labelling operator id as recursive, though SANY did not tell us so. W@01:09:45.212\nWORKAROUND #130: labelling operator fs_id as recursive, though SANY did not tell us so. W@01:09:45.260\nWORKAROUND #130: labelling operator id as recursive, though SANY did not tell us so. W@01:09:45.265\nWORKAROUND #130: labelling operator id as recursive, though SANY did not tell us so. W@01:09:45.266\nPASS #1: TypeCheckerSnowcat                                       I@01:09:45.400\n > Running Snowcat .::.                                           I@01:09:45.400\nhudi.tla:45:11-45:17: type input error: Expected a type annotation for VARIABLE fg_lock E@01:09:46.301\nIt took me 0 days  0 hours  0 min  2 sec                          I@01:09:46.302\nTotal time: 2.98 sec                                              I@01:09:46.302\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/ClientCentricTests",
+   "status": 255,
+   "seconds": 2.484,
+   "cpu_seconds": 6.868,
+   "rss_mb": 276.8,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpmvcon2th/spec/_apalache-out/ClientCentricTests.tla/2026-12-31T01-09-46_17452963696034506798\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:09:46.833\n  > ClientCentricTests.cfg: Loading TLC configuration             I@01:09:46.837\n  > Using init predicate(s) Init from the TLC config              I@01:09:46.921\n  > Using next predicate(s) Next from the TLC config              I@01:09:46.922\nTuning:                                                           I@01:09:46.924\nPASS #0: SanyParser                                               I@01:09:47.125\nWORKAROUND #130: labelling operator x as recursive, though SANY did not tell us so. W@01:09:47.553\nWORKAROUND #130: labelling operator x as recursive, though SANY did not tell us so. W@01:09:47.592\nWORKAROUND #130: labelling operator x as recursive, though SANY did not tell us so. W@01:09:47.744\nNo source location for expression 2569                            W@01:09:47.759\nWORKAROUND #130: labelling operator x as recursive, though SANY did not tell us so. W@01:09:47.812\nNo source location for expression 4616                            W@01:09:47.859\nNo source location for expression 4915                            W@01:09:47.868\nNo source location for expression 4946                            W@01:09:47.869\nNo source location for expression 4942                            W@01:09:47.869\nNo source location for expression 4943                            W@01:09:47.869\nNo source location for expression 4944                            W@01:09:47.869\nNo source location for expression 5582                            W@01:09:47.892\nWORKAROUND #130: labelling operator x as recursive, though SANY did not tell us so. W@01:09:47.931\nNo source location for expression 7413                            W@01:09:47.970\nNo source location for expression 7676                            W@01:09:47.978\nNo source location for expression 7703                            W@01:09:47.979\nNo source location for expression 7699                            W@01:09:47.979\nNo source location for expression 7700                            W@01:09:47.979\nNo source location for expression 7701                            W@01:09:47.979\nPASS #1: TypeCheckerSnowcat                                       I@01:09:48.052\n > Running Snowcat .::.                                           I@01:09:48.053\nClientCentricTests.tla:236:10-236:15: type input error: Expected a type annotation for VARIABLE txnSet E@01:09:48.803\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:09:48.804\nTotal time: 1.968 sec                                             I@01:09:48.804\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/MCMultiShardTxn",
+   "status": 255,
+   "seconds": 3.655,
+   "cpu_seconds": 10.393,
+   "rss_mb": 369.1,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "WORKAROUND #130: labelling operator x as recursive, though SANY did not tell us so. W@01:09:50.287\nWORKAROUND #130: labelling operator x as recursive, though SANY did not tell us so. W@01:09:50.363\nWORKAROUND #130: labelling operator x as recursive, though SANY did not tell us so. W@01:09:50.596\nNo source location for expression 5255                            W@01:09:50.615\nWORKAROUND #130: labelling operator x as recursive, though SANY did not tell us so. W@01:09:50.642\nNo source location for expression 7032                            W@01:09:50.682\nNo source location for expression 7286                            W@01:09:50.691\nNo source location for expression 7312                            W@01:09:50.692\nNo source location for expression 7308                            W@01:09:50.692\nNo source location for expression 7309                            W@01:09:50.692\nNo source location for expression 7310                            W@01:09:50.692\nWORKAROUND #130: labelling operator x as recursive, though SANY did not tell us so. W@01:09:50.722\nNo source location for expression 8804                            W@01:09:50.745\nNo source location for expression 12724                           W@01:09:50.821\nNo source location for expression 12801                           W@01:09:50.823\nNo source location for expression 12797                           W@01:09:50.823\nNo source location for expression 12798                           W@01:09:50.823\nNo source location for expression 12799                           W@01:09:50.823\nWORKAROUND #130: labelling operator x as recursive, though SANY did not tell us so. W@01:09:50.977\nNo source location for expression 16511                           W@01:09:50.985\nWORKAROUND #130: labelling operator x as recursive, though SANY did not tell us so. W@01:09:50.995\nNo source location for expression 18288                           W@01:09:51.012\nNo source location for expression 18542                           W@01:09:51.017\nNo source location for expression 18568                           W@01:09:51.017\nNo source location for expression 18564                           W@01:09:51.017\nNo source location for expression 18565                           W@01:09:51.017\nNo source location for expression 18566                           W@01:09:51.017\nWORKAROUND #130: labelling operator x as recursive, though SANY did not tell us so. W@01:09:51.035\nNo source location for expression 20060                           W@01:09:51.045\nNo source location for expression 23980                           W@01:09:51.111\nNo source location for expression 24057                           W@01:09:51.112\nNo source location for expression 24053                           W@01:09:51.112\nNo source location for expression 24054                           W@01:09:51.112\nNo source location for expression 24055                           W@01:09:51.113\nPASS #1: TypeCheckerSnowcat                                       I@01:09:51.219\n > Running Snowcat .::.                                           I@01:09:51.219\nMultiShardTxn.tla:73:10-73:18: type input error: Expected a type annotation for VARIABLE coordInfo E@01:09:52.462\nIt took me 0 days  0 hours  0 min  3 sec                          I@01:09:52.463\nTotal time: 3.89 sec                                              I@01:09:52.464\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/Storage",
+   "status": 255,
+   "seconds": 0.668,
+   "cpu_seconds": 1.248,
+   "rss_mb": 92.1,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp9uwn14r1/spec/_apalache-out/Storage.tla/2026-12-31T01-09-53_17449562372289300605\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:09:53.073\n  > Storage.cfg: Loading TLC configuration                        I@01:09:53.077\nConfiguration error: Storage.cfg:17.27: Error parsing the TLC config file: identifier expected I@01:09:53.176\nIt took me 0 days  0 hours  0 min  0 sec                          I@01:09:53.185\nTotal time: 0.101 sec                                             I@01:09:53.186\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "MDBTLA/SingleLog/MDBLinearizability",
+   "status": 255,
+   "seconds": 1.363,
+   "cpu_seconds": 3.193,
+   "rss_mb": 184.1,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp_fc7fvnt/spec/_apalache-out/MDBLinearizability.tla/2026-12-31T01-09-53_14266518541321288766\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:09:53.721\n  > MDBLinearizability.cfg: Loading TLC configuration             I@01:09:53.725\nTLC config option ALIAS identifier 'Alias' will be ignored        W@01:09:53.814\n  > Using temporal predicate(s) DictSpec from the TLC config      I@01:09:53.823\nTuning:                                                           I@01:09:53.825\nPASS #0: SanyParser                                               I@01:09:54.023\nPASS #1: TypeCheckerSnowcat                                       I@01:09:54.393\n > Running Snowcat .::.                                           I@01:09:54.393\nMDBLinearizability.tla:10:16-10:26: type input error: Expected a type annotation for VARIABLE commitIndex E@01:09:54.568\nIt took me 0 days  0 hours  0 min  0 sec                          I@01:09:54.568\nTotal time: 0.844 sec                                             I@01:09:54.568\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": 300.0,
+  "s3-wal-collection/s2c/S2C": 550,
+  "s3-wal-collection/walgit/Walgit": 300.0,
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": 300.0,
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": 300.0,
+  "MDBTLA/MultiShardTxn/ClientCentricTests": 300.0,
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": 300.0,
+  "MDBTLA/MultiShardTxn/Storage": 300.0,
+  "MDBTLA/SingleLog/MDBLinearizability": 300.0
+ },
+ "notes": {
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": "deadlock (as configured)",
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/Storage": "deadlock (as configured)"
+ }
+}

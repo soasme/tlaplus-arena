@@ -1,0 +1,181 @@
+{
+ "checker": "statehound",
+ "revision": "ace09df51c9e",
+ "version": "0.4.2",
+ "tlc": "cc8aa01",
+ "tier": "consensus",
+ "sources": [
+  {
+   "repo": "https://github.com/afonsonf/ceph-consensus-spec",
+   "commit": "9000a6dea1e14b6ef48550e97bdfa0beb6ec2741",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Starydark/PaxosStore-tla",
+   "commit": "e17d08df9291f6e60d159c9e8c1d701d64f4d5ab",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": [
+   "pass",
+   1452593
+  ],
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": [
+   "pass",
+   618152
+  ],
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": [
+   "pass",
+   26221
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": [
+   "pass",
+   26221
+  ]
+ },
+ "runs": [
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-4/paxos",
+   "status": 0,
+   "seconds": 15.553,
+   "cpu_seconds": 31.073,
+   "rss_mb": 1819.3,
+   "states": 1452593,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3161727,
+   "depth": 53,
+   "got": "pass"
+  },
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-5/ceph",
+   "status": 0,
+   "seconds": 18.54,
+   "cpu_seconds": 37.045,
+   "rss_mb": 857.2,
+   "states": 618152,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1212950,
+   "depth": 53,
+   "got": "pass"
+  },
+  {
+   "model": "ceph-consensus-spec/src/ceph.toolbox/test-model/MC",
+   "status": 11,
+   "seconds": 0.049,
+   "cpu_seconds": 0.049,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC",
+   "status": 151,
+   "seconds": 0.027,
+   "cpu_seconds": 0.018,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "TLC2 Version 2.19 of 08 August 2024 (everystate 0.4.1)\nRunning breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 1 cores with 0MB heap and 0MB offheap memory (everystate 0.4.1, Rust, HashFPSet, MemStateQueue).\nParsing file /tmp/tmp63ocaonm/spec/MC.tla\nParsing file /tmp/tmp63ocaonm/spec/EagerVoting.tla\nParsing file /tmp/tmp63ocaonm/spec/Sets.tla\nParsing file /tmp/tmp63ocaonm/spec/NaturalsInduction.tla\nParsing file /tmp/tmp63ocaonm/spec/TLAPS.tla\nParsing file /tmp/tmp63ocaonm/spec/Consensus.tla\nError: The constant parameter Nat is not a constant or operator of the specification.\nFinished in 00s at (2026-12-31 01:34:14)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC",
+   "status": 151,
+   "seconds": 0.027,
+   "cpu_seconds": 0.018,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "TLC2 Version 2.19 of 08 August 2024 (everystate 0.4.1)\nRunning breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 1 cores with 0MB heap and 0MB offheap memory (everystate 0.4.1, Rust, HashFPSet, MemStateQueue).\nParsing file /tmp/tmpt5rybzug/spec/MC.tla\nParsing file /tmp/tmpt5rybzug/spec/EagerVoting.tla\nParsing file /tmp/tmpt5rybzug/spec/Sets.tla\nParsing file /tmp/tmpt5rybzug/spec/NaturalsInduction.tla\nParsing file /tmp/tmpt5rybzug/spec/TLAPS.tla\nParsing file /tmp/tmpt5rybzug/spec/Consensus.tla\nError: The constant parameter Nat is not a constant or operator of the specification.\nFinished in 00s at (2026-12-31 01:34:14)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC",
+   "status": 151,
+   "seconds": 0.027,
+   "cpu_seconds": 0.018,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "TLC2 Version 2.19 of 08 August 2024 (everystate 0.4.1)\nRunning breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 1 cores with 0MB heap and 0MB offheap memory (everystate 0.4.1, Rust, HashFPSet, MemStateQueue).\nParsing file /tmp/tmp9v89v7vx/spec/MC.tla\nParsing file /tmp/tmp9v89v7vx/spec/EagerVotingL.tla\nParsing file /tmp/tmp9v89v7vx/spec/EagerVoting.tla\nParsing file /tmp/tmp9v89v7vx/spec/Sets.tla\nParsing file /tmp/tmp9v89v7vx/spec/NaturalsInduction.tla\nParsing file /tmp/tmp9v89v7vx/spec/TLAPS.tla\nParsing file /tmp/tmp9v89v7vx/spec/Consensus.tla\nParsing file /tmp/tmp9v89v7vx/spec/Voting.tla\nError: The constant parameter Nat is not a constant or operator of the specification.\nFinished in 00s at (2026-12-31 01:34:14)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC",
+   "status": 0,
+   "seconds": 3.138,
+   "cpu_seconds": 6.227,
+   "rss_mb": 165.1,
+   "states": 26221,
+   "outcome": "agree",
+   "output": "",
+   "generated": 536582,
+   "depth": 27,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC",
+   "status": 0,
+   "seconds": 6.049,
+   "cpu_seconds": 12.053,
+   "rss_mb": 174.8,
+   "states": 26221,
+   "outcome": "agree",
+   "output": "",
+   "generated": 536582,
+   "depth": 27,
+   "got": "pass"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": 330,
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": 300.0,
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": 300.0
+ },
+ "notes": {
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": "deadlock (as configured)"
+ }
+}

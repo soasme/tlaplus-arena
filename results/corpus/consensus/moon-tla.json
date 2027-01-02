@@ -1,0 +1,181 @@
+{
+ "checker": "moon-tla",
+ "revision": "37a60328feda",
+ "version": "20261226-g37a6032",
+ "tlc": "cc8aa01",
+ "tier": "consensus",
+ "sources": [
+  {
+   "repo": "https://github.com/afonsonf/ceph-consensus-spec",
+   "commit": "9000a6dea1e14b6ef48550e97bdfa0beb6ec2741",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Starydark/PaxosStore-tla",
+   "commit": "e17d08df9291f6e60d159c9e8c1d701d64f4d5ab",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": [
+   "pass",
+   1452593
+  ],
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": [
+   "pass",
+   618152
+  ],
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": [
+   "pass",
+   26221
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": [
+   "pass",
+   26221
+  ]
+ },
+ "runs": [
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-4/paxos",
+   "status": 1,
+   "seconds": 8.72,
+   "cpu_seconds": 8.719,
+   "rss_mb": 79.2,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: paxos\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=442000, diameter=22, transitions=441999\nInvariants: Inv\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-5/ceph",
+   "status": 1,
+   "seconds": 21.471,
+   "cpu_seconds": 21.47,
+   "rss_mb": 75.2,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: ceph\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=377569, diameter=31, transitions=377568\nInvariants: Inv\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "ceph-consensus-spec/src/ceph.toolbox/test-model/MC",
+   "status": 1,
+   "seconds": 0.222,
+   "cpu_seconds": 0.222,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "  /\\ first_committed = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)\n  /\\ last_committed = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)\n  /\\ num_last = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)\n  /\\ peer_first_committed = (m1 :> (m1 :> -1 @@ m2 :> -1 @@ m3 :> -1) @@ m2 :> (m1 :> -1 @@ m2 :> -1 @@ m3 :> -1) @@ m3 :> (m1 :> -1 @@ m2 :> -1 @@ m3 :> -1))\n  /\\ peer_last_committed = (m1 :> (m1 :> -1 @@ m2 :> -1 @@ m3 :> -1) @@ m2 :> (m1 :> -1 @@ m2 :> -1 @@ m3 :> -1) @@ m3 :> (m1 :> -1 @@ m2 :> -1 @@ m3 :> -1))\n  /\\ acked_lease = (m1 :> (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE) @@ m2 :> (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE) @@ m3 :> (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE))\n  /\\ pending_proposal = (m1 :> Nil @@ m2 :> Nil @@ m3 :> Nil)\n  /\\ new_value = (m1 :> Nil @@ m2 :> Nil @@ m3 :> Nil)\n  /\\ accepted = (m1 :> (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE) @@ m2 :> (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE) @@ m3 :> (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE))\n  /\\ step_name = \"election\"\n  [diff] epoch: 7 -> 8; phase: (m1 :> PHASE_SEND_COLLECT @@ m2 :> PHASE_ELECTION @@ m3 :> PHASE_ELECTION) -> (m1 :> PHASE_ELECTION @@ m2 :> PHASE_ELECTION @@ m3 :> PHASE_ELECTION); step_name: \"crash_mon\" -> \"election\"\nState 12: <reduce_search_space>\n  /\\ epoch = 8\n  /\\ messages = (m1 :> (m1 :> <<>> @@ m2 :> <<>> @@ m3 :> <<>>) @@ m2 :> (m1 :> <<>> @@ m2 :> <<>> @@ m3 :> <<>>) @@ m3 :> (m1 :> <<>> @@ m2 :> <<>> @@ m3 :> <<>>))\n  /\\ message_history = {}\n  /\\ quorum = (m1 :> TRUE @@ m2 :> FALSE @@ m3 :> TRUE)\n  /\\ quorum_sz = 2\n  /\\ isLeader = (m1 :> TRUE @@ m2 :> FALSE @@ m3 :> FALSE)\n  /\\ state = (m1 :> STATE_RECOVERING @@ m2 :> STATE_RECOVERING @@ m3 :> STATE_RECOVERING)\n  /\\ phase = (m1 :> PHASE_SEND_COLLECT @@ m2 :> PHASE_ELECTION @@ m3 :> PHASE_ELECTION)\n  /\\ pending_pn = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)\n  /\\ pending_v = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)\n  /\\ uncommitted_pn = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)\n  /\\ uncommitted_v = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)\n  /\\ uncommitted_value = (m1 :> Nil @@ m2 :> Nil @@ m3 :> Nil)\n  /\\ monitor_store = (m1 :> Nil @@ m2 :> Nil @@ m3 :> Nil)\n  /\\ values = (m1 :> <<>> @@ m2 :> <<>> @@ m3 :> <<>>)\n  /\\ accepted_pn = (m1 :> 408 @@ m2 :> 0 @@ m3 :> 0)\n  /\\ first_committed = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)\n  /\\ last_committed = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)\n  /\\ num_last = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)\n  /\\ peer_first_committed = (m1 :> (m1 :> -1 @@ m2 :> -1 @@ m3 :> -1) @@ m2 :> (m1 :> -1 @@ m2 :> -1 @@ m3 :> -1) @@ m3 :> (m1 :> -1 @@ m2 :> -1 @@ m3 :> -1))\n  /\\ peer_last_committed = (m1 :> (m1 :> -1 @@ m2 :> -1 @@ m3 :> -1) @@ m2 :> (m1 :> -1 @@ m2 :> -1 @@ m3 :> -1) @@ m3 :> (m1 :> -1 @@ m2 :> -1 @@ m3 :> -1))\n  /\\ acked_lease = (m1 :> (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE) @@ m2 :> (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE) @@ m3 :> (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE))\n  /\\ pending_proposal = (m1 :> Nil @@ m2 :> Nil @@ m3 :> Nil)\n  /\\ new_value = (m1 :> Nil @@ m2 :> Nil @@ m3 :> Nil)\n  /\\ accepted = (m1 :> (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE) @@ m2 :> (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE) @@ m3 :> (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE))\n  /\\ step_name = \"election_recover\"\n  [diff] phase: (m1 :> PHASE_ELECTION @@ m2 :> PHASE_ELECTION @@ m3 :> PHASE_ELECTION) -> (m1 :> PHASE_SEND_COLLECT @@ m2 :> PHASE_ELECTION @@ m3 :> PHASE_ELECTION); accepted_pn: (m1 :> 306 @@ m2 :> 0 @@ m3 :> 0) -> (m1 :> 408 @@ m2 :> 0 @@ m3 :> 0); step_name: \"election\" -> \"election_recover\"\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC",
+   "status": 2,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "expected '==' at line 18:7, got Ident(\"CardinalityAxiom\")",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC",
+   "status": 2,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "expected '==' at line 18:7, got Ident(\"CardinalityAxiom\")",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC",
+   "status": 2,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "expected '==' at line 18:7, got Ident(\"CardinalityAxiom\")",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC",
+   "status": 0,
+   "seconds": 0.007,
+   "cpu_seconds": 0.007,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC",
+   "status": 2,
+   "seconds": 0.004,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "expected '==' at line 18:7, got Ident(\"CardinalityAxiom\")",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": 330,
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": 300.0,
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": 300.0
+ },
+ "notes": {
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": "deadlock (as configured)"
+ }
+}

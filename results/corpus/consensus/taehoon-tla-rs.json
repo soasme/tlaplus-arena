@@ -1,0 +1,181 @@
+{
+ "checker": "taehoon-tla-rs",
+ "revision": "5c63f2227667",
+ "version": "0.0.2",
+ "tlc": "cc8aa01",
+ "tier": "consensus",
+ "sources": [
+  {
+   "repo": "https://github.com/afonsonf/ceph-consensus-spec",
+   "commit": "9000a6dea1e14b6ef48550e97bdfa0beb6ec2741",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Starydark/PaxosStore-tla",
+   "commit": "e17d08df9291f6e60d159c9e8c1d701d64f4d5ab",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": [
+   "pass",
+   1452593
+  ],
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": [
+   "pass",
+   618152
+  ],
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": [
+   "pass",
+   26221
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": [
+   "pass",
+   26221
+  ]
+ },
+ "runs": [
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-4/paxos",
+   "status": 0,
+   "seconds": 14.575,
+   "cpu_seconds": 14.574,
+   "rss_mb": 249.4,
+   "states": 1452593,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3161727,
+   "depth": 53,
+   "got": "pass"
+  },
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-5/ceph",
+   "status": 0,
+   "seconds": 20.179,
+   "cpu_seconds": 20.177,
+   "rss_mb": 129.8,
+   "states": 618152,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1212950,
+   "depth": 53,
+   "got": "pass"
+  },
+  {
+   "model": "ceph-consensus-spec/src/ceph.toolbox/test-model/MC",
+   "status": 11,
+   "seconds": 0.197,
+   "cpu_seconds": 0.197,
+   "rss_mb": 30.7,
+   "states": 1726,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3949,
+   "depth": 13,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC",
+   "status": 10,
+   "seconds": 0.008,
+   "cpu_seconds": 0.008,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "kind differs",
+   "output": "TLC2 Version 2026.11.19.180144 (rev: bc1b506)\nRunning breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 4 cores with 5461MB heap and 64MB offheap memory [pid: 2580] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).\nStarting SANY...\nParsing file /tmp/tmphgbprvvs/spec/MC.tla\nParsing file /tmp/tmphgbprvvs/spec/EagerVoting.tla\nParsing file <standard-modules>/TLC.tla\nParsing file /tmp/tmphgbprvvs/spec/Sets.tla\nParsing file <standard-modules>/Integers.tla\nParsing file /tmp/tmphgbprvvs/spec/NaturalsInduction.tla\nParsing file /tmp/tmphgbprvvs/spec/FiniteSets.tla\nParsing file /tmp/tmphgbprvvs/spec/TLAPS.tla\nParsing file <standard-modules>/Naturals.tla\nParsing file /tmp/tmphgbprvvs/spec/Consensus.tla\nParsing file <standard-modules>/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module TLAPS\nSemantic processing of module NaturalsInduction\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Sets\nSemantic processing of module Consensus\nSemantic processing of module EagerVoting\nSemantic processing of module TLC\nSemantic processing of module MC\nLinting of module TLAPS\nLinting of module NaturalsInduction\nLinting of module FiniteSets\nLinting of module Sets\nLinting of module Consensus\nLinting of module EagerVoting\nLinting of module MC\nSANY finished.\nStarting... (2026-12-31 01:42:56)\nEvaluating assumption line 19, col 10 to line 21, col 65 of module Sets failed.\nTLC attempted to evaluate an unbounded quantified expression.\nFinished in 6ms at (2026-12-31 01:42:56)",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC",
+   "status": 10,
+   "seconds": 0.008,
+   "cpu_seconds": 0.008,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "kind differs",
+   "output": "TLC2 Version 2026.11.19.180144 (rev: bc1b506)\nRunning breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 4 cores with 5461MB heap and 64MB offheap memory [pid: 2594] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).\nStarting SANY...\nParsing file /tmp/tmp761dm21d/spec/MC.tla\nParsing file /tmp/tmp761dm21d/spec/EagerVoting.tla\nParsing file <standard-modules>/TLC.tla\nParsing file /tmp/tmp761dm21d/spec/Sets.tla\nParsing file <standard-modules>/Integers.tla\nParsing file /tmp/tmp761dm21d/spec/NaturalsInduction.tla\nParsing file /tmp/tmp761dm21d/spec/FiniteSets.tla\nParsing file /tmp/tmp761dm21d/spec/TLAPS.tla\nParsing file <standard-modules>/Naturals.tla\nParsing file /tmp/tmp761dm21d/spec/Consensus.tla\nParsing file <standard-modules>/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module TLAPS\nSemantic processing of module NaturalsInduction\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Sets\nSemantic processing of module Consensus\nSemantic processing of module EagerVoting\nSemantic processing of module TLC\nSemantic processing of module MC\nLinting of module TLAPS\nLinting of module NaturalsInduction\nLinting of module FiniteSets\nLinting of module Sets\nLinting of module Consensus\nLinting of module EagerVoting\nLinting of module MC\nSANY finished.\nStarting... (2026-12-31 01:42:56)\nEvaluating assumption line 19, col 10 to line 21, col 65 of module Sets failed.\nTLC attempted to evaluate an unbounded quantified expression.\nFinished in 6ms at (2026-12-31 01:42:56)",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC",
+   "status": 10,
+   "seconds": 0.009,
+   "cpu_seconds": 0.009,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "kind differs",
+   "output": "Parsing file /tmp/tmp9k1taz_t/spec/MC.tla\nParsing file /tmp/tmp9k1taz_t/spec/EagerVotingL.tla\nParsing file <standard-modules>/TLC.tla\nParsing file /tmp/tmp9k1taz_t/spec/EagerVoting.tla\nParsing file /tmp/tmp9k1taz_t/spec/Sets.tla\nParsing file <standard-modules>/Integers.tla\nParsing file /tmp/tmp9k1taz_t/spec/NaturalsInduction.tla\nParsing file /tmp/tmp9k1taz_t/spec/FiniteSets.tla\nParsing file /tmp/tmp9k1taz_t/spec/TLAPS.tla\nParsing file <standard-modules>/Naturals.tla\nParsing file /tmp/tmp9k1taz_t/spec/Voting.tla\nParsing file /tmp/tmp9k1taz_t/spec/Consensus.tla\nParsing file <standard-modules>/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module TLAPS\nSemantic processing of module NaturalsInduction\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Sets\nSemantic processing of module Consensus\nSemantic processing of module EagerVoting\nSemantic processing of module Voting\nSemantic processing of module EagerVotingL\nSemantic processing of module TLC\nSemantic processing of module MC\nLinting of module TLAPS\nLinting of module NaturalsInduction\nLinting of module FiniteSets\nLinting of module Sets\nLinting of module Consensus\nLinting of module EagerVoting\nLinting of module Voting\nLinting of module EagerVotingL\nLinting of module MC\nSANY finished.\nStarting... (2026-12-31 01:42:56)\nEvaluating assumption line 19, col 10 to line 21, col 65 of module Sets failed.\nTLC attempted to evaluate an unbounded quantified expression.\nFinished in 8ms at (2026-12-31 01:42:56)",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC",
+   "status": 0,
+   "seconds": 6.881,
+   "cpu_seconds": 6.881,
+   "rss_mb": 30.7,
+   "states": 26221,
+   "outcome": "agree",
+   "output": "",
+   "generated": 536582,
+   "depth": 27,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC",
+   "status": 0,
+   "seconds": 10.335,
+   "cpu_seconds": 10.334,
+   "rss_mb": 30.7,
+   "states": 26221,
+   "outcome": "agree",
+   "output": "",
+   "generated": 536582,
+   "depth": 27,
+   "got": "pass"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": 330,
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": 300.0,
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": 300.0
+ },
+ "notes": {
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": "deadlock (as configured)"
+ }
+}

@@ -1,0 +1,328 @@
+{
+ "checker": "tlaplusplus",
+ "revision": "ff7ce8f247a6",
+ "version": "1.2.34",
+ "tlc": "cc8aa01",
+ "tier": "transactions",
+ "sources": [
+  {
+   "repo": "https://github.com/pingcap/tla-plus",
+   "commit": "da5121c0e04e930360ca9a6efd4c84bc8ce2c0b9",
+   "license": "Apache-2.0"
+  },
+  {
+   "repo": "https://github.com/lorin/snapshot-isolation-tla",
+   "commit": "5a6cd3d3b72f063784f8847731e28f291208231e",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "tla-plus/CollapseRollbacks/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/ConcurrentPercolator/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexMergeHistory": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexOwnerHistoryTest": [
+   "pass",
+   23
+  ],
+  "tla-plus/DDL/FastAddIndexRollback": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexSQLLookupTest": [
+   "pass",
+   2
+  ],
+  "tla-plus/DDL/FastAddIndexSentinel": [
+   "pass",
+   2831
+  ],
+  "tla-plus/DistributedTransaction/Test3": [
+   "pass",
+   1722
+  ],
+  "tla-plus/OptimizedCommitTS/Test2": [
+   "pass",
+   4546
+  ],
+  "tla-plus/Percolator/Test1": [
+   "violation",
+   null
+  ],
+  "tla-plus/Percolator/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/ResolvedTS/MC": [
+   "pass",
+   481533
+  ],
+  "snapshot-isolation-tla/MCMVCC": [
+   "pass",
+   56585
+  ],
+  "snapshot-isolation-tla/MCSSI": [
+   "violation",
+   null
+  ],
+  "snapshot-isolation-tla/MCSequential": [
+   "pass",
+   796184
+  ],
+  "snapshot-isolation-tla/SerializabilityDRefinement": [
+   "pass",
+   140
+  ]
+ },
+ "runs": [
+  {
+   "model": "tla-plus/CollapseRollbacks/Test2",
+   "status": 1,
+   "seconds": 0.005,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.2,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nError building TLA+ model:\n  Module: /tmp/tmpyd1a_6sr/spec/Test2.tla\n  Config: /tmp/tmpyd1a_6sr/spec/Test2.cfg\n  Error: Init does not assign variables: client_key, client_state, client_ts, key_data, key_last_read_ts, key_lock, key_si, key_write, next_ts\nError: Init does not assign variables: client_key, client_state, client_ts, key_data, key_last_read_ts, key_lock, key_si, key_write, next_ts",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/ConcurrentPercolator/Test2",
+   "status": 1,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nError building TLA+ model:\n  Module: /tmp/tmppj0oaq0s/spec/Test2.tla\n  Config: /tmp/tmppj0oaq0s/spec/Test2.cfg\n  Error: Init does not assign variables: client_key, client_state, client_ts, key_data, key_last_read_ts, key_lock, key_si, key_write, next_ts\nError: Init does not assign variables: client_key, client_state, client_ts, key_data, key_last_read_ts, key_lock, key_si, key_write, next_ts",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexMergeHistory",
+   "status": 1,
+   "seconds": 1.609,
+   "cpu_seconds": 0.631,
+   "rss_mb": 1647.9,
+   "states": 9,
+   "outcome": "unconfirmed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nStarting... (2026-12-31 02:18:45)\nComputing initial states...\nDetected NUMA topology: 1 nodes, 4 CPU mappings\nAuto-switching fingerprint store initialized (auto-switch: enabled)\n  Switch triggers: state count > 1000000000 OR memory > 85%\n  Bloom FPR after switch: 0.10%\nDetected NUMA topology: 1 nodes, 4 CPU mappings\n=== NUMA Topology Diagnostics ===\nNUMA nodes detected: 1\nWorker distribution across NUMA nodes:\n  Node 0: 1 workers (IDs: [0])\nFingerprint store memory sampled on NUMA nodes: [0]\n=================================\nFinished computing initial states: 9 distinct states generated at 2026-12-31 02:18:46.\nExit checkpoint written and validated [keeping last 5]\n9 states generated, 9 distinct states found, 0 states left on queue.\nFinished in 01s at (2026-12-31 02:18:47)\nviolation=true (1 violations found)\n\n--- Violation 1 ---\n  message: failed evaluating invariant 'ReplayableHistoryCorrect': SelectSeq expects a sequence, got Function(HashedArc { inner: {Int(1): Int(1), Int(2): Int(2)}, hash: 2604497052102082400 })\n  invariant variables: historyCase\n  noise variables (not referenced by invariant): normalOwner, phase, replayedCount, tempPresent\n  state: {\"historyCase\": String(\"bOverwrittenByM\"), \"normalOwner\": Int(2), \"phase\": String(\"pending\"), \"replayedCount\": Int(0), \"tempPresent\": Bool(true)}\n  trace (1 steps):\n    step 0: {\"historyCase\": String(\"bOverwrittenByM\"), \"normalOwner\": Int(2), \"phase\": String(\"pending\"), \"replayedCount\": Int(0), \"tempPresent\": Bool(true)}",
+   "generated": 9,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexOwnerHistoryTest",
+   "status": 1,
+   "seconds": 1.586,
+   "cpu_seconds": 0.607,
+   "rss_mb": 1647.6,
+   "states": 1,
+   "outcome": "error disputed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nStarting... (2026-12-31 02:18:47)\nComputing initial states...\nDetected NUMA topology: 1 nodes, 4 CPU mappings\nAuto-switching fingerprint store initialized (auto-switch: enabled)\n  Switch triggers: state count > 1000000000 OR memory > 85%\n  Bloom FPR after switch: 0.10%\nDetected NUMA topology: 1 nodes, 4 CPU mappings\nFinished computing initial states: 1 distinct state generated at 2026-12-31 02:18:48.\n=== NUMA Topology Diagnostics ===\nNUMA nodes detected: 1\nWorker distribution across NUMA nodes:\n  Node 0: 1 workers (IDs: [0])\nFingerprint store memory sampled on NUMA nodes: [0]\n=================================\nExit checkpoint written and validated [keeping last 5]\n1 states generated, 1 distinct states found, 0 states left on queue.\nFinished in 01s at (2026-12-31 02:18:49)\nviolation=true (1 violations found)\n\n--- Violation 1 ---\n  message: Deadlock reached: state has no successor states\n  state: {\"acknowledged\": Function(HashedArc { inner: {Int(0): Int(0)}, hash: 1241526981518462348 }), \"ddlRejected\": Bool(false), \"ingestPending\": Set(HashedArc { inner: {}, hash: 3561292839083623157 }), \"loaded\": Function(HashedArc { inner: {Int(0): Int(0)}, hash: 1241526981518462348 }), \"mergeSeen\": Set(HashedArc { inner: {}, hash: 3561292839083623157 }), \"normalIndex\": Set(HashedArc { inner: {}, hash: 3561292839083623157 }), \"rowLock\": Function(HashedArc { inner: {Int(0): Seq(HashedArc { inner: [Int(-1), Int(-1), Int(-1)], hash: 6239811903651396420 }), Int(1): Seq(HashedArc { inner: [Int(-1), Int(-1), Int(-1)], hash: 6239811903651396420 })}, hash: 115797502988846194 }), \"rows\": Function(HashedArc { inner: {Int(0): Int(3), Int(1): Int(3)}, hash: 5261751466736226749 }), \"snapshot\": Function(HashedArc { inner: {Int(0): Int(3), Int(1): Int(3)}, hash: 5261751466736226749 }), \"snapshotTaken\": Bool(false), \"stage\": Int(0), \"tempIndex\": Function(HashedArc { inner: {Seq(HashedArc { inner: [Int(1), Int(1)], hash: 1812971779956816372 }): String(\"absent\"), Seq(HashedArc { inner: [Int(0), Int(2)], hash: 3294910170812480717 }): String(\"absent\"), Seq(HashedArc { inner: [Int(1), Int(2)], hash: 8598900158278491763 }): String(\"absent\"), Seq(HashedArc { inner: [Int(0), Int(1)], hash: 18138473843926040477 }): String(\"absent\")}, hash: 13306350276134723518 }), \"tempOrder\": Function(HashedArc { inner: {Int(1): Seq(HashedArc { inner: [], hash: 3561292839083623157 }), Int(2): Seq(HashedArc { inner: [], hash: 3561292839083623157 })}, hash: 7005427467695661787 }), \"testStep\": Int(0), \"txnNewValue\": Function(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(0)], hash: 4125032677375473581 }): Int(3)}, hash: 5333715223957778090 }), \"txnPrepared\": Function(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(0)], hash: 4125032677375473581 }): Bool(false)}, hash: 17524965318172160060 }), \"txnRow\": Function(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(0)], hash: 4125032677375473581 }): Int(-1)}, hash: 1406758131367913160 }), \"txnValid\": Function(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(0)], hash: 4125032677375473581 }): Bool(true)}, hash: 13886756879169694943 }), \"txnVersion\": Function(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(0)], hash: 4125032677375473581 }): Int(-1)}, hash: 1406758131367913160 }), \"valueLock\": Function(HashedArc { inner: {Int(1): Seq(HashedArc { inner: [Int(-1), Int(-1), Int(-1)], hash: 6239811903651396420 }), Int(2): Seq(HashedArc { inner: [Int(-1), Int(-1), Int(-1)], hash: 6239811903651396420 })}, hash: 18323000662961233483 })}\n  trace (1 steps):\n    step 0: {\"acknowledged\": Function(HashedArc { inner: {Int(0): Int(0)}, hash: 1241526981518462348 }), \"ddlRejected\": Bool(false), \"ingestPending\": Set(HashedArc { inner: {}, hash: 3561292839083623157 }), \"loaded\": Function(HashedArc { inner: {Int(0): Int(0)}, hash: 1241526981518462348 }), \"mergeSeen\": Set(HashedArc { inner: {}, hash: 3561292839083623157 }), \"normalIndex\": Set(HashedArc { inner: {}, hash: 3561292839083623157 }), \"rowLock\": Function(HashedArc { inner: {Int(0): Seq(HashedArc { inner: [Int(-1), Int(-1), Int(-1)], hash: 6239811903651396420 }), Int(1): Seq(HashedArc { inner: [Int(-1), Int(-1), Int(-1)], hash: 6239811903651396420 })}, hash: 115797502988846194 }), \"rows\": Function(HashedArc { inner: {Int(0): Int(3), Int(1): Int(3)}, hash: 5261751466736226749 }), \"snapshot\": Function(HashedArc { inner: {Int(0): Int(3), Int(1): Int(3)}, hash: 5261751466736226749 }), \"snapshotTaken\": Bool(false), \"stage\": Int(0), \"tempIndex\": Function(HashedArc { inner: {Seq(HashedArc { inner: [Int(1), Int(1)], hash: 1812971779956816372 }): String(\"absent\"), Seq(HashedArc { inner: [Int(0), Int(2)], hash: 3294910170812480717 }): String(\"absent\"), Seq(HashedArc { inner: [Int(1), Int(2)], hash: 8598900158278491763 }): String(\"absent\"), Seq(HashedArc { inner: [Int(0), Int(1)], hash: 18138473843926040477 }): String(\"absent\")}, hash: 13306350276134723518 }), \"tempOrder\": Function(HashedArc { inner: {Int(1): Seq(HashedArc { inner: [], hash: 3561292839083623157 }), Int(2): Seq(HashedArc { inner: [], hash: 3561292839083623157 })}, hash: 7005427467695661787 }), \"testStep\": Int(0), \"txnNewValue\": Function(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(0)], hash: 4125032677375473581 }): Int(3)}, hash: 5333715223957778090 }), \"txnPrepared\": Function(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(0)], hash: 4125032677375473581 }): Bool(false)}, hash: 17524965318172160060 }), \"txnRow\": Function(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(0)], hash: 4125032677375473581 }): Int(-1)}, hash: 1406758131367913160 }), \"txnValid\": Function(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(0)], hash: 4125032677375473581 }): Bool(true)}, hash: 13886756879169694943 }), \"txnVersion\": Function(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(0)], hash: 4125032677375473581 }): Int(-1)}, hash: 1406758131367913160 }), \"valueLock\": Function(HashedArc { inner: {Int(1): Seq(HashedArc { inner: [Int(-1), Int(-1), Int(-1)], hash: 6239811903651396420 }), Int(2): Seq(HashedArc { inner: [Int(-1), Int(-1), Int(-1)], hash: 6239811903651396420 })}, hash: 18323000662961233483 })}",
+   "generated": 1,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexRollback",
+   "status": 1,
+   "seconds": 1.575,
+   "cpu_seconds": 0.603,
+   "rss_mb": 1648.1,
+   "states": 77,
+   "outcome": "unconfirmed",
+   "output": "For best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nStarting... (2026-12-31 02:18:49)\nComputing initial states...\nDetected NUMA topology: 1 nodes, 4 CPU mappings\nAuto-switching fingerprint store initialized (auto-switch: enabled)\n  Switch triggers: state count > 1000000000 OR memory > 85%\n  Bloom FPR after switch: 0.10%\nDetected NUMA topology: 1 nodes, 4 CPU mappings\n=== NUMA Topology Diagnostics ===\nNUMA nodes detected: 1\nWorker distribution across NUMA nodes:\n  Node 0: 1 workers (IDs: [0])\nFingerprint store memory sampled on NUMA nodes: [0]\n=================================\nFinished computing initial states: 1 distinct state generated at 2026-12-31 02:18:49.\nExit checkpoint written and validated [keeping last 5]\nTrace minimization: 14 -> 14 steps in 140.634\u00b5s (0 iters)\n117 states generated, 77 distinct states found, 0 states left on queue.\nFinished in 01s at (2026-12-31 02:18:50)\nviolation=true (1 violations found)\n\n--- Violation 1 ---\n  message: Deadlock reached: state has no successor states\n  state: {\"backfillState\": String(\"Running\"), \"conversionCalls\": Int(1), \"indexPresent\": Bool(false), \"indexState\": String(\"None\"), \"job\": String(\"RollbackDone\"), \"loaded\": Function(HashedArc { inner: {Int(0): Int(3), Int(1): Int(3)}, hash: 5261751466736226749 }), \"preexistingMarker\": String(\"b\"), \"removalVer\": Int(3), \"rollbackVer\": Int(1), \"rollbackWriteMarker\": String(\"none\"), \"rollbackWriteState\": String(\"none\"), \"step\": String(\"Done\"), \"stepOutcomeVer\": Int(1)}\n  trace (14 steps):\n    step 0: {\"backfillState\": String(\"Running\"), \"conversionCalls\": Int(0), \"indexPresent\": Bool(true), \"indexState\": String(\"WriteReorganization\"), \"job\": String(\"Running\"), \"loaded\": Function(HashedArc { inner: {Int(0): Int(0), Int(1): Int(0)}, hash: 7971763289374757208 }), \"preexistingMarker\": String(\"b\"), \"removalVer\": Int(0), \"rollbackVer\": Int(0), \"rollbackWriteMarker\": String(\"none\"), \"rollbackWriteState\": String(\"none\"), \"step\": String(\"Running\"), \"stepOutcomeVer\": Int(0)}\n    step 1: {\"backfillState\": String(\"Running\"), \"conversionCalls\": Int(1), \"indexPresent\": Bool(true), \"indexState\": String(\"DeleteOnly\"), \"job\": String(\"Rollingback\"), \"loaded\": Function(HashedArc { inner: {Int(0): Int(0), Int(1): Int(0)}, hash: 7971763289374757208 }), \"preexistingMarker\": String(\"b\"), \"removalVer\": Int(0), \"rollbackVer\": Int(1), \"rollbackWriteMarker\": String(\"none\"), \"rollbackWriteState\": String(\"none\"), \"step\": String(\"InStep\"), \"stepOutcomeVer\": Int(1)}\n    step 2: {\"backfillState\": String(\"Running\"), \"conversionCalls\": Int(1), \"indexPresent\": Bool(true), \"indexState\": String(\"DeleteOnly\"), \"job\": String(\"Rollingback\"), \"loaded\": Function(HashedArc { inner: {Int(0): Int(0), Int(1): Int(0)}, hash: 7971763289374757208 }), \"preexistingMarker\": String(\"b\"), \"removalVer\": Int(0), \"rollbackVer\": Int(1), \"rollbackWriteMarker\": String(\"none\"), \"rollbackWriteState\": String(\"none\"), \"step\": String(\"Published\"), \"stepOutcomeVer\": Int(1)}\n    step 3: {\"backfillState\": String(\"Running\"), \"conversionCalls\": Int(1), \"indexPresent\": Bool(true), \"indexState\": String(\"DeleteOnly\"), \"job\": String(\"Rollingback\"), \"loaded\": Function(HashedArc { inner: {Int(0): Int(1), Int(1): Int(0)}, hash: 14109711607977851762 }), \"preexistingMarker\": String(\"b\"), \"removalVer\": Int(0), \"rollbackVer\": Int(1), \"rollbackWriteMarker\": String(\"none\"), \"rollbackWriteState\": String(\"none\"), \"step\": String(\"Published\"), \"stepOutcomeVer\": Int(1)}\n    step 4: {\"backfillState\": String(\"Running\"), \"conversionCalls\": Int(1), \"indexPresent\": Bool(true), \"indexState\": String(\"DeleteOnly\"), \"job\": String(\"Rollingback\"), \"loaded\": Function(HashedArc { inner: {Int(0): Int(1), Int(1): Int(1)}, hash: 2261694765570630791 }), \"preexistingMarker\": String(\"b\"), \"removalVer\": Int(0), \"rollbackVer\": Int(1), \"rollbackWriteMarker\": String(\"none\"), \"rollbackWriteState\": String(\"none\"), \"step\": String(\"Published\"), \"stepOutcomeVer\": Int(1)}\n    step 5: {\"backfillState\": String(\"Running\"), \"conversionCalls\": Int(1), \"indexPresent\": Bool(true), \"indexState\": String(\"DeleteOnly\"), \"job\": String(\"Rollingback\"), \"loaded\": Function(HashedArc { inner: {Int(0): Int(1), Int(1): Int(1)}, hash: 2261694765570630791 }), \"preexistingMarker\": String(\"b\"), \"removalVer\": Int(0), \"rollbackVer\": Int(1), \"rollbackWriteMarker\": String(\"none\"), \"rollbackWriteState\": String(\"none\"), \"step\": String(\"Synced\"), \"stepOutcomeVer\": Int(1)}\n    step 6: {\"backfillState\": String(\"Running\"), \"conversionCalls\": Int(1), \"indexPresent\": Bool(true), \"indexState\": String(\"DeleteReorganization\"), \"job\": String(\"Rollingback\"), \"loaded\": Function(HashedArc { inner: {Int(0): Int(1), Int(1): Int(1)}, hash: 2261694765570630791 }), \"preexistingMarker\": String(\"b\"), \"removalVer\": Int(2), \"rollbackVer\": Int(1), \"rollbackWriteMarker\": String(\"none\"), \"rollbackWriteState\": String(\"none\"), \"step\": String(\"DropTransitionPublished\"), \"stepOutcomeVer\": Int(1)}\n    step 7: {\"backfillState\": String(\"Running\"), \"conversionCalls\": Int(1), \"indexPresent\": Bool(true), \"indexState\": String(\"DeleteReorganization\"), \"job\": String(\"Rollingback\"), \"loaded\": Function(HashedArc { inner: {Int(0): Int(2), Int(1): Int(1)}, hash: 3597427164479108649 }), \"preexistingMarker\": String(\"b\"), \"removalVer\": Int(2), \"rollbackVer\": Int(1), \"rollbackWriteMarker\": String(\"none\"), \"rollbackWriteState\": String(\"none\"), \"step\": String(\"DropTransitionPublished\"), \"stepOutcomeVer\": Int(1)}\n    step 8: {\"backfillState\": String(\"Running\"), \"conversionCalls\": Int(1), \"indexPresent\": Bool(true), \"indexState\": String(\"DeleteReorganization\"), \"job\": String(\"Rollingback\"), \"loaded\": Function(HashedArc { inner: {Int(0): Int(2), Int(1): Int(2)}, hash: 6556479659596329502 }), \"preexistingMarker\": String(\"b\"), \"removalVer\": Int(2), \"rollbackVer\": Int(1), \"rollbackWriteMarker\": String(\"none\"), \"rollbackWriteState\": String(\"none\"), \"step\": String(\"DropTransitionPublished\"), \"stepOutcomeVer\": Int(1)}\n    step 9: {\"backfillState\": String(\"Running\"), \"conversionCalls\": Int(1), \"indexPresent\": Bool(true), \"indexState\": String(\"DeleteReorganization\"), \"job\": String(\"Rollingback\"), \"loaded\": Function(HashedArc { inner: {Int(0): Int(2), Int(1): Int(2)}, hash: 6556479659596329502 }), \"preexistingMarker\": String(\"b\"), \"removalVer\": Int(2), \"rollbackVer\": Int(1), \"rollbackWriteMarker\": String(\"none\"), \"rollbackWriteState\": String(\"none\"), \"step\": String(\"Synced\"), \"stepOutcomeVer\": Int(1)}\n    step 10: {\"backfillState\": String(\"Running\"), \"conversionCalls\": Int(1), \"indexPresent\": Bool(false), \"indexState\": String(\"None\"), \"job\": String(\"RollbackDone\"), \"loaded\": Function(HashedArc { inner: {Int(0): Int(2), Int(1): Int(2)}, hash: 6556479659596329502 }), \"preexistingMarker\": String(\"b\"), \"removalVer\": Int(3), \"rollbackVer\": Int(1), \"rollbackWriteMarker\": String(\"none\"), \"rollbackWriteState\": String(\"none\"), \"step\": String(\"RemovalPublished\"), \"stepOutcomeVer\": Int(1)}\n    step 11: {\"backfillState\": String(\"Running\"), \"conversionCalls\": Int(1), \"indexPresent\": Bool(false), \"indexState\": String(\"None\"), \"job\": String(\"RollbackDone\"), \"loaded\": Function(HashedArc { inner: {Int(0): Int(3), Int(1): Int(2)}, hash: 12357046331728521359 }), \"preexistingMarker\": String(\"b\"), \"removalVer\": Int(3), \"rollbackVer\": Int(1), \"rollbackWriteMarker\": String(\"none\"), \"rollbackWriteState\": String(\"none\"), \"step\": String(\"RemovalPublished\"), \"stepOutcomeVer\": Int(1)}\n    step 12: {\"backfillState\": String(\"Running\"), \"conversionCalls\": Int(1), \"indexPresent\": Bool(false), \"indexState\": String(\"None\"), \"job\": String(\"RollbackDone\"), \"loaded\": Function(HashedArc { inner: {Int(0): Int(3), Int(1): Int(3)}, hash: 5261751466736226749 }), \"preexistingMarker\": String(\"b\"), \"removalVer\": Int(3), \"rollbackVer\": Int(1), \"rollbackWriteMarker\": String(\"none\"), \"rollbackWriteState\": String(\"none\"), \"step\": String(\"RemovalPublished\"), \"stepOutcomeVer\": Int(1)}\n    step 13: {\"backfillState\": String(\"Running\"), \"conversionCalls\": Int(1), \"indexPresent\": Bool(false), \"indexState\": String(\"None\"), \"job\": String(\"RollbackDone\"), \"loaded\": Function(HashedArc { inner: {Int(0): Int(3), Int(1): Int(3)}, hash: 5261751466736226749 }), \"preexistingMarker\": String(\"b\"), \"removalVer\": Int(3), \"rollbackVer\": Int(1), \"rollbackWriteMarker\": String(\"none\"), \"rollbackWriteState\": String(\"none\"), \"step\": String(\"Done\"), \"stepOutcomeVer\": Int(1)}",
+   "generated": 117,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexSQLLookupTest",
+   "status": 1,
+   "seconds": 1.581,
+   "cpu_seconds": 0.6,
+   "rss_mb": 1647.7,
+   "states": 2,
+   "outcome": "error disputed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nStarting... (2026-12-31 02:18:50)\nComputing initial states...\nDetected NUMA topology: 1 nodes, 4 CPU mappings\nAuto-switching fingerprint store initialized (auto-switch: enabled)\n  Switch triggers: state count > 1000000000 OR memory > 85%\n  Bloom FPR after switch: 0.10%\nDetected NUMA topology: 1 nodes, 4 CPU mappings\n=== NUMA Topology Diagnostics ===\nNUMA nodes detected: 1\nWorker distribution across NUMA nodes:\n  Node 0: 1 workers (IDs: [0])\nFingerprint store memory sampled on NUMA nodes: [0]\n=================================\nFinished computing initial states: 1 distinct state generated at 2026-12-31 02:18:51.\nExit checkpoint written and validated [keeping last 5]\nTrace minimization: 2 -> 2 steps in 595.777\u00b5s (0 iters)\n2 states generated, 2 distinct states found, 0 states left on queue.\nFinished in 01s at (2026-12-31 02:18:52)\nviolation=true (1 violations found)\n\n--- Violation 1 ---\n  message: failed evaluating invariant 'FilterKeepsLastPerHandle': SelectSeq expects a sequence, got Function(HashedArc { inner: {Int(1): Int(1), Int(2): Int(2), Int(3): Int(3), Int(4): Int(4), Int(5): Int(5)}, hash: 13307010393341869620 })\n  state: {\"step\": Int(1)}\n  trace (2 steps):\n    step 0: {\"step\": Int(0)}\n    step 1: {\"step\": Int(1)}",
+   "generated": 2,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexSentinel",
+   "status": 0,
+   "seconds": 1.586,
+   "cpu_seconds": 1.378,
+   "rss_mb": 1650.1,
+   "states": 1645,
+   "outcome": "state count",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nStarting... (2026-12-31 02:18:52)\nComputing initial states...\nDetected NUMA topology: 1 nodes, 4 CPU mappings\nAuto-switching fingerprint store initialized (auto-switch: enabled)\n  Switch triggers: state count > 1000000000 OR memory > 85%\n  Bloom FPR after switch: 0.10%\nDetected NUMA topology: 1 nodes, 4 CPU mappings\n=== NUMA Topology Diagnostics ===\nNUMA nodes detected: 1\nWorker distribution across NUMA nodes:\n  Node 0: 1 workers (IDs: [0])\nFingerprint store memory sampled on NUMA nodes: [0]\n=================================\nFinished computing initial states: 1 distinct state generated at 2026-12-31 02:18:52.\nExit checkpoint written and validated [keeping last 5]\n4,158 states generated, 1,645 distinct states found, 0 states left on queue.\nFinished in 01s at (2026-12-31 02:18:53)\nviolation=false\n\nModel checking completed successfully!",
+   "generated": 4158,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/DistributedTransaction/Test3",
+   "status": 0,
+   "seconds": 1.593,
+   "cpu_seconds": 0.622,
+   "rss_mb": 1648.5,
+   "states": 5,
+   "outcome": "state count",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nStarting... (2026-12-31 02:18:53)\nComputing initial states...\nDetected NUMA topology: 1 nodes, 4 CPU mappings\nAuto-switching fingerprint store initialized (auto-switch: enabled)\n  Switch triggers: state count > 1000000000 OR memory > 85%\n  Bloom FPR after switch: 0.10%\nDetected NUMA topology: 1 nodes, 4 CPU mappings\n=== NUMA Topology Diagnostics ===\nNUMA nodes detected: 1\nWorker distribution across NUMA nodes:\n  Node 0: 1 workers (IDs: [0])\nFingerprint store memory sampled on NUMA nodes: [0]\n=================================\nFinished computing initial states: 1 distinct state generated at 2026-12-31 02:18:54.\nExit checkpoint written and validated [keeping last 5]\n11 states generated, 5 distinct states found, 0 states left on queue.\nswallowed eval errors: 3\nFinished in 01s at (2026-12-31 02:18:55)\nviolation=false\n\nModel checking completed successfully!",
+   "generated": 11,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/OptimizedCommitTS/Test2",
+   "status": 1,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nError building TLA+ model:\n  Module: /tmp/tmp_5_meaza/spec/Test2.tla\n  Config: /tmp/tmp_5_meaza/spec/Test2.cfg\n  Error: Init does not assign variables: client_key, client_state, client_ts, key_data, key_last_read_ts, key_lock, key_si, key_write, next_ts\nError: Init does not assign variables: client_key, client_state, client_ts, key_data, key_last_read_ts, key_lock, key_si, key_write, next_ts",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/Percolator/Test1",
+   "status": 1,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nError building TLA+ model:\n  Module: /tmp/tmpxop49frm/spec/Test1.tla\n  Config: /tmp/tmpxop49frm/spec/Test1.cfg\n  Error: Init does not assign variables: client_key, client_state, client_ts, key_data, key_last_read_ts, key_lock, key_si, key_write, next_ts\nError: Init does not assign variables: client_key, client_state, client_ts, key_data, key_last_read_ts, key_lock, key_si, key_write, next_ts",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/Percolator/Test2",
+   "status": 1,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nError building TLA+ model:\n  Module: /tmp/tmpxe6wsjx0/spec/Test2.tla\n  Config: /tmp/tmpxe6wsjx0/spec/Test2.cfg\n  Error: Init does not assign variables: client_key, client_state, client_ts, key_data, key_last_read_ts, key_lock, key_si, key_write, next_ts\nError: Init does not assign variables: client_key, client_state, client_ts, key_data, key_last_read_ts, key_lock, key_si, key_write, next_ts",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/ResolvedTS/MC",
+   "status": 0,
+   "seconds": 81.619,
+   "cpu_seconds": 84.328,
+   "rss_mb": 1982.3,
+   "states": 481533,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2182249,
+   "depth": 8,
+   "got": "pass"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCMVCC",
+   "status": 1,
+   "seconds": 1.58,
+   "cpu_seconds": 0.603,
+   "rss_mb": 1647.8,
+   "states": 1,
+   "outcome": "error disputed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nStarting... (2026-12-31 02:20:17)\nComputing initial states...\nDetected NUMA topology: 1 nodes, 4 CPU mappings\nAuto-switching fingerprint store initialized (auto-switch: enabled)\n  Switch triggers: state count > 1000000000 OR memory > 85%\n  Bloom FPR after switch: 0.10%\nDetected NUMA topology: 1 nodes, 4 CPU mappings\n=== NUMA Topology Diagnostics ===\nNUMA nodes detected: 1\nWorker distribution across NUMA nodes:\n  Node 0: 1 workers (IDs: [0])\nFingerprint store memory sampled on NUMA nodes: [0]\n=================================\nFinished computing initial states: 1 distinct state generated at 2026-12-31 02:20:17.\nExit checkpoint written and validated [keeping last 5]\n1 states generated, 1 distinct states found, 0 states left on queue.\nswallowed eval errors: 2\nFinished in 01s at (2026-12-31 02:20:18)\nviolation=true (1 violations found)\n\n--- Violation 1 ---\n  message: Deadlock reached: state has no successor states\n  state: {\"arg\": Function(HashedArc { inner: {ModelValue(\"T0\"): Seq(HashedArc { inner: [], hash: 3561292839083623157 }), ModelValue(\"T1\"): Seq(HashedArc { inner: [], hash: 3561292839083623157 }), ModelValue(\"T2\"): Seq(HashedArc { inner: [], hash: 3561292839083623157 })}, hash: 10921483721558570170 }), \"db\": Function(HashedArc { inner: {ModelValue(\"x\"): Set(HashedArc { inner: {Record(HashedArc { inner: {\"tr\": ModelValue(\"T0\"), \"val\": ModelValue(\"V0\")}, hash: 12610612419022284227 })}, hash: 9062450248572882350 }), ModelValue(\"y\"): Set(HashedArc { inner: {Record(HashedArc { inner: {\"tr\": ModelValue(\"T0\"), \"val\": ModelValue(\"V0\")}, hash: 12610612419022284227 })}, hash: 9062450248572882350 })}, hash: 12801414235260939992 }), \"deadlocked\": Set(HashedArc { inner: {}, hash: 3561292839083623157 }), \"op\": Function(HashedArc { inner: {ModelValue(\"T0\"): String(\"-\"), ModelValue(\"T1\"): String(\"-\"), ModelValue(\"T2\"): String(\"-\")}, hash: 4563486550177340860 }), \"rval\": Function(HashedArc { inner: {ModelValue(\"T0\"): ModelValue(\"Ok\"), ModelValue(\"T1\"): ModelValue(\"Ok\"), ModelValue(\"T2\"): ModelValue(\"Ok\")}, hash: 8561894537188070302 }), \"tid\": Function(HashedArc { inner: {ModelValue(\"T0\"): Int(0), ModelValue(\"T1\"): ModelValue(\"None\"), ModelValue(\"T2\"): ModelValue(\"None\")}, hash: 15599858895646839822 }), \"tr\": ModelValue(\"T0\"), \"tstate\": Function(HashedArc { inner: {ModelValue(\"T0\"): ModelValue(\"Committed\"), ModelValue(\"T1\"): ModelValue(\"Unstarted\"), ModelValue(\"T2\"): ModelValue(\"Unstarted\")}, hash: 4366241090195466444 }), \"vis\": Function(HashedArc { inner: {ModelValue(\"T0\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"T1\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"T2\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 })}, hash: 12431987123807141846 })}\n  trace (1 steps):\n    step 0: {\"arg\": Function(HashedArc { inner: {ModelValue(\"T0\"): Seq(HashedArc { inner: [], hash: 3561292839083623157 }), ModelValue(\"T1\"): Seq(HashedArc { inner: [], hash: 3561292839083623157 }), ModelValue(\"T2\"): Seq(HashedArc { inner: [], hash: 3561292839083623157 })}, hash: 10921483721558570170 }), \"db\": Function(HashedArc { inner: {ModelValue(\"x\"): Set(HashedArc { inner: {Record(HashedArc { inner: {\"tr\": ModelValue(\"T0\"), \"val\": ModelValue(\"V0\")}, hash: 12610612419022284227 })}, hash: 9062450248572882350 }), ModelValue(\"y\"): Set(HashedArc { inner: {Record(HashedArc { inner: {\"tr\": ModelValue(\"T0\"), \"val\": ModelValue(\"V0\")}, hash: 12610612419022284227 })}, hash: 9062450248572882350 })}, hash: 12801414235260939992 }), \"deadlocked\": Set(HashedArc { inner: {}, hash: 3561292839083623157 }), \"op\": Function(HashedArc { inner: {ModelValue(\"T0\"): String(\"-\"), ModelValue(\"T1\"): String(\"-\"), ModelValue(\"T2\"): String(\"-\")}, hash: 4563486550177340860 }), \"rval\": Function(HashedArc { inner: {ModelValue(\"T0\"): ModelValue(\"Ok\"), ModelValue(\"T1\"): ModelValue(\"Ok\"), ModelValue(\"T2\"): ModelValue(\"Ok\")}, hash: 8561894537188070302 }), \"tid\": Function(HashedArc { inner: {ModelValue(\"T0\"): Int(0), ModelValue(\"T1\"): ModelValue(\"None\"), ModelValue(\"T2\"): ModelValue(\"None\")}, hash: 15599858895646839822 }), \"tr\": ModelValue(\"T0\"), \"tstate\": Function(HashedArc { inner: {ModelValue(\"T0\"): ModelValue(\"Committed\"), ModelValue(\"T1\"): ModelValue(\"Unstarted\"), ModelValue(\"T2\"): ModelValue(\"Unstarted\")}, hash: 4366241090195466444 }), \"vis\": Function(HashedArc { inner: {ModelValue(\"T0\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"T1\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"T2\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 })}, hash: 12431987123807141846 })}",
+   "generated": 1,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCSSI",
+   "status": 1,
+   "seconds": 1.587,
+   "cpu_seconds": 0.616,
+   "rss_mb": 1648.1,
+   "states": 1,
+   "outcome": "unconfirmed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nSymmetry 'Symmetry' initialized from module definition: 3 groups, 10 total values\n  Group 0: 4 values ([\"T1\", \"T3\", \"T0\", \"T2\"])\n  Group 1: 3 values ([\"z\", \"y\", \"x\"])\n  Group 2: 3 values ([\"V1\", \"V2\", \"V0\"])\nStarting... (2026-12-31 02:20:18)\nComputing initial states...\nDetected NUMA topology: 1 nodes, 4 CPU mappings\nAuto-switching fingerprint store initialized (auto-switch: enabled)\n  Switch triggers: state count > 1000000000 OR memory > 85%\n  Bloom FPR after switch: 0.10%\nDetected NUMA topology: 1 nodes, 4 CPU mappings\n=== NUMA Topology Diagnostics ===\nNUMA nodes detected: 1\nWorker distribution across NUMA nodes:\n  Node 0: 1 workers (IDs: [0])\nFingerprint store memory sampled on NUMA nodes: [0]\n=================================\nFinished computing initial states: 1 distinct state generated at 2026-12-31 02:20:19.\nExit checkpoint written and validated [keeping last 5]\n1 states generated, 1 distinct states found, 0 states left on queue.\nFinished in 01s at (2026-12-31 02:20:20)\nviolation=true (1 violations found)\n\n--- Violation 1 ---\n  message: failed evaluating invariant 'NeverAbortsWrite': sequence index out of bounds: 1\n  invariant variables: rval, tstate, vis, rds, inc, arg, op\n  noise variables (not referenced by invariant): outc, db, deadlocked, tid, tr\n  state: {\"arg\": Function(HashedArc { inner: {ModelValue(\"T0\"): Seq(HashedArc { inner: [], hash: 3561292839083623157 }), ModelValue(\"T1\"): Seq(HashedArc { inner: [], hash: 3561292839083623157 }), ModelValue(\"T2\"): Seq(HashedArc { inner: [], hash: 3561292839083623157 }), ModelValue(\"T3\"): Seq(HashedArc { inner: [], hash: 3561292839083623157 })}, hash: 12790089056854480266 }), \"db\": Function(HashedArc { inner: {ModelValue(\"x\"): Set(HashedArc { inner: {Record(HashedArc { inner: {\"tr\": ModelValue(\"T1\"), \"val\": ModelValue(\"V1\")}, hash: 12055090363510103793 })}, hash: 9648116894099708417 }), ModelValue(\"y\"): Set(HashedArc { inner: {Record(HashedArc { inner: {\"tr\": ModelValue(\"T1\"), \"val\": ModelValue(\"V1\")}, hash: 12055090363510103793 })}, hash: 9648116894099708417 }), ModelValue(\"z\"): Set(HashedArc { inner: {Record(HashedArc { inner: {\"tr\": ModelValue(\"T1\"), \"val\": ModelValue(\"V1\")}, hash: 12055090363510103793 })}, hash: 9648116894099708417 })}, hash: 1271579531075704647 }), \"deadlocked\": Set(HashedArc { inner: {}, hash: 3561292839083623157 }), \"inc\": Set(HashedArc { inner: {}, hash: 3561292839083623157 }), \"op\": Function(HashedArc { inner: {ModelValue(\"T0\"): String(\"-\"), ModelValue(\"T1\"): String(\"-\"), ModelValue(\"T2\"): String(\"-\"), ModelValue(\"T3\"): String(\"-\")}, hash: 10661417525334011064 }), \"outc\": Set(HashedArc { inner: {}, hash: 3561292839083623157 }), \"rds\": Function(HashedArc { inner: {ModelValue(\"x\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"y\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"z\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 })}, hash: 16504219613262923314 }), \"rval\": Function(HashedArc { inner: {ModelValue(\"T0\"): ModelValue(\"Ok\"), ModelValue(\"T1\"): ModelValue(\"Ok\"), ModelValue(\"T2\"): ModelValue(\"Ok\"), ModelValue(\"T3\"): ModelValue(\"Ok\")}, hash: 15466073551748340324 }), \"tid\": Function(HashedArc { inner: {ModelValue(\"T0\"): ModelValue(\"None\"), ModelValue(\"T1\"): Int(0), ModelValue(\"T2\"): ModelValue(\"None\"), ModelValue(\"T3\"): ModelValue(\"None\")}, hash: 15548807543380810708 }), \"tr\": ModelValue(\"T1\"), \"tstate\": Function(HashedArc { inner: {ModelValue(\"T0\"): ModelValue(\"Unstarted\"), ModelValue(\"T1\"): ModelValue(\"Committed\"), ModelValue(\"T2\"): ModelValue(\"Unstarted\"), ModelValue(\"T3\"): ModelValue(\"Unstarted\")}, hash: 12829369227252101982 }), \"vis\": Function(HashedArc { inner: {ModelValue(\"T0\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"T1\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"T2\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"T3\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 })}, hash: 6836085728397878867 })}\n  trace (1 steps):\n    step 0: {\"arg\": Function(HashedArc { inner: {ModelValue(\"T0\"): Seq(HashedArc { inner: [], hash: 3561292839083623157 }), ModelValue(\"T1\"): Seq(HashedArc { inner: [], hash: 3561292839083623157 }), ModelValue(\"T2\"): Seq(HashedArc { inner: [], hash: 3561292839083623157 }), ModelValue(\"T3\"): Seq(HashedArc { inner: [], hash: 3561292839083623157 })}, hash: 12790089056854480266 }), \"db\": Function(HashedArc { inner: {ModelValue(\"x\"): Set(HashedArc { inner: {Record(HashedArc { inner: {\"tr\": ModelValue(\"T1\"), \"val\": ModelValue(\"V1\")}, hash: 12055090363510103793 })}, hash: 9648116894099708417 }), ModelValue(\"y\"): Set(HashedArc { inner: {Record(HashedArc { inner: {\"tr\": ModelValue(\"T1\"), \"val\": ModelValue(\"V1\")}, hash: 12055090363510103793 })}, hash: 9648116894099708417 }), ModelValue(\"z\"): Set(HashedArc { inner: {Record(HashedArc { inner: {\"tr\": ModelValue(\"T1\"), \"val\": ModelValue(\"V1\")}, hash: 12055090363510103793 })}, hash: 9648116894099708417 })}, hash: 1271579531075704647 }), \"deadlocked\": Set(HashedArc { inner: {}, hash: 3561292839083623157 }), \"inc\": Set(HashedArc { inner: {}, hash: 3561292839083623157 }), \"op\": Function(HashedArc { inner: {ModelValue(\"T0\"): String(\"-\"), ModelValue(\"T1\"): String(\"-\"), ModelValue(\"T2\"): String(\"-\"), ModelValue(\"T3\"): String(\"-\")}, hash: 10661417525334011064 }), \"outc\": Set(HashedArc { inner: {}, hash: 3561292839083623157 }), \"rds\": Function(HashedArc { inner: {ModelValue(\"x\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"y\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"z\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 })}, hash: 16504219613262923314 }), \"rval\": Function(HashedArc { inner: {ModelValue(\"T0\"): ModelValue(\"Ok\"), ModelValue(\"T1\"): ModelValue(\"Ok\"), ModelValue(\"T2\"): ModelValue(\"Ok\"), ModelValue(\"T3\"): ModelValue(\"Ok\")}, hash: 15466073551748340324 }), \"tid\": Function(HashedArc { inner: {ModelValue(\"T0\"): ModelValue(\"None\"), ModelValue(\"T1\"): Int(0), ModelValue(\"T2\"): ModelValue(\"None\"), ModelValue(\"T3\"): ModelValue(\"None\")}, hash: 15548807543380810708 }), \"tr\": ModelValue(\"T1\"), \"tstate\": Function(HashedArc { inner: {ModelValue(\"T0\"): ModelValue(\"Unstarted\"), ModelValue(\"T1\"): ModelValue(\"Committed\"), ModelValue(\"T2\"): ModelValue(\"Unstarted\"), ModelValue(\"T3\"): ModelValue(\"Unstarted\")}, hash: 12829369227252101982 }), \"vis\": Function(HashedArc { inner: {ModelValue(\"T0\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"T1\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"T2\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"T3\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 })}, hash: 6836085728397878867 })}",
+   "generated": 1,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCSequential",
+   "status": 1,
+   "seconds": 1.598,
+   "cpu_seconds": 0.949,
+   "rss_mb": 1659.1,
+   "states": 208,
+   "outcome": "error disputed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nSymmetry 'Symmetry' initialized from module definition: 2 groups, 6 total values\n  Group 0: 3 values ([\"x\", \"y\", \"z\"])\n  Group 1: 3 values ([\"V0\", \"V2\", \"V1\"])\nStarting... (2026-12-31 02:20:20)\nComputing initial states...\nDetected NUMA topology: 1 nodes, 4 CPU mappings\nAuto-switching fingerprint store initialized (auto-switch: enabled)\n  Switch triggers: state count > 1000000000 OR memory > 85%\n  Bloom FPR after switch: 0.10%\nDetected NUMA topology: 1 nodes, 4 CPU mappings\n=== NUMA Topology Diagnostics ===\nNUMA nodes detected: 1\nWorker distribution across NUMA nodes:\n  Node 0: 1 workers (IDs: [0])\nFingerprint store memory sampled on NUMA nodes: [0]\n=================================\nFinished computing initial states: 208 distinct states generated at 2026-12-31 02:20:21.\nExit checkpoint written and validated [keeping last 5]\n5,184 states generated, 208 distinct states found, 0 states left on queue.\nFinished in 01s at (2026-12-31 02:20:22)\nviolation=true (1 violations found)\n\n--- Violation 1 ---\n  message: failed evaluating invariant 'SuccessiveReads': CHOOSE: no element satisfies predicate\n  invariant variables: h, rval, arg, op\n  noise variables (not referenced by invariant): env, ff\n  state: {\"arg\": ModelValue(\"x\"), \"env\": Function(HashedArc { inner: {ModelValue(\"x\"): ModelValue(\"V0\"), ModelValue(\"y\"): ModelValue(\"V2\"), ModelValue(\"z\"): ModelValue(\"V0\")}, hash: 828554675500857716 }), \"ff\": ModelValue(\"Flip\"), \"h\": Seq(HashedArc { inner: [], hash: 3561292839083623157 }), \"op\": String(\"r\"), \"rval\": ModelValue(\"Ok\")}\n  trace (1 steps):\n    step 0: {\"arg\": ModelValue(\"x\"), \"env\": Function(HashedArc { inner: {ModelValue(\"x\"): ModelValue(\"V0\"), ModelValue(\"y\"): ModelValue(\"V2\"), ModelValue(\"z\"): ModelValue(\"V0\")}, hash: 828554675500857716 }), \"ff\": ModelValue(\"Flip\"), \"h\": Seq(HashedArc { inner: [], hash: 3561292839083623157 }), \"op\": String(\"r\"), \"rval\": ModelValue(\"Ok\")}",
+   "generated": 5184,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "snapshot-isolation-tla/SerializabilityDRefinement",
+   "status": 1,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nError building TLA+ model:\n  Module: /tmp/tmpa2lk_ox3/spec/SerializabilityDRefinement.tla\n  Config: /tmp/tmpa2lk_ox3/spec/SerializabilityDRefinement.cfg\n  Error: Init does not assign variables: benvP, fateP, tenvP, toP, arg, benv, fate, ff, op, rval, tenv, to, tr, tstate\nError: Init does not assign variables: benvP, fateP, tenvP, toP, arg, benv, fate, ff, op, rval, tenv, to, tr, tstate",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "tla-plus/CollapseRollbacks/Test2": 300.0,
+  "tla-plus/ConcurrentPercolator/Test2": 300.0,
+  "tla-plus/DDL/FastAddIndexMergeHistory": 300.0,
+  "tla-plus/DDL/FastAddIndexOwnerHistoryTest": 300.0,
+  "tla-plus/DDL/FastAddIndexRollback": 300.0,
+  "tla-plus/DDL/FastAddIndexSQLLookupTest": 300.0,
+  "tla-plus/DDL/FastAddIndexSentinel": 300.0,
+  "tla-plus/DistributedTransaction/Test3": 300.0,
+  "tla-plus/OptimizedCommitTS/Test2": 300.0,
+  "tla-plus/Percolator/Test1": 300.0,
+  "tla-plus/Percolator/Test2": 300.0,
+  "tla-plus/ResolvedTS/MC": 300.0,
+  "snapshot-isolation-tla/MCMVCC": 300.0,
+  "snapshot-isolation-tla/MCSSI": 300.0,
+  "snapshot-isolation-tla/MCSequential": 510,
+  "snapshot-isolation-tla/SerializabilityDRefinement": 300.0
+ },
+ "notes": {
+  "tla-plus/CollapseRollbacks/Test2": "deadlock (as configured)",
+  "tla-plus/ConcurrentPercolator/Test2": "deadlock (as configured)",
+  "tla-plus/DDL/FastAddIndexMergeHistory": "deadlock (as configured)",
+  "tla-plus/DDL/FastAddIndexRollback": "deadlock (as configured)",
+  "tla-plus/Percolator/Test1": "deadlock (as configured)",
+  "tla-plus/Percolator/Test2": "deadlock (as configured)"
+ }
+}

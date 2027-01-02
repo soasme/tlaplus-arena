@@ -1,0 +1,328 @@
+{
+ "checker": "apalache",
+ "revision": "67b8ec69d8b3",
+ "version": "0.63.0",
+ "tlc": "cc8aa01",
+ "tier": "transactions",
+ "sources": [
+  {
+   "repo": "https://github.com/pingcap/tla-plus",
+   "commit": "da5121c0e04e930360ca9a6efd4c84bc8ce2c0b9",
+   "license": "Apache-2.0"
+  },
+  {
+   "repo": "https://github.com/lorin/snapshot-isolation-tla",
+   "commit": "5a6cd3d3b72f063784f8847731e28f291208231e",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "tla-plus/CollapseRollbacks/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/ConcurrentPercolator/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexMergeHistory": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexOwnerHistoryTest": [
+   "pass",
+   23
+  ],
+  "tla-plus/DDL/FastAddIndexRollback": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexSQLLookupTest": [
+   "pass",
+   2
+  ],
+  "tla-plus/DDL/FastAddIndexSentinel": [
+   "pass",
+   2831
+  ],
+  "tla-plus/DistributedTransaction/Test3": [
+   "pass",
+   1722
+  ],
+  "tla-plus/OptimizedCommitTS/Test2": [
+   "pass",
+   4546
+  ],
+  "tla-plus/Percolator/Test1": [
+   "violation",
+   null
+  ],
+  "tla-plus/Percolator/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/ResolvedTS/MC": [
+   "pass",
+   481533
+  ],
+  "snapshot-isolation-tla/MCMVCC": [
+   "pass",
+   56585
+  ],
+  "snapshot-isolation-tla/MCSSI": [
+   "violation",
+   null
+  ],
+  "snapshot-isolation-tla/MCSequential": [
+   "pass",
+   796184
+  ],
+  "snapshot-isolation-tla/SerializabilityDRefinement": [
+   "pass",
+   140
+  ]
+ },
+ "runs": [
+  {
+   "model": "tla-plus/CollapseRollbacks/Test2",
+   "status": 255,
+   "seconds": 2.053,
+   "cpu_seconds": 5.404,
+   "rss_mb": 275.1,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp_l4exmd9/spec/_apalache-out/Test2.tla/2026-12-31T01-10-28_17411424822316002310\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:28.389\n  > Test2.cfg: Loading TLC configuration                          I@01:10:28.393\n  > Using inv predicate(s) TypeInvariant, WriteConsistency, LockConsistency, CommittedConsistency, AbortedConsistency, RollbackConsistency, UniqueWrite, SnapshotIsolation from the TLC config I@01:10:28.488\nTuning:                                                           I@01:10:28.491\nPASS #0: SanyParser                                               I@01:10:28.689\nPASS #1: TypeCheckerSnowcat                                       I@01:10:29.478\n > Running Snowcat .::.                                           I@01:10:29.479\nCollapseRollbacks.tla:46:11-46:19: type input error: Expected a type annotation for VARIABLE key_write E@01:10:29.904\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:29.905\nTotal time: 1.513 sec                                             I@01:10:29.905\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "tla-plus/ConcurrentPercolator/Test2",
+   "status": 255,
+   "seconds": 1.884,
+   "cpu_seconds": 4.843,
+   "rss_mb": 220.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpckpr6uln/spec/_apalache-out/Test2.tla/2026-12-31T01-10-30_5789736361379512583\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:30.463\n  > Test2.cfg: Loading TLC configuration                          I@01:10:30.468\n  > Using inv predicate(s) TypeInvariant, WriteConsistency, LockConsistency, CommittedConsistency, AbortedConsistency, RollbackConsistency, UniqueWrite, SnapshotIsolation from the TLC config I@01:10:30.562\nTuning:                                                           I@01:10:30.566\nPASS #0: SanyParser                                               I@01:10:30.768\nPASS #1: TypeCheckerSnowcat                                       I@01:10:31.401\n > Running Snowcat .::.                                           I@01:10:31.401\nConcurrentPercolator.tla:46:11-46:19: type input error: Expected a type annotation for VARIABLE key_write E@01:10:31.799\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:31.800\nTotal time: 1.332 sec                                             I@01:10:31.800\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexMergeHistory",
+   "status": 255,
+   "seconds": 1.533,
+   "cpu_seconds": 3.664,
+   "rss_mb": 178.8,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpq813vr8j/spec/_apalache-out/FastAddIndexMergeHistory.tla/2026-12-31T01-10-32_8747480554353455182\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:32.345\n  > FastAddIndexMergeHistory.cfg: Loading TLC configuration       I@01:10:32.350\n  > Using inv predicate(s) TypeOK, ReplayableHistoryCorrect, NormalOwnerCorrect, ReplayCountCorrect, SkippedHistoryRetired, NonReplayableHistoryRetained from the TLC config I@01:10:32.437\nTuning:                                                           I@01:10:32.440\nPASS #0: SanyParser                                               I@01:10:32.649\nPASS #1: TypeCheckerSnowcat                                       I@01:10:33.028\n > Running Snowcat .::.                                           I@01:10:33.028\nFastAddIndexMergeHistory.tla:73:18-73:28: type input error: Expected a type annotation for VARIABLE historyCase E@01:10:33.348\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:33.348\nTotal time: 1.0 sec                                               I@01:10:33.349\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexOwnerHistoryTest",
+   "status": 255,
+   "seconds": 2.27,
+   "cpu_seconds": 5.972,
+   "rss_mb": 289.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp7nz5ek9f/spec/_apalache-out/FastAddIndexOwnerHistoryTest.tla/2026-12-31T01-10-33_18319846519960856433\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:33.896\n  > FastAddIndexOwnerHistoryTest.cfg: Loading TLC configuration   I@01:10:33.901\n  > Using inv predicate(s) TypeOK, MovedOwnerFixture, MovedOwnerDoesNotBlockReuse, ReuseKeepsBothRows from the TLC config I@01:10:34.005\nTuning:                                                           I@01:10:34.007\nPASS #0: SanyParser                                               I@01:10:34.207\nPASS #1: TypeCheckerSnowcat                                       I@01:10:35.180\n > Running Snowcat .::.                                           I@01:10:35.180\nFastAddIndex.tla:47:37-47:43: type input error: Expected a type annotation for VARIABLE rowLock E@01:10:35.590\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:35.591\nTotal time: 1.691 sec                                             I@01:10:35.591\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexRollback",
+   "status": 255,
+   "seconds": 1.582,
+   "cpu_seconds": 3.805,
+   "rss_mb": 171.7,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpxvzortq_/spec/_apalache-out/FastAddIndexRollback.tla/2026-12-31T01-10-36_9271475337487775293\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:36.180\n  > FastAddIndexRollback.cfg: Loading TLC configuration           I@01:10:36.185\n  > Using inv predicate(s) TypeOK, CurrentRollbackStartsDeleteOnly, FirstTransitionStable, RollbackDMLMarkerMatchesSchema, ExistingMarkerRetained, SyncBeforeDrop, SyncBeforeRemoval, CurrentRollbackHasTwoTransitions, RemovalEventuallySynced from the TLC config I@01:10:36.279\nTuning:                                                           I@01:10:36.281\nPASS #0: SanyParser                                               I@01:10:36.486\nPASS #1: TypeCheckerSnowcat                                       I@01:10:36.971\n > Running Snowcat .::.                                           I@01:10:36.972\nFastAddIndexRollback.tla:16:40-16:45: type input error: Expected a type annotation for VARIABLE loaded E@01:10:37.232\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:37.232\nTotal time: 1.49 sec                                              I@01:10:37.232\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexSQLLookupTest",
+   "status": 255,
+   "seconds": 1.352,
+   "cpu_seconds": 3.087,
+   "rss_mb": 158.0,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp12wbehbi/spec/_apalache-out/FastAddIndexSQLLookupTest.tla/2026-12-31T01-10-37_13436279784826456849\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:37.772\n  > FastAddIndexSQLLookupTest.cfg: Loading TLC configuration      I@01:10:37.776\n  > Using inv predicate(s) FilterKeepsLastPerHandle, PhysicalCurrentRecord, EmptyHistory, EmptyHistoryFallsBack, TempInsertWins, MergeInsertUsesNormal, PreReorgInsertUsesReaderPhase, DifferentDeleteChecksRowExistence, DifferentDeleteSkipsMissingRow, PriorOwnerDeleteHidesStaleNormal, LatestOwnerRecordWins, PriorDeleteUsesReaderPhase, SameDeleteUsesSchemaMarker, PublicIgnoresTemp, PreWriteOnlySkipsIndex, MissingNormalOwner from the TLC config I@01:10:37.867\nTuning:                                                           I@01:10:37.869\nPASS #0: SanyParser                                               I@01:10:38.074\nPASS #1: TypeCheckerSnowcat                                       I@01:10:38.442\n > Running Snowcat .::.                                           I@01:10:38.442\nFastAddIndexSQLLookupTest.tla:16:10-16:13: type input error: Expected a type annotation for VARIABLE step E@01:10:38.612\nIt took me 0 days  0 hours  0 min  0 sec                          I@01:10:38.613\nTotal time: 0.837 sec                                             I@01:10:38.613\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexSentinel",
+   "status": 255,
+   "seconds": 2.022,
+   "cpu_seconds": 5.246,
+   "rss_mb": 279.2,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpnc00an88/spec/_apalache-out/FastAddIndexSentinel.tla/2026-12-31T01-10-39_8928681547203630882\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:39.155\n  > FastAddIndexSentinel.cfg: Loading TLC configuration           I@01:10:39.160\n  > Using inv predicate(s) TypeOK, PessimisticLockHeld from the TLC config I@01:10:39.271\nTuning:                                                           I@01:10:39.274\nPASS #0: SanyParser                                               I@01:10:39.479\nPASS #1: TypeCheckerSnowcat                                       I@01:10:40.306\n > Running Snowcat .::.                                           I@01:10:40.306\nFastAddIndex.tla:47:37-47:43: type input error: Expected a type annotation for VARIABLE rowLock E@01:10:40.637\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:40.637\nTotal time: 1.479 sec                                             I@01:10:40.637\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "tla-plus/DistributedTransaction/Test3",
+   "status": 255,
+   "seconds": 2.171,
+   "cpu_seconds": 5.855,
+   "rss_mb": 271.8,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpujkp5nhw/spec/_apalache-out/Test3.tla/2026-12-31T01-10-41_11895554671331883964\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:41.181\n  > Test3.cfg: Loading TLC configuration                          I@01:10:41.185\n  > Using init predicate(s) Init from the TLC config              I@01:10:41.290\n  > Using next predicate(s) Next from the TLC config              I@01:10:41.291\n  > Using inv predicate(s) TypeOK, UniqueCommitOrAbort, CommitConsistency, AbortConsistency, WriteConsistency, UniqueLockOrWrite, UniqueWrite, OptimisticReadSnapshotIsolation, PessimisticReadSnapshotIsolation, MsgTsConsistency from the TLC config I@01:10:41.291\nTuning:                                                           I@01:10:41.294\nPASS #0: SanyParser                                               I@01:10:41.487\nPASS #1: TypeCheckerSnowcat                                       I@01:10:42.400\n > Running Snowcat .::.                                           I@01:10:42.400\nDistributedTransaction.tla:74:11-74:19: type input error: Expected a type annotation for VARIABLE key_write E@01:10:42.818\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:42.819\nTotal time: 1.635 sec                                             I@01:10:42.819\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "tla-plus/OptimizedCommitTS/Test2",
+   "status": 255,
+   "seconds": 1.933,
+   "cpu_seconds": 5.106,
+   "rss_mb": 257.0,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpv7gjzyq3/spec/_apalache-out/Test2.tla/2026-12-31T01-10-43_4182322126796638812\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:43.351\n  > Test2.cfg: Loading TLC configuration                          I@01:10:43.355\n  > Using inv predicate(s) TypeInvariant, WriteConsistency, LockConsistency, CommittedConsistency, AbortedConsistency, RollbackConsistency, UniqueWrite, SnapshotIsolation from the TLC config I@01:10:43.440\nTuning:                                                           I@01:10:43.443\nPASS #0: SanyParser                                               I@01:10:43.647\nPASS #1: TypeCheckerSnowcat                                       I@01:10:44.390\n > Running Snowcat .::.                                           I@01:10:44.390\nOptimizedCommitTS.tla:48:11-48:19: type input error: Expected a type annotation for VARIABLE key_write E@01:10:44.757\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:44.758\nTotal time: 1.404 sec                                             I@01:10:44.758\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "tla-plus/Percolator/Test1",
+   "status": 255,
+   "seconds": 1.892,
+   "cpu_seconds": 4.97,
+   "rss_mb": 257.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp_5tshb3d/spec/_apalache-out/Test1.tla/2026-12-31T01-10-45_4583558002514345892\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:45.304\n  > Test1.cfg: Loading TLC configuration                          I@01:10:45.309\nTLC config option SYMMETRY identifier 'Symmetry' will be ignored  W@01:10:45.393\n  > Using inv predicate(s) TypeInvariant, WriteConsistency, LockConsistency, CommittedConsistency, AbortedConsistency, SnapshotIsolation from the TLC config I@01:10:45.402\nTuning:                                                           I@01:10:45.404\nPASS #0: SanyParser                                               I@01:10:45.602\nPASS #1: TypeCheckerSnowcat                                       I@01:10:46.255\n > Running Snowcat .::.                                           I@01:10:46.255\nPercolator.tla:44:11-44:19: type input error: Expected a type annotation for VARIABLE key_write E@01:10:46.660\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:46.661\nTotal time: 1.353 sec                                             I@01:10:46.661\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "tla-plus/Percolator/Test2",
+   "status": 255,
+   "seconds": 1.77,
+   "cpu_seconds": 4.668,
+   "rss_mb": 222.9,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp5hzkm7pf/spec/_apalache-out/Test2.tla/2026-12-31T01-10-47_3206472265589833168\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:47.197\n  > Test2.cfg: Loading TLC configuration                          I@01:10:47.201\n  > Using inv predicate(s) TypeInvariant, WriteConsistency, LockConsistency, CommittedConsistency, AbortedConsistency, SnapshotIsolation from the TLC config I@01:10:47.291\nTuning:                                                           I@01:10:47.294\nPASS #0: SanyParser                                               I@01:10:47.490\nPASS #1: TypeCheckerSnowcat                                       I@01:10:48.102\n > Running Snowcat .::.                                           I@01:10:48.102\nPercolator.tla:44:11-44:19: type input error: Expected a type annotation for VARIABLE key_write E@01:10:48.444\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:48.444\nTotal time: 1.244 sec                                             I@01:10:48.444\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "tla-plus/ResolvedTS/MC",
+   "status": 255,
+   "seconds": 1.752,
+   "cpu_seconds": 4.438,
+   "rss_mb": 218.5,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp3jfr1kmp/spec/_apalache-out/MC.tla/2026-12-31T01-10-48_17466465521083436450\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:48.966\n  > MC.cfg: Loading TLC configuration                             I@01:10:48.970\n  > Using inv predicate(s) RTTypeOK, CommitConsistency, ResolvedConsistency from the TLC config I@01:10:49.061\n  > Using temporal predicate(s) ResolveLiveness from the TLC config I@01:10:49.061\nTuning:                                                           I@01:10:49.063\nPASS #0: SanyParser                                               I@01:10:49.276\n[MC:15:1-16:15]: Syntax error in annotation -- ';' expected but end of source found W@01:10:49.841\nPASS #1: TypeCheckerSnowcat                                       I@01:10:49.874\n > Running Snowcat .::.                                           I@01:10:49.874\nResolvedTS.tla:14:5-14:14: type input error: Expected a type annotation for VARIABLE chanOffset E@01:10:50.201\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:50.202\nTotal time: 1.233 sec                                             I@01:10:50.202\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCMVCC",
+   "status": 255,
+   "seconds": 1.422,
+   "cpu_seconds": 3.419,
+   "rss_mb": 192.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp_8ithyke/spec/_apalache-out/MCMVCC.tla/2026-12-31T01-10-50_4882804703334153738\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:50.746\n  > MCMVCC.cfg: Loading TLC configuration                         I@01:10:50.751\n  > Using temporal predicate(s) Terminates from the TLC config    I@01:10:50.858\nTuning:                                                           I@01:10:50.861\nPASS #0: SanyParser                                               I@01:10:51.073\nPASS #1: TypeCheckerSnowcat                                       I@01:10:51.553\n > Running Snowcat .::.                                           I@01:10:51.553\nMVCC.tla:30:5-30:10: type input error: Expected a type annotation for VARIABLE tstate E@01:10:51.664\nIt took me 0 days  0 hours  0 min  0 sec                          I@01:10:51.665\nTotal time: 0.915 sec                                             I@01:10:51.665\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCSSI",
+   "status": 255,
+   "seconds": 1.958,
+   "cpu_seconds": 4.922,
+   "rss_mb": 226.9,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpqq2x8las/spec/_apalache-out/MCSSI.tla/2026-12-31T01-10-52_7207369543901262996\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:52.240\n  > MCSSI.cfg: Loading TLC configuration                          I@01:10:52.244\nTLC config option ALIAS identifier 'Alias' will be ignored        W@01:10:52.353\nTLC config option SYMMETRY identifier 'Symmetry' will be ignored  W@01:10:52.354\n  > Using inv predicate(s) NeverAbortsWrite from the TLC config   I@01:10:52.363\nTuning:                                                           I@01:10:52.365\nPASS #0: SanyParser                                               I@01:10:52.565\nWORKAROUND #130: labelling operator tw as recursive, though SANY did not tell us so. W@01:10:53.143\nWORKAROUND #130: labelling operator tw as recursive, though SANY did not tell us so. W@01:10:53.241\nPASS #1: TypeCheckerSnowcat                                       I@01:10:53.339\n > Running Snowcat .::.                                           I@01:10:53.339\nMVCC.tla:20:5-20:7: type input error: Expected a type annotation for VARIABLE arg E@01:10:53.644\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:53.645\nTotal time: 1.402 sec                                             I@01:10:53.645\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCSequential",
+   "status": 255,
+   "seconds": 1.527,
+   "cpu_seconds": 3.704,
+   "rss_mb": 168.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp6gq7_pis/spec/_apalache-out/MCSequential.tla/2026-12-31T01-10-54_6831715729934460181\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:54.219\n  > MCSequential.cfg: Loading TLC configuration                   I@01:10:54.223\nTLC config option SYMMETRY identifier 'Symmetry' will be ignored  W@01:10:54.313\n  > Using inv predicate(s) TypeOk, TypeOkH, ReadLastWrite, SuccessiveReads from the TLC config I@01:10:54.323\nTuning:                                                           I@01:10:54.325\nPASS #0: SanyParser                                               I@01:10:54.520\nWORKAROUND #130: labelling operator i as recursive, though SANY did not tell us so. W@01:10:54.832\nWORKAROUND #130: labelling operator j as recursive, though SANY did not tell us so. W@01:10:54.839\nPASS #1: TypeCheckerSnowcat                                       I@01:10:54.868\n > Running Snowcat .::.                                           I@01:10:54.868\nSequential.tla:17:5-17:7: type input error: Expected a type annotation for VARIABLE env E@01:10:55.202\nIt took me 0 days  0 hours  0 min  0 sec                          I@01:10:55.203\nTotal time: 0.981 sec                                             I@01:10:55.203\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "snapshot-isolation-tla/SerializabilityDRefinement",
+   "status": 255,
+   "seconds": 2.036,
+   "cpu_seconds": 5.292,
+   "rss_mb": 238.7,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpn0v3pcwm/spec/_apalache-out/SerializabilityDRefinement.tla/2026-12-31T01-10-55_8337491714624729937\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:55.768\n  > SerializabilityDRefinement.cfg: Loading TLC configuration     I@01:10:55.773\nTLC config option ALIAS identifier 'Alias' will be ignored        W@01:10:55.870\n  > Using temporal predicate(s) SerSpec from the TLC config       I@01:10:55.881\nTuning:                                                           I@01:10:55.884\nPASS #0: SanyParser                                               I@01:10:56.096\nPASS #1: TypeCheckerSnowcat                                       I@01:10:56.819\n > Running Snowcat .::.                                           I@01:10:56.819\nSerializability.tla:28:11-28:14: type input error: Expected a type annotation for VARIABLE fate E@01:10:57.256\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:57.257\nTotal time: 1.485 sec                                             I@01:10:57.257\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "tla-plus/CollapseRollbacks/Test2": 300.0,
+  "tla-plus/ConcurrentPercolator/Test2": 300.0,
+  "tla-plus/DDL/FastAddIndexMergeHistory": 300.0,
+  "tla-plus/DDL/FastAddIndexOwnerHistoryTest": 300.0,
+  "tla-plus/DDL/FastAddIndexRollback": 300.0,
+  "tla-plus/DDL/FastAddIndexSQLLookupTest": 300.0,
+  "tla-plus/DDL/FastAddIndexSentinel": 300.0,
+  "tla-plus/DistributedTransaction/Test3": 300.0,
+  "tla-plus/OptimizedCommitTS/Test2": 300.0,
+  "tla-plus/Percolator/Test1": 300.0,
+  "tla-plus/Percolator/Test2": 300.0,
+  "tla-plus/ResolvedTS/MC": 300.0,
+  "snapshot-isolation-tla/MCMVCC": 300.0,
+  "snapshot-isolation-tla/MCSSI": 300.0,
+  "snapshot-isolation-tla/MCSequential": 510,
+  "snapshot-isolation-tla/SerializabilityDRefinement": 300.0
+ },
+ "notes": {
+  "tla-plus/CollapseRollbacks/Test2": "deadlock (as configured)",
+  "tla-plus/ConcurrentPercolator/Test2": "deadlock (as configured)",
+  "tla-plus/DDL/FastAddIndexMergeHistory": "deadlock (as configured)",
+  "tla-plus/DDL/FastAddIndexRollback": "deadlock (as configured)",
+  "tla-plus/Percolator/Test1": "deadlock (as configured)",
+  "tla-plus/Percolator/Test2": "deadlock (as configured)"
+ }
+}

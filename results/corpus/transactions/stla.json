@@ -1,0 +1,328 @@
+{
+ "checker": "stla",
+ "revision": "b3d4386300ad",
+ "version": "linux-x86_64.tar.gz",
+ "tlc": "cc8aa01",
+ "tier": "transactions",
+ "sources": [
+  {
+   "repo": "https://github.com/pingcap/tla-plus",
+   "commit": "da5121c0e04e930360ca9a6efd4c84bc8ce2c0b9",
+   "license": "Apache-2.0"
+  },
+  {
+   "repo": "https://github.com/lorin/snapshot-isolation-tla",
+   "commit": "5a6cd3d3b72f063784f8847731e28f291208231e",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "tla-plus/CollapseRollbacks/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/ConcurrentPercolator/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexMergeHistory": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexOwnerHistoryTest": [
+   "pass",
+   23
+  ],
+  "tla-plus/DDL/FastAddIndexRollback": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexSQLLookupTest": [
+   "pass",
+   2
+  ],
+  "tla-plus/DDL/FastAddIndexSentinel": [
+   "pass",
+   2831
+  ],
+  "tla-plus/DistributedTransaction/Test3": [
+   "pass",
+   1722
+  ],
+  "tla-plus/OptimizedCommitTS/Test2": [
+   "pass",
+   4546
+  ],
+  "tla-plus/Percolator/Test1": [
+   "violation",
+   null
+  ],
+  "tla-plus/Percolator/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/ResolvedTS/MC": [
+   "pass",
+   481533
+  ],
+  "snapshot-isolation-tla/MCMVCC": [
+   "pass",
+   56585
+  ],
+  "snapshot-isolation-tla/MCSSI": [
+   "violation",
+   null
+  ],
+  "snapshot-isolation-tla/MCSequential": [
+   "pass",
+   796184
+  ],
+  "snapshot-isolation-tla/SerializabilityDRefinement": [
+   "pass",
+   140
+  ]
+ },
+ "runs": [
+  {
+   "model": "tla-plus/CollapseRollbacks/Test2",
+   "status": 11,
+   "seconds": 0.058,
+   "cpu_seconds": 0.058,
+   "rss_mb": 73.8,
+   "states": 4280,
+   "outcome": "agree",
+   "output": "",
+   "generated": 11777,
+   "depth": 14,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/ConcurrentPercolator/Test2",
+   "status": 11,
+   "seconds": 0.046,
+   "cpu_seconds": 0.046,
+   "rss_mb": 59.9,
+   "states": 4280,
+   "outcome": "agree",
+   "output": "",
+   "generated": 11777,
+   "depth": 14,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexMergeHistory",
+   "status": 11,
+   "seconds": 0.01,
+   "cpu_seconds": 0.011,
+   "rss_mb": 30.5,
+   "states": 18,
+   "outcome": "agree",
+   "output": "",
+   "generated": 18,
+   "depth": 2,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexOwnerHistoryTest",
+   "status": 0,
+   "seconds": 0.077,
+   "cpu_seconds": 0.077,
+   "rss_mb": 83.7,
+   "states": 23,
+   "outcome": "agree",
+   "output": "",
+   "generated": 31,
+   "depth": 23,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexRollback",
+   "status": 11,
+   "seconds": 0.012,
+   "cpu_seconds": 0.012,
+   "rss_mb": 31.4,
+   "states": 77,
+   "outcome": "agree",
+   "output": "",
+   "generated": 117,
+   "depth": 15,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexSQLLookupTest",
+   "status": 0,
+   "seconds": 0.011,
+   "cpu_seconds": 0.011,
+   "rss_mb": 30.5,
+   "states": 2,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3,
+   "depth": 2,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexSentinel",
+   "status": 0,
+   "seconds": 0.042,
+   "cpu_seconds": 0.042,
+   "rss_mb": 57.2,
+   "states": 2831,
+   "outcome": "agree",
+   "output": "",
+   "generated": 12855,
+   "depth": 48,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/DistributedTransaction/Test3",
+   "status": 0,
+   "seconds": 0.053,
+   "cpu_seconds": 0.053,
+   "rss_mb": 62.7,
+   "states": 1722,
+   "outcome": "agree",
+   "output": "",
+   "generated": 15969,
+   "depth": 22,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/OptimizedCommitTS/Test2",
+   "status": 0,
+   "seconds": 0.044,
+   "cpu_seconds": 0.045,
+   "rss_mb": 58.6,
+   "states": 4546,
+   "outcome": "agree",
+   "output": "",
+   "generated": 13321,
+   "depth": 17,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/Percolator/Test1",
+   "status": 11,
+   "seconds": 0.393,
+   "cpu_seconds": 0.394,
+   "rss_mb": 167.7,
+   "states": 729673,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3060822,
+   "depth": 27,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/Percolator/Test2",
+   "status": 11,
+   "seconds": 0.037,
+   "cpu_seconds": 0.038,
+   "rss_mb": 54.1,
+   "states": 2840,
+   "outcome": "agree",
+   "output": "",
+   "generated": 7769,
+   "depth": 14,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/ResolvedTS/MC",
+   "status": 0,
+   "seconds": 4.098,
+   "cpu_seconds": 4.105,
+   "rss_mb": 692.0,
+   "states": 481533,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2182249,
+   "depth": 23,
+   "got": "pass"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCMVCC",
+   "status": 0,
+   "seconds": 0.177,
+   "cpu_seconds": 0.177,
+   "rss_mb": 118.8,
+   "states": 56585,
+   "outcome": "agree",
+   "output": "",
+   "generated": 592421,
+   "depth": 14,
+   "got": "pass"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCSSI",
+   "status": 12,
+   "seconds": 0.282,
+   "cpu_seconds": 0.283,
+   "rss_mb": 215.4,
+   "states": 8097,
+   "outcome": "agree",
+   "output": "",
+   "generated": 70901,
+   "depth": 9,
+   "got": "violation"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCSequential",
+   "status": 0,
+   "seconds": 18.751,
+   "cpu_seconds": 18.778,
+   "rss_mb": 1700.2,
+   "states": 796184,
+   "outcome": "agree",
+   "output": "",
+   "generated": 9559392,
+   "depth": 7,
+   "got": "pass"
+  },
+  {
+   "model": "snapshot-isolation-tla/SerializabilityDRefinement",
+   "status": 0,
+   "seconds": 0.026,
+   "cpu_seconds": 0.026,
+   "rss_mb": 40.3,
+   "states": 140,
+   "outcome": "agree",
+   "output": "",
+   "generated": 520,
+   "depth": 4,
+   "got": "pass"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "tla-plus/CollapseRollbacks/Test2": 300.0,
+  "tla-plus/ConcurrentPercolator/Test2": 300.0,
+  "tla-plus/DDL/FastAddIndexMergeHistory": 300.0,
+  "tla-plus/DDL/FastAddIndexOwnerHistoryTest": 300.0,
+  "tla-plus/DDL/FastAddIndexRollback": 300.0,
+  "tla-plus/DDL/FastAddIndexSQLLookupTest": 300.0,
+  "tla-plus/DDL/FastAddIndexSentinel": 300.0,
+  "tla-plus/DistributedTransaction/Test3": 300.0,
+  "tla-plus/OptimizedCommitTS/Test2": 300.0,
+  "tla-plus/Percolator/Test1": 300.0,
+  "tla-plus/Percolator/Test2": 300.0,
+  "tla-plus/ResolvedTS/MC": 300.0,
+  "snapshot-isolation-tla/MCMVCC": 300.0,
+  "snapshot-isolation-tla/MCSSI": 300.0,
+  "snapshot-isolation-tla/MCSequential": 510,
+  "snapshot-isolation-tla/SerializabilityDRefinement": 300.0
+ },
+ "notes": {
+  "tla-plus/CollapseRollbacks/Test2": "deadlock (as configured)",
+  "tla-plus/ConcurrentPercolator/Test2": "deadlock (as configured)",
+  "tla-plus/DDL/FastAddIndexMergeHistory": "deadlock (as configured)",
+  "tla-plus/DDL/FastAddIndexRollback": "deadlock (as configured)",
+  "tla-plus/Percolator/Test1": "deadlock (as configured)",
+  "tla-plus/Percolator/Test2": "deadlock (as configured)"
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "checker": "aemiformal",
+ "revision": "305edcd80f1b",
+ "version": "1.1.20",
+ "tlc": "cc8aa01",
+ "tier": "cloud",
+ "sources": [
+  {
+   "repo": "https://github.com/Vanlightly/s3-wal-collection",
+   "commit": "d7a27fd742550cb3164fb844b3a561bdde8c7441",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Vanlightly/table-formats-tlaplus",
+   "commit": "6ba20c1291b6868bb3145c9ba7ce33340eea9128",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/muratdem/MDBTLA",
+   "commit": "39ba8ba327c57366e82f7aee970f2c1e366e94b7",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": [
+   "pass",
+   75793
+  ],
+  "s3-wal-collection/s2c/S2C": [
+   "pass",
+   684441
+  ],
+  "s3-wal-collection/walgit/Walgit": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/ClientCentricTests": [
+   "pass",
+   801
+  ],
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/Storage": [
+   "violation",
+   null
+  ],
+  "MDBTLA/SingleLog/MDBLinearizability": [
+   "pass",
+   2247
+  ]
+ },
+ "runs": [
+  {
+   "model": "s3-wal-collection/jay-jamieson-objwal/ObjWAL",
+   "status": 1,
+   "seconds": 0.251,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 5768: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "s3-wal-collection/s2c/S2C",
+   "status": 1,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 4839: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "s3-wal-collection/walgit/Walgit",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 4748: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "table-formats-tlaplus/delta-lake/basic_cow/delta_lake",
+   "status": 1,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 4639: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi",
+   "status": 1,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 18287: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/ClientCentricTests",
+   "status": 1,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 547: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/MCMultiShardTxn",
+   "status": 1,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 713: expected `:` after domain",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/Storage",
+   "status": 1,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 7941: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MDBTLA/SingleLog/MDBLinearizability",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.6,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 296: expected `==` in definition of `MDB`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": 300.0,
+  "s3-wal-collection/s2c/S2C": 550,
+  "s3-wal-collection/walgit/Walgit": 300.0,
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": 300.0,
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": 300.0,
+  "MDBTLA/MultiShardTxn/ClientCentricTests": 300.0,
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": 300.0,
+  "MDBTLA/MultiShardTxn/Storage": 300.0,
+  "MDBTLA/SingleLog/MDBLinearizability": 300.0
+ },
+ "notes": {
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": "deadlock (as configured)",
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/Storage": "deadlock (as configured)"
+ }
+}

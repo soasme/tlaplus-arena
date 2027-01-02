@@ -1,0 +1,181 @@
+{
+ "checker": "tla-lean",
+ "revision": "8500497f764b",
+ "version": "0.1.0",
+ "tlc": "cc8aa01",
+ "tier": "consensus",
+ "sources": [
+  {
+   "repo": "https://github.com/afonsonf/ceph-consensus-spec",
+   "commit": "9000a6dea1e14b6ef48550e97bdfa0beb6ec2741",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Starydark/PaxosStore-tla",
+   "commit": "e17d08df9291f6e60d159c9e8c1d701d64f4d5ab",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": [
+   "pass",
+   1452593
+  ],
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": [
+   "pass",
+   618152
+  ],
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": [
+   "pass",
+   26221
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": [
+   "pass",
+   26221
+  ]
+ },
+ "runs": [
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-4/paxos",
+   "status": 75,
+   "seconds": 0.012,
+   "cpu_seconds": 0.012,
+   "rss_mb": 30.4,
+   "states": 0,
+   "outcome": "error disputed",
+   "output": "Error: Unknown standard operator 'IsInjective'\n0 states generated, 0 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 0.",
+   "generated": 0,
+   "depth": 0,
+   "got": "error"
+  },
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-5/ceph",
+   "status": 0,
+   "seconds": 253.788,
+   "cpu_seconds": 253.764,
+   "rss_mb": 3751.4,
+   "states": 618152,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1212950,
+   "depth": 53,
+   "got": "pass"
+  },
+  {
+   "model": "ceph-consensus-spec/src/ceph.toolbox/test-model/MC",
+   "status": 11,
+   "seconds": 0.841,
+   "cpu_seconds": 0.841,
+   "rss_mb": 30.6,
+   "states": 1726,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3949,
+   "depth": 13,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC",
+   "status": 10,
+   "seconds": 0.008,
+   "cpu_seconds": 0.008,
+   "rss_mb": 30.7,
+   "states": 0,
+   "outcome": "kind differs",
+   "output": "Error: Assumption CardinalityAxiom: TLC cannot evaluate unbounded quantifier \\A. is false.\n0 states generated, 0 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 0.",
+   "generated": 0,
+   "depth": 0,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC",
+   "status": 10,
+   "seconds": 0.008,
+   "cpu_seconds": 0.008,
+   "rss_mb": 30.7,
+   "states": 0,
+   "outcome": "kind differs",
+   "output": "Error: Assumption CardinalityAxiom: TLC cannot evaluate unbounded quantifier \\A. is false.\n0 states generated, 0 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 0.",
+   "generated": 0,
+   "depth": 0,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC",
+   "status": 10,
+   "seconds": 0.01,
+   "cpu_seconds": 0.01,
+   "rss_mb": 30.7,
+   "states": 0,
+   "outcome": "kind differs",
+   "output": "Error: Assumption CardinalityAxiom: TLC cannot evaluate unbounded quantifier \\A. is false.\n0 states generated, 0 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 0.",
+   "generated": 0,
+   "depth": 0,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC",
+   "status": 0,
+   "seconds": 69.641,
+   "cpu_seconds": 69.637,
+   "rss_mb": 56.8,
+   "states": 26221,
+   "outcome": "agree",
+   "output": "",
+   "generated": 536582,
+   "depth": 27,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC",
+   "status": 75,
+   "seconds": 0.009,
+   "cpu_seconds": 0.01,
+   "rss_mb": 30.7,
+   "states": 0,
+   "outcome": "error disputed",
+   "output": "Finished computing initial states: 1 state generated, with 0 of them distinct at 1970-01-01 00:00:00.\nError: Temporal operator [] / <> cannot be evaluated at state level.\n1 states generated, 0 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 1.",
+   "generated": 1,
+   "depth": 1,
+   "got": "error"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": 330,
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": 300.0,
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": 300.0
+ },
+ "notes": {
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": "deadlock (as configured)"
+ }
+}

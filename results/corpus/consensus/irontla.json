@@ -1,0 +1,181 @@
+{
+ "checker": "irontla",
+ "revision": "53fe8412fc72",
+ "version": "v1.3.1",
+ "tlc": "cc8aa01",
+ "tier": "consensus",
+ "sources": [
+  {
+   "repo": "https://github.com/afonsonf/ceph-consensus-spec",
+   "commit": "9000a6dea1e14b6ef48550e97bdfa0beb6ec2741",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Starydark/PaxosStore-tla",
+   "commit": "e17d08df9291f6e60d159c9e8c1d701d64f4d5ab",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": [
+   "pass",
+   1452593
+  ],
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": [
+   "pass",
+   618152
+  ],
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": [
+   "pass",
+   26221
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": [
+   "pass",
+   26221
+  ]
+ },
+ "runs": [
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-4/paxos",
+   "status": 0,
+   "seconds": 13.377,
+   "cpu_seconds": 13.376,
+   "rss_mb": 979.7,
+   "states": 1452593,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3161727,
+   "depth": 53,
+   "got": "pass"
+  },
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-5/ceph",
+   "status": 0,
+   "seconds": 12.103,
+   "cpu_seconds": 12.102,
+   "rss_mb": 515.6,
+   "states": 618152,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1212950,
+   "depth": 53,
+   "got": "pass"
+  },
+  {
+   "model": "ceph-consensus-spec/src/ceph.toolbox/test-model/MC",
+   "status": 11,
+   "seconds": 0.059,
+   "cpu_seconds": 0.059,
+   "rss_mb": 30.7,
+   "states": 1726,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3949,
+   "depth": 13,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC",
+   "status": 11,
+   "seconds": 0.035,
+   "cpu_seconds": 0.034,
+   "rss_mb": 30.7,
+   "states": 516,
+   "outcome": "agree",
+   "output": "",
+   "generated": 5037,
+   "depth": 7,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC",
+   "status": 11,
+   "seconds": 0.267,
+   "cpu_seconds": 0.267,
+   "rss_mb": 30.7,
+   "states": 2820,
+   "outcome": "agree",
+   "output": "",
+   "generated": 28266,
+   "depth": 7,
+   "got": "violation"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC",
+   "status": 75,
+   "seconds": 0.013,
+   "cpu_seconds": 0.013,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "IronTLA 1.3.1 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmp35y8w1g4/spec/MC.tla\nParsing file /tmp/tmp35y8w1g4/spec/EagerVotingL.tla\nParsing file /tmp/tmp35y8w1g4/spec/EagerVoting.tla\nParsing file /tmp/tmp35y8w1g4/spec/Sets.tla\nParsing file /tmp/tmp35y8w1g4/spec/NaturalsInduction.tla\nParsing file /tmp/tmp35y8w1g4/spec/TLAPS.tla\nParsing file /tmp/tmp35y8w1g4/spec/FiniteSets.tla\nParsing file /tmp/tmp35y8w1g4/spec/TLAPS.tla\nParsing file /tmp/tmp35y8w1g4/spec/Consensus.tla\nParsing file /tmp/tmp35y8w1g4/spec/FiniteSets.tla\nParsing file /tmp/tmp35y8w1g4/spec/Sets.tla\nParsing file /tmp/tmp35y8w1g4/spec/NaturalsInduction.tla\nParsing file /tmp/tmp35y8w1g4/spec/TLAPS.tla\nParsing file /tmp/tmp35y8w1g4/spec/FiniteSets.tla\nParsing file /tmp/tmp35y8w1g4/spec/TLAPS.tla\nParsing file /tmp/tmp35y8w1g4/spec/TLAPS.tla\nParsing file /tmp/tmp35y8w1g4/spec/Voting.tla\nParsing file /tmp/tmp35y8w1g4/spec/FiniteSets.tla\nParsing file /tmp/tmp35y8w1g4/spec/TLAPS.tla\nParsing file /tmp/tmp35y8w1g4/spec/Consensus.tla\nParsing file /tmp/tmp35y8w1g4/spec/FiniteSets.tla\nParsing file /tmp/tmp35y8w1g4/spec/Sets.tla\nParsing file /tmp/tmp35y8w1g4/spec/NaturalsInduction.tla\nParsing file /tmp/tmp35y8w1g4/spec/TLAPS.tla\nParsing file /tmp/tmp35y8w1g4/spec/FiniteSets.tla\nParsing file /tmp/tmp35y8w1g4/spec/TLAPS.tla\nParsing file /tmp/tmp35y8w1g4/spec/TLAPS.tla\nComputing initial states...\nFinished computing initial states: 1 distinct state generated.\nError: Cannot enumerate infinite set (line 49)",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC",
+   "status": 75,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "IronTLA 1.3.1 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmpm76yv7yz/spec/MC.tla\nParsing file /tmp/tmpm76yv7yz/spec/UniversalPaxosStore.tla\nParsing file /tmp/tmpm76yv7yz/spec/FiniteSets.tla\nComputing initial states...\nError: Cannot enumerate infinite set (line 21)\nError: Failed to evaluate invariant.",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC",
+   "status": 75,
+   "seconds": 0.011,
+   "cpu_seconds": 0.011,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "IronTLA 1.3.1 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmpo72f112i/spec/MC.tla\nParsing file /tmp/tmpo72f112i/spec/UniversalPaxosStoreWithVotes.tla\nParsing file /tmp/tmpo72f112i/spec/UniversalPaxosStore.tla\nParsing file /tmp/tmpo72f112i/spec/FiniteSets.tla\nParsing file /tmp/tmpo72f112i/spec/EagerVoting.tla\nParsing file /tmp/tmpo72f112i/spec/Sets.tla\nParsing file /tmp/tmpo72f112i/spec/NaturalsInduction.tla\nParsing file /tmp/tmpo72f112i/spec/TLAPS.tla\nParsing file /tmp/tmpo72f112i/spec/FiniteSets.tla\nParsing file /tmp/tmpo72f112i/spec/TLAPS.tla\nParsing file /tmp/tmpo72f112i/spec/Consensus.tla\nParsing file /tmp/tmpo72f112i/spec/FiniteSets.tla\nParsing file /tmp/tmpo72f112i/spec/Sets.tla\nParsing file /tmp/tmpo72f112i/spec/NaturalsInduction.tla\nParsing file /tmp/tmpo72f112i/spec/TLAPS.tla\nParsing file /tmp/tmpo72f112i/spec/FiniteSets.tla\nParsing file /tmp/tmpo72f112i/spec/TLAPS.tla\nParsing file /tmp/tmpo72f112i/spec/TLAPS.tla\nComputing initial states...\nFinished computing initial states: 1 distinct state generated.\nError: Cannot enumerate infinite set (line 21)\nError: Failed to evaluate next states.",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": 330,
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": 300.0,
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": 300.0
+ },
+ "notes": {
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": "deadlock (as configured)"
+ }
+}

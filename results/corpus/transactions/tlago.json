@@ -1,0 +1,328 @@
+{
+ "checker": "tlago",
+ "revision": "f33ad325af23",
+ "version": "0.2.2",
+ "tlc": "cc8aa01",
+ "tier": "transactions",
+ "sources": [
+  {
+   "repo": "https://github.com/pingcap/tla-plus",
+   "commit": "da5121c0e04e930360ca9a6efd4c84bc8ce2c0b9",
+   "license": "Apache-2.0"
+  },
+  {
+   "repo": "https://github.com/lorin/snapshot-isolation-tla",
+   "commit": "5a6cd3d3b72f063784f8847731e28f291208231e",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "tla-plus/CollapseRollbacks/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/ConcurrentPercolator/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexMergeHistory": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexOwnerHistoryTest": [
+   "pass",
+   23
+  ],
+  "tla-plus/DDL/FastAddIndexRollback": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexSQLLookupTest": [
+   "pass",
+   2
+  ],
+  "tla-plus/DDL/FastAddIndexSentinel": [
+   "pass",
+   2831
+  ],
+  "tla-plus/DistributedTransaction/Test3": [
+   "pass",
+   1722
+  ],
+  "tla-plus/OptimizedCommitTS/Test2": [
+   "pass",
+   4546
+  ],
+  "tla-plus/Percolator/Test1": [
+   "violation",
+   null
+  ],
+  "tla-plus/Percolator/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/ResolvedTS/MC": [
+   "pass",
+   481533
+  ],
+  "snapshot-isolation-tla/MCMVCC": [
+   "pass",
+   56585
+  ],
+  "snapshot-isolation-tla/MCSSI": [
+   "violation",
+   null
+  ],
+  "snapshot-isolation-tla/MCSequential": [
+   "pass",
+   796184
+  ],
+  "snapshot-isolation-tla/SerializabilityDRefinement": [
+   "pass",
+   140
+  ]
+ },
+ "runs": [
+  {
+   "model": "tla-plus/CollapseRollbacks/Test2",
+   "status": 11,
+   "seconds": 1.628,
+   "cpu_seconds": 2.195,
+   "rss_mb": 234.3,
+   "states": 4280,
+   "outcome": "agree",
+   "output": "",
+   "generated": 11777,
+   "depth": 14,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/ConcurrentPercolator/Test2",
+   "status": 11,
+   "seconds": 1.642,
+   "cpu_seconds": 2.209,
+   "rss_mb": 188.4,
+   "states": 4280,
+   "outcome": "agree",
+   "output": "",
+   "generated": 11777,
+   "depth": 14,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexMergeHistory",
+   "status": 11,
+   "seconds": 0.166,
+   "cpu_seconds": 0.344,
+   "rss_mb": 52.0,
+   "states": 18,
+   "outcome": "agree",
+   "output": "",
+   "generated": 18,
+   "depth": 2,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexOwnerHistoryTest",
+   "status": 0,
+   "seconds": 0.344,
+   "cpu_seconds": 0.563,
+   "rss_mb": 98.9,
+   "states": 23,
+   "outcome": "agree",
+   "output": "",
+   "generated": 31,
+   "depth": 23,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexRollback",
+   "status": 11,
+   "seconds": 0.183,
+   "cpu_seconds": 0.376,
+   "rss_mb": 52.4,
+   "states": 77,
+   "outcome": "agree",
+   "output": "",
+   "generated": 117,
+   "depth": 15,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexSQLLookupTest",
+   "status": 0,
+   "seconds": 0.169,
+   "cpu_seconds": 0.312,
+   "rss_mb": 55.0,
+   "states": 2,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3,
+   "depth": 2,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexSentinel",
+   "status": 0,
+   "seconds": 2.652,
+   "cpu_seconds": 3.577,
+   "rss_mb": 263.9,
+   "states": 2831,
+   "outcome": "agree",
+   "output": "",
+   "generated": 12855,
+   "depth": 48,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/DistributedTransaction/Test3",
+   "status": 0,
+   "seconds": 2.223,
+   "cpu_seconds": 2.969,
+   "rss_mb": 253.8,
+   "states": 1722,
+   "outcome": "agree",
+   "output": "",
+   "generated": 15969,
+   "depth": 22,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/OptimizedCommitTS/Test2",
+   "status": 0,
+   "seconds": 1.739,
+   "cpu_seconds": 2.287,
+   "rss_mb": 228.7,
+   "states": 4546,
+   "outcome": "agree",
+   "output": "",
+   "generated": 13321,
+   "depth": 17,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/Percolator/Test1",
+   "status": null,
+   "seconds": 300.109,
+   "cpu_seconds": 498.086,
+   "rss_mb": 2558.8,
+   "states": 554603,
+   "outcome": "timeout",
+   "output": "TLC2 Version 2026.12.27.140524 (rev: ef1ba2c)\nRunning breadth-first search Model-Checking with fp 33 and seed 2529766248258888913 with 1 worker on 4 cores with 3995MB heap and 64MB offheap memory [pid: 3443] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tmplrp_7x8t/spec/Test1.tla\nParsing file /tmp/tmplrp_7x8t/spec/Percolator.tla\nParsing file /tmp/tlc-214461884/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tlc-214461884/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)\nParsing file /tmp/tlc-214461884/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)\nParsing file /tmp/tlc-214461884/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)\nParsing file /tmp/tlc-214461884/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-214461884/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)\nParsing file /tmp/tlc-214461884/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Percolator\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module Test1\nLinting of module Percolator\nLinting of module Test1\nStarting... (2026-12-31 02:35:13)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-12-31 02:35:13.\nProgress(10) at 2026-12-31 02:35:16: 31,346 states generated (31,346 s/min), 9,056 distinct states found (9,056 ds/min), 4,650 states left on queue.\nProgress(16) at 2026-12-31 02:36:16: 627,471 states generated (596,125 s/min), 156,001 distinct states found (146,945 ds/min), 45,381 states left on queue.\nProgress(19) at 2026-12-31 02:37:16: 1,194,609 states generated (567,138 s/min), 292,111 distinct states found (136,110 ds/min), 61,895 states left on queue.\nProgress(21) at 2026-12-31 02:38:16: 1,747,535 states generated (552,926 s/min), 424,307 distinct states found (132,196 ds/min), 68,379 states left on queue.\nProgress(23) at 2026-12-31 02:39:16: 2,288,320 states generated (540,785 s/min), 554,603 distinct states found (130,296 ds/min), 67,814 states left on queue.",
+   "generated": 2288320,
+   "depth": 23,
+   "got": "timeout"
+  },
+  {
+   "model": "tla-plus/Percolator/Test2",
+   "status": 11,
+   "seconds": 0.883,
+   "cpu_seconds": 1.272,
+   "rss_mb": 154.8,
+   "states": 2840,
+   "outcome": "agree",
+   "output": "",
+   "generated": 7769,
+   "depth": 14,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/ResolvedTS/MC",
+   "status": 0,
+   "seconds": 271.412,
+   "cpu_seconds": 476.786,
+   "rss_mb": 2862.5,
+   "states": 481533,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2182249,
+   "depth": 23,
+   "got": "pass"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCMVCC",
+   "status": null,
+   "seconds": 300.2,
+   "cpu_seconds": 412.272,
+   "rss_mb": 460.6,
+   "states": 40609,
+   "outcome": "timeout",
+   "output": "Parsing file /tmp/tlc-2545713995/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)\nParsing file /tmp/tlc-2545713995/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)\nParsing file /tmp/tmpknx3cup0/spec/TransitiveClosure.tla\nParsing file /tmp/tlc-2545713995/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tlc-2545713995/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nParsing file /tmp/tlc-2545713995/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tlc-2545713995/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)\nParsing file /tmp/tlc-2545713995/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)\nSemantic processing of module Naturals\nSemantic processing of module TransitiveClosure\nSemantic processing of module MVCC\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module MCMVCC\nLinting of module TransitiveClosure\nLinting of module MVCC\nLinting of module MCMVCC\nStarting... (2026-12-31 02:44:45)\nImplied-temporal checking--satisfiability problem has 1 branches.\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-12-31 02:44:45.\nChecking temporal properties for the current state space with 1501 total distinct states at (2026-12-31 02:44:48)\nFinished checking temporal properties in 00s at 2026-12-31 02:44:48\nProgress(6) at 2026-12-31 02:44:48: 4,807 states generated (4,807 s/min), 1,503 distinct states found (1,503 ds/min), 967 states left on queue.\nChecking temporal properties for the current state space with 17517 total distinct states at (2026-12-31 02:45:49)\nFinished checking temporal properties in 00s at 2026-12-31 02:45:49\nProgress(9) at 2026-12-31 02:45:49: 98,990 states generated (94,183 s/min), 17,785 distinct states found (16,282 ds/min), 8,807 states left on queue.\nChecking temporal properties for the current state space with 30158 total distinct states at (2026-12-31 02:46:49)\nFinished checking temporal properties in 00s at 2026-12-31 02:46:49\nProgress(10) at 2026-12-31 02:46:49: 204,737 states generated (105,747 s/min), 30,992 distinct states found (13,207 ds/min), 16,161 states left on queue.\nChecking temporal properties for the current state space with 36093 total distinct states at (2026-12-31 02:47:49)\nFinished checking temporal properties in 00s at 2026-12-31 02:47:49\nProgress(10) at 2026-12-31 02:47:49: 252,397 states generated (47,660 s/min), 36,425 distinct states found (5,433 ds/min), 9,974 states left on queue.\nChecking temporal properties for the current state space with 40083 total distinct states at (2026-12-31 02:48:49)\nFinished checking temporal properties in 00s at 2026-12-31 02:48:50\nProgress(11) at 2026-12-31 02:48:50: 341,511 states generated (89,114 s/min), 40,609 distinct states found (4,184 ds/min), 7,116 states left on queue.",
+   "generated": 341511,
+   "depth": 11,
+   "got": "timeout"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCSSI",
+   "status": 12,
+   "seconds": 81.31,
+   "cpu_seconds": 103.347,
+   "rss_mb": 234.8,
+   "states": 8097,
+   "outcome": "agree",
+   "output": "",
+   "generated": 70901,
+   "depth": 9,
+   "got": "violation"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCSequential",
+   "status": null,
+   "seconds": 510.262,
+   "cpu_seconds": 1007.455,
+   "rss_mb": 2185.1,
+   "states": 796184,
+   "outcome": "timeout",
+   "output": "Parsing file /tmp/tlc-3750619888/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tlc-3750619888/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)\nParsing file /tmp/tlc-3750619888/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)\nParsing file /tmp/tlc-3750619888/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nParsing file /tmp/tlc-3750619888/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)\nSemantic processing of module Sequential\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module MCSequential\nLinting of module Sequential\nLinting of module MCSequential\nStarting... (2026-12-31 02:51:07)\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nComputed 16 initial states...\nComputed 32 initial states...\nComputed 64 initial states...\nComputed 128 initial states...\nComputed 256 initial states...\nComputed 512 initial states...\nComputed 1024 initial states...\nComputed 2048 initial states...\nComputed 4096 initial states...\nFinished computing initial states: 5184 states generated, with 208 of them distinct at 2026-12-31 02:51:07.\nProgress(6) at 2026-12-31 02:51:10: 35,592 states generated (35,592 s/min), 23,772 distinct states found (23,772 ds/min), 21,237 states left on queue.\nProgress(7) at 2026-12-31 02:52:10: 496,214 states generated (460,622 s/min), 448,987 distinct states found (425,215 ds/min), 408,066 states left on queue.\nProgress(7) at 2026-12-31 02:53:10: 942,998 states generated (446,784 s/min), 796,184 distinct states found (347,197 ds/min), 718,032 states left on queue.\nProgress(7) at 2026-12-31 02:54:10: 1,423,299 states generated (480,301 s/min), 796,184 distinct states found (0 ds/min), 678,007 states left on queue.\nProgress(7) at 2026-12-31 02:55:10: 1,898,951 states generated (475,652 s/min), 796,184 distinct states found (0 ds/min), 638,370 states left on queue.\nProgress(7) at 2026-12-31 02:56:10: 2,376,533 states generated (477,582 s/min), 796,184 distinct states found (0 ds/min), 598,571 states left on queue.\nProgress(7) at 2026-12-31 02:57:10: 2,856,527 states generated (479,994 s/min), 796,184 distinct states found (0 ds/min), 558,572 states left on queue.\nProgress(7) at 2026-12-31 02:58:10: 3,341,733 states generated (485,206 s/min), 796,184 distinct states found (0 ds/min), 518,138 states left on queue.\nProgress(7) at 2026-12-31 02:59:10: 3,817,709 states generated (475,976 s/min), 796,184 distinct states found (0 ds/min), 478,473 states left on queue.",
+   "generated": 3817709,
+   "depth": 7,
+   "got": "timeout"
+  },
+  {
+   "model": "snapshot-isolation-tla/SerializabilityDRefinement",
+   "status": 0,
+   "seconds": 0.328,
+   "cpu_seconds": 0.566,
+   "rss_mb": 81.8,
+   "states": 140,
+   "outcome": "agree",
+   "output": "",
+   "generated": 520,
+   "depth": 4,
+   "got": "pass"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "tla-plus/CollapseRollbacks/Test2": 300.0,
+  "tla-plus/ConcurrentPercolator/Test2": 300.0,
+  "tla-plus/DDL/FastAddIndexMergeHistory": 300.0,
+  "tla-plus/DDL/FastAddIndexOwnerHistoryTest": 300.0,
+  "tla-plus/DDL/FastAddIndexRollback": 300.0,
+  "tla-plus/DDL/FastAddIndexSQLLookupTest": 300.0,
+  "tla-plus/DDL/FastAddIndexSentinel": 300.0,
+  "tla-plus/DistributedTransaction/Test3": 300.0,
+  "tla-plus/OptimizedCommitTS/Test2": 300.0,
+  "tla-plus/Percolator/Test1": 300.0,
+  "tla-plus/Percolator/Test2": 300.0,
+  "tla-plus/ResolvedTS/MC": 300.0,
+  "snapshot-isolation-tla/MCMVCC": 300.0,
+  "snapshot-isolation-tla/MCSSI": 300.0,
+  "snapshot-isolation-tla/MCSequential": 510,
+  "snapshot-isolation-tla/SerializabilityDRefinement": 300.0
+ },
+ "notes": {
+  "tla-plus/CollapseRollbacks/Test2": "deadlock (as configured)",
+  "tla-plus/ConcurrentPercolator/Test2": "deadlock (as configured)",
+  "tla-plus/DDL/FastAddIndexMergeHistory": "deadlock (as configured)",
+  "tla-plus/DDL/FastAddIndexRollback": "deadlock (as configured)",
+  "tla-plus/Percolator/Test1": "deadlock (as configured)",
+  "tla-plus/Percolator/Test2": "deadlock (as configured)"
+ }
+}

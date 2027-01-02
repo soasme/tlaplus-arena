@@ -1,0 +1,205 @@
+{
+ "checker": "moon-tla",
+ "revision": "37a60328feda",
+ "version": "20261226-g37a6032",
+ "tlc": "cc8aa01",
+ "tier": "cloud",
+ "sources": [
+  {
+   "repo": "https://github.com/Vanlightly/s3-wal-collection",
+   "commit": "d7a27fd742550cb3164fb844b3a561bdde8c7441",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Vanlightly/table-formats-tlaplus",
+   "commit": "6ba20c1291b6868bb3145c9ba7ce33340eea9128",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/muratdem/MDBTLA",
+   "commit": "39ba8ba327c57366e82f7aee970f2c1e366e94b7",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": [
+   "pass",
+   75793
+  ],
+  "s3-wal-collection/s2c/S2C": [
+   "pass",
+   684441
+  ],
+  "s3-wal-collection/walgit/Walgit": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/ClientCentricTests": [
+   "pass",
+   801
+  ],
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/Storage": [
+   "violation",
+   null
+  ],
+  "MDBTLA/SingleLog/MDBLinearizability": [
+   "pass",
+   2247
+  ]
+ },
+ "runs": [
+  {
+   "model": "s3-wal-collection/jay-jamieson-objwal/ObjWAL",
+   "status": 0,
+   "seconds": 9.739,
+   "cpu_seconds": 9.737,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "s3-wal-collection/s2c/S2C",
+   "status": 1,
+   "seconds": 25.953,
+   "cpu_seconds": 25.952,
+   "rss_mb": 68.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: S2C\nStatus: State limit reached (200000)\nStats:  distinct_states=200000, states_generated=490145, diameter=35, transitions=490144\nInvariants: TypeOK, ValidReplicas, ValidLeaderState, ReplicaStateIsCommittedPrefix, SnapshotIsCommittedPrefix, LogMatchesCommittedHistory\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "s3-wal-collection/walgit/Walgit",
+   "status": 1,
+   "seconds": 0.007,
+   "cpu_seconds": 0.007,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "Module: Walgit\nStatus: Invariant ValidManifest is violated\nStats:  distinct_states=1, states_generated=1, diameter=1, transitions=0\nInvariants: TypeOK, ValidReplicas, ValidManifest, ValidLogSegments, ReplicaStateIsCommittedPrefix, ManifestRepresentsCommittedState, ConsistentReads\n\nCounterexample Trace (1 states):\nState 1: <Initial predicate>\n  /\\ logSegments = <<>>\n  /\\ checkpoints = <<>>\n  /\\ manifest = [headSeq |-> 0, version |-> 1, checkpoint |-> None, logSegments |-> {}]\n  /\\ rOperation = (r1 :> IDLE @@ r2 :> IDLE @@ r3 :> IDLE)\n  /\\ rState = (r1 :> IDLE @@ r2 :> IDLE @@ r3 :> IDLE)\n  /\\ rManifest = (r1 :> None @@ r2 :> None @@ r3 :> None)\n  /\\ rMachineData = (r1 :> <<>> @@ r2 :> <<>> @@ r3 :> <<>>)\n  /\\ rAppliedSeq = (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)\n  /\\ rPendingValue = (r1 :> None @@ r2 :> None @@ r3 :> None)\n  /\\ rPendingSegment = (r1 :> None @@ r2 :> None @@ r3 :> None)\n  /\\ rPendingCp = (r1 :> None @@ r2 :> None @@ r3 :> None)\n  /\\ rCandidateSeq = (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)\n  /\\ rBurned = (r1 :> <<>> @@ r2 :> <<>> @@ r3 :> <<>>)\n  /\\ auxUsedValues = {}\n  /\\ auxAttemptKey = 1\n  /\\ auxCommitted = <<>>\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "table-formats-tlaplus/delta-lake/basic_cow/delta_lake",
+   "status": 1,
+   "seconds": 1.843,
+   "cpu_seconds": 1.843,
+   "rss_mb": 36.2,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "  /\\ aux_file_ctr = 1\n  /\\ aux_txn_count = 2\n  [diff] writer: (w1 :> [txn |-> [op |-> [col1 |-> Red], op_type |-> Delete, partition |-> Red, read_version |-> 0], phase |-> ReadPhase, delta_log |-> <<>>, added_files |-> Nil, merge_targets |-> Nil, removed_files |-> Nil, commit_version |-> 1] @@ w2 :> Ready) -> (w1 :> Ready @@ w2 :> Ready)\nState 6: <StartOperation(w1)>\n  /\\ writer = (w1 :> [txn |-> [op |-> [col1 |-> Red], op_type |-> Delete, partition |-> Red, read_version |-> 0], phase |-> ReadPhase, delta_log |-> <<>>, added_files |-> Nil, merge_targets |-> Nil, removed_files |-> Nil, commit_version |-> 1] @@ w2 :> Ready)\n  /\\ table_lock = Nil\n  /\\ delta_log = <<>>\n  /\\ data_files = <<>>\n  /\\ aux_kv_log = (Red :> <<>> @@ Blue :> <<>> @@ Green :> <<>>)\n  /\\ aux_file_ctr = 1\n  /\\ aux_txn_count = 3\n  [diff] writer: (w1 :> Ready @@ w2 :> Ready) -> (w1 :> [txn |-> [op |-> [col1 |-> Red], op_type |-> Delete, partition |-> Red, read_version |-> 0], phase |-> ReadPhase, delta_log |-> <<>>, added_files |-> Nil, merge_targets |-> Nil, removed_files |-> Nil, commit_version |-> 1] @@ w2 :> Ready); aux_txn_count: 2 -> 3\nState 7: <ReadDataFiles(w1)>\n  /\\ writer = (w1 :> Ready @@ w2 :> Ready)\n  /\\ table_lock = Nil\n  /\\ delta_log = <<>>\n  /\\ data_files = <<>>\n  /\\ aux_kv_log = (Red :> <<>> @@ Blue :> <<>> @@ Green :> <<>>)\n  /\\ aux_file_ctr = 1\n  /\\ aux_txn_count = 3\n  [diff] writer: (w1 :> [txn |-> [op |-> [col1 |-> Red], op_type |-> Delete, partition |-> Red, read_version |-> 0], phase |-> ReadPhase, delta_log |-> <<>>, added_files |-> Nil, merge_targets |-> Nil, removed_files |-> Nil, commit_version |-> 1] @@ w2 :> Ready) -> (w1 :> Ready @@ w2 :> Ready)\nState 8: <StartOperation(w1)>\n  /\\ writer = (w1 :> [txn |-> [op |-> [col1 |-> Red], op_type |-> Delete, partition |-> Red, read_version |-> 0], phase |-> ReadPhase, delta_log |-> <<>>, added_files |-> Nil, merge_targets |-> Nil, removed_files |-> Nil, commit_version |-> 1] @@ w2 :> Ready)\n  /\\ table_lock = Nil\n  /\\ delta_log = <<>>\n  /\\ data_files = <<>>\n  /\\ aux_kv_log = (Red :> <<>> @@ Blue :> <<>> @@ Green :> <<>>)\n  /\\ aux_file_ctr = 1\n  /\\ aux_txn_count = 4\n  [diff] writer: (w1 :> Ready @@ w2 :> Ready) -> (w1 :> [txn |-> [op |-> [col1 |-> Red], op_type |-> Delete, partition |-> Red, read_version |-> 0], phase |-> ReadPhase, delta_log |-> <<>>, added_files |-> Nil, merge_targets |-> Nil, removed_files |-> Nil, commit_version |-> 1] @@ w2 :> Ready); aux_txn_count: 3 -> 4\nState 9: <ReadDataFiles(w1)>\n  /\\ writer = (w1 :> Ready @@ w2 :> Ready)\n  /\\ table_lock = Nil\n  /\\ delta_log = <<>>\n  /\\ data_files = <<>>\n  /\\ aux_kv_log = (Red :> <<>> @@ Blue :> <<>> @@ Green :> <<>>)\n  /\\ aux_file_ctr = 1\n  /\\ aux_txn_count = 4\n  [diff] writer: (w1 :> [txn |-> [op |-> [col1 |-> Red], op_type |-> Delete, partition |-> Red, read_version |-> 0], phase |-> ReadPhase, delta_log |-> <<>>, added_files |-> Nil, merge_targets |-> Nil, removed_files |-> Nil, commit_version |-> 1] @@ w2 :> Ready) -> (w1 :> Ready @@ w2 :> Ready)\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi",
+   "status": 1,
+   "seconds": 1.318,
+   "cpu_seconds": 1.318,
+   "rss_mb": 30.7,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "  /\\ fg_key_mapping = <<>>\n  /\\ ts_prov_ctr = 3\n  [diff] writer: (w1 :> [op |-> [ts |-> 3, key |-> k1, type |-> Delete, value |-> A], salt |-> Nil, phase |-> LookupPhase, file_id |-> Nil, instant |-> [id |-> [salt |-> Nil, action_ts |-> 3, action_type |-> Commit, action_state |-> Requested], payload |-> Nil], action_ts |-> 3, new_file_slice |-> Nil, merge_file_slice |-> Nil] @@ w2 :> Ready) -> (w1 :> Ready @@ w2 :> Ready)\nState 11: <ObtainTimestamp(w1)>\n  /\\ writer = (w1 :> [op |-> [ts |-> 4, key |-> k1, type |-> Delete, value |-> A], salt |-> Nil, phase |-> RequestPhase, file_id |-> Nil, instant |-> Nil, action_ts |-> 4, new_file_slice |-> Nil, merge_file_slice |-> Nil] @@ w2 :> Ready)\n  /\\ table_lock = Nil\n  /\\ fg_lock = <<Nil>>\n  /\\ key_index = {}\n  /\\ aux_kv_log = (k1 :> <<>> @@ k2 :> <<>>)\n  /\\ aux_op_count = 4\n  /\\ timeline = ([salt |-> Nil, action_ts |-> 1, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 1, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [salt |-> Nil, action_ts |-> 2, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 2, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [salt |-> Nil, action_ts |-> 3, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 3, action_type |-> Commit, action_state |-> Requested], payload |-> Nil])\n  /\\ file_group = <<<<>>>>\n  /\\ fg_key_mapping = <<>>\n  /\\ ts_prov_ctr = 4\n  [diff] writer: (w1 :> Ready @@ w2 :> Ready) -> (w1 :> [op |-> [ts |-> 4, key |-> k1, type |-> Delete, value |-> A], salt |-> Nil, phase |-> RequestPhase, file_id |-> Nil, instant |-> Nil, action_ts |-> 4, new_file_slice |-> Nil, merge_file_slice |-> Nil] @@ w2 :> Ready); aux_op_count: 3 -> 4; ts_prov_ctr: 3 -> 4\nState 12: <AppendRequestedToTimeline(w1)>\n  /\\ writer = (w1 :> [op |-> [ts |-> 4, key |-> k1, type |-> Delete, value |-> A], salt |-> Nil, phase |-> LookupPhase, file_id |-> Nil, instant |-> [id |-> [salt |-> Nil, action_ts |-> 4, action_type |-> Commit, action_state |-> Requested], payload |-> Nil], action_ts |-> 4, new_file_slice |-> Nil, merge_file_slice |-> Nil] @@ w2 :> Ready)\n  /\\ table_lock = Nil\n  /\\ fg_lock = <<Nil>>\n  /\\ key_index = {}\n  /\\ aux_kv_log = (k1 :> <<>> @@ k2 :> <<>>)\n  /\\ aux_op_count = 4\n  /\\ timeline = ([salt |-> Nil, action_ts |-> 1, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 1, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [salt |-> Nil, action_ts |-> 2, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 2, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [salt |-> Nil, action_ts |-> 3, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 3, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [salt |-> Nil, action_ts |-> 4, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 4, action_type |-> Commit, action_state |-> Requested], payload |-> Nil])\n  /\\ file_group = <<<<>>>>\n  /\\ fg_key_mapping = <<>>\n  /\\ ts_prov_ctr = 4\n  [diff] writer: (w1 :> [op |-> [ts |-> 4, key |-> k1, type |-> Delete, value |-> A], salt |-> Nil, phase |-> RequestPhase, file_id |-> Nil, instant |-> Nil, action_ts |-> 4, new_file_slice |-> Nil, merge_file_slice |-> Nil] @@ w2 :> Ready) -> (w1 :> [op |-> [ts |-> 4, key |-> k1, type |-> Delete, value |-> A], salt |-> Nil, phase |-> LookupPhase, file_id |-> Nil, instant |-> [id |-> [salt |-> Nil, action_ts |-> 4, action_type |-> Commit, action_state |-> Requested], payload |-> Nil], action_ts |-> 4, new_file_slice |-> Nil, merge_file_slice |-> Nil] @@ w2 :> Ready); timeline: ([salt |-> Nil, action_ts |-> 1, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 1, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [salt |-> Nil, action_ts |-> 2, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 2, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [salt |-> Nil, action_ts |-> 3, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 3, action_type |-> Commit, action_state |-> Requested], payload |-> Nil]) -> ([salt |-> Nil, action_ts |-> 1, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 1, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [salt |-> Nil, action_ts |-> 2, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 2, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [salt |-> Nil, action_ts |-> 3, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 3, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [salt |-> Nil, action_ts |-> 4, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 4, action_type |-> Commit, action_state |-> Requested], payload |-> Nil])\nState 13: <KeyLookup(w1)>\n  /\\ writer = (w1 :> Ready @@ w2 :> Ready)\n  /\\ table_lock = Nil\n  /\\ fg_lock = <<Nil>>\n  /\\ key_index = {}\n  /\\ aux_kv_log = (k1 :> <<>> @@ k2 :> <<>>)\n  /\\ aux_op_count = 4\n  /\\ timeline = ([salt |-> Nil, action_ts |-> 1, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 1, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [salt |-> Nil, action_ts |-> 2, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 2, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [salt |-> Nil, action_ts |-> 3, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 3, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [salt |-> Nil, action_ts |-> 4, action_type |-> Commit, action_state |-> Requested] :> [id |-> [salt |-> Nil, action_ts |-> 4, action_type |-> Commit, action_state |-> Requested], payload |-> Nil])\n  /\\ file_group = <<<<>>>>\n  /\\ fg_key_mapping = <<>>\n  /\\ ts_prov_ctr = 4\n  [diff] writer: (w1 :> [op |-> [ts |-> 4, key |-> k1, type |-> Delete, value |-> A], salt |-> Nil, phase |-> LookupPhase, file_id |-> Nil, instant |-> [id |-> [salt |-> Nil, action_ts |-> 4, action_type |-> Commit, action_state |-> Requested], payload |-> Nil], action_ts |-> 4, new_file_slice |-> Nil, merge_file_slice |-> Nil] @@ w2 :> Ready) -> (w1 :> Ready @@ w2 :> Ready)\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/ClientCentricTests",
+   "status": 0,
+   "seconds": 4.996,
+   "cpu_seconds": 4.996,
+   "rss_mb": 30.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/MCMultiShardTxn",
+   "status": 1,
+   "seconds": 2.607,
+   "cpu_seconds": 2.607,
+   "rss_mb": 30.8,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "  /\\ msgsCommit = {}\n  /\\ shardOps = (s1 :> (t1 :> <<>> @@ t2 :> <<>>) @@ s2 :> (t1 :> <<>> @@ t2 :> <<>>))\n  /\\ ops = (t1 :> <<>> @@ t2 :> <<>>)\n  /\\ catalog = (k1 :> s1 @@ k2 :> s2)\n  /\\ log = (s1 :> <<>> @@ s2 :> <<>>)\n  /\\ commitIndex = (s1 :> 0 @@ s2 :> 0)\n  /\\ txnSnapshots = (s1 :> (t1 :> [ts |-> 1, data |-> (k1 :> NoValue @@ k2 :> NoValue), active |-> FALSE, aborted |-> TRUE, readSet |-> {}, prepared |-> FALSE, writeSet |-> {}, committed |-> FALSE, prepareTs |-> 0, ignorePrepare |-> \"false\"] @@ t2 :> [ts |-> 1, data |-> (k1 :> NoValue @@ k2 :> NoValue), active |-> TRUE, aborted |-> FALSE, readSet |-> {}, prepared |-> FALSE, writeSet |-> {}, committed |-> FALSE, prepareTs |-> 0, ignorePrepare |-> \"false\"]) @@ s2 :> (t1 :> [active |-> FALSE, aborted |-> FALSE, committed |-> FALSE] @@ t2 :> [active |-> FALSE, aborted |-> FALSE, committed |-> FALSE]))\n  /\\ txnStatus = (s1 :> (t1 :> \"OK\" @@ t2 :> \"OK\") @@ s2 :> (t1 :> \"OK\" @@ t2 :> \"OK\"))\n  /\\ stableTs = (s1 :> 0 @@ s2 :> 0)\n  /\\ oldestTs = (s1 :> 0 @@ s2 :> 0)\n  /\\ allDurableTs = (s1 :> 0 @@ s2 :> 0)\n  [diff] shardTxnReqs: (s1 :> (t1 :> <<[k |-> k1, op |-> \"read\", rc |-> \"snapshot\", coord |-> TRUE, shard |-> s1, start |-> TRUE, readTs |-> 1]>> @@ t2 :> <<[k |-> k1, op |-> \"read\", rc |-> \"snapshot\", coord |-> TRUE, shard |-> s1, start |-> TRUE, readTs |-> 1]>>) @@ s2 :> (t1 :> <<>> @@ t2 :> <<>>)) -> (s1 :> (t1 :> <<>> @@ t2 :> <<[k |-> k1, op |-> \"read\", rc |-> \"snapshot\", coord |-> TRUE, shard |-> s1, start |-> TRUE, readTs |-> 1]>>) @@ s2 :> (t1 :> <<>> @@ t2 :> <<>>)); shardTxns: (s1 :> {t1, t2} @@ s2 :> {}) -> (s1 :> {t2} @@ s2 :> {}); aborted: (s1 :> (t1 :> FALSE @@ t2 :> FALSE) @@ s2 :> (t1 :> FALSE @@ t2 :> FALSE)) -> (s1 :> (t1 :> TRUE @@ t2 :> FALSE) @@ s2 :> (t1 :> FALSE @@ t2 :> FALSE)); txnSnapshots: (s1 :> (t1 :> [ts |-> 1, data |-> (k1 :> NoValue @@ k2 :> NoValue), active |-> TRUE, aborted |-> FALSE, readSet |-> {}, prepared |-> FALSE, writeSet |-> {}, committed |-> FALSE, prepareTs |-> 0, ignorePrepare |-> \"false\"] @@ t2 :> [ts |-> 1, data |-> (k1 :> NoValue @@ k2 :> NoValue), active |-> TRUE, aborted |-> FALSE, readSet |-> {}, prepared |-> FALSE, writeSet |-> {}, committed |-> FALSE, prepareTs |-> 0, ignorePrepare |-> \"false\"]) @@ s2 :> (t1 :> [active |-> FALSE, aborted |-> FALSE, committed |-> FALSE] @@ t2 :> [active |-> FALSE, aborted |-> FALSE, committed |-> FALSE])) -> (s1 :> (t1 :> [ts |-> 1, data |-> (k1 :> NoValue @@ k2 :> NoValue), active |-> FALSE, aborted |-> TRUE, readSet |-> {}, prepared |-> FALSE, writeSet |-> {}, committed |-> FALSE, prepareTs |-> 0, ignorePrepare |-> \"false\"] @@ t2 :> [ts |-> 1, data |-> (k1 :> NoValue @@ k2 :> NoValue), active |-> TRUE, aborted |-> FALSE, readSet |-> {}, prepared |-> FALSE, writeSet |-> {}, committed |-> FALSE, prepareTs |-> 0, ignorePrepare |-> \"false\"]) @@ s2 :> (t1 :> [active |-> FALSE, aborted |-> FALSE, committed |-> FALSE] @@ t2 :> [active |-> FALSE, aborted |-> FALSE, committed |-> FALSE]))\nState 9: <ShardTxnAbort(s1, t2)>\n  /\\ rtxn = (r1 :> (t1 :> 1 @@ t2 :> 1))\n  /\\ rTxnReadTs = (r1 :> (t1 :> 1 @@ t2 :> 1))\n  /\\ rInCommit = (r1 :> (t1 :> FALSE @@ t2 :> FALSE))\n  /\\ rParticipants = (r1 :> (t1 :> <<<<s1, {\"read\"}>>>> @@ t2 :> <<<<s1, {\"read\"}>>>>))\n  /\\ rCatalog = (r1 :> (k1 :> s1 @@ k2 :> s2))\n  /\\ shardTxnReqs = (s1 :> (t1 :> <<>> @@ t2 :> <<>>) @@ s2 :> (t1 :> <<>> @@ t2 :> <<>>))\n  /\\ shardTxns = (s1 :> {} @@ s2 :> {})\n  /\\ shardPreparedTxns = (s1 :> {} @@ s2 :> {})\n  /\\ coordCommitVotes = (s1 :> (t1 :> {} @@ t2 :> {}) @@ s2 :> (t1 :> {} @@ t2 :> {}))\n  /\\ aborted = (s1 :> (t1 :> TRUE @@ t2 :> TRUE) @@ s2 :> (t1 :> FALSE @@ t2 :> FALSE))\n  /\\ coordInfo = (s1 :> (t1 :> [self |-> TRUE, committing |-> FALSE, participants |-> <<s1>>] @@ t2 :> [self |-> TRUE, committing |-> FALSE, participants |-> <<s1>>]) @@ s2 :> (t1 :> [self |-> FALSE, committing |-> FALSE, participants |-> <<>>] @@ t2 :> [self |-> FALSE, committing |-> FALSE, participants |-> <<>>]))\n  /\\ msgsPrepare = {}\n  /\\ msgsVoteCommit = {}\n  /\\ msgsAbort = {}\n  /\\ msgsCommit = {}\n  /\\ shardOps = (s1 :> (t1 :> <<>> @@ t2 :> <<>>) @@ s2 :> (t1 :> <<>> @@ t2 :> <<>>))\n  /\\ ops = (t1 :> <<>> @@ t2 :> <<>>)\n  /\\ catalog = (k1 :> s1 @@ k2 :> s2)\n  /\\ log = (s1 :> <<>> @@ s2 :> <<>>)\n  /\\ commitIndex = (s1 :> 0 @@ s2 :> 0)\n  /\\ txnSnapshots = (s1 :> (t1 :> [ts |-> 1, data |-> (k1 :> NoValue @@ k2 :> NoValue), active |-> FALSE, aborted |-> TRUE, readSet |-> {}, prepared |-> FALSE, writeSet |-> {}, committed |-> FALSE, prepareTs |-> 0, ignorePrepare |-> \"false\"] @@ t2 :> [ts |-> 1, data |-> (k1 :> NoValue @@ k2 :> NoValue), active |-> FALSE, aborted |-> TRUE, readSet |-> {}, prepared |-> FALSE, writeSet |-> {}, committed |-> FALSE, prepareTs |-> 0, ignorePrepare |-> \"false\"]) @@ s2 :> (t1 :> [active |-> FALSE, aborted |-> FALSE, committed |-> FALSE] @@ t2 :> [active |-> FALSE, aborted |-> FALSE, committed |-> FALSE]))\n  /\\ txnStatus = (s1 :> (t1 :> \"OK\" @@ t2 :> \"OK\") @@ s2 :> (t1 :> \"OK\" @@ t2 :> \"OK\"))\n  /\\ stableTs = (s1 :> 0 @@ s2 :> 0)\n  /\\ oldestTs = (s1 :> 0 @@ s2 :> 0)\n  /\\ allDurableTs = (s1 :> 0 @@ s2 :> 0)\n  [diff] shardTxnReqs: (s1 :> (t1 :> <<>> @@ t2 :> <<[k |-> k1, op |-> \"read\", rc |-> \"snapshot\", coord |-> TRUE, shard |-> s1, start |-> TRUE, readTs |-> 1]>>) @@ s2 :> (t1 :> <<>> @@ t2 :> <<>>)) -> (s1 :> (t1 :> <<>> @@ t2 :> <<>>) @@ s2 :> (t1 :> <<>> @@ t2 :> <<>>)); shardTxns: (s1 :> {t2} @@ s2 :> {}) -> (s1 :> {} @@ s2 :> {}); aborted: (s1 :> (t1 :> TRUE @@ t2 :> FALSE) @@ s2 :> (t1 :> FALSE @@ t2 :> FALSE)) -> (s1 :> (t1 :> TRUE @@ t2 :> TRUE) @@ s2 :> (t1 :> FALSE @@ t2 :> FALSE)); txnSnapshots: (s1 :> (t1 :> [ts |-> 1, data |-> (k1 :> NoValue @@ k2 :> NoValue), active |-> FALSE, aborted |-> TRUE, readSet |-> {}, prepared |-> FALSE, writeSet |-> {}, committed |-> FALSE, prepareTs |-> 0, ignorePrepare |-> \"false\"] @@ t2 :> [ts |-> 1, data |-> (k1 :> NoValue @@ k2 :> NoValue), active |-> TRUE, aborted |-> FALSE, readSet |-> {}, prepared |-> FALSE, writeSet |-> {}, committed |-> FALSE, prepareTs |-> 0, ignorePrepare |-> \"false\"]) @@ s2 :> (t1 :> [active |-> FALSE, aborted |-> FALSE, committed |-> FALSE] @@ t2 :> [active |-> FALSE, aborted |-> FALSE, committed |-> FALSE])) -> (s1 :> (t1 :> [ts |-> 1, data |-> (k1 :> NoValue @@ k2 :> NoValue), active |-> FALSE, aborted |-> TRUE, readSet |-> {}, prepared |-> FALSE, writeSet |-> {}, committed |-> FALSE, prepareTs |-> 0, ignorePrepare |-> \"false\"] @@ t2 :> [ts |-> 1, data |-> (k1 :> NoValue @@ k2 :> NoValue), active |-> FALSE, aborted |-> TRUE, readSet |-> {}, prepared |-> FALSE, writeSet |-> {}, committed |-> FALSE, prepareTs |-> 0, ignorePrepare |-> \"false\"]) @@ s2 :> (t1 :> [active |-> FALSE, aborted |-> FALSE, committed |-> FALSE] @@ t2 :> [active |-> FALSE, aborted |-> FALSE, committed |-> FALSE]))\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/Storage",
+   "status": 2,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.8,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "override target 'FALSE' not found in module",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "MDBTLA/SingleLog/MDBLinearizability",
+   "status": 1,
+   "seconds": 0.039,
+   "cpu_seconds": 0.038,
+   "rss_mb": 30.8,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Module: MDBLinearizability\nStatus: Temporal property DictSpec is violated\nStats:  distinct_states=2247, states_generated=21748, diameter=9, transitions=21747\nProperties: DictSpec\n\nCounterexample Trace (4 states):\nState 1: <Initial predicate>\n  /\\ log = <<>>\n  /\\ epoch = 1\n  /\\ dictView = (k1 :> [value |-> NoValue, logIndex |-> 0] @@ k2 :> [value |-> NoValue, logIndex |-> 0])\n  /\\ readIndex = 0\n  /\\ commitIndex = 0\nState 2: <WriteBegin>\n  /\\ log = <<[key |-> k1, value |-> v1]>>\n  /\\ epoch = 1\n  /\\ dictView = (k1 :> [value |-> NoValue, logIndex |-> 0] @@ k2 :> [value |-> NoValue, logIndex |-> 0])\n  /\\ readIndex = 0\n  /\\ commitIndex = 0\n  [diff] log: <<>> -> <<[key |-> k1, value |-> v1]>>\nState 3: <WriteBegin>\n  /\\ log = <<[key |-> k1, value |-> v1], [key |-> k2, value |-> v1]>>\n  /\\ epoch = 1\n  /\\ dictView = (k1 :> [value |-> NoValue, logIndex |-> 0] @@ k2 :> [value |-> NoValue, logIndex |-> 0])\n  /\\ readIndex = 0\n  /\\ commitIndex = 0\n  [diff] log: <<[key |-> k1, value |-> v1]>> -> <<[key |-> k1, value |-> v1], [key |-> k2, value |-> v1]>>\nState 4: <DBNext>\n  /\\ log = <<[key |-> k1, value |-> v1], [key |-> k2, value |-> v1]>>\n  /\\ epoch = 1\n  /\\ dictView = (k1 :> [value |-> v1, logIndex |-> 1] @@ k2 :> [value |-> v1, logIndex |-> 2])\n  /\\ readIndex = 0\n  /\\ commitIndex = 2\n  [diff] dictView: (k1 :> [value |-> NoValue, logIndex |-> 0] @@ k2 :> [value |-> NoValue, logIndex |-> 0]) -> (k1 :> [value |-> v1, logIndex |-> 1] @@ k2 :> [value |-> v1, logIndex |-> 2]); commitIndex: 0 -> 2\n",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": 300.0,
+  "s3-wal-collection/s2c/S2C": 550,
+  "s3-wal-collection/walgit/Walgit": 300.0,
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": 300.0,
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": 300.0,
+  "MDBTLA/MultiShardTxn/ClientCentricTests": 300.0,
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": 300.0,
+  "MDBTLA/MultiShardTxn/Storage": 300.0,
+  "MDBTLA/SingleLog/MDBLinearizability": 300.0
+ },
+ "notes": {
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": "deadlock (as configured)",
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/Storage": "deadlock (as configured)"
+ }
+}

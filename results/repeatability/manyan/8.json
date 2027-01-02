@@ -1,0 +1,500 @@
+{
+ "checker": "manyan",
+ "revision": "835b3a77bfe6",
+ "version": "0.40.2",
+ "tlc": "cc8aa01",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2027-01-02",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/53210253505",
+ "workers": [
+  1,
+  4,
+  8
+ ],
+ "repeats": 20,
+ "timeout": 300.0,
+ "total": 159,
+ "models": [
+  {
+   "model": "CoffeeCan/CoffeeCan1000Beans",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      501500,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      501500,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      501500,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Disruptor/MCDisruptor_SPMC",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      8496,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      8496,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      8496,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "KeyValueStore/MCKVsnap",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      32293,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      32293,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      32293,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "MissionariesAndCannibals/MissionariesAndCannibals",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Paxos/MCConsensus",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSolo",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      2,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      2,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      2,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SlushProtocol/SlushMedium",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      9886336,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      9886336,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      9886336,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/Channel",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecifyingSystems/RealTime/MCRealTimeHourClock",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      13,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      13,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      13,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "TeachingConcurrency/Simple",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      723,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      723,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      723,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "allocator/AllocatorImplementation",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      17701,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      17701,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      17701,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "btree/kvstore",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      2641,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      2641,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      2641,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "dag-consensus/BlockDagTest",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      0,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "ewd998/EWD998PCal",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      321370,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      321370,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      321370,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "spanning/MC_spanning",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "EnvironmentController",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      1042,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      1042,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      1042,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  }
+ ]
+}

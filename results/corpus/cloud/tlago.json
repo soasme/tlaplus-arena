@@ -1,0 +1,205 @@
+{
+ "checker": "tlago",
+ "revision": "f33ad325af23",
+ "version": "0.2.2",
+ "tlc": "cc8aa01",
+ "tier": "cloud",
+ "sources": [
+  {
+   "repo": "https://github.com/Vanlightly/s3-wal-collection",
+   "commit": "d7a27fd742550cb3164fb844b3a561bdde8c7441",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Vanlightly/table-formats-tlaplus",
+   "commit": "6ba20c1291b6868bb3145c9ba7ce33340eea9128",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/muratdem/MDBTLA",
+   "commit": "39ba8ba327c57366e82f7aee970f2c1e366e94b7",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": [
+   "pass",
+   75793
+  ],
+  "s3-wal-collection/s2c/S2C": [
+   "pass",
+   684441
+  ],
+  "s3-wal-collection/walgit/Walgit": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/ClientCentricTests": [
+   "pass",
+   801
+  ],
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/Storage": [
+   "violation",
+   null
+  ],
+  "MDBTLA/SingleLog/MDBLinearizability": [
+   "pass",
+   2247
+  ]
+ },
+ "runs": [
+  {
+   "model": "s3-wal-collection/jay-jamieson-objwal/ObjWAL",
+   "status": 0,
+   "seconds": 51.043,
+   "cpu_seconds": 71.601,
+   "rss_mb": 422.2,
+   "states": 75793,
+   "outcome": "agree",
+   "output": "",
+   "generated": 190893,
+   "depth": 44,
+   "got": "pass"
+  },
+  {
+   "model": "s3-wal-collection/s2c/S2C",
+   "status": null,
+   "seconds": 550.215,
+   "cpu_seconds": 1017.069,
+   "rss_mb": 2888.3,
+   "states": 459499,
+   "outcome": "timeout",
+   "output": "Parsing file /tmp/tmp3uuidsu8/spec/FiniteSetsExt.tla\nParsing file /tmp/tlc-1125717344/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)\nParsing file /tmp/tmp3uuidsu8/spec/SequencesExt.tla\nParsing file /tmp/tlc-1125717344/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)\nParsing file /tmp/tlc-1125717344/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)\nParsing file /tmp/tmp3uuidsu8/spec/Folds.tla\nParsing file /tmp/tmp3uuidsu8/spec/Functions.tla\nParsing file /tmp/tlc-1125717344/Bags.tla (embedded:/tla2sany/StandardModules/Bags.tla)\nParsing file /tmp/tlc-1125717344/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module TLCExt\nSemantic processing of module _TLCTrace\nSemantic processing of module S2C\nLinting of module Folds\nLinting of module Functions\nLinting of module FiniteSetsExt\nLinting of module SequencesExt\nLinting of module S2C\nStarting... (2026-12-31 01:52:37)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-12-31 01:52:37.\nProgress(19) at 2026-12-31 01:52:40: 7,576 states generated (7,576 s/min), 3,802 distinct states found (3,802 ds/min), 1,128 states left on queue.\nProgress(29) at 2026-12-31 01:53:40: 157,817 states generated (150,241 s/min), 69,024 distinct states found (65,222 ds/min), 13,868 states left on queue.\nProgress(32) at 2026-12-31 01:54:40: 300,495 states generated (142,678 s/min), 126,404 distinct states found (57,380 ds/min), 21,676 states left on queue.\nProgress(34) at 2026-12-31 01:55:40: 439,198 states generated (138,703 s/min), 180,395 distinct states found (53,991 ds/min), 27,161 states left on queue.\nProgress(36) at 2026-12-31 01:56:40: 576,525 states generated (137,327 s/min), 231,808 distinct states found (51,413 ds/min), 31,118 states left on queue.\nProgress(38) at 2026-12-31 01:57:40: 712,892 states generated (136,367 s/min), 280,089 distinct states found (48,281 ds/min), 31,586 states left on queue.\nProgress(39) at 2026-12-31 01:58:40: 849,913 states generated (137,021 s/min), 327,006 distinct states found (46,917 ds/min), 31,220 states left on queue.\nProgress(41) at 2026-12-31 01:59:40: 986,646 states generated (136,733 s/min), 371,491 distinct states found (44,485 ds/min), 28,388 states left on queue.\nProgress(42) at 2026-12-31 02:00:40: 1,126,083 states generated (139,437 s/min), 416,316 distinct states found (44,825 ds/min), 26,896 states left on queue.\nProgress(44) at 2026-12-31 02:01:40: 1,265,151 states generated (139,068 s/min), 459,499 distinct states found (43,183 ds/min), 24,511 states left on queue.",
+   "generated": 1265151,
+   "depth": 44,
+   "got": "timeout"
+  },
+  {
+   "model": "s3-wal-collection/walgit/Walgit",
+   "status": 12,
+   "seconds": 0.586,
+   "cpu_seconds": 0.948,
+   "rss_mb": 162.8,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "table-formats-tlaplus/delta-lake/basic_cow/delta_lake",
+   "status": 11,
+   "seconds": 14.584,
+   "cpu_seconds": 21.858,
+   "rss_mb": 533.4,
+   "states": 39713,
+   "outcome": "agree",
+   "output": "",
+   "generated": 74506,
+   "depth": 10,
+   "got": "violation"
+  },
+  {
+   "model": "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi",
+   "status": 11,
+   "seconds": 17.411,
+   "cpu_seconds": 23.185,
+   "rss_mb": 553.6,
+   "states": 24565,
+   "outcome": "agree",
+   "output": "",
+   "generated": 41309,
+   "depth": 14,
+   "got": "violation"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/ClientCentricTests",
+   "status": 0,
+   "seconds": 25.278,
+   "cpu_seconds": 32.759,
+   "rss_mb": 265.0,
+   "states": 801,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1602,
+   "depth": 1,
+   "got": "pass"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/MCMultiShardTxn",
+   "status": 11,
+   "seconds": 13.878,
+   "cpu_seconds": 19.641,
+   "rss_mb": 435.0,
+   "states": 10776,
+   "outcome": "agree",
+   "output": "",
+   "generated": 31328,
+   "depth": 10,
+   "got": "violation"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/Storage",
+   "status": 11,
+   "seconds": 35.88,
+   "cpu_seconds": 46.297,
+   "rss_mb": 319.5,
+   "states": 13370,
+   "outcome": "agree",
+   "output": "",
+   "generated": 78816,
+   "depth": 9,
+   "got": "violation"
+  },
+  {
+   "model": "MDBTLA/SingleLog/MDBLinearizability",
+   "status": 0,
+   "seconds": 266.163,
+   "cpu_seconds": 324.663,
+   "rss_mb": 170.9,
+   "states": 2247,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21748,
+   "depth": 9,
+   "got": "pass"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": 300.0,
+  "s3-wal-collection/s2c/S2C": 550,
+  "s3-wal-collection/walgit/Walgit": 300.0,
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": 300.0,
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": 300.0,
+  "MDBTLA/MultiShardTxn/ClientCentricTests": 300.0,
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": 300.0,
+  "MDBTLA/MultiShardTxn/Storage": 300.0,
+  "MDBTLA/SingleLog/MDBLinearizability": 300.0
+ },
+ "notes": {
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": "deadlock (as configured)",
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/Storage": "deadlock (as configured)"
+ }
+}

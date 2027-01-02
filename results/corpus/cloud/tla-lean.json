@@ -1,0 +1,205 @@
+{
+ "checker": "tla-lean",
+ "revision": "8500497f764b",
+ "version": "0.1.0",
+ "tlc": "cc8aa01",
+ "tier": "cloud",
+ "sources": [
+  {
+   "repo": "https://github.com/Vanlightly/s3-wal-collection",
+   "commit": "d7a27fd742550cb3164fb844b3a561bdde8c7441",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Vanlightly/table-formats-tlaplus",
+   "commit": "6ba20c1291b6868bb3145c9ba7ce33340eea9128",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/muratdem/MDBTLA",
+   "commit": "39ba8ba327c57366e82f7aee970f2c1e366e94b7",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": [
+   "pass",
+   75793
+  ],
+  "s3-wal-collection/s2c/S2C": [
+   "pass",
+   684441
+  ],
+  "s3-wal-collection/walgit/Walgit": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/ClientCentricTests": [
+   "pass",
+   801
+  ],
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/Storage": [
+   "violation",
+   null
+  ],
+  "MDBTLA/SingleLog/MDBLinearizability": [
+   "pass",
+   2247
+  ]
+ },
+ "runs": [
+  {
+   "model": "s3-wal-collection/jay-jamieson-objwal/ObjWAL",
+   "status": 0,
+   "seconds": 51.45,
+   "cpu_seconds": 51.446,
+   "rss_mb": 318.9,
+   "states": 75793,
+   "outcome": "agree",
+   "output": "",
+   "generated": 190893,
+   "depth": 44,
+   "got": "pass"
+  },
+  {
+   "model": "s3-wal-collection/s2c/S2C",
+   "status": 75,
+   "seconds": 0.015,
+   "cpu_seconds": 0.015,
+   "rss_mb": 30.6,
+   "states": 11,
+   "outcome": "error disputed",
+   "output": "Finished computing initial states: 1 distinct state generated at 1970-01-01 00:00:00.\nError: Unknown standard operator 'IsInjective'\n13 states generated, 11 distinct states found, 4 states left on queue.\nThe depth of the complete state graph search is 5.",
+   "generated": 13,
+   "depth": 5,
+   "got": "error"
+  },
+  {
+   "model": "s3-wal-collection/walgit/Walgit",
+   "status": 12,
+   "seconds": 0.011,
+   "cpu_seconds": 0.011,
+   "rss_mb": 30.6,
+   "states": 1,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1,
+   "depth": 1,
+   "got": "violation"
+  },
+  {
+   "model": "table-formats-tlaplus/delta-lake/basic_cow/delta_lake",
+   "status": 11,
+   "seconds": 4.967,
+   "cpu_seconds": 4.966,
+   "rss_mb": 43.0,
+   "states": 37718,
+   "outcome": "agree",
+   "output": "",
+   "generated": 70681,
+   "depth": 9,
+   "got": "violation"
+  },
+  {
+   "model": "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi",
+   "status": 11,
+   "seconds": 3.833,
+   "cpu_seconds": 3.833,
+   "rss_mb": 34.9,
+   "states": 18977,
+   "outcome": "agree",
+   "output": "",
+   "generated": 32921,
+   "depth": 13,
+   "got": "violation"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/ClientCentricTests",
+   "status": 10,
+   "seconds": 0.006,
+   "cpu_seconds": 0.006,
+   "rss_mb": 30.7,
+   "states": 0,
+   "outcome": "false violation",
+   "output": "Error: Assumption ASSUME #1: Unknown standard operator 'Range' is false.\n0 states generated, 0 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 0.",
+   "generated": 0,
+   "depth": 0,
+   "got": "violation"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/MCMultiShardTxn",
+   "status": 75,
+   "seconds": 0.013,
+   "cpu_seconds": 0.013,
+   "rss_mb": 30.7,
+   "states": 0,
+   "outcome": "error disputed",
+   "output": "Finished computing initial states: 1 state generated, with 0 of them distinct at 1970-01-01 00:00:00.\nError: Unknown standard operator 'Range'\n1 states generated, 0 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 1.",
+   "generated": 1,
+   "depth": 1,
+   "got": "error"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/Storage",
+   "status": 75,
+   "seconds": 0.008,
+   "cpu_seconds": 0.008,
+   "rss_mb": 30.7,
+   "states": 1,
+   "outcome": "error disputed",
+   "output": "Finished computing initial states: 1 distinct state generated at 1970-01-01 00:00:00.\nError: Unknown standard operator 'AbortTransaction'\n1 states generated, 1 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 1.",
+   "generated": 1,
+   "depth": 1,
+   "got": "error"
+  },
+  {
+   "model": "MDBTLA/SingleLog/MDBLinearizability",
+   "status": 75,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.7,
+   "states": 0,
+   "outcome": "error disputed",
+   "output": "Finished computing initial states: 1 state generated, with 0 of them distinct at 1970-01-01 00:00:00.\nError: Unknown standard operator 'GeneralRead'\n1 states generated, 0 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 1.",
+   "generated": 1,
+   "depth": 1,
+   "got": "error"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": 300.0,
+  "s3-wal-collection/s2c/S2C": 550,
+  "s3-wal-collection/walgit/Walgit": 300.0,
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": 300.0,
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": 300.0,
+  "MDBTLA/MultiShardTxn/ClientCentricTests": 300.0,
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": 300.0,
+  "MDBTLA/MultiShardTxn/Storage": 300.0,
+  "MDBTLA/SingleLog/MDBLinearizability": 300.0
+ },
+ "notes": {
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": "deadlock (as configured)",
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/Storage": "deadlock (as configured)"
+ }
+}

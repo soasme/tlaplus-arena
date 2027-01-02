@@ -1,0 +1,181 @@
+{
+ "checker": "apalache",
+ "revision": "67b8ec69d8b3",
+ "version": "0.63.0",
+ "tlc": "cc8aa01",
+ "tier": "consensus",
+ "sources": [
+  {
+   "repo": "https://github.com/afonsonf/ceph-consensus-spec",
+   "commit": "9000a6dea1e14b6ef48550e97bdfa0beb6ec2741",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Starydark/PaxosStore-tla",
+   "commit": "e17d08df9291f6e60d159c9e8c1d701d64f4d5ab",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": [
+   "pass",
+   1452593
+  ],
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": [
+   "pass",
+   618152
+  ],
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": [
+   "pass",
+   26221
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": [
+   "pass",
+   26221
+  ]
+ },
+ "runs": [
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-4/paxos",
+   "status": 255,
+   "seconds": 2.42,
+   "cpu_seconds": 6.646,
+   "rss_mb": 269.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp6w3faa1u/spec/_apalache-out/paxos.tla/2026-12-31T01-09-56_18079732331318158522\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:09:56.596\n  > paxos.cfg: Loading TLC configuration                          I@01:09:56.600\n  > Using init predicate(s) Init from the TLC config              I@01:09:56.711\n  > Using next predicate(s) Next from the TLC config              I@01:09:56.711\n  > Using inv predicate(s) Inv from the TLC config                I@01:09:56.711\nUsing CHECK_DEADLOCK=false from the TLC configuration.            W@01:09:56.717\nTuning:                                                           I@01:09:56.717\nPASS #0: SanyParser                                               I@01:09:56.909\nPASS #1: TypeCheckerSnowcat                                       I@01:09:57.816\n > Running Snowcat .::.                                           I@01:09:57.816\npaxos.tla:236:10-236:18: type input error: Expected a type annotation for VARIABLE new_value E@01:09:58.473\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:09:58.474\nTotal time: 1.874 sec                                             I@01:09:58.474\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-5/ceph",
+   "status": 255,
+   "seconds": 1.957,
+   "cpu_seconds": 5.066,
+   "rss_mb": 288.5,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpqcis204z/spec/_apalache-out/ceph.tla/2026-12-31T01-09-58_15697621520199028980\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:09:59.002\n  > ceph.cfg: Loading TLC configuration                           I@01:09:59.006\nTLC config option SYMMETRY identifier 'SYMM' will be ignored      W@01:09:59.115\n  > Using init predicate(s) Init from the TLC config              I@01:09:59.127\n  > Using next predicate(s) Next from the TLC config              I@01:09:59.127\n  > Using inv predicate(s) Inv from the TLC config                I@01:09:59.127\nUsing CHECK_DEADLOCK=false from the TLC configuration.            W@01:09:59.131\nTuning:                                                           I@01:09:59.132\nPASS #0: SanyParser                                               I@01:09:59.325\nWORKAROUND #130: labelling operator x as recursive, though SANY did not tell us so. W@01:09:59.891\nPASS #1: TypeCheckerSnowcat                                       I@01:10:00.311\n > Running Snowcat .::.                                           I@01:10:00.312\nceph.tla:341:1-344:36: type input error: Found imprecise record types, while Type System 1.2 is enabled. Either update the annotations, or use --features=no-rows. E@01:10:00.444\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:00.445\nTotal time: 1.440 sec                                             I@01:10:00.445\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "ceph-consensus-spec/src/ceph.toolbox/test-model/MC",
+   "status": 255,
+   "seconds": 2.143,
+   "cpu_seconds": 5.754,
+   "rss_mb": 289.8,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp9_rglzah/spec/_apalache-out/MC.tla/2026-12-31T01-10-00_9086285061116683922\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:01.008\n  > MC.cfg: Loading TLC configuration                             I@01:10:01.012\nTLC config option SYMMETRY identifier 'symm_162393434718244000' will be ignored W@01:10:01.130\nTLC config option VIEW identifier 'view_162393434718245000' will be ignored W@01:10:01.131\n  > Using init predicate(s) Init from the TLC config              I@01:10:01.142\n  > Using next predicate(s) Next from the TLC config              I@01:10:01.143\n  > Using inv predicate(s) Inv from the TLC config                I@01:10:01.143\nTuning:                                                           I@01:10:01.145\nPASS #0: SanyParser                                               I@01:10:01.349\nWORKAROUND #130: labelling operator x as recursive, though SANY did not tell us so. W@01:10:01.868\nWORKAROUND #130: labelling operator x as recursive, though SANY did not tell us so. W@01:10:02.280\nPASS #1: TypeCheckerSnowcat                                       I@01:10:02.458\n > Running Snowcat .::.                                           I@01:10:02.459\nceph.tla:311:1-314:36: type input error: Found imprecise record types, while Type System 1.2 is enabled. Either update the annotations, or use --features=no-rows. E@01:10:02.596\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:02.597\nTotal time: 1.586 sec                                             I@01:10:02.597\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC",
+   "status": 255,
+   "seconds": 0.606,
+   "cpu_seconds": 1.121,
+   "rss_mb": 91.8,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpnly5zzrn/spec/_apalache-out/MC.tla/2026-12-31T01-10-03_7969978873050509314\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:03.123\n  > MC.cfg: Loading TLC configuration                             I@01:10:03.127\nConfiguration error: MC.cfg:24.8: Error parsing the TLC config file: string matching regex '\\z' expected but '[' found I@01:10:03.207\nIt took me 0 days  0 hours  0 min  0 sec                          I@01:10:03.215\nTotal time: 0.82 sec                                              I@01:10:03.215\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC",
+   "status": 255,
+   "seconds": 0.608,
+   "cpu_seconds": 1.132,
+   "rss_mb": 91.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp5y4gr5ou/spec/_apalache-out/MC.tla/2026-12-31T01-10-03_13083664714234972466\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:03.737\n  > MC.cfg: Loading TLC configuration                             I@01:10:03.741\nConfiguration error: MC.cfg:25.8: Error parsing the TLC config file: string matching regex '\\z' expected but '[' found I@01:10:03.824\nIt took me 0 days  0 hours  0 min  0 sec                          I@01:10:03.832\nTotal time: 0.84 sec                                              I@01:10:03.832\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC",
+   "status": 255,
+   "seconds": 0.634,
+   "cpu_seconds": 1.213,
+   "rss_mb": 94.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpyl4qsf8l/spec/_apalache-out/MC.tla/2026-12-31T01-10-04_7593872839593204941\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:04.380\n  > MC.cfg: Loading TLC configuration                             I@01:10:04.384\nConfiguration error: MC.cfg:23.8: Error parsing the TLC config file: string matching regex '\\z' expected but '[' found I@01:10:04.469\nIt took me 0 days  0 hours  0 min  0 sec                          I@01:10:04.477\nTotal time: 0.86 sec                                              I@01:10:04.477\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC",
+   "status": 255,
+   "seconds": 1.654,
+   "cpu_seconds": 4.1,
+   "rss_mb": 199.0,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpxt03w7oc/spec/_apalache-out/MC.tla/2026-12-31T01-10-04_10366436064530474711\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:05.018\n  > MC.cfg: Loading TLC configuration                             I@01:10:05.022\nTLC config option SYMMETRY identifier 'symm_1565779576032403000' will be ignored W@01:10:05.108\n  > Using inv predicate(s) Consistency from the TLC config        I@01:10:05.119\nTuning:                                                           I@01:10:05.122\nPASS #0: SanyParser                                               I@01:10:05.328\n[MC:30:1-31:6]: Syntax error in annotation -- ';' expected but end of source found W@01:10:05.777\nPASS #1: TypeCheckerSnowcat                                       I@01:10:05.807\n > Running Snowcat .::.                                           I@01:10:05.807\nUniversalPaxosStore.tla:49:5-49:8: type input error: Expected a type annotation for VARIABLE msgs E@01:10:06.132\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:06.133\nTotal time: 1.112 sec                                             I@01:10:06.133\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC",
+   "status": 255,
+   "seconds": 2.215,
+   "cpu_seconds": 6.065,
+   "rss_mb": 201.7,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpbwjmbkk9/spec/_apalache-out/MC.tla/2026-12-31T01-10-06_4089362074174849031\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:06.678\n  > MC.cfg: Loading TLC configuration                             I@01:10:06.682\nTLC config option SYMMETRY identifier 'symm_1565781850401433000' will be ignored W@01:10:06.764\n  > Using temporal predicate(s) prop_1565781850403436000 from the TLC config I@01:10:06.776\nTuning:                                                           I@01:10:06.778\nPASS #0: SanyParser                                               I@01:10:06.973\n[MC:30:1-31:6]: Syntax error in annotation -- ';' expected but end of source found W@01:10:07.902\n[MC:34:1-35:7]: Syntax error in annotation -- ';' expected but end of source found W@01:10:07.903\nPASS #1: TypeCheckerSnowcat                                       I@01:10:07.944\n > Running Snowcat .::.                                           I@01:10:07.944\nUniversalPaxosStore.tla:48:5-48:9: type input error: Expected a type annotation for VARIABLE state E@01:10:08.356\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:08.357\nTotal time: 1.676 sec                                             I@01:10:08.358\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": 330,
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": 300.0,
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": 300.0
+ },
+ "notes": {
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": "deadlock (as configured)"
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "checker": "apalache",
+ "revision": "67b8ec69d8b3",
+ "version": "0.63.0",
+ "tlc": "cc8aa01",
+ "tier": "replication",
+ "sources": [
+  {
+   "repo": "https://github.com/Vanlightly/raft-tlaplus",
+   "commit": "69ad9d6092f1ff32536726e4dd945e306bc1b73d",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Vanlightly/bookkeeper-tlaplus",
+   "commit": "fe199dc717b5723f5308aca74eda6ab3b03917e5",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "raft-tlaplus/specifications/pull-raft/PullRaft": [
+   "violation",
+   null
+  ],
+  "raft-tlaplus/specifications/pull-raft/PullRaftVariant2": [
+   "violation",
+   null
+  ],
+  "raft-tlaplus/specifications/raft-and-fsync/RaftFsync": [
+   "violation",
+   null
+  ],
+  "raft-tlaplus/specifications/standard-raft/Raft": [
+   "violation",
+   null
+  ],
+  "raft-tlaplus/specifications/standard-raft/RaftWithReconfigJointConsensus": [
+   "violation",
+   null
+  ],
+  "bookkeeper-tlaplus/BookKeeperProtocol": [
+   "violation",
+   null
+  ],
+  "bookkeeper-tlaplus/BookKeeperProtocol_v4_13": [
+   "violation",
+   null
+  ],
+  "bookkeeper-tlaplus/LedgerChaining": [
+   "pass",
+   375963
+  ]
+ },
+ "runs": [
+  {
+   "model": "raft-tlaplus/specifications/pull-raft/PullRaft",
+   "status": 255,
+   "seconds": 1.849,
+   "cpu_seconds": 4.786,
+   "rss_mb": 258.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpnqsyyhyb/spec/_apalache-out/PullRaft.tla/2026-12-31T01-10-09_8829962976662261980\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:09.884\n  > PullRaft.cfg: Loading TLC configuration                       I@01:10:09.888\nTLC config option VIEW identifier 'view' will be ignored          W@01:10:09.986\nTLC config option SYMMETRY identifier 'symmServers' will be ignored W@01:10:09.987\n  > Using init predicate(s) Init from the TLC config              I@01:10:09.997\n  > Using next predicate(s) Next from the TLC config              I@01:10:09.997\n  > Using inv predicate(s) LeaderHasAllAckedValues, NoLogDivergence from the TLC config I@01:10:09.997\nTuning:                                                           I@01:10:10.001\nPASS #0: SanyParser                                               I@01:10:10.199\nWORKAROUND #130: labelling operator index as recursive, though SANY did not tell us so. W@01:10:10.655\nPASS #1: TypeCheckerSnowcat                                       I@01:10:10.900\n > Running Snowcat .::.                                           I@01:10:10.900\nPullRaft.tla:77:10-77:14: type input error: Expected a type annotation for VARIABLE acked E@01:10:11.195\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:11.196\nTotal time: 1.309 sec                                             I@01:10:11.196\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "raft-tlaplus/specifications/pull-raft/PullRaftVariant2",
+   "status": 255,
+   "seconds": 1.777,
+   "cpu_seconds": 4.583,
+   "rss_mb": 240.7,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpqk4hp8ev/spec/_apalache-out/PullRaftVariant2.tla/2026-12-31T01-10-11_9794093293713846763\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:11.718\n  > PullRaftVariant2.cfg: Loading TLC configuration               I@01:10:11.722\nTLC config option VIEW identifier 'view' will be ignored          W@01:10:11.820\nTLC config option SYMMETRY identifier 'symmServers' will be ignored W@01:10:11.821\n  > Using init predicate(s) Init from the TLC config              I@01:10:11.830\n  > Using next predicate(s) Next from the TLC config              I@01:10:11.830\n  > Using inv predicate(s) LeaderHasAllAckedValues, NoLogDivergence from the TLC config I@01:10:11.830\nTuning:                                                           I@01:10:11.832\nPASS #0: SanyParser                                               I@01:10:12.036\nWORKAROUND #130: labelling operator index as recursive, though SANY did not tell us so. W@01:10:12.469\nPASS #1: TypeCheckerSnowcat                                       I@01:10:12.672\n > Running Snowcat .::.                                           I@01:10:12.672\nPullRaftVariant2.tla:81:10-81:17: type input error: Expected a type annotation for VARIABLE votedFor E@01:10:12.977\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:12.978\nTotal time: 1.257 sec                                             I@01:10:12.978\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "raft-tlaplus/specifications/raft-and-fsync/RaftFsync",
+   "status": 255,
+   "seconds": 1.925,
+   "cpu_seconds": 5.035,
+   "rss_mb": 270.7,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpl5ri4vmd/spec/_apalache-out/RaftFsync.tla/2026-12-31T01-10-13_9366149397325758069\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:13.521\n  > RaftFsync.cfg: Loading TLC configuration                      I@01:10:13.526\nTLC config option VIEW identifier 'view' will be ignored          W@01:10:13.637\nTLC config option SYMMETRY identifier 'symmServers' will be ignored W@01:10:13.637\n  > Using init predicate(s) Init from the TLC config              I@01:10:13.649\n  > Using next predicate(s) Next from the TLC config              I@01:10:13.649\n  > Using inv predicate(s) LeaderHasAllAckedValues, NoLogDivergence from the TLC config I@01:10:13.650\nTuning:                                                           I@01:10:13.653\nPASS #0: SanyParser                                               I@01:10:13.854\nPASS #1: TypeCheckerSnowcat                                       I@01:10:14.559\n > Running Snowcat .::.                                           I@01:10:14.559\nRaftFsync.tla:82:10-82:17: type input error: Expected a type annotation for VARIABLE votedFor E@01:10:14.921\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:14.921\nTotal time: 1.397 sec                                             I@01:10:14.921\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "raft-tlaplus/specifications/standard-raft/Raft",
+   "status": 255,
+   "seconds": 1.93,
+   "cpu_seconds": 5.06,
+   "rss_mb": 276.8,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpxnv95imy/spec/_apalache-out/Raft.tla/2026-12-31T01-10-15_1434412880538803406\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:15.456\n  > Raft.cfg: Loading TLC configuration                           I@01:10:15.460\nTLC config option VIEW identifier 'view' will be ignored          W@01:10:15.570\nTLC config option SYMMETRY identifier 'symmServers' will be ignored W@01:10:15.570\n  > Using init predicate(s) Init from the TLC config              I@01:10:15.581\n  > Using next predicate(s) Next from the TLC config              I@01:10:15.582\n  > Using inv predicate(s) LeaderHasAllAckedValues, NoLogDivergence from the TLC config I@01:10:15.582\nTuning:                                                           I@01:10:15.585\nPASS #0: SanyParser                                               I@01:10:15.791\nPASS #1: TypeCheckerSnowcat                                       I@01:10:16.494\n > Running Snowcat .::.                                           I@01:10:16.494\nRaft.tla:78:10-78:17: type input error: Expected a type annotation for VARIABLE votedFor E@01:10:16.850\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:16.851\nTotal time: 1.392 sec                                             I@01:10:16.851\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "raft-tlaplus/specifications/standard-raft/RaftWithReconfigJointConsensus",
+   "status": 255,
+   "seconds": 2.099,
+   "cpu_seconds": 5.744,
+   "rss_mb": 278.1,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp6f0bphu4/spec/_apalache-out/RaftWithReconfigJointConsensus.tla/2026-12-31T01-10-17_10274288688489406095\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:17.402\n  > RaftWithReconfigJointConsensus.cfg: Loading TLC configuration I@01:10:17.406\nTLC config option VIEW identifier 'view' will be ignored          W@01:10:17.514\nTLC config option SYMMETRY identifier 'symmServers' will be ignored W@01:10:17.515\n  > Using init predicate(s) Init from the TLC config              I@01:10:17.527\n  > Using next predicate(s) Next from the TLC config              I@01:10:17.527\n  > Using inv predicate(s) LeaderHasAllAckedValues, NoLogDivergence, MaxOneReconfigurationAtATime from the TLC config I@01:10:17.527\nTuning:                                                           I@01:10:17.531\nPASS #0: SanyParser                                               I@01:10:17.740\nWORKAROUND #130: labelling operator index as recursive, though SANY did not tell us so. W@01:10:18.291\nPASS #1: TypeCheckerSnowcat                                       I@01:10:18.653\n > Running Snowcat .::.                                           I@01:10:18.654\nRaftWithReconfigJointConsensus.tla:108:10-108:17: type input error: Expected a type annotation for VARIABLE votedFor E@01:10:18.962\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:18.963\nTotal time: 1.557 sec                                             I@01:10:18.963\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "bookkeeper-tlaplus/BookKeeperProtocol",
+   "status": 255,
+   "seconds": 2.753,
+   "cpu_seconds": 7.662,
+   "rss_mb": 293.8,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp7r2uifsp/spec/_apalache-out/BookKeeperProtocol.tla/2026-12-31T01-10-19_9552275303157515662\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:19.493\n  > BookKeeperProtocol.cfg: Loading TLC configuration             I@01:10:19.497\nTLC config option SYMMETRY identifier 'Symmetry' will be ignored  W@01:10:19.598\n  > Using inv predicate(s) TypeOK, NoDivergenceBetweenClientAndMetaData, AllAckedEntriesAreReadable from the TLC config I@01:10:19.610\nTuning:                                                           I@01:10:19.614\nPASS #0: SanyParser                                               I@01:10:19.813\nPASS #1: TypeCheckerSnowcat                                       I@01:10:20.857\n > Running Snowcat .::.                                           I@01:10:20.857\nBookKeeperProtocol.tla:49:11-49:18: type input error: Expected a type annotation for VARIABLE b_fenced E@01:10:21.725\nIt took me 0 days  0 hours  0 min  2 sec                          I@01:10:21.727\nTotal time: 2.230 sec                                             I@01:10:21.727\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "bookkeeper-tlaplus/BookKeeperProtocol_v4_13",
+   "status": 255,
+   "seconds": 2.763,
+   "cpu_seconds": 7.672,
+   "rss_mb": 294.4,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmpd2hq7z6k/spec/_apalache-out/BookKeeperProtocol_v4_13.tla/2026-12-31T01-10-22_17691487029644936282\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:22.277\n  > BookKeeperProtocol_v4_13.cfg: Loading TLC configuration       I@01:10:22.281\n  > Using inv predicate(s) TypeOK, OnlyValidFragments, NoOutOfOrderEntries, NoDivergenceBetweenWriterAndMetaData, AllCommittedEntriesReachAckQuorum from the TLC config I@01:10:22.384\nTuning:                                                           I@01:10:22.388\nPASS #0: SanyParser                                               I@01:10:22.592\nPASS #1: TypeCheckerSnowcat                                       I@01:10:23.626\n > Running Snowcat .::.                                           I@01:10:23.626\nBookKeeperProtocol_v4_13.tla:37:11-37:18: type input error: Expected a type annotation for VARIABLE b_fenced E@01:10:24.507\nIt took me 0 days  0 hours  0 min  2 sec                          I@01:10:24.508\nTotal time: 2.227 sec                                             I@01:10:24.508\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "bookkeeper-tlaplus/LedgerChaining",
+   "status": 255,
+   "seconds": 2.184,
+   "cpu_seconds": 5.928,
+   "rss_mb": 238.0,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "# Usage statistics is OFF. We care about your privacy.\n# If you want to help our project, consider enabling statistics with config --enable-stats=true.\n\nOutput directory: /tmp/tmp3mew8p4f/spec/_apalache-out/LedgerChaining.tla/2026-12-31T01-10-25_6283768600546988056\n# APALACHE version: 0.63.0 | build: v0.63.0                       I@01:10:25.071\n  > LedgerChaining.cfg: Loading TLC configuration                 I@01:10:25.075\n  > Using init predicate(s) Init from the TLC config              I@01:10:25.175\n  > Using next predicate(s) Next from the TLC config              I@01:10:25.175\n  > Using inv predicate(s) TypeOK, AllNonEmptyLedgersInLedgerList, EntryOrderMaintained, OnlyOneLedgerOpenAtATime from the TLC config I@01:10:25.175\nTuning:                                                           I@01:10:25.178\nPASS #0: SanyParser                                               I@01:10:25.381\nPASS #1: TypeCheckerSnowcat                                       I@01:10:26.102\n > Running Snowcat .::.                                           I@01:10:26.102\nLedgerChaining.tla:36:11-36:21: type input error: Expected a type annotation for VARIABLE md_next_lid E@01:10:26.719\nIt took me 0 days  0 hours  0 min  1 sec                          I@01:10:26.720\nTotal time: 1.646 sec                                             I@01:10:26.720\nEXITCODE: ERROR (255)",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "raft-tlaplus/specifications/pull-raft/PullRaft": 300.0,
+  "raft-tlaplus/specifications/pull-raft/PullRaftVariant2": 300.0,
+  "raft-tlaplus/specifications/raft-and-fsync/RaftFsync": 300.0,
+  "raft-tlaplus/specifications/standard-raft/Raft": 300.0,
+  "raft-tlaplus/specifications/standard-raft/RaftWithReconfigJointConsensus": 300.0,
+  "bookkeeper-tlaplus/BookKeeperProtocol": 300.0,
+  "bookkeeper-tlaplus/BookKeeperProtocol_v4_13": 300.0,
+  "bookkeeper-tlaplus/LedgerChaining": 300.0
+ },
+ "notes": {
+  "raft-tlaplus/specifications/pull-raft/PullRaft": "deadlock (as configured)",
+  "raft-tlaplus/specifications/pull-raft/PullRaftVariant2": "deadlock (as configured)",
+  "raft-tlaplus/specifications/raft-and-fsync/RaftFsync": "deadlock (as configured)",
+  "raft-tlaplus/specifications/standard-raft/Raft": "deadlock (as configured)",
+  "raft-tlaplus/specifications/standard-raft/RaftWithReconfigJointConsensus": "deadlock (as configured)",
+  "bookkeeper-tlaplus/BookKeeperProtocol": "deadlock (as configured)",
+  "bookkeeper-tlaplus/BookKeeperProtocol_v4_13": "deadlock (as configured)"
+ }
+}

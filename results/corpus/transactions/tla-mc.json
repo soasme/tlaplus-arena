@@ -1,0 +1,328 @@
+{
+ "checker": "tla-mc",
+ "revision": "9ae9caf5b9bb",
+ "version": "0.4.3",
+ "tlc": "cc8aa01",
+ "tier": "transactions",
+ "sources": [
+  {
+   "repo": "https://github.com/pingcap/tla-plus",
+   "commit": "da5121c0e04e930360ca9a6efd4c84bc8ce2c0b9",
+   "license": "Apache-2.0"
+  },
+  {
+   "repo": "https://github.com/lorin/snapshot-isolation-tla",
+   "commit": "5a6cd3d3b72f063784f8847731e28f291208231e",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "tla-plus/CollapseRollbacks/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/ConcurrentPercolator/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexMergeHistory": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexOwnerHistoryTest": [
+   "pass",
+   23
+  ],
+  "tla-plus/DDL/FastAddIndexRollback": [
+   "violation",
+   null
+  ],
+  "tla-plus/DDL/FastAddIndexSQLLookupTest": [
+   "pass",
+   2
+  ],
+  "tla-plus/DDL/FastAddIndexSentinel": [
+   "pass",
+   2831
+  ],
+  "tla-plus/DistributedTransaction/Test3": [
+   "pass",
+   1722
+  ],
+  "tla-plus/OptimizedCommitTS/Test2": [
+   "pass",
+   4546
+  ],
+  "tla-plus/Percolator/Test1": [
+   "violation",
+   null
+  ],
+  "tla-plus/Percolator/Test2": [
+   "violation",
+   null
+  ],
+  "tla-plus/ResolvedTS/MC": [
+   "pass",
+   481533
+  ],
+  "snapshot-isolation-tla/MCMVCC": [
+   "pass",
+   56585
+  ],
+  "snapshot-isolation-tla/MCSSI": [
+   "violation",
+   null
+  ],
+  "snapshot-isolation-tla/MCSequential": [
+   "pass",
+   796184
+  ],
+  "snapshot-isolation-tla/SerializabilityDRefinement": [
+   "pass",
+   140
+  ]
+ },
+ "runs": [
+  {
+   "model": "tla-plus/CollapseRollbacks/Test2",
+   "status": 2,
+   "seconds": 0.006,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.2,
+   "states": 1,
+   "outcome": "error disputed",
+   "output": "tla-mc: Test2 (9 variables, 0 symmetry permutations), 1 workers, interp engine; loaded in 0.001s\ntla-mc: the seen set holds 179404800 fingerprints in memory (1825 MB of tables), then its shards spill to the metadir\nState 1:\n/\\ next_ts = 0\n/\\ client_state = (c1 :> \"init\" @@ c2 :> \"init\")\n/\\ client_ts = (c1 :> [start_ts |-> 0, commit_ts |-> 0] @@ c2 :> [start_ts |-> 0, commit_ts |-> 0])\n/\\ client_key = (c1 :> [primary |-> 1, secondary |-> {2}, pending |-> {1, 2}] @@ c2 :> [primary |-> 2, secondary |-> {1}, pending |-> {1, 2}])\n/\\ key_data = <<{}, {}>>\n/\\ key_lock = <<{}, {}>>\n/\\ key_write = <<<<>>, <<>>>>\n/\\ key_last_read_ts = <<0, 0>>\n/\\ key_si = <<TRUE, TRUE>>\n\nError: evaluating TypeInvariant: cannot enumerate the infinite set Nat\n1 states generated, 1 distinct states found. Depth 1. Checked in 0.002s (468 distinct/s).",
+   "generated": 1,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/ConcurrentPercolator/Test2",
+   "status": 2,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.5,
+   "states": 1,
+   "outcome": "error disputed",
+   "output": "tla-mc: Test2 (9 variables, 0 symmetry permutations), 1 workers, interp engine; loaded in 0.001s\ntla-mc: the seen set holds 179404800 fingerprints in memory (1825 MB of tables), then its shards spill to the metadir\nState 1:\n/\\ next_ts = 0\n/\\ client_state = (c1 :> \"init\" @@ c2 :> \"init\")\n/\\ client_ts = (c1 :> [start_ts |-> 0, commit_ts |-> 0] @@ c2 :> [start_ts |-> 0, commit_ts |-> 0])\n/\\ client_key = (c1 :> [primary |-> 1, secondary |-> {2}, pending |-> {1, 2}] @@ c2 :> [primary |-> 2, secondary |-> {1}, pending |-> {1, 2}])\n/\\ key_data = <<{}, {}>>\n/\\ key_lock = <<{}, {}>>\n/\\ key_write = <<<<>>, <<>>>>\n/\\ key_last_read_ts = <<0, 0>>\n/\\ key_si = <<TRUE, TRUE>>\n\nError: evaluating TypeInvariant: cannot enumerate the infinite set Nat\n1 states generated, 1 distinct states found. Depth 1. Checked in 0.002s (530 distinct/s).",
+   "generated": 1,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexMergeHistory",
+   "status": 12,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.5,
+   "states": 18,
+   "outcome": "kind differs",
+   "output": "tla-mc: FastAddIndexMergeHistory (5 variables, 0 symmetry permutations), 1 workers, interp engine; loaded in 0.000s\ntla-mc: the seen set holds 179404800 fingerprints in memory (1825 MB of tables), then its shards spill to the metadir\nState 1:\n/\\ phase = \"pending\"\n/\\ historyCase = \"skippedDelete\"\n/\\ normalOwner = 2\n/\\ tempPresent = TRUE\n/\\ replayedCount = 0\n\nState 2:\n/\\ phase = \"done\"\n/\\ historyCase = \"skippedDelete\"\n/\\ normalOwner = 2\n/\\ tempPresent = FALSE\n/\\ replayedCount = 0\n\nError: Deadlock reached.\n18 states generated, 18 distinct states found. Depth 2. Checked in 0.002s (8338 distinct/s).",
+   "generated": 18,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexOwnerHistoryTest",
+   "status": 0,
+   "seconds": 0.009,
+   "cpu_seconds": 0.009,
+   "rss_mb": 35.7,
+   "states": 23,
+   "outcome": "agree",
+   "output": "",
+   "generated": 24,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexRollback",
+   "status": 12,
+   "seconds": 0.007,
+   "cpu_seconds": 0.007,
+   "rss_mb": 30.5,
+   "states": 77,
+   "outcome": "kind differs",
+   "output": "/\\ stepOutcomeVer = 1\n/\\ loaded = (0 :> 3 @@ 1 :> 2)\n/\\ removalVer = 3\n/\\ indexPresent = FALSE\n/\\ preexistingMarker = \"b\"\n/\\ rollbackWriteMarker = \"none\"\n/\\ rollbackWriteState = \"none\"\n\nState 13:\n/\\ step = \"RemovalPublished\"\n/\\ job = \"RollbackDone\"\n/\\ indexState = \"None\"\n/\\ backfillState = \"Running\"\n/\\ conversionCalls = 1\n/\\ rollbackVer = 1\n/\\ stepOutcomeVer = 1\n/\\ loaded = (0 :> 3 @@ 1 :> 3)\n/\\ removalVer = 3\n/\\ indexPresent = FALSE\n/\\ preexistingMarker = \"b\"\n/\\ rollbackWriteMarker = \"none\"\n/\\ rollbackWriteState = \"none\"\n\nState 14:\n/\\ step = \"Done\"\n/\\ job = \"RollbackDone\"\n/\\ indexState = \"None\"\n/\\ backfillState = \"Running\"\n/\\ conversionCalls = 1\n/\\ rollbackVer = 1\n/\\ stepOutcomeVer = 1\n/\\ loaded = (0 :> 3 @@ 1 :> 3)\n/\\ removalVer = 3\n/\\ indexPresent = FALSE\n/\\ preexistingMarker = \"b\"\n/\\ rollbackWriteMarker = \"none\"\n/\\ rollbackWriteState = \"none\"\n\nError: Deadlock reached.\n117 states generated, 77 distinct states found. Depth 14. Checked in 0.005s (16752 distinct/s).",
+   "generated": 117,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexSQLLookupTest",
+   "status": 0,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.5,
+   "states": 2,
+   "outcome": "agree",
+   "output": "",
+   "generated": 3,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/DDL/FastAddIndexSentinel",
+   "status": 0,
+   "seconds": 0.055,
+   "cpu_seconds": 0.056,
+   "rss_mb": 35.8,
+   "states": 2831,
+   "outcome": "agree",
+   "output": "",
+   "generated": 9240,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "tla-plus/DistributedTransaction/Test3",
+   "status": 2,
+   "seconds": 0.007,
+   "cpu_seconds": 0.007,
+   "rss_mb": 31.7,
+   "states": 2,
+   "outcome": "error disputed",
+   "output": "tla-mc: Test3 (10 variables, 0 symmetry permutations), 1 workers, interp engine; loaded in 0.003s\ntla-mc: the seen set holds 179306496 fingerprints in memory (1824 MB of tables), then its shards spill to the metadir\nState 1:\n/\\ req_msgs = {}\n/\\ resp_msgs = {}\n/\\ key_data = (k1 :> {} @@ k2 :> {})\n/\\ key_lock = (k1 :> {} @@ k2 :> {})\n/\\ key_write = (k1 :> {} @@ k2 :> {})\n/\\ client_stage = (c1 :> \"init\" @@ c2 :> \"init\")\n/\\ client_ts = (c1 :> [start_ts |-> 0, for_update_ts |-> 0, commit_ts |-> 0] @@ c2 :> [start_ts |-> 0, for_update_ts |-> 0, commit_ts |-> 0])\n/\\ client_key = (c1 :> [reading |-> {}, locking |-> {}, prewriting |-> {}] @@ c2 :> [reading |-> {}, locking |-> {}, prewriting |-> {}])\n/\\ client_read = (c1 :> (k1 :> [type |-> \"not_read_yet\"] @@ k2 :> [type |-> \"not_read_yet\"]) @@ c2 :> (k1 :> [type |-> \"not_read_yet\"] @@ k2 :> [type |-> \"not_read_yet\"]))\n/\\ next_ts = 1\n\nState 2:\n/\\ req_msgs = {[start_ts |-> 1, primary |-> k1, type |-> \"read_optimistic\", key |-> k1], [start_ts |-> 1, primary |-> k1, type |-> \"read_optimistic\", key |-> k2]}\n/\\ resp_msgs = {}\n/\\ key_data = (k1 :> {} @@ k2 :> {})\n/\\ key_lock = (k1 :> {} @@ k2 :> {})\n/\\ key_write = (k1 :> {} @@ k2 :> {})\n/\\ client_stage = (c1 :> \"init\" @@ c2 :> \"reading\")\n/\\ client_ts = (c1 :> [start_ts |-> 0, for_update_ts |-> 0, commit_ts |-> 0] @@ c2 :> [start_ts |-> 1, for_update_ts |-> 0, commit_ts |-> 0])\n/\\ client_key = (c1 :> [reading |-> {}, locking |-> {}, prewriting |-> {}] @@ c2 :> [reading |-> {k1, k2}, locking |-> {}, prewriting |-> {}])\n/\\ client_read = (c1 :> (k1 :> [type |-> \"not_read_yet\"] @@ k2 :> [type |-> \"not_read_yet\"]) @@ c2 :> (k1 :> [type |-> \"not_read_yet\"] @@ k2 :> [type |-> \"not_read_yet\"]))\n/\\ next_ts = 2\n\nError: evaluating TypeOK: cannot enumerate the infinite set Nat\n3 states generated, 2 distinct states found. Depth 1. Checked in 0.003s (680 distinct/s).",
+   "generated": 3,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/OptimizedCommitTS/Test2",
+   "status": 2,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.5,
+   "states": 1,
+   "outcome": "error disputed",
+   "output": "tla-mc: Test2 (9 variables, 0 symmetry permutations), 1 workers, interp engine; loaded in 0.001s\ntla-mc: the seen set holds 179208192 fingerprints in memory (1823 MB of tables), then its shards spill to the metadir\nState 1:\n/\\ next_ts = 0\n/\\ client_state = (c1 :> \"init\" @@ c2 :> \"init\")\n/\\ client_ts = (c1 :> [start_ts |-> 0, commit_ts |-> 0] @@ c2 :> [start_ts |-> 0, commit_ts |-> 0])\n/\\ client_key = (c1 :> [primary |-> 1, secondary |-> {2}, pending |-> {1, 2}] @@ c2 :> [primary |-> 2, secondary |-> {1}, pending |-> {1, 2}])\n/\\ key_data = <<{}, {}>>\n/\\ key_lock = <<{}, {}>>\n/\\ key_write = <<<<>>, <<>>>>\n/\\ key_last_read_ts = <<0, 0>>\n/\\ key_si = <<TRUE, TRUE>>\n\nError: evaluating TypeInvariant: cannot enumerate the infinite set Nat\n1 states generated, 1 distinct states found. Depth 1. Checked in 0.002s (506 distinct/s).",
+   "generated": 1,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "tla-plus/Percolator/Test1",
+   "status": 12,
+   "seconds": 13.159,
+   "cpu_seconds": 13.162,
+   "rss_mb": 84.6,
+   "states": 729673,
+   "outcome": "kind differs",
+   "output": "/\\ key_lock = <<{[ts |-> 5, primary |-> 1]}, {[ts |-> 5, primary |-> 1]}, {}>>\n/\\ key_write = <<<<[ts |-> 2, start_ts |-> 1], [ts |-> 4, start_ts |-> 3]>>, <<[ts |-> 2, start_ts |-> 1], [ts |-> 4, start_ts |-> 3]>>, <<[ts |-> 2, start_ts |-> 1], [ts |-> 4, start_ts |-> 3]>>>>\n/\\ key_last_read_ts = <<0, 0, 0>>\n/\\ key_si = <<TRUE, TRUE, TRUE>>\n\nState 24:\n/\\ next_ts = 5\n/\\ client_state = (c1 :> \"committed\" @@ c2 :> \"committed\" @@ c3 :> \"prewriting\")\n/\\ client_ts = (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 4] @@ c3 :> [start_ts |-> 5, commit_ts |-> 0])\n/\\ client_key = (c1 :> [primary |-> 1, secondary |-> {2, 3}, pending |-> {}] @@ c2 :> [primary |-> 1, secondary |-> {2, 3}, pending |-> {}] @@ c3 :> [primary |-> 1, secondary |-> {2, 3}, pending |-> {}])\n/\\ key_data = <<{[ts |-> 1], [ts |-> 3], [ts |-> 5]}, {[ts |-> 1], [ts |-> 3], [ts |-> 5]}, {[ts |-> 1], [ts |-> 3], [ts |-> 5]}>>\n/\\ key_lock = <<{[ts |-> 5, primary |-> 1]}, {[ts |-> 5, primary |-> 1]}, {[ts |-> 5, primary |-> 1]}>>\n/\\ key_write = <<<<[ts |-> 2, start_ts |-> 1], [ts |-> 4, start_ts |-> 3]>>, <<[ts |-> 2, start_ts |-> 1], [ts |-> 4, start_ts |-> 3]>>, <<[ts |-> 2, start_ts |-> 1], [ts |-> 4, start_ts |-> 3]>>>>\n/\\ key_last_read_ts = <<0, 0, 0>>\n/\\ key_si = <<TRUE, TRUE, TRUE>>\n\nState 25:\n/\\ next_ts = 6\n/\\ client_state = (c1 :> \"committed\" @@ c2 :> \"committed\" @@ c3 :> \"committing\")\n/\\ client_ts = (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 4] @@ c3 :> [start_ts |-> 5, commit_ts |-> 6])\n/\\ client_key = (c1 :> [primary |-> 1, secondary |-> {2, 3}, pending |-> {}] @@ c2 :> [primary |-> 1, secondary |-> {2, 3}, pending |-> {}] @@ c3 :> [primary |-> 1, secondary |-> {2, 3}, pending |-> {}])\n/\\ key_data = <<{[ts |-> 1], [ts |-> 3], [ts |-> 5]}, {[ts |-> 1], [ts |-> 3], [ts |-> 5]}, {[ts |-> 1], [ts |-> 3], [ts |-> 5]}>>\n/\\ key_lock = <<{[ts |-> 5, primary |-> 1]}, {[ts |-> 5, primary |-> 1]}, {[ts |-> 5, primary |-> 1]}>>\n/\\ key_write = <<<<[ts |-> 2, start_ts |-> 1], [ts |-> 4, start_ts |-> 3]>>, <<[ts |-> 2, start_ts |-> 1], [ts |-> 4, start_ts |-> 3]>>, <<[ts |-> 2, start_ts |-> 1], [ts |-> 4, start_ts |-> 3]>>>>\n/\\ key_last_read_ts = <<0, 0, 0>>\n/\\ key_si = <<TRUE, TRUE, TRUE>>\n\nState 26:\n/\\ next_ts = 6\n/\\ client_state = (c1 :> \"committed\" @@ c2 :> \"committed\" @@ c3 :> \"committed\")\n/\\ client_ts = (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 4] @@ c3 :> [start_ts |-> 5, commit_ts |-> 6])\n/\\ client_key = (c1 :> [primary |-> 1, secondary |-> {2, 3}, pending |-> {}] @@ c2 :> [primary |-> 1, secondary |-> {2, 3}, pending |-> {}] @@ c3 :> [primary |-> 1, secondary |-> {2, 3}, pending |-> {}])\n/\\ key_data = <<{[ts |-> 1], [ts |-> 3], [ts |-> 5]}, {[ts |-> 1], [ts |-> 3], [ts |-> 5]}, {[ts |-> 1], [ts |-> 3], [ts |-> 5]}>>\n/\\ key_lock = <<{}, {[ts |-> 5, primary |-> 1]}, {[ts |-> 5, primary |-> 1]}>>\n/\\ key_write = <<<<[ts |-> 2, start_ts |-> 1], [ts |-> 4, start_ts |-> 3], [ts |-> 6, start_ts |-> 5]>>, <<[ts |-> 2, start_ts |-> 1], [ts |-> 4, start_ts |-> 3]>>, <<[ts |-> 2, start_ts |-> 1], [ts |-> 4, start_ts |-> 3]>>>>\n/\\ key_last_read_ts = <<0, 0, 0>>\n/\\ key_si = <<TRUE, TRUE, TRUE>>\n\nError: Deadlock reached.\n3060822 states generated, 729673 distinct states found. Depth 26. Checked in 13.155s (55467 distinct/s).",
+   "generated": 3060822,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/Percolator/Test2",
+   "status": 12,
+   "seconds": 0.026,
+   "cpu_seconds": 0.027,
+   "rss_mb": 35.7,
+   "states": 2840,
+   "outcome": "kind differs",
+   "output": "/\\ key_lock = <<{}, {[ts |-> 3, primary |-> 2]}>>\n/\\ key_write = <<<<[ts |-> 2, start_ts |-> 1]>>, <<[ts |-> 2, start_ts |-> 1]>>>>\n/\\ key_last_read_ts = <<0, 0>>\n/\\ key_si = <<TRUE, TRUE>>\n\nState 12:\n/\\ next_ts = 3\n/\\ client_state = (c1 :> \"committed\" @@ c2 :> \"prewriting\")\n/\\ client_ts = (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 0])\n/\\ client_key = (c1 :> [primary |-> 1, secondary |-> {2}, pending |-> {}] @@ c2 :> [primary |-> 2, secondary |-> {1}, pending |-> {}])\n/\\ key_data = <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1], [ts |-> 3]}>>\n/\\ key_lock = <<{[ts |-> 3, primary |-> 2]}, {[ts |-> 3, primary |-> 2]}>>\n/\\ key_write = <<<<[ts |-> 2, start_ts |-> 1]>>, <<[ts |-> 2, start_ts |-> 1]>>>>\n/\\ key_last_read_ts = <<0, 0>>\n/\\ key_si = <<TRUE, TRUE>>\n\nState 13:\n/\\ next_ts = 4\n/\\ client_state = (c1 :> \"committed\" @@ c2 :> \"committing\")\n/\\ client_ts = (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 4])\n/\\ client_key = (c1 :> [primary |-> 1, secondary |-> {2}, pending |-> {}] @@ c2 :> [primary |-> 2, secondary |-> {1}, pending |-> {}])\n/\\ key_data = <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1], [ts |-> 3]}>>\n/\\ key_lock = <<{[ts |-> 3, primary |-> 2]}, {[ts |-> 3, primary |-> 2]}>>\n/\\ key_write = <<<<[ts |-> 2, start_ts |-> 1]>>, <<[ts |-> 2, start_ts |-> 1]>>>>\n/\\ key_last_read_ts = <<0, 0>>\n/\\ key_si = <<TRUE, TRUE>>\n\nState 14:\n/\\ next_ts = 4\n/\\ client_state = (c1 :> \"committed\" @@ c2 :> \"committed\")\n/\\ client_ts = (c1 :> [start_ts |-> 1, commit_ts |-> 2] @@ c2 :> [start_ts |-> 3, commit_ts |-> 4])\n/\\ client_key = (c1 :> [primary |-> 1, secondary |-> {2}, pending |-> {}] @@ c2 :> [primary |-> 2, secondary |-> {1}, pending |-> {}])\n/\\ key_data = <<{[ts |-> 1], [ts |-> 3]}, {[ts |-> 1], [ts |-> 3]}>>\n/\\ key_lock = <<{[ts |-> 3, primary |-> 2]}, {}>>\n/\\ key_write = <<<<[ts |-> 2, start_ts |-> 1]>>, <<[ts |-> 2, start_ts |-> 1], [ts |-> 4, start_ts |-> 3]>>>>\n/\\ key_last_read_ts = <<0, 0>>\n/\\ key_si = <<TRUE, TRUE>>\n\nError: Deadlock reached.\n7769 states generated, 2840 distinct states found. Depth 14. Checked in 0.023s (124005 distinct/s).",
+   "generated": 7769,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "tla-plus/ResolvedTS/MC",
+   "status": 2,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.6,
+   "states": 1,
+   "outcome": "error disputed",
+   "output": "tla-mc: MC (7 variables, 0 symmetry permutations), 1 workers, interp engine; loaded in 0.001s\ntla-mc: the seen set holds 179699712 fingerprints in memory (1828 MB of tables), then its shards spill to the metadir\nState 1:\n/\\ rmState = (k1 :> [state |-> \"committed\", pTS |-> 0, cTS |-> 0, msgs |-> <<>>, appliedOffset |-> 0] @@ k2 :> [state |-> \"committed\", pTS |-> 0, cTS |-> 0, msgs |-> <<>>, appliedOffset |-> 0])\n/\\ reState = (k1 :> [minPTS |-> 0] @@ k2 :> [minPTS |-> 0])\n/\\ nextTS = 100\n/\\ resolvedQueue = <<>>\n/\\ outputTSQueue = <<>>\n/\\ chan = <<>>\n/\\ chanOffset = 0\n\nError: evaluating RTTypeOK: cannot enumerate the infinite set Nat\n1 states generated, 1 distinct states found. Depth 1. Checked in 0.002s (453 distinct/s).",
+   "generated": 1,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCMVCC",
+   "status": 0,
+   "seconds": 4.583,
+   "cpu_seconds": 4.585,
+   "rss_mb": 57.0,
+   "states": 56585,
+   "outcome": "agree",
+   "output": "",
+   "generated": 592421,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCSSI",
+   "status": 12,
+   "seconds": 16.042,
+   "cpu_seconds": 16.041,
+   "rss_mb": 44.8,
+   "states": 7294,
+   "outcome": "agree",
+   "output": "",
+   "generated": 63100,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "snapshot-isolation-tla/MCSequential",
+   "status": 0,
+   "seconds": 101.26,
+   "cpu_seconds": 101.256,
+   "rss_mb": 162.5,
+   "states": 796184,
+   "outcome": "agree",
+   "output": "",
+   "generated": 9559392,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "snapshot-isolation-tla/SerializabilityDRefinement",
+   "status": 12,
+   "seconds": 0.005,
+   "cpu_seconds": 0.005,
+   "rss_mb": 30.6,
+   "states": 3,
+   "outcome": "false violation",
+   "output": "tla-mc: ALIAS Alias ignored: traces are printed without it\ntla-mc: SerializabilityDRefinement (14 variables, 0 symmetry permutations), 1 workers, interp engine; loaded in 0.001s\ntla-mc: the seen set holds 179896320 fingerprints in memory (1830 MB of tables), then its shards spill to the metadir\nState 1:\n/\\ op = \"r\"\n/\\ arg = x\n/\\ rval = V0\n/\\ tr = T0\n/\\ tstate = (T1 :> Open @@ T2 :> Open)\n/\\ fate = NULL\n/\\ to = NULL\n/\\ tenv = NULL\n/\\ benv = NULL\n/\\ ff = Flip\n/\\ fateP = (T1 :> Committed @@ T2 :> Aborted)\n/\\ toP = <<T1, T2>>\n/\\ benvP = <<(x :> V0), (x :> V0), (x :> V0)>>\n/\\ tenvP = (T1 :> (x :> V0) @@ T2 :> (x :> V0))\n\nError: Property SerSpec is violated by the initial state above.\n3 states generated, 3 distinct states found. Depth 1. Checked in 0.002s (1453 distinct/s).",
+   "generated": 3,
+   "depth": null,
+   "got": "violation"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "tla-plus/CollapseRollbacks/Test2": 300.0,
+  "tla-plus/ConcurrentPercolator/Test2": 300.0,
+  "tla-plus/DDL/FastAddIndexMergeHistory": 300.0,
+  "tla-plus/DDL/FastAddIndexOwnerHistoryTest": 300.0,
+  "tla-plus/DDL/FastAddIndexRollback": 300.0,
+  "tla-plus/DDL/FastAddIndexSQLLookupTest": 300.0,
+  "tla-plus/DDL/FastAddIndexSentinel": 300.0,
+  "tla-plus/DistributedTransaction/Test3": 300.0,
+  "tla-plus/OptimizedCommitTS/Test2": 300.0,
+  "tla-plus/Percolator/Test1": 300.0,
+  "tla-plus/Percolator/Test2": 300.0,
+  "tla-plus/ResolvedTS/MC": 300.0,
+  "snapshot-isolation-tla/MCMVCC": 300.0,
+  "snapshot-isolation-tla/MCSSI": 300.0,
+  "snapshot-isolation-tla/MCSequential": 510,
+  "snapshot-isolation-tla/SerializabilityDRefinement": 300.0
+ },
+ "notes": {
+  "tla-plus/CollapseRollbacks/Test2": "deadlock (as configured)",
+  "tla-plus/ConcurrentPercolator/Test2": "deadlock (as configured)",
+  "tla-plus/DDL/FastAddIndexMergeHistory": "deadlock (as configured)",
+  "tla-plus/DDL/FastAddIndexRollback": "deadlock (as configured)",
+  "tla-plus/Percolator/Test1": "deadlock (as configured)",
+  "tla-plus/Percolator/Test2": "deadlock (as configured)"
+ }
+}

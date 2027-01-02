@@ -1,0 +1,181 @@
+{
+ "checker": "tlaplusplus",
+ "revision": "ff7ce8f247a6",
+ "version": "1.2.34",
+ "tlc": "cc8aa01",
+ "tier": "consensus",
+ "sources": [
+  {
+   "repo": "https://github.com/afonsonf/ceph-consensus-spec",
+   "commit": "9000a6dea1e14b6ef48550e97bdfa0beb6ec2741",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Starydark/PaxosStore-tla",
+   "commit": "e17d08df9291f6e60d159c9e8c1d701d64f4d5ab",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": [
+   "pass",
+   1452593
+  ],
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": [
+   "pass",
+   618152
+  ],
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": [
+   "violation",
+   null
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": [
+   "pass",
+   26221
+  ],
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": [
+   "pass",
+   26221
+  ]
+ },
+ "runs": [
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-4/paxos",
+   "status": 1,
+   "seconds": 0.008,
+   "cpu_seconds": 0.007,
+   "rss_mb": 30.2,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nWarning: could not resolve Init assignment for 'quorum_sz', treating as guard\nError building TLA+ model:\n  Module: /tmp/tmpi659k_75/spec/paxos.tla\n  Config: /tmp/tmpi659k_75/spec/paxos.cfg\n  Error: Init does not assign variables: quorum_sz\nError: Init does not assign variables: quorum_sz",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "ceph-consensus-spec/results/old_versions/version-5/ceph",
+   "status": 1,
+   "seconds": 0.007,
+   "cpu_seconds": 0.007,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nWarning: could not resolve Init assignment for 'quorum_sz', treating as guard\nError building TLA+ model:\n  Module: /tmp/tmpn8q3pzaa/spec/ceph.tla\n  Config: /tmp/tmpn8q3pzaa/spec/ceph.cfg\n  Error: Init does not assign variables: quorum_sz\nError: Init does not assign variables: quorum_sz",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "ceph-consensus-spec/src/ceph.toolbox/test-model/MC",
+   "status": 1,
+   "seconds": 0.007,
+   "cpu_seconds": 0.007,
+   "rss_mb": 30.5,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nWarning: could not resolve Init assignment for 'quorum_sz', treating as guard\nError building TLA+ model:\n  Module: /tmp/tmp43pt_zrb/spec/MC.tla\n  Config: /tmp/tmp43pt_zrb/spec/MC.cfg\n  Error: Init does not assign variables: quorum_sz\nError: Init does not assign variables: quorum_sz",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC",
+   "status": 1,
+   "seconds": 1.578,
+   "cpu_seconds": 0.598,
+   "rss_mb": 1647.4,
+   "states": 1,
+   "outcome": "unconfirmed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nWarning: Symmetry 'symm_1565750385441202000' specified but no symmetric values found\nStarting... (2026-12-31 01:52:15)\nComputing initial states...\nDetected NUMA topology: 1 nodes, 4 CPU mappings\nAuto-switching fingerprint store initialized (auto-switch: enabled)\n  Switch triggers: state count > 1000000000 OR memory > 85%\n  Bloom FPR after switch: 0.10%\nDetected NUMA topology: 1 nodes, 4 CPU mappings\n=== NUMA Topology Diagnostics ===\nNUMA nodes detected: 1\nWorker distribution across NUMA nodes:\n  Node 0: 1 workers (IDs: [0])\nFingerprint store memory sampled on NUMA nodes: [0]\n=================================\nFinished computing initial states: 1 distinct state generated at 2026-12-31 01:52:16.\nExit checkpoint written and validated [keeping last 5]\n1 states generated, 1 distinct states found, 0 states left on queue.\nFinished in 01s at (2026-12-31 01:52:17)\nviolation=true (1 violations found)\n\n--- Violation 1 ---\n  message: failed evaluating invariant 'Consistency': failed to resolve chosen: failed to resolve Ballot: cannot enumerate Nat - use it only in membership checks\n  invariant variables: votes\n  noise variables (not referenced by invariant): maxBal\n  state: {\"maxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(-1), ModelValue(\"a2\"): Int(-1), ModelValue(\"a3\"): Int(-1)}, hash: 11908004594418340955 }), \"votes\": Function(HashedArc { inner: {ModelValue(\"a1\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"a2\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"a3\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 })}, hash: 1842368751218469631 })}\n  trace (1 steps):\n    step 0: {\"maxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(-1), ModelValue(\"a2\"): Int(-1), ModelValue(\"a3\"): Int(-1)}, hash: 11908004594418340955 }), \"votes\": Function(HashedArc { inner: {ModelValue(\"a1\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"a2\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"a3\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 })}, hash: 1842368751218469631 })}",
+   "generated": 1,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC",
+   "status": 1,
+   "seconds": 1.565,
+   "cpu_seconds": 0.586,
+   "rss_mb": 1647.7,
+   "states": 1,
+   "outcome": "unconfirmed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nWarning: Symmetry 'symm_1565750473333214000' specified but no symmetric values found\nStarting... (2026-12-31 01:52:17)\nComputing initial states...\nDetected NUMA topology: 1 nodes, 4 CPU mappings\nAuto-switching fingerprint store initialized (auto-switch: enabled)\n  Switch triggers: state count > 1000000000 OR memory > 85%\n  Bloom FPR after switch: 0.10%\nDetected NUMA topology: 1 nodes, 4 CPU mappings\n=== NUMA Topology Diagnostics ===\nNUMA nodes detected: 1\nWorker distribution across NUMA nodes:\n  Node 0: 1 workers (IDs: [0])\nFingerprint store memory sampled on NUMA nodes: [0]\n=================================\nFinished computing initial states: 1 distinct state generated at 2026-12-31 01:52:17.\nExit checkpoint written and validated [keeping last 5]\n1 states generated, 1 distinct states found, 0 states left on queue.\nFinished in 01s at (2026-12-31 01:52:18)\nviolation=true (1 violations found)\n\n--- Violation 1 ---\n  message: failed evaluating invariant 'Consistency': failed to resolve chosen: failed to resolve Ballot: cannot enumerate Nat - use it only in membership checks\n  invariant variables: votes\n  noise variables (not referenced by invariant): maxBal\n  state: {\"maxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(-1), ModelValue(\"a2\"): Int(-1), ModelValue(\"a3\"): Int(-1)}, hash: 11908004594418340955 }), \"votes\": Function(HashedArc { inner: {ModelValue(\"a1\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"a2\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"a3\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 })}, hash: 1842368751218469631 })}\n  trace (1 steps):\n    step 0: {\"maxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(-1), ModelValue(\"a2\"): Int(-1), ModelValue(\"a3\"): Int(-1)}, hash: 11908004594418340955 }), \"votes\": Function(HashedArc { inner: {ModelValue(\"a1\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"a2\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"a3\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 })}, hash: 1842368751218469631 })}",
+   "generated": 1,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC",
+   "status": 1,
+   "seconds": 4.566,
+   "cpu_seconds": 4.002,
+   "rss_mb": 1676.3,
+   "states": 7888,
+   "outcome": "unconfirmed",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nWarning: Symmetry 'symm_1565702948807167000' specified but no symmetric values found\nStarting... (2026-12-31 01:52:18)\nComputing initial states...\nDetected NUMA topology: 1 nodes, 4 CPU mappings\nAuto-switching fingerprint store initialized (auto-switch: enabled)\n  Switch triggers: state count > 1000000000 OR memory > 85%\n  Bloom FPR after switch: 0.10%\nDetected NUMA topology: 1 nodes, 4 CPU mappings\n=== NUMA Topology Diagnostics ===\nNUMA nodes detected: 1\nWorker distribution across NUMA nodes:\n  Node 0: 1 workers (IDs: [0])\nFingerprint store memory sampled on NUMA nodes: [0]\n=================================\nFinished computing initial states: 1 distinct state generated at 2026-12-31 01:52:19.\nExit checkpoint written and validated [keeping last 5]\nTrace minimization: 6 -> 6 steps in 811ns (0 iters)\n49,003 states generated, 7,888 distinct states found, 0 states left on queue.\nFinished in 04s at (2026-12-31 01:52:23)\nviolation=true (1 violations found)\n\n--- Violation 1 ---\n  message: Deadlock reached: state has no successor states\n  state: {\"lazyMaxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(2), ModelValue(\"a2\"): Int(2), ModelValue(\"a3\"): Int(2)}, hash: 6763584121642650832 }), \"maxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(2), ModelValue(\"a2\"): Int(2), ModelValue(\"a3\"): Int(2)}, hash: 6763584121642650832 }), \"votes\": Function(HashedArc { inner: {ModelValue(\"a1\"): Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(2), ModelValue(\"v1\")], hash: 4163001433603861983 })}, hash: 16178573376078960480 }), ModelValue(\"a2\"): Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(2), ModelValue(\"v1\")], hash: 4163001433603861983 })}, hash: 16178573376078960480 }), ModelValue(\"a3\"): Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(2), ModelValue(\"v1\")], hash: 4163001433603861983 })}, hash: 16178573376078960480 })}, hash: 10635581137899852033 })}\n  trace (6 steps):\n    step 0: {\"lazyMaxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(-1), ModelValue(\"a2\"): Int(-1), ModelValue(\"a3\"): Int(-1)}, hash: 11908004594418340955 }), \"maxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(-1), ModelValue(\"a2\"): Int(-1), ModelValue(\"a3\"): Int(-1)}, hash: 11908004594418340955 }), \"votes\": Function(HashedArc { inner: {ModelValue(\"a1\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"a2\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"a3\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 })}, hash: 1842368751218469631 })}\n    step 1: {\"lazyMaxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(2), ModelValue(\"a2\"): Int(-1), ModelValue(\"a3\"): Int(-1)}, hash: 14803088628462315812 }), \"maxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(2), ModelValue(\"a2\"): Int(-1), ModelValue(\"a3\"): Int(-1)}, hash: 14803088628462315812 }), \"votes\": Function(HashedArc { inner: {ModelValue(\"a1\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"a2\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"a3\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 })}, hash: 1842368751218469631 })}\n    step 2: {\"lazyMaxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(2), ModelValue(\"a2\"): Int(2), ModelValue(\"a3\"): Int(-1)}, hash: 16934090102723201479 }), \"maxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(2), ModelValue(\"a2\"): Int(2), ModelValue(\"a3\"): Int(-1)}, hash: 16934090102723201479 }), \"votes\": Function(HashedArc { inner: {ModelValue(\"a1\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"a2\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"a3\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 })}, hash: 1842368751218469631 })}\n    step 3: {\"lazyMaxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(2), ModelValue(\"a2\"): Int(2), ModelValue(\"a3\"): Int(-1)}, hash: 16934090102723201479 }), \"maxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(2), ModelValue(\"a2\"): Int(2), ModelValue(\"a3\"): Int(-1)}, hash: 16934090102723201479 }), \"votes\": Function(HashedArc { inner: {ModelValue(\"a1\"): Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(2), ModelValue(\"v1\")], hash: 4163001433603861983 })}, hash: 16178573376078960480 }), ModelValue(\"a2\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue(\"a3\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 })}, hash: 1956251285586340961 })}\n    step 4: {\"lazyMaxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(2), ModelValue(\"a2\"): Int(2), ModelValue(\"a3\"): Int(-1)}, hash: 16934090102723201479 }), \"maxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(2), ModelValue(\"a2\"): Int(2), ModelValue(\"a3\"): Int(-1)}, hash: 16934090102723201479 }), \"votes\": Function(HashedArc { inner: {ModelValue(\"a1\"): Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(2), ModelValue(\"v1\")], hash: 4163001433603861983 })}, hash: 16178573376078960480 }), ModelValue(\"a2\"): Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(2), ModelValue(\"v1\")], hash: 4163001433603861983 })}, hash: 16178573376078960480 }), ModelValue(\"a3\"): Set(HashedArc { inner: {}, hash: 3561292839083623157 })}, hash: 8242679878737800921 })}\n    step 5: {\"lazyMaxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(2), ModelValue(\"a2\"): Int(2), ModelValue(\"a3\"): Int(2)}, hash: 6763584121642650832 }), \"maxBal\": Function(HashedArc { inner: {ModelValue(\"a1\"): Int(2), ModelValue(\"a2\"): Int(2), ModelValue(\"a3\"): Int(2)}, hash: 6763584121642650832 }), \"votes\": Function(HashedArc { inner: {ModelValue(\"a1\"): Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(2), ModelValue(\"v1\")], hash: 4163001433603861983 })}, hash: 16178573376078960480 }), ModelValue(\"a2\"): Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(2), ModelValue(\"v1\")], hash: 4163001433603861983 })}, hash: 16178573376078960480 }), ModelValue(\"a3\"): Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(2), ModelValue(\"v1\")], hash: 4163001433603861983 })}, hash: 16178573376078960480 })}, hash: 10635581137899852033 })}",
+   "generated": 49003,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC",
+   "status": 0,
+   "seconds": 61.561,
+   "cpu_seconds": 62.786,
+   "rss_mb": 1726.5,
+   "states": 52405,
+   "outcome": "state count",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nWarning: Symmetry 'symm_1565779576032403000' specified but no symmetric values found\nStarting... (2026-12-31 01:52:23)\nComputing initial states...\nDetected NUMA topology: 1 nodes, 4 CPU mappings\nAuto-switching fingerprint store initialized (auto-switch: enabled)\n  Switch triggers: state count > 1000000000 OR memory > 85%\n  Bloom FPR after switch: 0.10%\nDetected NUMA topology: 1 nodes, 4 CPU mappings\n=== NUMA Topology Diagnostics ===\nNUMA nodes detected: 1\nWorker distribution across NUMA nodes:\n  Node 0: 1 workers (IDs: [0])\nFingerprint store memory sampled on NUMA nodes: [0]\n=================================\nFinished computing initial states: 1 distinct state generated at 2026-12-31 01:52:23.\nProgress(1) at 2026-12-31 01:52:33: 155,834 states generated (934,807 s/min), 15,116 distinct states found (90,676 ds/min), 4,912 states left on queue.\nProgress(2) at 2026-12-31 01:52:43: 324,007 states generated (1,008,903 s/min), 26,487 distinct states found (68,216 ds/min), 7,241 states left on queue. ETA: queue growing\nProgress(3) at 2026-12-31 01:52:53: 494,411 states generated (1,022,291 s/min), 35,695 distinct states found (55,240 ds/min), 7,256 states left on queue. ETA: stabilizing\nProgress(4) at 2026-12-31 01:53:03: 663,626 states generated (1,015,145 s/min), 43,161 distinct states found (44,789 ds/min), 6,761 states left on queue. ETA: 2.3m\nProgress(5) at 2026-12-31 01:53:13: 842,203 states generated (1,071,315 s/min), 49,012 distinct states found (35,101 ds/min), 4,212 states left on queue. ETA: 17s\nProgress(6) at 2026-12-31 01:53:23: 1,024,232 states generated (1,092,007 s/min), 52,384 distinct states found (20,228 ds/min), 118 states left on queue. ETA: 0s\nExit checkpoint written and validated [keeping last 5]\n1,029,130 states generated, 52,405 distinct states found, 0 states left on queue.\nFinished in 01min 01s at (2026-12-31 01:53:24)\nviolation=false\n\nModel checking completed successfully!",
+   "generated": 1029130,
+   "depth": 6,
+   "got": "pass"
+  },
+  {
+   "model": "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC",
+   "status": 0,
+   "seconds": 59.584,
+   "cpu_seconds": 61.205,
+   "rss_mb": 1737.7,
+   "states": 52405,
+   "outcome": "state count",
+   "output": "Info: Transparent Huge Pages (THP) is set to 'madvise'.\nFor best performance with large fingerprint stores, consider:\n  echo always > /sys/kernel/mm/transparent_hugepage/enabled\nWarning: Symmetry 'symm_1565781850401433000' specified but no symmetric values found\nStarting... (2026-12-31 01:53:24)\nComputing initial states...\nDetected NUMA topology: 1 nodes, 4 CPU mappings\nAuto-switching fingerprint store initialized (auto-switch: enabled)\n  Switch triggers: state count > 1000000000 OR memory > 85%\n  Bloom FPR after switch: 0.10%\nDetected NUMA topology: 1 nodes, 4 CPU mappings\n=== NUMA Topology Diagnostics ===\nNUMA nodes detected: 1\nWorker distribution across NUMA nodes:\n  Node 0: 1 workers (IDs: [0])\nFingerprint store memory sampled on NUMA nodes: [0]\n=================================\nFinished computing initial states: 1 distinct state generated at 2026-12-31 01:53:25.\nProgress(1) at 2026-12-31 01:53:35: 173,662 states generated (1,041,620 s/min), 16,543 distinct states found (99,224 ds/min), 5,172 states left on queue.\nProgress(2) at 2026-12-31 01:53:45: 343,702 states generated (1,020,085 s/min), 27,653 distinct states found (66,649 ds/min), 7,243 states left on queue. ETA: queue growing\nProgress(3) at 2026-12-31 01:53:55: 525,394 states generated (1,089,976 s/min), 37,306 distinct states found (57,908 ds/min), 7,771 states left on queue. ETA: queue growing\nProgress(4) at 2026-12-31 01:54:05: 706,934 states generated (1,089,062 s/min), 44,863 distinct states found (45,334 ds/min), 6,252 states left on queue. ETA: 41s\nProgress(5) at 2026-12-31 01:54:15: 876,956 states generated (1,019,996 s/min), 49,883 distinct states found (30,115 ds/min), 3,700 states left on queue. ETA: 15s\nExit checkpoint written and validated [keeping last 5]\n1,029,130 states generated, 52,405 distinct states found, 0 states left on queue.\nFinished in 59s at (2026-12-31 01:54:24)\nviolation=false\n\nModel checking completed successfully!",
+   "generated": 1029130,
+   "depth": 5,
+   "got": "pass"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "ceph-consensus-spec/results/old_versions/version-4/paxos": 330,
+  "ceph-consensus-spec/results/old_versions/version-5/ceph": 300.0,
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/EagerVotingL.toolbox/RefineVoting/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStore.toolbox/Consistency-2P2B2V/MC": 300.0,
+  "PaxosStore-tla/specification/deprecated/UniversalPaxosStoreWithVotes.toolbox/RefineEV-2P2B2V/MC": 300.0
+ },
+ "notes": {
+  "ceph-consensus-spec/src/ceph.toolbox/test-model/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A3B3V/MC": "deadlock (as configured)",
+  "PaxosStore-tla/specification/deprecated/EagerVoting.toolbox/Consistency-3A4B4V/MC": "deadlock (as configured)"
+ }
+}

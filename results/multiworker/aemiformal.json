@@ -1,0 +1,2686 @@
+{
+ "checker": "aemiformal",
+ "revision": "305edcd80f1b",
+ "tlc": "cc8aa01",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-28",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52204041932",
+ "workers": 4,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "Bakery-Boulangerie/MCBakery": [
+   "pass",
+   655200
+  ],
+  "Bakery-Boulangerie/MCBoulanger": [
+   "pass",
+   null
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC": [
+   "pass",
+   0
+  ],
+  "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC": [
+   "pass",
+   0
+  ],
+  "Chameneos/Chameneos": [
+   "pass",
+   34534
+  ],
+  "CheckpointCoordination/MCCheckpointCoordination": [
+   "pass",
+   null
+  ],
+  "CheckpointCoordination/MCCheckpointCoordinationFailure": [
+   "violation",
+   null
+  ],
+  "CigaretteSmokers/CigaretteSmokers": [
+   "pass",
+   6
+  ],
+  "CoffeeCan/CoffeeCan1000Beans": [
+   "pass",
+   501500
+  ],
+  "CoffeeCan/CoffeeCan100Beans": [
+   "pass",
+   5150
+  ],
+  "DieHard/DieHard": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHarder": [
+   "violation",
+   null
+  ],
+  "DieHard/MCDieHardest": [
+   "violation",
+   null
+  ],
+  "DiningPhilosophers/DiningPhilosophers": [
+   "pass",
+   58
+  ],
+  "DiningPhilosophers/DiningPhilosophersPCal": [
+   "pass",
+   67
+  ],
+  "DiningPhilosophers/DiningPhilosophers_anim": [
+   "pass",
+   58
+  ],
+  "Disruptor/MCDisruptor_MPMC": [
+   "pass",
+   112929
+  ],
+  "Disruptor/MCDisruptor_MPMC_liveliness": [
+   "pass",
+   14365
+  ],
+  "Disruptor/MCDisruptor_SPMC": [
+   "pass",
+   8496
+  ],
+  "FiniteMonotonic/MCDistributedReplicatedLog": [
+   "violation",
+   null
+  ],
+  "FlashProtocol/MCFlashWithMutex": [
+   "pass",
+   2024
+  ],
+  "FlashProtocol/MCFlashWithMutexLive": [
+   "pass",
+   8096
+  ],
+  "GameOfLife/GameOfLife": [
+   "pass",
+   65536
+  ],
+  "GermanProtocol/MCGermanCMPWithMutex": [
+   "pass",
+   1107
+  ],
+  "GermanProtocol/MCGermanControl": [
+   "pass",
+   735
+  ],
+  "GermanProtocol/MCGermanData": [
+   "pass",
+   852
+  ],
+  "Huang/Huang": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVSSafetySmall": [
+   "pass",
+   null
+  ],
+  "KeyValueStore/MCKVsnap": [
+   "pass",
+   null
+  ],
+  "LearnProofs/MCFindHighest": [
+   "pass",
+   742
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringMedium": [
+   "pass",
+   null
+  ],
+  "LeastCircularSubstring/MCLeastCircularSubstringSmall": [
+   "pass",
+   8554
+  ],
+  "LoopInvariance/MCBinarySearch": [
+   "pass",
+   27953
+  ],
+  "LoopInvariance/MCQuicksort": [
+   "pass",
+   4548
+  ],
+  "Majority/MCMajority": [
+   "pass",
+   2733
+  ],
+  "MisraReachability/MCParReach": [
+   "pass",
+   393
+  ],
+  "MisraReachability/MCReachabilityTestAllGraphs": [
+   "pass",
+   0
+  ],
+  "MisraReachability/MCReachabilityTestRandomGraphs": [
+   "pass",
+   0
+  ],
+  "MissionariesAndCannibals/MissionariesAndCannibals": [
+   "violation",
+   null
+  ],
+  "Moving_Cat_Puzzle/CatEvenBoxes": [
+   "pass",
+   48
+  ],
+  "Moving_Cat_Puzzle/CatOddBoxes": [
+   "pass",
+   30
+  ],
+  "MultiCarElevator/ElevatorLivenessMedium": [
+   "pass",
+   4122
+  ],
+  "MultiCarElevator/ElevatorSafetySmall": [
+   "pass",
+   4122
+  ],
+  "MultiPaxos-SMR/MultiPaxos_MC_small": [
+   "pass",
+   343796
+  ],
+  "N-Queens/Queens.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "N-Queens/QueensPluscal.toolbox/FourQueens/MC": [
+   "violation",
+   null
+  ],
+  "NanoBlockchain/MCNanoMedium": [
+   "pass",
+   530587
+  ],
+  "NanoBlockchain/MCNanoSmall": [
+   "pass",
+   3003
+  ],
+  "Paxos/MCConsensus": [
+   "pass",
+   4
+  ],
+  "Paxos/MCPaxos": [
+   "pass",
+   25
+  ],
+  "Paxos/MCVoting": [
+   "pass",
+   77
+  ],
+  "PaxosHowToWinATuringAward/MCConsensus": [
+   "pass",
+   4
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosSmall": [
+   "pass",
+   null
+  ],
+  "PaxosHowToWinATuringAward/MCPaxosTiny": [
+   "pass",
+   3921
+  ],
+  "PaxosHowToWinATuringAward/MCVoting": [
+   "pass",
+   6752
+  ],
+  "Prisoners/Prisoners": [
+   "pass",
+   214
+  ],
+  "Prisoners_Single_Switch/Prisoner": [
+   "pass",
+   16
+  ],
+  "Prisoners_Single_Switch/PrisonerLightUnknown": [
+   "pass",
+   62
+  ],
+  "Prisoners_Single_Switch/PrisonerSolo": [
+   "pass",
+   2
+  ],
+  "Prisoners_Single_Switch/PrisonerSoloLightUnknown": [
+   "pass",
+   4
+  ],
+  "ReadersWriters/MC": [
+   "pass",
+   21527
+  ],
+  "SDP_Verification/SDP_Attack_New_Solution_Spec/MC": [
+   "pass",
+   2881
+  ],
+  "SDP_Verification/SDP_Attack_Spec/MC": [
+   "violation",
+   null
+  ],
+  "SimplifiedFastPaxos/FastPaxos": [
+   "pass",
+   25617
+  ],
+  "SimplifiedFastPaxos/Paxos": [
+   "pass",
+   1207
+  ],
+  "SingleLaneBridge/MC": [
+   "pass",
+   3605
+  ],
+  "SlidingPuzzles/SlidingPuzzles": [
+   "violation",
+   null
+  ],
+  "SlidingPuzzles/SlidingPuzzles_anim": [
+   "violation",
+   null
+  ],
+  "SlushProtocol/SlushMedium": [
+   "pass",
+   null
+  ],
+  "SlushProtocol/SlushSmall": [
+   "pass",
+   274678
+  ],
+  "SpanningTree/SpanTree": [
+   "pass",
+   1236
+  ],
+  "SpanningTree/SpanTreeRandom": [
+   "pass",
+   null
+  ],
+  "SpanningTree/SpanTreeTest4Nodes": [
+   "pass",
+   3984
+  ],
+  "SpecificationRefinement/abstract": [
+   "pass",
+   4
+  ],
+  "SpecificationRefinement/bad": [
+   "violation",
+   null
+  ],
+  "SpecificationRefinement/good": [
+   "pass",
+   9
+  ],
+  "SpecifyingSystems/AdvancedExamples/MCInnerSequential": [
+   "pass",
+   3528
+  ],
+  "SpecifyingSystems/AsynchronousInterface/AsynchInterface": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/Channel": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/AsynchronousInterface/PrintValues": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/CachingMemory/MCInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/CachingMemory/MCWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/FIFO/MCInnerFIFO": [
+   "pass",
+   3864
+  ],
+  "SpecifyingSystems/HourClock/HourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/HourClock/HourClock2": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/LiveHourClock": [
+   "pass",
+   12
+  ],
+  "SpecifyingSystems/Liveness/MCLiveInternalMemory": [
+   "pass",
+   4408
+  ],
+  "SpecifyingSystems/Liveness/MCLiveWriteThroughCache": [
+   "pass",
+   5196
+  ],
+  "SpecifyingSystems/RealTime/MCRealTimeHourClock": [
+   "violation",
+   null
+  ],
+  "SpecifyingSystems/SimpleMath/SimpleMath": [
+   "pass",
+   0
+  ],
+  "SpecifyingSystems/TLC/ABCorrectness": [
+   "pass",
+   20
+  ],
+  "SpecifyingSystems/TLC/MCAlternatingBit": [
+   "pass",
+   240
+  ],
+  "StaleViewShrink/StaleShrink": [
+   "pass",
+   16848
+  ],
+  "StaleViewShrink/StaleShrinkV6Wait2x": [
+   "pass",
+   43348
+  ],
+  "StaleViewShrink/StaleShrinkV3Cascade": [
+   "violation",
+   null
+  ],
+  "StaleViewShrink/StaleShrinkV6TooShort": [
+   "violation",
+   null
+  ],
+  "Stones/Stones": [
+   "pass",
+   0
+  ],
+  "TLC/TestGraphs": [
+   "pass",
+   2590
+  ],
+  "TeachingConcurrency/Simple": [
+   "pass",
+   723
+  ],
+  "TeachingConcurrency/SimpleRegular": [
+   "pass",
+   277726
+  ],
+  "TransitiveClosure/TransitiveClosure": [
+   "pass",
+   0
+  ],
+  "TwoPhase/MCTwoPhase": [
+   "pass",
+   4
+  ],
+  "YoYo/MCYoYoNoPruning": [
+   "pass",
+   60
+  ],
+  "YoYo/MCYoYoPruning": [
+   "pass",
+   102
+  ],
+  "YoYo/YoYoAllGraphs": [
+   "pass",
+   26731
+  ],
+  "acp/ACP_NB_TLC": [
+   "pass",
+   4284
+  ],
+  "acp/ACP_NB_WRONG_TLC": [
+   "violation",
+   null
+  ],
+  "acp/ACP_SB_TLC": [
+   "pass",
+   54944
+  ],
+  "allocator/AllocatorImplementation": [
+   "pass",
+   17701
+  ],
+  "allocator/AllocatorRefinement": [
+   "pass",
+   1690
+  ],
+  "allocator/SchedulingAllocator": [
+   "pass",
+   1690
+  ],
+  "allocator/SimpleAllocator": [
+   "pass",
+   400
+  ],
+  "barriers/Barrier": [
+   "pass",
+   64
+  ],
+  "barriers/Barriers": [
+   "pass",
+   29279
+  ],
+  "bcastByz/bcastByz": [
+   "pass",
+   14424
+  ],
+  "bcastByz/bcastByzNoBcast": [
+   "pass",
+   45
+  ],
+  "braf/BufferedRandomAccessFile": [
+   "pass",
+   3316
+  ],
+  "btree/MCbtree": [
+   "pass",
+   374727
+  ],
+  "btree/kvstore": [
+   "pass",
+   2641
+  ],
+  "byihive/VoucherCancel": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherIssue": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherLifeCycle": [
+   "pass",
+   64
+  ],
+  "byihive/VoucherRedeem": [
+   "pass",
+   4199
+  ],
+  "byihive/VoucherTransfer": [
+   "pass",
+   4197
+  ],
+  "byzpaxos/Consensus": [
+   "pass",
+   4
+  ],
+  "byzpaxos/VoteProof": [
+   "pass",
+   6962
+  ],
+  "cf1s-folklore/cf1s_folklore": [
+   "pass",
+   null
+  ],
+  "chang_roberts/MCChangRoberts": [
+   "pass",
+   137
+  ],
+  "dag-consensus/BlockDagTest": [
+   "pass",
+   null
+  ],
+  "dag-consensus/TLCSailfish1": [
+   "pass",
+   109604
+  ],
+  "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC": [
+   "pass",
+   null
+  ],
+  "echo/MCEcho": [
+   "pass",
+   75
+  ],
+  "ewd426/TokenRing": [
+   "pass",
+   46656
+  ],
+  "ewd687a/MCEWD687a": [
+   "pass",
+   null
+  ],
+  "ewd840/EWD840": [
+   "pass",
+   302
+  ],
+  "ewd840/SyncTerminationDetection": [
+   "pass",
+   129
+  ],
+  "ewd998/AsyncTerminationDetection": [
+   "pass",
+   4097
+  ],
+  "ewd998/EWD998ChanID": [
+   "pass",
+   14
+  ],
+  "ewd998/EWD998PCal": [
+   "pass",
+   321370
+  ],
+  "glowingRaccoon/clean": [
+   "pass",
+   63
+  ],
+  "glowingRaccoon/product": [
+   "pass",
+   305
+  ],
+  "glowingRaccoon/stages": [
+   "pass",
+   83
+  ],
+  "lamport_mutex/MCLamportMutex": [
+   "pass",
+   724274
+  ],
+  "locks_auxiliary_vars/Lock": [
+   "pass",
+   12
+  ],
+  "locks_auxiliary_vars/LockHS": [
+   "pass",
+   28
+  ],
+  "locks_auxiliary_vars/Peterson": [
+   "pass",
+   42
+  ],
+  "nbacc_ray97/nbacc_ray97": [
+   "pass",
+   3016
+  ],
+  "nbacg_guer01/nbacg_guer01": [
+   "pass",
+   24922
+  ],
+  "spanning/MC_spanning": [
+   "violation",
+   null
+  ],
+  "sums_even/MC_sums_even": [
+   "pass",
+   0
+  ],
+  "tcp/MCtcp": [
+   "pass",
+   1182
+  ],
+  "tower_of_hanoi/Hanoi.toolbox/Model_1/MC": [
+   "violation",
+   null
+  ],
+  "tower_of_hanoi/Hanoi_anim": [
+   "violation",
+   null
+  ],
+  "transaction_commit/2PCwithBTM": [
+   "pass",
+   1245
+  ],
+  "transaction_commit/PaxosCommit": [
+   "pass",
+   1321761
+  ],
+  "transaction_commit/TCommit": [
+   "pass",
+   34
+  ],
+  "transaction_commit/TwoPhase": [
+   "pass",
+   288
+  ]
+ },
+ "runs": [
+  {
+   "model": "Bakery-Boulangerie/MCBakery",
+   "status": 1,
+   "seconds": 0.004,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.2,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 116: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Bakery-Boulangerie/MCBoulanger",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 119: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 376: unexpected byte 0x5e",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 132: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Chameneos/Chameneos",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 1421: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordination",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 359: expected `IN` after LET binding",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordinationFailure",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 359: expected `IN` after LET binding",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "CigaretteSmokers/CigaretteSmokers",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 950: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan1000Beans",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 3479: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "CoffeeCan/CoffeeCan100Beans",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 3479: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "DieHard/DieHard",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 6950: unexpected token `lAngle` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "DieHard/MCDieHarder",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "aformal: config line 2: expected `Name = Value` under CONSTANTS",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "DieHard/MCDieHardest",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 934: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 159: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophersPCal",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 1054: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers_anim",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 1523: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 979: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_MPMC_liveliness",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 979: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Disruptor/MCDisruptor_SPMC",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 894: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "FiniteMonotonic/MCDistributedReplicatedLog",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 248: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutex",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "aformal: evaluation error: missing INIT/NEXT or `SPECIFICATION` (`Init /\\ [][Next]_vars`) in module `MCFlashWithMutex`",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "FlashProtocol/MCFlashWithMutexLive",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "aformal: evaluation error: missing INIT/NEXT or `SPECIFICATION` (`Init /\\ [][Next]_vars`) in module `MCFlashWithMutexLive`",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "GameOfLife/GameOfLife",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 447: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "GermanProtocol/MCGermanCMPWithMutex",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "aformal: evaluation error: missing INIT/NEXT or `SPECIFICATION` (`Init /\\ [][Next]_vars`) in module `MCGermanCMPWithMutex`",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "GermanProtocol/MCGermanControl",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 129: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "GermanProtocol/MCGermanData",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "aformal: evaluation error: missing INIT/NEXT or `SPECIFICATION` (`Init /\\ [][Next]_vars`) in module `MCGermanData`",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "Huang/Huang",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 1550: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "KeyValueStore/MCKVSSafetySmall",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "aformal: config line 7: SPECIFICATION requires a name",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "KeyValueStore/MCKVsnap",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 170: expected `\\in`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "LearnProofs/MCFindHighest",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 134: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringMedium",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "aformal: config line 10: expected `Name = Value` under CONSTANTS",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "LeastCircularSubstring/MCLeastCircularSubstringSmall",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "aformal: config line 10: expected `Name = Value` under CONSTANTS",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "LoopInvariance/MCBinarySearch",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 125: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "LoopInvariance/MCQuicksort",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 122: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Majority/MCMajority",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 444: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MisraReachability/MCParReach",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 208: expected `,` or `}`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestAllGraphs",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 150: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MisraReachability/MCReachabilityTestRandomGraphs",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 150: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MissionariesAndCannibals/MissionariesAndCannibals",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 9401: expected expression, found `lt`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatEvenBoxes",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 226: unexpected byte 0x3f",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Moving_Cat_Puzzle/CatOddBoxes",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 226: unexpected byte 0x3f",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MultiCarElevator/ElevatorLivenessMedium",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 4620: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MultiCarElevator/ElevatorSafetySmall",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 4620: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MultiPaxos-SMR/MultiPaxos_MC_small",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 440: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "N-Queens/Queens.toolbox/FourQueens/MC",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 124: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "N-Queens/QueensPluscal.toolbox/FourQueens/MC",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 131: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "NanoBlockchain/MCNanoMedium",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 2556: unexpected token `lParen` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "NanoBlockchain/MCNanoSmall",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 2556: unexpected token `lParen` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Paxos/MCConsensus",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 1198: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Paxos/MCPaxos",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 99: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Paxos/MCVoting",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 1454: unexpected token `bang` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCConsensus",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 123: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosSmall",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 138: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCPaxosTiny",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 138: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "PaxosHowToWinATuringAward/MCVoting",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 120: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Prisoners/Prisoners",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 7616: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Prisoners_Single_Switch/Prisoner",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 1285: unexpected byte 0x2f",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerLightUnknown",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 1285: unexpected byte 0x2f",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSolo",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 1285: unexpected byte 0x2f",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Prisoners_Single_Switch/PrisonerSoloLightUnknown",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 1285: unexpected byte 0x2f",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "ReadersWriters/MC",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "aformal: config line 2: expected `Name = Value` under CONSTANTS",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_New_Solution_Spec/MC",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 165: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SDP_Verification/SDP_Attack_Spec/MC",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 173: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SimplifiedFastPaxos/FastPaxos",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 1204: expected `\\in`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SimplifiedFastPaxos/Paxos",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 609: expected `->`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SingleLaneBridge/MC",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 153: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 146: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SlidingPuzzles/SlidingPuzzles_anim",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 1502: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SlushProtocol/SlushMedium",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 1119: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SlushProtocol/SlushSmall",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 1119: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpanningTree/SpanTree",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 3204: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpanningTree/SpanTreeRandom",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 810: expected `,` or `}`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpanningTree/SpanTreeTest4Nodes",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 797: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpecificationRefinement/abstract",
+   "status": 0,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "agree",
+   "output": "",
+   "generated": null,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "SpecificationRefinement/bad",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 566: expected expression, found `and`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpecificationRefinement/good",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 639: expected expression, found `and`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpecifyingSystems/AdvancedExamples/MCInnerSequential",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 155: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/AsynchInterface",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 224: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/Channel",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 418: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpecifyingSystems/AsynchronousInterface/PrintValues",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 3404: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCInternalMemory",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "aformal: config line 6: expected `Name = Value` under CONSTANTS",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SpecifyingSystems/CachingMemory/MCWriteThroughCache",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 4552: unexpected token `lAngle` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpecifyingSystems/FIFO/MCInnerFIFO",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 1781: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 197: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpecifyingSystems/HourClock/HourClock2",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 942: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/LiveHourClock",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 923: expected `[` after `[]`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveInternalMemory",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "aformal: config line 12: expected `Name = Value` under CONSTANTS",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/MCLiveWriteThroughCache",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 5951: unexpected token `lAngle` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpecifyingSystems/RealTime/MCRealTimeHourClock",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 438: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpecifyingSystems/SimpleMath/SimpleMath",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 3320: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpecifyingSystems/TLC/ABCorrectness",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 135: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "SpecifyingSystems/TLC/MCAlternatingBit",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 185: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrink",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 6936: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6Wait2x",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 6936: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV3Cascade",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 6936: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6TooShort",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 6936: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "Stones/Stones",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 2396: expected `==` in definition of `RECURSIVE`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "TLC/TestGraphs",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 709: unexpected byte 0x24",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "TeachingConcurrency/Simple",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 1289: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "TeachingConcurrency/SimpleRegular",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 4332: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "TransitiveClosure/TransitiveClosure",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 2579: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "TwoPhase/MCTwoPhase",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 162: expected `==` in definition of `INSTANCE`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "YoYo/MCYoYoNoPruning",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 407: expected `==` in definition of `INSTANCE`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "YoYo/MCYoYoPruning",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 415: expected `==` in definition of `INSTANCE`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "YoYo/YoYoAllGraphs",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 1197: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "acp/ACP_NB_TLC",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 192: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "acp/ACP_NB_WRONG_TLC",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 2439: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "acp/ACP_SB_TLC",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 192: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "allocator/AllocatorImplementation",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 3959: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "allocator/AllocatorRefinement",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 353: expected `==` in definition of `SimpleAllocator`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "allocator/SchedulingAllocator",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 2076: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "allocator/SimpleAllocator",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 2070: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "barriers/Barrier",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 441: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "barriers/Barriers",
+   "status": 1,
+   "seconds": 0.004,
+   "cpu_seconds": 0.004,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 4685: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "bcastByz/bcastByz",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 2785: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "bcastByz/bcastByzNoBcast",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 2785: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "braf/BufferedRandomAccessFile",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 825: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "btree/MCbtree",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 419: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "btree/kvstore",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 401: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "byihive/VoucherCancel",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 4112: expected `->`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "byihive/VoucherIssue",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 4189: expected `->`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "byihive/VoucherLifeCycle",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 1531: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "byihive/VoucherRedeem",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 3962: expected `->`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "byihive/VoucherTransfer",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 4714: expected `->`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "byzpaxos/Consensus",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 5634: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "byzpaxos/VoteProof",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 13193: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "cf1s-folklore/cf1s_folklore",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 1247: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "chang_roberts/MCChangRoberts",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 150: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "dag-consensus/BlockDagTest",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 490: expected `==` in definition of `INSTANCE`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "dag-consensus/TLCSailfish1",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 2523: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 121: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "echo/MCEcho",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 577: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "ewd426/TokenRing",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 482: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "ewd687a/MCEWD687a",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "aformal: config line 8: expected `Name = Value` under CONSTANTS",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "ewd840/EWD840",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 3940: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "ewd840/SyncTerminationDetection",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 503: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "ewd998/AsyncTerminationDetection",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 1821: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "ewd998/EWD998ChanID",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 4645: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "ewd998/EWD998PCal",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 3733: unexpected byte 0x40",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "glowingRaccoon/clean",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 3764: expected variable",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "glowingRaccoon/product",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 3662: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "glowingRaccoon/stages",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 3604: expected `==` in definition of `clean`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "lamport_mutex/MCLamportMutex",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 122: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "locks_auxiliary_vars/Lock",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 1784: expected `\\in`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "locks_auxiliary_vars/LockHS",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 1470: expected `==` in definition of `INSTANCE`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "locks_auxiliary_vars/Peterson",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 2825: expected `\\in`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "nbacc_ray97/nbacc_ray97",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 1082: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "nbacg_guer01/nbacg_guer01",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 3428: expected expression, found `and`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "spanning/MC_spanning",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unconfirmed",
+   "output": "aformal: config line 5: expected `Name = Value` under CONSTANTS",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "sums_even/MC_sums_even",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 110: expected `==` in definition of `ASSUME`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "tcp/MCtcp",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 968: expected `\\in`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi.toolbox/Model_1/MC",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 123: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "tower_of_hanoi/Hanoi_anim",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 659: unexpected byte 0x5e",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "transaction_commit/2PCwithBTM",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 37: expected module name",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "transaction_commit/PaxosCommit",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: lex error at 2644: unexpected byte 0x5c",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "transaction_commit/TCommit",
+   "status": 1,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 214: unexpected token `moduleHeader` at module top level",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "transaction_commit/TwoPhase",
+   "status": 1,
+   "seconds": 0.002,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.3,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "aformal: parse error at 3452: expected `->`",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  }
+ ],
+ "max_runtime": "00:01:00"
+}

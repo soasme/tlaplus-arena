@@ -1,0 +1,14 @@
+{
+ "checker": "aemiformal",
+ "revision": "305edcd80f1b",
+ "version": "1.1.20",
+ "tlc": "cc8aa01",
+ "examples": "ca168055339d",
+ "fixed_models": 6,
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2027-01-02",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/53210253505",
+ "timeout": 300.0,
+ "rounds": 3,
+ "runs": []
+}

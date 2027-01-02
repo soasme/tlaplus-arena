@@ -1,0 +1,205 @@
+{
+ "checker": "irontla",
+ "revision": "53fe8412fc72",
+ "version": "v1.3.1",
+ "tlc": "cc8aa01",
+ "tier": "cloud",
+ "sources": [
+  {
+   "repo": "https://github.com/Vanlightly/s3-wal-collection",
+   "commit": "d7a27fd742550cb3164fb844b3a561bdde8c7441",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Vanlightly/table-formats-tlaplus",
+   "commit": "6ba20c1291b6868bb3145c9ba7ce33340eea9128",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/muratdem/MDBTLA",
+   "commit": "39ba8ba327c57366e82f7aee970f2c1e366e94b7",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": [
+   "pass",
+   75793
+  ],
+  "s3-wal-collection/s2c/S2C": [
+   "pass",
+   684441
+  ],
+  "s3-wal-collection/walgit/Walgit": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/ClientCentricTests": [
+   "pass",
+   801
+  ],
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/Storage": [
+   "violation",
+   null
+  ],
+  "MDBTLA/SingleLog/MDBLinearizability": [
+   "pass",
+   2247
+  ]
+ },
+ "runs": [
+  {
+   "model": "s3-wal-collection/jay-jamieson-objwal/ObjWAL",
+   "status": 0,
+   "seconds": 2.619,
+   "cpu_seconds": 2.618,
+   "rss_mb": 73.5,
+   "states": 75793,
+   "outcome": "agree",
+   "output": "",
+   "generated": 190893,
+   "depth": 44,
+   "got": "pass"
+  },
+  {
+   "model": "s3-wal-collection/s2c/S2C",
+   "status": 0,
+   "seconds": 34.806,
+   "cpu_seconds": 34.802,
+   "rss_mb": 487.6,
+   "states": 684441,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2058641,
+   "depth": 82,
+   "got": "pass"
+  },
+  {
+   "model": "s3-wal-collection/walgit/Walgit",
+   "status": 12,
+   "seconds": 0.013,
+   "cpu_seconds": 0.013,
+   "rss_mb": 30.9,
+   "states": 1,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1,
+   "depth": 1,
+   "got": "violation"
+  },
+  {
+   "model": "table-formats-tlaplus/delta-lake/basic_cow/delta_lake",
+   "status": 11,
+   "seconds": 0.565,
+   "cpu_seconds": 0.565,
+   "rss_mb": 30.9,
+   "states": 37718,
+   "outcome": "agree",
+   "output": "",
+   "generated": 70681,
+   "depth": 9,
+   "got": "violation"
+  },
+  {
+   "model": "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi",
+   "status": 11,
+   "seconds": 0.402,
+   "cpu_seconds": 0.402,
+   "rss_mb": 30.9,
+   "states": 18977,
+   "outcome": "agree",
+   "output": "",
+   "generated": 32921,
+   "depth": 13,
+   "got": "violation"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/ClientCentricTests",
+   "status": 150,
+   "seconds": 0.009,
+   "cpu_seconds": 0.008,
+   "rss_mb": 30.9,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "IronTLA 1.3.1 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmpezst158p/spec/ClientCentricTests.tla\nParsing file /tmp/tmpezst158p/spec/Util.tla\nParsing file /tmp/tmpezst158p/spec/Functions.tla\nParsing file /tmp/tmpezst158p/spec/Folds.tla\nParsing file /tmp/tmpezst158p/spec/ClientCentric.tla\nParsing file /tmp/tmpezst158p/spec/Util.tla\nParsing file /tmp/tmpezst158p/spec/Functions.tla\nParsing file /tmp/tmpezst158p/spec/Folds.tla\nError: Assumption is false.",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/MCMultiShardTxn",
+   "status": 11,
+   "seconds": 0.805,
+   "cpu_seconds": 0.804,
+   "rss_mb": 30.9,
+   "states": 10768,
+   "outcome": "agree",
+   "output": "",
+   "generated": 31335,
+   "depth": 10,
+   "got": "violation"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/Storage",
+   "status": 75,
+   "seconds": 0.185,
+   "cpu_seconds": 0.185,
+   "rss_mb": 30.9,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "IronTLA 1.3.1 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmpbk9quj3o/spec/Storage.tla\nParsing file /tmp/tmpbk9quj3o/spec/Util.tla\nParsing file /tmp/tmpbk9quj3o/spec/Functions.tla\nParsing file /tmp/tmpbk9quj3o/spec/Folds.tla\nComputing initial states...\nFinished computing initial states: 1 distinct state generated.\nError: CHOOSE failed to find value (line 84)\nError: Failed to evaluate next states.",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "MDBTLA/SingleLog/MDBLinearizability",
+   "status": 150,
+   "seconds": 0.002,
+   "cpu_seconds": 0.002,
+   "rss_mb": 30.9,
+   "states": null,
+   "outcome": "unsupported",
+   "output": "IronTLA 1.3.1 (TLC2 Version 2.19 compatible)\nParsing file /tmp/tmphzsx0nrr/spec/MDBLinearizability.tla\nParsing file /tmp/tmphzsx0nrr/spec/MDB.tla\nError: Assumption is false.",
+   "generated": null,
+   "depth": null,
+   "got": "unsupported"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": 300.0,
+  "s3-wal-collection/s2c/S2C": 550,
+  "s3-wal-collection/walgit/Walgit": 300.0,
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": 300.0,
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": 300.0,
+  "MDBTLA/MultiShardTxn/ClientCentricTests": 300.0,
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": 300.0,
+  "MDBTLA/MultiShardTxn/Storage": 300.0,
+  "MDBTLA/SingleLog/MDBLinearizability": 300.0
+ },
+ "notes": {
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": "deadlock (as configured)",
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/Storage": "deadlock (as configured)"
+ }
+}

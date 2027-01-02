@@ -1,0 +1,500 @@
+{
+ "checker": "manyan",
+ "revision": "835b3a77bfe6",
+ "version": "0.40.2",
+ "tlc": "cc8aa01",
+ "examples": "ca168055339d",
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2027-01-02",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/53210253505",
+ "workers": [
+  1,
+  4,
+  8
+ ],
+ "repeats": 20,
+ "timeout": 300.0,
+ "total": 159,
+ "models": [
+  {
+   "model": "CheckpointCoordination/MCCheckpointCoordination",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      901692,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      901692,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      901692,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "DiningPhilosophers/DiningPhilosophers_anim",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      58,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      58,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      58,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "GermanProtocol/MCGermanData",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      852,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      852,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      852,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "MisraReachability/MCParReach",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      393,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      393,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      393,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "N-Queens/QueensPluscal.toolbox/FourQueens/MC",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "Prisoners/Prisoners",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      214,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      214,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      214,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SingleLaneBridge/MC",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      3605,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      3605,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      3605,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecificationRefinement/good",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      9,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      9,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      9,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "SpecifyingSystems/Liveness/LiveHourClock",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      12,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "StaleViewShrink/StaleShrinkV6TooShort",
+   "runs": {
+    "1": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "violation",
+      12,
+      null,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "acp/ACP_NB_TLC",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      4284,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      4284,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      4284,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "bcastByz/bcastByzNoBcast",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      45,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      45,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      45,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "byzpaxos/VoteProof",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      6962,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      6962,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      6962,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "ewd840/SyncTerminationDetection",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      129,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      129,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      129,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "locks_auxiliary_vars/Peterson",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      42,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      42,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      42,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  },
+  {
+   "model": "transaction_commit/TCommit",
+   "runs": {
+    "1": [
+     [
+      "pass",
+      0,
+      34,
+      20
+     ]
+    ],
+    "4": [
+     [
+      "pass",
+      0,
+      34,
+      20
+     ]
+    ],
+    "8": [
+     [
+      "pass",
+      0,
+      34,
+      20
+     ]
+    ]
+   },
+   "skipped": ""
+  }
+ ]
+}

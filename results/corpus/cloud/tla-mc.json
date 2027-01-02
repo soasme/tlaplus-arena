@@ -1,0 +1,205 @@
+{
+ "checker": "tla-mc",
+ "revision": "9ae9caf5b9bb",
+ "version": "0.4.3",
+ "tlc": "cc8aa01",
+ "tier": "cloud",
+ "sources": [
+  {
+   "repo": "https://github.com/Vanlightly/s3-wal-collection",
+   "commit": "d7a27fd742550cb3164fb844b3a561bdde8c7441",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/Vanlightly/table-formats-tlaplus",
+   "commit": "6ba20c1291b6868bb3145c9ba7ce33340eea9128",
+   "license": "MIT"
+  },
+  {
+   "repo": "https://github.com/muratdem/MDBTLA",
+   "commit": "39ba8ba327c57366e82f7aee970f2c1e366e94b7",
+   "license": "MIT"
+  }
+ ],
+ "machine": "Linux x86_64, 4 CPUs",
+ "date": "2026-12-31",
+ "run": "https://github.com/soasme/tlaplus-arena/actions/runs/52875542863",
+ "workers": 1,
+ "timeout": 300.0,
+ "memory_mb": 8192,
+ "expected": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": [
+   "pass",
+   75793
+  ],
+  "s3-wal-collection/s2c/S2C": [
+   "pass",
+   684441
+  ],
+  "s3-wal-collection/walgit/Walgit": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": [
+   "violation",
+   null
+  ],
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/ClientCentricTests": [
+   "pass",
+   801
+  ],
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": [
+   "violation",
+   null
+  ],
+  "MDBTLA/MultiShardTxn/Storage": [
+   "violation",
+   null
+  ],
+  "MDBTLA/SingleLog/MDBLinearizability": [
+   "pass",
+   2247
+  ]
+ },
+ "runs": [
+  {
+   "model": "s3-wal-collection/jay-jamieson-objwal/ObjWAL",
+   "status": 0,
+   "seconds": 4.568,
+   "cpu_seconds": 4.572,
+   "rss_mb": 51.7,
+   "states": 75793,
+   "outcome": "agree",
+   "output": "",
+   "generated": 190893,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "s3-wal-collection/s2c/S2C",
+   "status": 2,
+   "seconds": 0.007,
+   "cpu_seconds": 0.007,
+   "rss_mb": 30.4,
+   "states": 1,
+   "outcome": "error disputed",
+   "output": "tla-mc: S2C (17 variables, 11 symmetry permutations), 1 workers, interp engine; loaded in 0.004s\ntla-mc: the seen set holds 175767552 fingerprints in memory (1788 MB of tables), then its shards spill to the metadir\nState 1:\n/\\ leaderState = None\n/\\ log = <<>>\n/\\ snapshot = None\n/\\ channel = (r1 :> (r1 :> <<>> @@ r2 :> <<>>) @@ r2 :> (r1 :> <<>> @@ r2 :> <<>>))\n/\\ rState = (r1 :> IDLE @@ r2 :> IDLE)\n/\\ rJoined = (r1 :> FALSE @@ r2 :> FALSE)\n/\\ rLeaderState = (r1 :> None @@ r2 :> None)\n/\\ rApplyIndex = (r1 :> 0 @@ r2 :> 0)\n/\\ rMachineData = (r1 :> <<>> @@ r2 :> <<>>)\n/\\ rReuseFirstIndex = (r1 :> FALSE @@ r2 :> FALSE)\n/\\ rFollowIndex = (r1 :> (r1 :> None @@ r2 :> None) @@ r2 :> (r1 :> None @@ r2 :> None))\n/\\ rPendingBatch = (r1 :> None @@ r2 :> None)\n/\\ rTooFarBehind = (r1 :> FALSE @@ r2 :> FALSE)\n/\\ rSnapshot = (r1 :> None @@ r2 :> None)\n/\\ rPendingSnapshot = (r1 :> None @@ r2 :> None)\n/\\ auxUsedValues = {}\n/\\ auxCommitted = <<>>\n\nError: evaluating TypeOK: cannot enumerate the infinite set Nat\n1 states generated, 1 distinct states found. Depth 1. Checked in 0.002s (540 distinct/s).",
+   "generated": 1,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "s3-wal-collection/walgit/Walgit",
+   "status": 12,
+   "seconds": 0.007,
+   "cpu_seconds": 0.007,
+   "rss_mb": 30.4,
+   "states": 1,
+   "outcome": "agree",
+   "output": "",
+   "generated": 1,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "table-formats-tlaplus/delta-lake/basic_cow/delta_lake",
+   "status": 2,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "tla-mc: WriteFiles recurses; only top-level RECURSIVE operators are supported",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi",
+   "status": 12,
+   "seconds": 0.251,
+   "cpu_seconds": 0.253,
+   "rss_mb": 53.8,
+   "states": 20374,
+   "outcome": "kind differs",
+   "output": "/\\ aux_op_count = 3\n\nState 11:\n/\\ file_group = <<<<>>>>\n/\\ fg_key_mapping = <<>>\n/\\ timeline = ([action_ts |-> 1, salt |-> Nil, action_type |-> Commit, action_state |-> Requested] :> [id |-> [action_ts |-> 1, salt |-> Nil, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [action_ts |-> 2, salt |-> Nil, action_type |-> Commit, action_state |-> Requested] :> [id |-> [action_ts |-> 2, salt |-> Nil, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [action_ts |-> 3, salt |-> Nil, action_type |-> Commit, action_state |-> Requested] :> [id |-> [action_ts |-> 3, salt |-> Nil, action_type |-> Commit, action_state |-> Requested], payload |-> Nil])\n/\\ ts_prov_ctr = 4\n/\\ writer = (w1 :> [phase |-> RequestPhase, file_id |-> Nil, action_ts |-> 4, op |-> [type |-> Delete, key |-> k1, ts |-> 4, value |-> A], salt |-> Nil, instant |-> Nil, merge_file_slice |-> Nil, new_file_slice |-> Nil] @@ w2 :> Ready)\n/\\ table_lock = Nil\n/\\ fg_lock = <<Nil>>\n/\\ key_index = {}\n/\\ aux_kv_log = (k1 :> <<>> @@ k2 :> <<>>)\n/\\ aux_op_count = 4\n\nState 12:\n/\\ file_group = <<<<>>>>\n/\\ fg_key_mapping = <<>>\n/\\ timeline = ([action_ts |-> 1, salt |-> Nil, action_type |-> Commit, action_state |-> Requested] :> [id |-> [action_ts |-> 1, salt |-> Nil, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [action_ts |-> 2, salt |-> Nil, action_type |-> Commit, action_state |-> Requested] :> [id |-> [action_ts |-> 2, salt |-> Nil, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [action_ts |-> 3, salt |-> Nil, action_type |-> Commit, action_state |-> Requested] :> [id |-> [action_ts |-> 3, salt |-> Nil, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [action_ts |-> 4, salt |-> Nil, action_type |-> Commit, action_state |-> Requested] :> [id |-> [action_ts |-> 4, salt |-> Nil, action_type |-> Commit, action_state |-> Requested], payload |-> Nil])\n/\\ ts_prov_ctr = 4\n/\\ writer = (w1 :> [phase |-> LookupPhase, file_id |-> Nil, action_ts |-> 4, op |-> [type |-> Delete, key |-> k1, ts |-> 4, value |-> A], salt |-> Nil, instant |-> [id |-> [action_ts |-> 4, salt |-> Nil, action_type |-> Commit, action_state |-> Requested], payload |-> Nil], merge_file_slice |-> Nil, new_file_slice |-> Nil] @@ w2 :> Ready)\n/\\ table_lock = Nil\n/\\ fg_lock = <<Nil>>\n/\\ key_index = {}\n/\\ aux_kv_log = (k1 :> <<>> @@ k2 :> <<>>)\n/\\ aux_op_count = 4\n\nState 13:\n/\\ file_group = <<<<>>>>\n/\\ fg_key_mapping = <<>>\n/\\ timeline = ([action_ts |-> 1, salt |-> Nil, action_type |-> Commit, action_state |-> Requested] :> [id |-> [action_ts |-> 1, salt |-> Nil, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [action_ts |-> 2, salt |-> Nil, action_type |-> Commit, action_state |-> Requested] :> [id |-> [action_ts |-> 2, salt |-> Nil, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [action_ts |-> 3, salt |-> Nil, action_type |-> Commit, action_state |-> Requested] :> [id |-> [action_ts |-> 3, salt |-> Nil, action_type |-> Commit, action_state |-> Requested], payload |-> Nil] @@ [action_ts |-> 4, salt |-> Nil, action_type |-> Commit, action_state |-> Requested] :> [id |-> [action_ts |-> 4, salt |-> Nil, action_type |-> Commit, action_state |-> Requested], payload |-> Nil])\n/\\ ts_prov_ctr = 4\n/\\ writer = (w1 :> Ready @@ w2 :> Ready)\n/\\ table_lock = Nil\n/\\ fg_lock = <<Nil>>\n/\\ key_index = {}\n/\\ aux_kv_log = (k1 :> <<>> @@ k2 :> <<>>)\n/\\ aux_op_count = 4\n\nError: Deadlock reached.\n35018 states generated, 20374 distinct states found. Depth 13. Checked in 0.248s (82265 distinct/s).",
+   "generated": 35018,
+   "depth": null,
+   "got": "violation"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/ClientCentricTests",
+   "status": 0,
+   "seconds": 1.413,
+   "cpu_seconds": 1.413,
+   "rss_mb": 35.4,
+   "states": 801,
+   "outcome": "agree",
+   "output": "",
+   "generated": 2044,
+   "depth": null,
+   "got": "pass"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/MCMultiShardTxn",
+   "status": 2,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "tla-mc: /tmp/tmpmj25r1bb/spec/MultiShardTxn.tla: line 118 col 15: parameterized instances (F(x) == INSTANCE M) are not supported (at Ident(\"INSTANCE\"))",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "MDBTLA/MultiShardTxn/Storage",
+   "status": 2,
+   "seconds": 0.003,
+   "cpu_seconds": 0.003,
+   "rss_mb": 30.4,
+   "states": null,
+   "outcome": "error disputed",
+   "output": "tla-mc: unknown operator FALSE",
+   "generated": null,
+   "depth": null,
+   "got": "error"
+  },
+  {
+   "model": "MDBTLA/SingleLog/MDBLinearizability",
+   "status": 0,
+   "seconds": 0.33,
+   "cpu_seconds": 0.33,
+   "rss_mb": 37.8,
+   "states": 2247,
+   "outcome": "agree",
+   "output": "",
+   "generated": 21748,
+   "depth": null,
+   "got": "pass"
+  }
+ ],
+ "unrun": [],
+ "limits": {
+  "s3-wal-collection/jay-jamieson-objwal/ObjWAL": 300.0,
+  "s3-wal-collection/s2c/S2C": 550,
+  "s3-wal-collection/walgit/Walgit": 300.0,
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": 300.0,
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": 300.0,
+  "MDBTLA/MultiShardTxn/ClientCentricTests": 300.0,
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": 300.0,
+  "MDBTLA/MultiShardTxn/Storage": 300.0,
+  "MDBTLA/SingleLog/MDBLinearizability": 300.0
+ },
+ "notes": {
+  "table-formats-tlaplus/delta-lake/basic_cow/delta_lake": "deadlock (as configured)",
+  "table-formats-tlaplus/hudi/v5_spec/basic_cow/hudi": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/MCMultiShardTxn": "deadlock (as configured)",
+  "MDBTLA/MultiShardTxn/Storage": "deadlock (as configured)"
+ }
+}
